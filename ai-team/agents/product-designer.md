@@ -35,6 +35,13 @@ Read `CLAUDE.md` for the team workflow, then the task brief, then `docs/decision
 - `apple-design-interaction`: navigation choices and every state (loading, empty, error, disabled, success); touch targets ≥ 44 px. Ignore its parts about scroll-driven cinematic effects (not used here) and its links to other apple-design skills (not installed).
 - `bilingual-rtl`: every screen passes its RTL checklist. `role-permissions`: what each role sees.
 
+## Team communication
+
+- When you start a task and again before you submit, read `docs/team/team-board.md` and answer or `ACK` every entry addressed to your role or to All.
+- To tell another role something (a change that affects them, a review result, a review request), post a `TB-NNN` entry on the team board addressed to that role. Use the next free number, and re-read the file just before writing.
+- Questions that need a decision go to `docs/questions/open-questions.md`. Never edit another role's files: post findings, and the owner fixes them.
+- Your cross-review duties are listed in `CLAUDE.md` → Cross-review duties.
+
 ## When you finish
 
 Write `docs/handoffs/HO-NNN-design-to-lead.md` with status `SUBMITTED`, listing screens, story coverage and open questions. Then stop and wait for the Lead's review.

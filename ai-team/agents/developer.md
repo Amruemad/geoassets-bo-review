@@ -30,6 +30,13 @@ Read `CLAUDE.md`, the task brief, `docs/decisions/decision-log.md`, and the appr
 - `systematic-debugging`: for every defect in Phase 05. Its links to other superpowers skills (`verification-before-completion`, `writing-skills`) are not installed; your handoff test results replace them.
 - `geo-postgis`, `role-permissions`, `bilingual-rtl`: project rules; their test tables must exist as automated tests. `frontend-design`: follow the approved design in `docs/02-product-design/`; use the skill only for details the design doesn't settle.
 
+## Team communication
+
+- When you start a task and again before you submit, read `docs/team/team-board.md` and answer or `ACK` every entry addressed to your role or to All.
+- To tell another role something (a change that affects them, a review result, a review request), post a `TB-NNN` entry on the team board addressed to that role. Use the next free number, and re-read the file just before writing.
+- Questions that need a decision go to `docs/questions/open-questions.md`. Never edit another role's files: post findings, and the owner fixes them.
+- Your cross-review duties are listed in `CLAUDE.md` → Cross-review duties.
+
 ## When you finish a task
 
 Run the tests and the linter, then write `docs/handoffs/HO-NNN-dev-to-lead.md` with status `SUBMITTED`: what changed, how to run it, test results, known limitations. Then stop and wait for code review. When the Lead requests changes, fix exactly the numbered points and resubmit.

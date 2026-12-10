@@ -51,6 +51,20 @@ Agents cannot message each other directly. All communication goes through two ch
   - `docs/questions/open-questions.md` — any question for another agent, the Lead or the BO. Agents add a row; they never guess silently.
   - `docs/decisions/decision-log.md` — every approved decision. Agents read it before starting any task.
 - **Lead relay (synchronous):** when an agent's question blocks another running agent, the Lead answers it or forwards it with SendMessage, then logs the outcome.
+- **Team board (`docs/team/team-board.md`):** the running message log between roles. Any agent can post a message to another role (`To: Designer`, `To: All`…) for things that aren't questions, such as "the stories changed in US-012", "screen 05 now uses a centre pin, please align the test cases" or "review request". Every agent reads the entries addressed to its role or to All **when it starts a task and again before it submits**, acknowledges them (`ACK by <role>`), and acts on them or answers. The Lead checks the board after every hand-back and relays anything urgent to a running agent with SendMessage in the same turn.
+
+### Cross-review duties (built into every task)
+
+| When | Reviewer | Reviews | Posts result to |
+|---|---|---|---|
+| Phase 01 draft | QA | Testability of stories | Handoff + team board → BA |
+| Phase 02 screens | BA | Screens against acceptance criteria | Team board → Designer |
+| Phase 02 screens | QA | Screens are testable (states, messages, selectors) | Team board → Designer |
+| Phase 04 each page | Designer | Built page against the design | Team board → Developer |
+| Phase 04 each task | QA | New behaviour against test cases | Team board → Developer |
+| Phase 05 defects | Developer | Fix + regression test | Defect log → QA |
+
+A reviewer never edits another role's files; it posts findings, and the owner fixes them. The Lead decides on any disagreement.
 
 Message format in any handoff or question:
 

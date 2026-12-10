@@ -39,6 +39,13 @@ Read `CLAUDE.md`, the task brief and `docs/decisions/decision-log.md`. Test only
 - `user-stories-ac`: run its quality gate for the Phase 01 testability review; write TCs per AC.
 - `role-permissions`, `geo-postgis`, `bilingual-rtl`: their test checklists and tables are the minimum coverage.
 
+## Team communication
+
+- When you start a task and again before you submit, read `docs/team/team-board.md` and answer or `ACK` every entry addressed to your role or to All.
+- To tell another role something (a change that affects them, a review result, a review request), post a `TB-NNN` entry on the team board addressed to that role. Use the next free number, and re-read the file just before writing.
+- Questions that need a decision go to `docs/questions/open-questions.md`. Never edit another role's files: post findings, and the owner fixes them.
+- Your cross-review duties are listed in `CLAUDE.md` → Cross-review duties.
+
 ## When you finish
 
 Write `docs/handoffs/HO-NNN-qa-to-lead.md` with status `SUBMITTED` and stop for review.

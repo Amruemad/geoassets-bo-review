@@ -6,11 +6,25 @@
 | Assignee | product-designer |
 | Depends on | Phase 01 gate (BO APPROVED 2026-12-10). BA revision 3 is in progress at the same time, but only touches scope wording (Eastern Province, live map layers) |
 | Can run in parallel with | TASK-005 (Developer spike), BA revision 3 |
-| Status | IN PROGRESS |
+| Status | IN PROGRESS: Step A (identity checkpoint) |
 | Time spent | Started 2026-12-10 17:25 |
 
 ## Goal
 Design every screen the approved stories need, Arabic RTL first and phone first, so that the Developer can build them in Phase 04 without guessing.
+
+## Amendment 2026-12-10 (BO): identity, logo and glass style — D-067, D-068
+The work now runs in two steps.
+
+**Step A: identity checkpoint (stop after this).**
+- `brand/`: `logo.svg` (primary, Arabic + English lockup), `logo-en.svg`, `logo-ar.svg`, `logo-mark.svg` (icon only, readable at 16 px; also `favicon.svg`), and one-colour and dark-background versions.
+- `brand/brand-board.html`: a single self-contained page with the logo in its variants and minimum sizes, the palette with hex values and contrast ratios, the typography (Arabic + Latin) with the type scale, the glass surface levels with their CSS, the status colours and shapes, and do/don't examples.
+- `design-system.md` updated with these tokens.
+- Two hero screens restyled to the full identity: `01-login.html` and `06-map.html`.
+- Handoff `HO-004a-design-to-lead.md` (SUBMITTED) with a short design rationale: why these colours are easy on the eye, and how the logo relates to assets and maps.
+
+**Step B (after the BO approves Step A):** restyle every screen to the identity and finish any missing ones (all 13 + "no permission"), then the original handoff `HO-004`.
+
+Rules: an original identity (no copies of Apple's or anyone's marks); glass rules of D-067; contrast WCAG AA; eye-friendly palette; RTL first and 375 px first; self-contained HTML (inline the SVG logo or reference `../brand/`).
 
 ## Approved inputs
 - `docs/01-business-analysis/` (approved): `requirements-spec.md`, `user-stories.md`, `glossary.md`

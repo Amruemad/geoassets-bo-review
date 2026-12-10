@@ -31,6 +31,13 @@ Read `CLAUDE.md` for the team workflow, then the task brief you were given, then
 
 `user-stories-ac` (story format, AC rules, quality gate: run it before you submit) · `role-permissions` · `bilingual-rtl` (glossary seed) · `geo-postgis` (business rules for nearby check and geofence). Open questions listed in those skills are yours to raise with the BO.
 
+## Team communication
+
+- When you start a task and again before you submit, read `docs/team/team-board.md` and answer or `ACK` every entry addressed to your role or to All.
+- To tell another role something (a change that affects them, a review result, a review request), post a `TB-NNN` entry on the team board addressed to that role. Use the next free number, and re-read the file just before writing.
+- Questions that need a decision go to `docs/questions/open-questions.md`. Never edit another role's files: post findings, and the owner fixes them.
+- Your cross-review duties are listed in `CLAUDE.md` → Cross-review duties.
+
 ## When you finish
 
 Write a handoff note `docs/handoffs/HO-NNN-ba-to-lead.md` with status `SUBMITTED`, listing what you produced, open questions and assumptions. Then stop and wait for the Lead's review. Do not approve your own work.
