@@ -36,9 +36,14 @@ TASKS = [("TASK-001", "Requirements specification, user stories, glossary, trace
          ("TASK-002", "Personas, key user flows and sitemap (draft)", "phase:01", "P01 Business Analysis", True),
          ("TASK-003", "Testability review of the Phase 01 requirements", "phase:01", "P01 Business Analysis", True),
          ("TASK-004", "Phase 02 screen designs, design system, final flows", "phase:02", "P02 Product Design", False),
-         ("TASK-005", "Phase 03 technical spike (map, map service, PostGIS, HTTPS)", "phase:03", "P03 Engineering Planning", False)]
+         ("TASK-005", "Phase 03 technical spike (map, map service, PostGIS, HTTPS)", "phase:03", "P03 Engineering Planning", True),
+         ("TASK-015", "Test plan and test cases from the approved stories", "phase:05", "P05 Testing & QA", True)]
+# Phase 04 build tasks, taken from docs/03-engineering/plan.md (open until built and approved)
+for m in re.finditer(r"^\| (TASK-0(?:0[6-9]|1[0-4])) \| ([^|]+?) \|", open("docs/03-engineering/plan.md", encoding="utf-8").read(), re.M):
+    t = m[2].replace("`", "").split(": ")[0] if len(m[2]) > 90 else m[2].replace("`", "")
+    TASKS.append((m[1], t[:90].rstrip(" ,;"), "phase:04", "P04 Implementation", False))
 for t, title, ph, ms, done in TASKS:
     u = issue(f"{t} · {title}", f"Brief: `docs/tasks/{t}-*.md`. Status and review notes are kept in the brief; approvals in `docs/approvals/approval-log.md`.", ["type:subtask", ph], ms)
     if done and "closed" not in gh("issue", "view", u, "--json", "state").lower():
-        gh("issue", "close", u, "--comment", "Approved; Phase 01 gate BO APPROVED 2026-12-10.")
+        gh("issue", "close", u, "--comment", f"Approved by the Lead; see docs/approvals/approval-log.md ({t}).")
 print("stories", len(story_urls))

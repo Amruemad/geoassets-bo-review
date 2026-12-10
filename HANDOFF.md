@@ -14,6 +14,22 @@ Then follow **"Next steps"** below. Report to the user (the BO) in English.
 
 ---
 
+## 0. Latest status (2026-12-10, evening) — this section wins over older sections below
+
+| Item | Status | GitHub issue |
+|---|---|---|
+| Phase 01 (TASK-001…003) | BO APPROVED (rev. 3) | #63–#65 closed; 11 epics + 51 stories open on board #35 |
+| TASK-005 spike | APPROVED (PostGIS check waits for Docker Desktop) | #67 closed |
+| Phase 03 `architecture.md`, `plan.md` | SUBMITTED, waiting for BO | — |
+| TASK-004 Phase 02 | Step A rejected by BO → **revision 2** in progress (Jade palette, D-071) | #66 open |
+| TASK-015 test plan + 421 TCs | APPROVED (D-070 answers) | #68 closed |
+| TASK-006…014 build tasks | Planned; start after Phase 02 + 03 gates | #69–#77 open |
+
+- Models: Lead on Opus, the 4 agents on **Sonnet** (D-069).
+- Team communication: `docs/team/team-board.md` + cross-review duties in `CLAUDE.md`.
+- GitHub: issues and board are synced with `tools/github/create_issues.py` (idempotent; re-run after adding tasks). Code is **not pushed** (no remote) unless the BO says otherwise.
+- Waiting for the BO: identity revision 2 review, Q-053/Q-054, Phase 03 approval, Docker Desktop, Q-058 (devices for Mon 14).
+
 ## 1. Context in one paragraph
 
 The user is doing an assignment: build **GeoAssets**, a bilingual (Arabic/English) web app for a Saudi public-utilities body to register field assets, locate them on an interactive map, track their status, and see a simple dashboard. The grade covers **all six lifecycle phases**, not only the app: Business Analysis → Product Design → Engineering Planning → Implementation → Testing & QA → Release. The user must deliver the runnable app, a GitHub repo, every phase's outputs, all AI skills/instructions/workflows, and a short report (experience, time spent, challenges, results). The user plays the **Business Owner**; Claude Opus 5.5 is the **Technical Lead** directing four specialist subagents.
