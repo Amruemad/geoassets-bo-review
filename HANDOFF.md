@@ -56,7 +56,7 @@ The user is doing an assignment: build **GeoAssets**, a bilingual (Arabic/Englis
 
 - **Q-011** Submission deadline (affects the plan; time management is graded).
 - **Q-016** DEFERRED by the BO. Map server product/protocol and URL unknown; layers known: districts + municipalities only (D-020). Plan with a stub/sample boundary layer.
-- **Deadline: Sunday 2026-12-13** (D-022) — 3 days, confirmed by the BO. Plan tightly.
+- **Deadline: Tuesday 2026-12-15** (D-022) — confirmed by the BO. Draft schedule: Thu 10 skills review + P01 · Fri 11 P01 gate, P02 · Sat 12 P02 + P03 gates, build starts · Sun 13 – Mon 14 build (QA writes tests in parallel) · Mon 14 P05 testing + fixes · Tue 15 P06 release, user guide, final report.
 
 Answered this session: several districts per user (D-019); assets live in PostgreSQL/PostGIS, map server is read-only for boundaries (D-020); local repo, no push (D-021).
 
