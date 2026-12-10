@@ -27,4 +27,4 @@ Once answered, the decision is copied into `docs/decisions/decision-log.md`.
 | Q-020 | Lead | BO | Who can see an asset's change history? | Admin and Data Entry | ANSWERED | D-028 (admin only) |
 | Q-021 | Lead | BO | Can soft-deleted assets be viewed and restored, and by whom? | Admin only | ANSWERED | D-029 (admin only) |
 | Q-022 | Lead | BO | Does geofencing apply to admins? | Data Entry only | ANSWERED | D-030 (Data Entry only) |
-| Q-023 | Lead | BO | CSV import: is a row near an existing asset imported or held? | Import and flag | ANSWERED | D-031 (exact duplicate skipped; otherwise saved and flagged). Definition of 'exact' to confirm |
+| Q-023 | Lead | BO | CSV import: is a row near an existing asset imported or held? | Import and flag | ANSWERED | D-031 (exact duplicate skipped; otherwise saved and flagged). 'Exact' = same category + location + name (BO confirmed) |

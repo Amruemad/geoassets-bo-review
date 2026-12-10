@@ -50,7 +50,7 @@ LIMIT 5;
 
 - `ST_DWithin` is **inclusive**: an asset exactly at the radius counts as nearby. The BA confirms this in the acceptance criteria.
 - The result is a **warning, never a block**. The UI lists the nearby assets with their distances and offers **Save anyway** or **Cancel**. Save anyway sends a flag such as `confirm_nearby=true`, and the server records that the user confirmed in the audit log.
-- **CSV import (D-031):** a row that is an **exact duplicate** of an existing, non-deleted asset is **not saved** and is reported as a duplicate. Exact duplicate = same category **and** the same location rounded to 6 decimals **and** the same name after normalization (`bilingual-rtl` → Search). Any other row is **saved**; if it falls within the nearby distance it is flagged "nearby" in the report, with the matching asset numbers. The BO still has to confirm this definition of "exact"; the BA includes it in the AC.
+- **CSV import (D-031):** a row that is an **exact duplicate** of an existing, non-deleted asset is **not saved** and is reported as a duplicate. Exact duplicate = same category **and** the same location rounded to 6 decimals **and** the same name after normalization (`bilingual-rtl` → Search). Status and notes are **not** compared (BO confirmed). Any other row is **saved**; if it falls within the nearby distance it is flagged "nearby" in the report, with the matching asset numbers.
 
 ## Geofence check (D-012, D-019)
 
