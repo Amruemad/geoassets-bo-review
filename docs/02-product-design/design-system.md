@@ -3,11 +3,13 @@
 | Field | Value |
 |---|---|
 | Phase | 02 Product Design |
-| Task | TASK-004 (Step A revision 2: "Jade pebble morning", D-071; glass D-067; identity D-068) |
+| Task | TASK-004 (Step A revision 3: minimalist, D-072; "Jade pebble morning", D-071; glass D-067; identity D-068) |
 | Author | Product Designer |
-| Status | DRAFT (revision 2 submitted for the Step A checkpoint, HO-004a) |
+| Status | DRAFT (revision 3 submitted for the Step A checkpoint, HO-004a) |
 | Date | 2026-12-10 |
 | Visual reference | `brand/brand-board.html` (renders every token on this page and recomputes every contrast ratio in the browser) |
+
+**Revision 3 (minimalist, D-072) in one paragraph.** Palette, token names, logo, glass levels (0.62 / 0.76 / chip 0.80, blur 18 px), font and status shapes are unchanged. What changed: four button types only, all flat; one primary action per screen; **one shadow level** (`--shadow`, floating chrome only); no sheen, inner highlights, gradients or arrow bubbles; an **8 px spacing grid**; **at most three type sizes per screen**; icons are one family (Phosphor Regular, section 7a); the map has a new marker, cluster and control design (section 8). Sections below are updated in place; where revision 2 had something that is now gone, it is not listed.
 
 Scope note: revision 2 applies the new tokens to `brand/`, `screens/01-login.html` and `screens/06-map.html`. Screens 02–05 and 07–12 still carry the revision 1 values (Tide, Deep tide, Haze, Pearl, white glass). Those values are void; the screens move to these tokens in Step B, after the BO approves the look.
 
@@ -145,16 +147,15 @@ Tables, form fields and long text sit on solid Paper or white.
 | Chip | `--g-chip` | white 0.94 | `rgba(245,245,245,.80)`, no blur | Round icon buttons, result count |
 | Blur | `--g-blur` | 20 px, 160% | `blur(18px) saturate(170%)` | All glass levels |
 | Rim | `--g-edge` / `--g-edge-t` | .70 / .22 | `rgba(255,255,255,.60)` / `.22` | 1 px border |
-| Sheen | `--g-sheen` | .45 | `linear-gradient(180deg, rgba(255,255,255,.34), transparent 55%)` | Top light on levels 1–2 |
-| Highlight | `--g-hi` | .8 | `inset 0 1px 0 rgba(255,255,255,.75)` | Top edge |
-| Shadow | `--g-shadow` | | `0 10px 28px rgba(38,47,35,.16), 0 1px 3px rgba(38,47,35,.10)` | Floating panels |
+| Sheen, highlight | `--g-sheen`, `--g-hi` | .45 / .8 | **Removed in revision 3** (decoration with no job) | |
+| Shadow | `--shadow` | | `0 4px 16px rgba(38,47,35,.16)`: the **only** shadow level; floating chrome only (panels, popups, chips, the control stack). Bars attached to the screen edge and buttons have none | Floating panels |
 | Fallback | `--g-solid` / `--g-solid-t` | | `#F5F5F5` / `#404E3B` | `prefers-reduced-transparency` and no `backdrop-filter` |
 
 Recipe:
 
 ```css
-.gl{ background:var(--g-sheen),var(--g-l1); -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur);
-     border:1px solid var(--g-edge); box-shadow:var(--g-shadow),var(--g-hi); }
+.gl{ background:var(--g-l1); -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur);
+     border:1px solid var(--g-edge); box-shadow:var(--shadow); }
 .gl2{ /* same, with var(--g-l2) */ }
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){ .gl,.gl2{ background:var(--g-solid); } }
 @media (prefers-reduced-transparency:reduce){ .gl,.gl2{ background:var(--g-solid); backdrop-filter:none; -webkit-backdrop-filter:none; } }
@@ -182,7 +183,7 @@ White on the tinted bar (Forest .80) over a white backdrop (`#667162`): 5.1:1; t
 - Controls: secondary button (Pale jade .72) over level 2 over black: Forest 4.9:1. Segmented track (Pale jade .85) over level 1 over black: Forest 4.7:1. Round glass icon button (Paper .78) over black: Forest icon 4.8:1.
 - On screens with a known light backdrop (login, dashboard), level 2 allows Slate ink as well (5.4:1 on login).
 
-**Brand backdrop.** Static contour lines that follow the Eastern Province coast (`#coast` symbol in `brand-board.html` and `01-login.html`): Mist land, a Paper patch, Pale jade sea, Slate green contours, a Sage dashed line and faint Forest pins. Use it on login and, in Step B, behind the dashboard cards. It is never animated and never mirrored.
+**Brand backdrop (calmer in revision 3).** Static coast: Mist land, Pale jade sea and three Slate green contour lines (`#coast` symbol in `01-login.html`). Removed: the Paper patch, the dashed Sage lines, the faint pins and the extra contours. Use it on login and, in Step B, behind the dashboard cards. It is never animated and never mirrored.
 
 ## 5. Typography
 
@@ -206,48 +207,75 @@ Nothing is set smaller than Caption. Tables use tabular figures. Line length is 
 
 ## 6. Spacing, shape and touch
 
-- **Spacing:** a 4 px base, using the steps 4, 8, 12, 16, 24, 32 and 48. Phone page margin is 16 px; desktop is 32 px.
+- **Spacing:** an **8 px grid**: 8, 16, 24, 32, 48, 64 (4 px only inside small controls). Phone page margin is 16 px; desktop is 32 px. Prefer more white space to more borders.
 - **Corners:**
 
   | Element | Radius |
   |---|---|
-  | Buttons, search field, segmented control, chips, badges | full (pill) |
-  | Inputs | 14 px |
-  | Messages (banners) | 14–16 px |
-  | Floating map panels | 18–20 px |
-  | Popups and dialogs | 24 px |
-  | Login card | 28 px |
+  | Buttons, search pill, segmented control, chips, badges | full (pill) |
+  | Inputs | 12 px |
+  | Banners | 16 px |
+  | Popups, popovers, cards, login card | 24 px |
+  | Bottom sheet | 24 px on the top corners |
   | App icon tile | 15 / 64 |
 
-- **Touch targets:** at least 44 × 44 px. Primary buttons and inputs are 48 px high (52 px for a full-width primary with an end bubble).
+- **Type per screen:** at most **three sizes**. Map: 1.1em title, 1em body, 0.85em small. Login: 1.25em name, 1em, 0.85em.
+- **Borders and shadows:** a 1 px rim only on glass (so its edge reads), a 1 px Slate green border on inputs, dividers only where they carry meaning. One shadow level (section 4).
+- **Touch targets:** at least 44 × 44 px. Primary buttons and inputs are 48 px high. A control that looks smaller (the 32 px language switch, 40 px chips, 28 px map markers) has an invisible extension so its tap area is 44 px.
 - **Focus:** a **double ring**: 2 px Paper inside, 3 px Forest outside (offset 0, drawn with `box-shadow`, plus a transparent `outline` so it shows in Windows high-contrast mode). On a dark bar the rings swap: Forest pressed inside, white outside (`.on-dark`). Inputs get the same ring plus a Forest border.
 
 ## 7. Components and states
 
-### Buttons (D-071)
+### Buttons (D-072, minimalist)
 
-Modern pill buttons; the same kit is in every screen and on the brand board, with every state shown there.
+Four types. The same kit is in every screen and on the brand board, with every state shown there. **One primary action per screen.** No shadows, gradients, inner highlights, arrow bubbles, lift or scale.
 
 | Type | Look | Text / icon | Use |
 |---|---|---|---|
-| Primary | Solid Forest, soft inner highlight (white .14 gradient, 1 px inner top line), small drop shadow, 48 px; optional end bubble (34 px Paper circle with an arrow that mirrors in RTL) | White on Forest 8.86:1 | The one main action per screen |
-| Secondary | Pale jade tint (.72) with a white rim and inner highlight, no blur | Forest | Other actions: Clear filters, Try again |
-| Tertiary | Text only; tint on hover | Forest | Cancel, low-emphasis links; only on solid surfaces or level-2 glass |
-| Icon, glass | Round 44 px, Paper .78, white rim, soft shadow, no blur | Forest icon | Map controls (zoom, layers, filter) floating over the map |
-| Icon, flat | Round 44 px, transparent, tint on hover | Forest icon | Inside bars and cards (no glass on glass) |
-| Inverse primary | Paper fill, Forest text | Forest on Paper 8.1:1 | Primary action on the dark Forest bar |
-| Segmented control | Pale jade track (.85), pill thumb in Forest with white text; each option 44 px wide and high | White on Forest; Forest on track | Language switch (`lang.switch`), two-way toggles |
+| Primary | Solid Forest pill, 48 px | White on Forest 8.86:1 | The one main action per screen. On the dark Forest bar the inverse form: Paper fill, Forest text (8.1:1) |
+| Secondary | Flat Pale jade tint (.72), no border | Forest on Pale jade 5.05:1 | Other actions: Clear filters, Try again, View details on desktop |
+| Tertiary | Text only | Forest | Cancel, low-emphasis; only on solid surfaces or level-2 glass |
+| Icon | Round 44 px, flat, transparent | Forest icon | Everywhere: bars, cards, inside the search pill and the map control stack (so there is no glass on glass) |
+
+The **language switch** is a segmented control, not a fifth button type: a Pale jade track (.85), a Forest thumb with white text, small (32 px tall, 0.85em) with a 44 px tap area.
 
 | State | Primary | Secondary | Tertiary / icon |
 |---|---|---|---|
-| Default | Forest, highlight, shadow | Pale jade .72 | Transparent |
-| Hover (pointer devices only) | Forest hover `#4F6046`, lifts 1 px, bigger shadow | Pale jade .92, bigger shadow | Forest tint .10 |
-| Pressed | Forest pressed `#303B2C`, scale .97, inner shadow | Solid Pale jade, inner shadow | Forest tint .18, scale .97 |
-| Focus-visible | Double ring (Paper 2 px, Forest 3 px) | same | same |
-| Disabled | Forest tint .12, text Forest .58, no shadow, `not-allowed`; the reason is shown next to it | same | same |
-| Loading | `aria-busy`, spinner (18 px ring) before the label, label in the progressive form ("Saving…"), taps ignored | same | same |
+| Default | Forest | Pale jade .72 | Transparent |
+| Hover (pointer devices only) | Darker fill: Forest pressed `#303B2C` | Pale jade .92 | Forest tint .08 |
+| Pressed | Darker again: Ink `#262F23` | Solid Pale jade | Forest tint .16 |
+| Focus-visible | Clean double ring (Paper 2 px, Forest 3 px) | same | same |
+| Disabled | Forest tint .10, text Forest .58, `not-allowed`; the reason is shown next to it | same | same |
+| Loading | `aria-busy`, 16 px spinner before the label, progressive label ("Saving…"), taps ignored | same | same |
 
-Motion: transitions under 0.2 s; the only continuous motion is the loading spinner. Under `prefers-reduced-motion` all transitions and the spinner stop (the spinner becomes a static ring) and the hover lift and press scale are removed. Disabled buttons are exempt from contrast rules, so they are tinted and flat.
+Motion: fill transitions of 0.15 s; the only continuous motion is the spinner. Under `prefers-reduced-motion` everything stops (the spinner becomes a static ring). Disabled buttons are exempt from contrast rules. White on Ink is 13.9:1. Forest hover `#4F6046` is no longer used by buttons; it stays a token.
+
+**Chips** (map status filter, list quick filters): 40 px pill (44 px tap area), Ink on Mist; selected = white on Forest. A status chip carries the status shape and the label. Over the map the unselected chip is a white .94 plate with the shadow.
+
+### 7a. Icons (D-072 follow-up)
+
+One family: **Phosphor Icons, Regular weight** (MIT, `brand/icons/LICENSE`). The official **filled** SVGs from `brand/icons/sprite.svg` are pasted as `<symbol id="ph-NAME" viewBox="0 0 256 256">` into a hidden sprite at the top of each HTML file and used with `<use href="#ph-NAME">`; colour is `currentColor`, no stroke. Sizes: 24 px default, 20 px in chips and rows, 16 px inside markers, 32 px in tiles. Decorative icons beside text are `aria-hidden`; an icon-only control has an accessible name. No emoji. Mirror an icon only when it points somewhere (arrows, chevrons); never mirror the map pin, stack, funnel or crosshair.
+
+| Use | Phosphor name |
+|---|---|
+| Map tab, map title | `map-trifold` |
+| Assets tab, location | `map-pin` |
+| More tab, list | `list` |
+| Account | `user` |
+| Search | `magnifying-glass` |
+| Filter | `funnel` |
+| Zoom in, Add asset | `plus` |
+| Zoom out | `minus` |
+| My location | `crosshair` |
+| Layers and legend | `stack` |
+| Close | `x` |
+| Warning banner | `warning` |
+| Error and nearby banners | `warning-circle` |
+| Locked, session ended | `lock-key` |
+| Show / hide password | `eye`, `eye-slash` |
+| Category: street light, sign, bench, bin | `lightbulb`, `signpost`, `armchair`, `trash` |
+
+Step B adds the others it needs from the 52 in `brand/icons/` (for example `upload-simple`, `chart-bar`, `users`, `gear`, `clock-counter-clockwise`).
 
 ### Everything else
 
@@ -266,9 +294,12 @@ Further rules:
 
 ## 8. Map symbology and interaction
 
-- **Base map:** Esri hybrid (D-033). The map is never mirrored. Its controls sit on the start side of the screen, and the result count sits on the end side.
-- **Clusters:** a Paper disc with a 3 px Forest ring and an Ink count, so a cluster never looks like a status.
-- **Status markers:** 28 px, or 40 px when selected, using the shapes in section 3.
+- **Base map:** Esri hybrid (D-033). The map is never mirrored.
+- **Asset marker:** a white 28 px round badge with the category icon in Forest (street light `lightbulb`, sign `signpost`, bench `armchair`, bin `trash`) and a 16 px status badge on the corner (blue circle + check, amber triangle + "!", red square + X). Selected: 36 px with a 3 px Forest ring and a 2 px white outer ring. Tap area 44 px.
+- **Cluster:** a white disc with the count (Ink, 0.85em, bold) and an outer 6 px donut split by the status mix in blue, amber and red with white gaps (a slice is never thinner than 8%; one status = a solid ring). Sizes by count: under 100 = 44 px, under 1,000 = 52 px, 1,000 or more = 60 px. Accessible name lists the number per status label. A cluster is never tinted by the brand colours.
+- **Controls:** one glass chip stack (Paper .80, 1 px rim, one shadow) on the **end** side, 44 px buttons: zoom in, zoom out, divider, my location, layers. Buttons inside are flat. The layers button opens the layers panel with the boundary switches and the legend (phone: bottom sheet; desktop: popover). A small Legend chip (the three shapes + label) on the start side opens the same panel. A small plate at the bottom start shows the scale bar and "Esri, Maxar" attribution. The status chips are on top (phone) or in the results panel (desktop).
+- **Phone layout:** slim glass header; search pill with the filter button inside; one row of scrollable status chips; bottom sheet with a grab handle. Peek = result count and Add asset (Data Entry and Admin). A selected marker turns the sheet into the asset card (photo, number, name, category, status, View details). The sheet is level 2; dragging has button alternatives (the handle and the close button).
+- **Desktop layout:** a solid start-side panel (360 px) with search, status chips, count and a result list synced with the map (hover or focus on a row rings its marker; click selects it and opens the popover); the map fills the rest with a popover on the selected marker.
 - **Boundaries:** white outlines with labels on a Paper plate (.92) in Forest. An English district without an English name shows its Arabic name (D-064).
 - **Location picking: fixed centre pin**, used everywhere.
   - The pin stays at the centre of the visible map and the user pans the map under it. In the build, ArcGIS `view.padding` keeps the centre clear of the bars.
@@ -283,7 +314,7 @@ The wireframes mark new keys with "+" (toggle "Show text keys"). The BA adds the
 - **Brand and navigation:** `app.name`, `app.name_other`, `lang.switch` (now the accessible name of the language segmented control: "Language" / "اللغة"; the two options show "العربية" and "English" in their own language), `nav.main`, `nav.map`, `nav.assets`, `nav.more`, `nav.account`, `nav.categories`, `nav.back_assets`, `action.back`, `action.close`, `action.retry`, `action.prev`, `action.next`, `action.saving`.
 - **Login:** `login.show_password`, `login.busy`, `login.help`, `msg.session_ended`.
 - **List and search:** `search.placeholder`, `filter.all`, `filter.from`, `filter.to`, `filter.remove`, `filter.show`, `filter.show_plain`, `list.count`, `list.range`, `list.pages`, `loading`, `msg.load_failed`.
-- **Map:** `map.loading`, `map.zoom_in`, `map.zoom_out`, `layer.source`.
+- **Map:** `map.loading`, `map.zoom_in`, `map.zoom_out`, `map.locate`, `map.controls`, `map.scale`, `sheet.toggle`, `list.results`, `filter.all` (`layer.source` from revision 2 is dropped).
 - **Asset:** `photo.count`, `photo.rules`, `asset.deleted_by_on`, `asset.outside_my_districts`, `asset.delete_title`, `asset.delete_body`, `asset.restore_title`, `asset.restore_body`, `asset.edit_title`, `msg.asset_saved`, `msg.asset_restored`, `msg.check_fields`.
 - **Form and location:** `cat.choose`, `field.optional`, `loc.none`, `loc.set_on_map`, `loc.finding`, `loc.use_this`, `loc.tip`, `loc.coords_hint`, `nearby.title`, `nearby.m`, `form.discard_title`, `form.discard_body`, `form.discard`, `form.keep_editing`.
 - **Categories:** `category.assets`, `category.asset_count`, `category.add`, `category.edit`, `category.list_hint`, `category.distance_hint`, `category.distance_edit_hint`, `category.delete_title`, `category.empty`, `unit.m`, `msg.category_saved`.
