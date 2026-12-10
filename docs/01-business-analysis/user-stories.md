@@ -5,26 +5,67 @@
 | Phase | 01 Business Analysis |
 | Task | TASK-001 |
 | Author | Business Analyst |
+| Revision | 2 (BO answers D-032…D-055; QA testability review TASK-003) |
 | Status | DRAFT (SUBMITTED for Lead review, then BO approval) |
 | Date | 2026-12-10 |
 
-Requirements (FR/NFR/BR) are in `requirements-spec.md`; terms in `glossary.md`; the matrix in `traceability.md`.
+Requirements (FR/NFR/BR) are in `requirements-spec.md`; terms and message texts in `glossary.md` (ACs cite message **keys**, and the glossary text is the expected result); the matrix in `traceability.md`.
 Roles: `admin` = System Administrator, `data_entry` = Data Entry user, `viewer` = Viewer.
-Priority (MoSCoW): Must = brief or BO decision; Should/Could carry a one-line reason. Deadline 2026-12-15 (D-022).
+Priority (MoSCoW): Must = brief or BO decision that requires the feature; Should/Could carry a one-line reason. Deadline 2026-12-15 (D-022).
 
-## Shared test data and conventions (used in every AC)
+## Shared test data and conventions
+
+Every count-based AC assumes **only the assets named in the AC exist** (plus the 3 seed categories), unless it says otherwise.
 
 | Name | Value |
 |---|---|
-| Users | `admin1` (System Administrator), `de1` (Data Entry user, geofencing Off unless stated), `de2` (Data Entry user, geofencing On, districts stated in the AC), `viewer1` (Viewer) |
+| Users | `admin1` (System Administrator), `admin2` (second admin, only where stated), `de1` (Data Entry, geofencing Off), `de2` (Data Entry, geofencing On, districts stated in the AC), `viewer1` (Viewer) |
 | Point P (Riyadh) | latitude 24.713600, longitude 46.675300 |
 | Other KSA points | Jeddah 21.485800, 39.192500 · Dammam 26.420700, 50.088800 |
-| Points outside KSA | Manama, Bahrain 26.228500, 50.586000 · Doha, Qatar 25.285400, 51.531000 · Gulf water 27.000000, 51.000000 · swapped P (latitude 46.675300, longitude 24.713600) |
-| Sample districts | العليا / Al Olaya and الملز / Al Malaz (from the sample boundary file, NFR-013) |
-| Categories | أعمدة الإنارة / Street lights (10 m), الأشجار / Trees (10 m), اللوحات الإرشادية / Guide signs (10 m) |
-| "X m from P" | a point whose geodesic distance from P is X metres, computed by QA |
-| **AC-UI** | Shorthand for: "Given this screen in Arabic at 375 px, Arabic at 1366 px and English at 1366 px, Then it passes the `bilingual-rtl` RTL review checklist (NFR-002, NFR-003)." |
-| **AC-API** | Shorthand for: "Given the forbidden role calls the endpoint directly, Then the response is `403`, nothing changes in the database and no history entry is written; logged out, the response is `401`." |
+| Coastal / island KSA points (CG-13) | A point ≤ 100 m inland on the Jeddah Corniche, on the Al Khobar Corniche, and on Farasan Island. QA fixes their coordinates in the test-data file and checks them against imagery (D-032 point 5). |
+| Points outside KSA | Manama 26.228500, 50.586000 · Doha 25.285400, 51.531000 · Gulf water 27.000000, 51.000000 · Kuwait City 29.375900, 47.977400 · Abu Dhabi 24.453900, 54.377300 · Aqaba 29.532100, 35.006300 · Basra 30.508500, 47.780400 · Saada (Yemen) 16.940000, 43.760000 · Red Sea 22.000000, 38.000000 · swapped P (latitude 46.675300, longitude 24.713600) |
+| Categories | أعمدة الإنارة / Street lights, الأشجار / Trees, اللوحات الإرشادية / Guide signs (10 m each, D-046) |
+| **Distance** | PostGIS `ST_Distance(a::geography, b::geography)` (WGS84 spheroid) between **stored** 6-decimal coordinates (D-032 point 1) |
+| **AC-UI** | "Given this screen or dialog in Arabic at 360 px and 375 px, Arabic at 1366 px and English at 1366 px, Then it passes the `bilingual-rtl` RTL review checklist (NFR-002, NFR-003)." |
+| **AC-API** | "Given the forbidden role calls the endpoint directly (all HTTP methods it exposes), Then the response is `403`, nothing changes in the database and no history entry is written; logged out, the response is `401`." |
+| **Refused** | "The response is not 2xx, nothing is saved, no history entry is written, and the message shown is the cited key." Exact status codes: Phase 03 API spec (TR-04). |
+
+### Nearby test points (TR-01)
+
+All points are due north of P (longitude 46.675300). Distances are computed as Δlatitude × 110,768.6 m/° (WGS84 meridian at 24.71° N); QA records the exact `ST_Distance` value in each TC. Every pair is at least 2 cm from its limit, so the expected results don't depend on rounding.
+
+| Point | Latitude | Distance from P | Used for |
+|---|---|---|---|
+| N-01 | 24.713609 | ≈ 0.997 m | 1 m category inside; "different category 1 m" |
+| N-01x | 24.713610 | ≈ 1.108 m | 1 m category outside |
+| N-03 | 24.713627 | ≈ 2.991 m | edits (US-014) |
+| N-04 | 24.713636 | ≈ 3.988 m | in-file nearby (US-035) |
+| N-05 | 24.713645 | ≈ 4.985 m | CSV nearby (US-035) |
+| N-09 | 24.713689 | ≈ 9.858 m | "9.9 m" case |
+| N-10 | 24.713690 | ≈ 9.969 m | last stored point **inside** 10 m |
+| N-10x | 24.713691 | ≈ 10.080 m | first stored point **outside** 10 m |
+| N-12 | 24.713708 | ≈ 11.963 m | outside 10 m |
+| N-20 | 24.713780 | ≈ 19.938 m | inside 25 m |
+| N-25 | 24.713825 | ≈ 24.923 m | inside 25 m |
+| N-25x | 24.713826 | ≈ 25.034 m | outside 25 m |
+| N-30 | 24.713871 | ≈ 30.018 m | outside 25 m; edits |
+| N-100 | 24.714502 | ≈ 99.913 m | inside 100 m |
+| N-100x | 24.714503 | ≈ 100.024 m | outside 100 m |
+
+"Exactly at the distance" (inclusive, D-053) is tested at database level: a radius equal to the computed `ST_Distance` of a stored point includes that point (ST-033).
+
+### Boundary test points (TR-02)
+
+The sample district file is a project fixture built in Phase 04 (D-032 point 5) with these properties, so the ACs below are fixed. Its file name, version and the exact coordinates go in the test-data file.
+
+| Point | Requirement on the fixture |
+|---|---|
+| B-OL | An interior point of العليا / Al Olaya. **P is inside Al Olaya.** |
+| B-MZ | An interior point of الملز / Al Malaz. |
+| B-OLv | A vertex of Al Olaya with ≤ 6 decimals (so it stays exactly on the border after storage). |
+| B-SH | A vertex shared by Al Olaya and Al Malaz (on both borders). |
+| B-OLout | A point 10 m outside the Al Olaya border, not in any district. |
+| Jeddah, Dammam | Outside every sample district. |
 
 ## Epics
 
@@ -36,10 +77,11 @@ Priority (MoSCoW): Must = brief or BO decision; Should/Could carry a one-line re
 | EP-04 | Interactive map | US-024 – US-027 |
 | EP-05 | Categories | US-028 – US-031 |
 | EP-06 | Dashboard | US-032 |
-| EP-07 | CSV import and Excel template | US-033 – US-036 |
+| EP-07 | CSV import and Excel template | US-033 – US-036, US-049, US-050 |
 | EP-08 | Geofencing | US-037 – US-041 |
 | EP-09 | Asset history and deleted assets | US-042 – US-045 |
 | EP-10 | Language and layout | US-046 – US-048 |
+| EP-11 | Operations | US-051 |
 
 ---
 
@@ -47,22 +89,22 @@ Priority (MoSCoW): Must = brief or BO decision; Should/Could carry a one-line re
 
 ### US-001 · Log in
 Epic: EP-01 · Role: admin, data_entry, viewer · Priority: Must
-Traces to: FR-001, FR-003, BR-011 · Decision: D-003, D-004
+Traces to: FR-001, FR-003, BR-011, BR-025 · Decision: D-003, D-004, D-047
 
 **As a** user of any role
 **I want** to log in with my username and password
 **So that** only people with an account can see and change asset data
 
 **Acceptance criteria**
-- AC1 — Given active user `de1` with password `Field2026`, When they enter `de1` / `Field2026` and submit, Then they reach the home screen and see the menu items of the Data Entry role only (section 3 of the spec).
-- AC2 — Given `de1`, When they enter password `field2026` (wrong case), Then they stay on the login screen and see "Incorrect username or password" / "اسم المستخدم أو كلمة المرور غير صحيحة".
-- AC3 — Given the username `nobody` does not exist, When it is submitted with any password, Then the same message as AC2 appears (no hint that the user doesn't exist).
-- AC4 — Given a deactivated user (US-007), When they enter correct credentials, Then the same message as AC2 appears and no session is created.
-- AC5 — Given I am logged out, When I open `/assets/GA-000001` directly, Then I see the login screen, and after a successful login I land on that asset's details.
-- AC6 — Given I logged in 8 hours ago, When I make any request, Then the session has expired and I see the login screen (ASSUMPTION Q-038).
+- AC1 — Given active user `de1` with password `Field2026`, When they log in, Then they reach the home screen and the menu shows Assets, Map, Add asset, Import, Categories, and does not show Dashboard, Users or Deleted assets. `viewer1` sees Assets and Map only. `admin1` sees all of them, plus Dashboard, Users and Deleted assets.
+- AC2 — Given `de1`, When they enter password `field2026` (wrong case), Then they stay on login and see `msg.login_failed`.
+- AC3 — Given the username `nobody` doesn't exist, When it is submitted, Then `msg.login_failed` appears, the same as AC2.
+- AC4 — Given a deactivated user (US-007) enters correct credentials, Then `msg.login_failed` appears and no session is created.
+- AC5 — Given I am logged out, When I open `/assets/GA-000001`, Then I see login, and after a successful login I land on that asset's details.
+- AC6 — Given the session length is set to 8 h (the test environment may shorten it, FR-003), When a request is made 7 h 59 min after login, Then it succeeds; at 8 h 01 min, even with activity in between, Then it returns `401` and the UI shows login (ASSUMPTION A-05).
 - AC7 — AC-UI for the login screen, including the language switch.
 
-**Subtasks**: ST-001 login API, password hash check, session cookie · ST-002 login screen AR/EN · ST-003 redirect-after-login and session expiry
+**Subtasks**: ST-001 login API, password hash check, session cookie · ST-002 login screen AR/EN · ST-003 redirect-after-login and session expiry setting
 
 ### US-002 · Log out
 Epic: EP-01 · Role: admin, data_entry, viewer · Priority: Must
@@ -74,68 +116,73 @@ Traces to: FR-002
 
 **Acceptance criteria**
 - AC1 — Given `viewer1` is logged in, When they choose Log out, Then they see the login screen.
-- AC2 — Given `viewer1` has logged out, When they press the browser Back button or reopen `/assets`, Then they see the login screen and the API returns `401` for `/api/assets`.
-- AC3 — AC-UI: Log out is reachable from every screen at 375 px.
+- AC2 — Given `viewer1` has logged out, When they press Back or reopen `/assets`, Then they see login, and `GET /api/assets` returns `401`.
+- AC3 — AC-UI: Log out is reachable from every screen at 360 px.
 
 **Subtasks**: ST-004 logout API (session invalidated) · ST-005 logout entry in the menu
 
 ### US-003 · Permissions are enforced on the server
 Epic: EP-01 · Role: admin, data_entry, viewer · Priority: Must
-Traces to: FR-003, FR-004, NFR-007 · Decision: D-004, D-014, D-028, D-029
+Traces to: FR-003, FR-004, NFR-007 · Decision: D-004, D-014, D-028, D-029, D-050
 
 **As a** System Administrator
 **I want** every action checked against the user's role on the server
-**So that** nobody can bypass the screens to change or see data they are not allowed to
+**So that** nobody can get around the screens to change or see data they aren't allowed to
 
 **Acceptance criteria**
-- AC1 — Given `viewer1`, When they send `POST /api/assets` with a valid asset, Then the response is `403` with a translated message, no asset is created and no history entry is written.
-- AC2 — Given `de1`, When they send the delete-asset request for `GA-000001`, Then the response is `403` and `GA-000001` is still visible in the list.
-- AC3 — Given `de1` and `viewer1`, When each calls the users, dashboard, history and deleted-assets endpoints, Then each response is `403`.
-- AC4 — Given `viewer1`, When they type the URL of the Add asset, Edit asset, Categories, Import, Users or Dashboard screen, Then they see the "You don't have permission" page (ليست لديك صلاحية لتنفيذ هذا الإجراء) and no form.
-- AC5 — Given no session, When any `/api/*` endpoint except login is called, Then the response is `401`.
+- AC1 — Given `viewer1` sends `POST /api/assets` with a valid asset, Then `403`, no asset created, no history entry.
+- AC2 — Given `de1` sends the delete request for `GA-000001`, Then `403` and `GA-000001` is still listed.
+- AC3 — Given `de1` and `viewer1`, When each calls the users, dashboard, history and deleted-assets endpoints, Then each returns `403`.
+- AC4 — Given `viewer1` types the URL of Add asset, Edit asset, Categories, Import, Users, Dashboard, History or Deleted assets, and `de1` types the URL of Users, Dashboard, History or Deleted assets, Then each shows the no-permission page (`msg.forbidden`) and no form or data.
+- AC5 — Given no session, When any `/api/*` endpoint except login is called, Then `401`.
 - AC6 — Given `viewer1` is logged in, Then no Add, Edit, Delete, Import, Categories, Users, Dashboard, History or Deleted assets button or menu item is shown (hidden, not greyed out).
-- AC7 — Given `admin1` changes `de1` to Viewer (US-005), When `de1` sends their next `POST /api/assets`, Then it returns `403`.
+- AC7 — Given `admin1` changes `de1` to Viewer (US-005), When `de1` sends their next `POST /api/assets`, Then `403`.
+- AC8 — Given `viewer1`'s saved language is English, When a request is refused with `403`, Then the message is in English; with Arabic saved, in Arabic.
+- AC9 — AC-UI for the no-permission page.
 
-**Subtasks**: ST-006 role-check middleware with the permission matrix · ST-007 403/401 translated responses · ST-008 UI route guards and menu by role · ST-009 automated permission tests for every endpoint × role
+**Subtasks**: ST-006 role-check middleware from the permission matrix · ST-007 translated 401/403 in the user's language · ST-008 UI route guards and menu by role · ST-009 automated permission tests for every endpoint × role
 
 ### US-004 · Create a user account
 Epic: EP-01 · Role: admin · Priority: Must
-Traces to: FR-005, FR-006, BR-011, BR-025 · Decision: D-003, D-004
+Traces to: FR-005, FR-006, BR-011, BR-025 · Decision: D-003, D-004, D-047
 
 **As a** System Administrator
 **I want** to create user accounts and give each one a role
 **So that** each person gets exactly the access they need
 
 **Acceptance criteria**
-- AC1 — Given I am `admin1` on Users, When I create username `sara.k`, full name `Sara K`, role Data Entry user, password `Start2026`, Then `sara.k` appears in the Users list with role Data Entry user, status Active, geofencing Off, and `sara.k` can log in with `Start2026`.
-- AC2 — Given `sara.k` exists, When I create another user `SARA.K`, Then the form shows "This username is already used" and no account is created.
-- AC3 — Given I enter password `abcdefg` (7 characters), Then the form shows the password rule (at least 8 characters, a letter and a digit) and no account is created; with `abcdefg1` (8) it is accepted (ASSUMPTION Q-038).
-- AC4 — Given I leave role empty, Then the form shows "Role is required" and no account is created.
-- AC5 — Given I choose role System Administrator or Viewer, Then no geofencing option appears on the form; with Data Entry user it appears (US-037).
-- AC6 (permission) — Given `de1` or `viewer1`, Then the Users screen is not in their menu; AC-API for `POST /api/users`.
-- AC7 — AC-UI for the Users list and the Create user form.
+- AC1 — Given I am `admin1` on Users, When I create username `sara.k`, full name `Sara K`, role Data Entry user, password `Start2026`, Then `sara.k` appears with role Data Entry user, Active, geofencing Off, and can log in with `Start2026`.
+- AC2 — Given `sara.k` exists, When I create `SARA.K`, Then `msg.username_taken` and no account is created.
+- AC3 — Given username `ab` (2 characters) or `sara k` (space), Then `msg.username_rule`; `abc` (3) and a 30-character name are accepted; 31 characters is refused.
+- AC4 — Given password `abcdefg` (7) or `abcdefgh` (no digit), Then `msg.password_rule` and no account is created; `abcdefg1` (8) is accepted.
+- AC5 — Given role empty, Then `msg.required` on Role and no account is created.
+- AC6 — Given role System Administrator or Viewer, Then no geofencing option appears; with Data Entry user it appears (US-037).
+- AC7 — Given full name `<b>Sara</b>`, Then the Users list shows those literal characters (NFR-007).
+- AC8 (permission) — Given `de1` or `viewer1`, Then Users is not in the menu; AC-API for `POST /api/users`.
+- AC9 — AC-UI for the Users list and the Create user form.
 
 **Subtasks**: ST-010 users table, create API with validation · ST-011 Users list screen · ST-012 Create user form AR/EN
 
 ### US-005 · Change a user's role
 Epic: EP-01 · Role: admin · Priority: Must
-Traces to: FR-007, BR-011, BR-025 · Decision: D-003
+Traces to: FR-007, BR-011, BR-025 · Decision: D-003, D-042, D-049
 
 **As a** System Administrator
 **I want** to change a user's role
 **So that** access follows the person's current job
 
 **Acceptance criteria**
-- AC1 — Given `de1` is a Data Entry user, When I change their role to Viewer and save, Then the list shows Viewer and `de1`'s next write request returns `403`.
-- AC2 — Given `de2` has geofencing On with district Al Olaya, When I change their role to System Administrator, Then geofencing no longer applies to them and the geofencing fields are hidden (D-030); if they become Data Entry again, geofencing is Off with no districts (ASSUMPTION Q-040).
-- AC3 — Given `admin1` is the only active System Administrator, When anyone tries to change `admin1`'s role, Then "The last active System Administrator can't change role" appears and the role stays; given a second active admin `admin2` exists, Then `admin1`'s role can be changed (ASSUMPTION Q-033).
-- AC4 (permission) — AC-API for the change-role endpoint, called by `de1` and `viewer1`.
+- AC1 — Given `de1` is Data Entry, When I change the role to Viewer, Then the list shows Viewer and `de1`'s next write request returns `403`.
+- AC2 — Given `de2` has geofencing On with Al Olaya, When I change the role to System Administrator, Then geofencing is Off and the districts are cleared; if changed back to Data Entry, geofencing is Off with no districts (D-049).
+- AC3 — Given `admin1` is the only active System Administrator, When anyone tries to change `admin1`'s role, Then refused with `msg.last_admin` and the role stays; given `admin2` is also active, Then `admin1`'s role can be changed (D-042).
+- AC4 (permission) — AC-API for the change-role endpoint (`de1`, `viewer1`).
+- AC5 — AC-UI for the edit-user form.
 
-**Subtasks**: ST-013 update-role API with self-protection · ST-014 edit user form
+**Subtasks**: ST-013 update-role API with last-admin protection and district clearing · ST-014 edit user form
 
 ### US-006 · Reset a user's password
 Epic: EP-01 · Role: admin · Priority: Must
-Traces to: FR-008 · Decision: D-003
+Traces to: FR-008, BR-025 · Decision: D-047
 
 **As a** System Administrator
 **I want** to set a new password for a user
@@ -143,45 +190,48 @@ Traces to: FR-008 · Decision: D-003
 
 **Acceptance criteria**
 - AC1 — Given `viewer1`'s password is `View2026`, When I set it to `NewPass99`, Then `viewer1` can log in with `NewPass99` and not with `View2026`.
-- AC2 — Given I enter `short1` (6 characters), Then the rule message appears and the password does not change.
-- AC3 — Given `viewer1` is logged in on a phone, When I reset their password, Then their next request on that phone returns `401` (ASSUMPTION Q-038).
-- AC4 (permission) — AC-API for the reset endpoint, called by `de1` and `viewer1`.
+- AC2 — Given `short1` (6 characters), Then `msg.password_rule` and the password doesn't change.
+- AC3 — Given `viewer1` is logged in on a phone, When I reset their password, Then their next request on that phone returns `401`.
+- AC4 (permission) — AC-API for the reset endpoint (`de1`, `viewer1`).
+- AC5 — AC-UI for the reset dialog.
 
-**Subtasks**: ST-015 reset-password API (ends existing sessions) · ST-016 reset dialog AR/EN
+**Subtasks**: ST-015 reset-password API (ends sessions, clears lock) · ST-016 reset dialog AR/EN
 
 ### US-007 · Deactivate and reactivate a user
-Epic: EP-01 · Role: admin · Priority: Should (reason: removes access for someone who leaves without deleting history; ASSUMPTION Q-033)
-Traces to: FR-009, BR-025
+Epic: EP-01 · Role: admin · Priority: Should (reason: removes access for someone who leaves while keeping their name in the history. v1 can work without it by resetting the password. D-042 sets the rules if it is built)
+Traces to: FR-009, BR-025 · Decision: D-042
 
 **As a** System Administrator
 **I want** to deactivate an account instead of deleting it
 **So that** a person who leaves loses access while the history still shows their name
 
 **Acceptance criteria**
-- AC1 — Given `de1` is Active, When I deactivate them, Then the list shows Deactivated and `de1` cannot log in (US-001 AC4).
+- AC1 — Given `de1` is Active, When I deactivate them, Then the list shows Deactivated and `de1` can't log in (US-001 AC4).
 - AC2 — Given `de1` is logged in, When I deactivate them, Then their next request returns `401`.
 - AC3 — Given `de1` is Deactivated, When I reactivate them, Then they can log in with their last password.
-- AC4 — Given `admin1` is the only active System Administrator, Then there is no Deactivate action on `admin1` and the API refuses the request with "The last active System Administrator can't be deactivated" (ASSUMPTION Q-033).
-- AC5 — Given `de1` edited `GA-000001` before being deactivated, Then the history of `GA-000001` still shows `de1`'s full name.
-- AC6 (permission) — AC-API for deactivate/reactivate, called by `de1` and `viewer1`.
+- AC4 — Given `admin1` is the only active System Administrator, Then there is no Deactivate action on `admin1`, and the API refuses it with `msg.last_admin`.
+- AC5 — Given `de1` edited `GA-000001` before being deactivated, Then `GA-000001`'s history and its Last edited by still show `de1`'s full name.
+- AC6 (permission) — AC-API for deactivate/reactivate (`de1`, `viewer1`).
+- AC7 — AC-UI for the deactivate/reactivate confirmation.
 
 **Subtasks**: ST-017 active flag, login check, session end · ST-018 deactivate/reactivate actions in Users list
 
-### US-008 · Lock an account after repeated failed logins
-Epic: EP-01 · Role: admin, data_entry, viewer · Priority: Should (reason: protects against password guessing; v1 works without it on a local machine; ASSUMPTION Q-038)
-Traces to: FR-010, NFR-007
+### US-008 · Lock a username after repeated failed logins
+Epic: EP-01 · Role: admin, data_entry, viewer · Priority: Should (reason: protects against password guessing; the BO set the rule in D-047 as a Should; v1 on a local network works without it)
+Traces to: FR-010, FR-001, NFR-007 · Decision: D-047
 
 **As a** System Administrator
 **I want** a username locked for a while after repeated wrong passwords
 **So that** passwords can't be guessed by trying many times
 
-**Acceptance criteria**
-- AC1 — Given 4 wrong passwords in a row for `de1`, When the correct password is entered as the 5th attempt, Then `de1` logs in and the counter resets.
-- AC2 — Given 5 wrong passwords in a row for `de1`, When the correct password is entered, Then login is refused with "This account is locked for 15 minutes" / "تم إيقاف الحساب مؤقتًا. حاول بعد ١٥ دقيقة".
-- AC3 — Given `de1` was locked 15 minutes ago, When the correct password is entered, Then `de1` logs in.
-- AC4 — Given `de1` is locked, When `admin1` resets `de1`'s password, Then the lock is cleared.
+**Acceptance criteria** (lock time may be shortened in the test environment)
+- AC1 — Given 4 wrong passwords in a row for `de1`, When the 5th attempt is correct, Then `de1` logs in and the counter resets.
+- AC2 — Given 5 wrong passwords in a row for `de1`, When the correct password is entered, Then refused with `msg.account_locked`.
+- AC3 — Given `de1` was locked 14 min ago, Then a correct login is still refused; at 15 min 01 s, Then it succeeds.
+- AC4 — Given `de1` is locked, When `admin1` resets `de1`'s password, Then `de1` can log in with the new password.
+- AC5 — Given 5 wrong attempts for the non-existent `nobody`, When a 6th attempt is made, Then the response is the same `msg.account_locked` as for a locked real user (CG-10).
 
-**Subtasks**: ST-019 failed-attempt counter and lock time · ST-020 locked message AR/EN
+**Subtasks**: ST-019 failed-attempt counter per username (existing or not) and lock time · ST-020 locked message AR/EN
 
 ---
 
@@ -189,127 +239,136 @@ Traces to: FR-010, NFR-007
 
 ### US-009 · Add an asset
 Epic: EP-02 · Role: admin, data_entry · Priority: Must
-Traces to: FR-011, BR-001, BR-002, BR-020, BR-024 · Decision: D-004, D-007
+Traces to: FR-011, BR-001, BR-002, BR-020, BR-024, BR-026, BR-027, NFR-007 · Decision: D-004, D-043, D-044, D-045
 
 **As a** Data Entry user
 **I want** to register an asset with its name, category, status and notes
 **So that** the organisation has a record of every field asset
 
 **Acceptance criteria**
-- AC1 — Given `de1` fills name `عمود ١٢ - شارع العليا`, category Street lights, status Good condition, location P, 1 photo, notes empty, When they save (no nearby asset exists), Then the asset is saved, the details screen shows a new asset number in the format `GA-` + 6 digits (e.g. `GA-000124`, in Arabic `GA-٠٠٠١٢٤`) and a registration date equal to today in Hijri and Gregorian.
-- AC2 — Given two users save an asset at the same second, Then the two assets get two different asset numbers.
-- AC3 — Given the form, Then the asset number and registration date fields cannot be typed in; a request that sends `asset_no` or `registered_at` has those values ignored.
-- AC4 — Given name empty or only spaces, When saving, Then "Asset name is required" appears and nothing is saved; with a 150-character name it saves; with 151 characters "Maximum 150 characters" appears (ASSUMPTION Q-036).
-- AC5 — Given category or status not chosen, When saving, Then the missing field is marked required and nothing is saved. The status list shows exactly the 3 statuses of BR-002 with none preselected.
-- AC6 — Given notes of 1,000 characters, Then it saves; with 1,001 characters "Maximum 1,000 characters" appears (ASSUMPTION Q-036).
-- AC7 — Given an asset name typed in English inside the Arabic UI (`Light Pole 12`), Then it is saved exactly as typed and, on the Arabic details screen, displays as `Light Pole 12` with its characters in left-to-right order (isolated with `<bdi>`/`dir="auto"`).
-- AC8 (permission) — Given `viewer1`, Then there is no Add asset action; AC-API for `POST /api/assets`.
-- AC9 — AC-UI for the Add asset form.
+- AC1 — Given `de1` fills name `عمود ١٢ - شارع العليا`, Street lights, Good condition, location P, 1 photo, empty notes, and no Street lights asset exists within 10 m, When they save, Then the details show a new asset number `GA-` + 6 digits (e.g. `GA-000124`; Arabic `GA-٠٠٠١٢٤`), registration date = today (Riyadh) in Hijri and Gregorian, Created by = `de1`'s full name, and Last edited by/on empty.
+- AC2 — Given two users save an asset in the same second, Then they get two different asset numbers.
+- AC3 — Given a create request that sends `asset_no`, `registered_at`, `created_by`, `last_edited_by` or `deleted_at`, Then those values are ignored and the server sets its own.
+- AC4 — Given name empty or only spaces, Then refused `msg.required`; 150 characters → saved; 151 → `msg.max_length` (150).
+- AC5 — Given category or status not chosen, Then `msg.required` on that field and nothing saved; the status list shows exactly the 3 statuses with none preselected.
+- AC6 — Given notes of 1,000 characters → saved; 1,001 → `msg.max_length` (1,000).
+- AC7 — Given name `Light Pole 12` in the Arabic UI, Then it is saved exactly as typed and, on the Arabic details, shows as `Light Pole 12` in left-to-right order (isolated with `<bdi>`/`dir="auto"`).
+- AC8 — Given name `<img src=x onerror=alert(1)>`, When saved, Then the list, details, map popup, nearby dialog and history show those literal characters and no script runs (NFR-007).
+- AC9 — Given all 3 categories have been deleted, When `de1` opens Add asset, Then `msg.no_categories` appears instead of the category list and Save isn't available.
+- AC10 (permission) — Given `viewer1`, Then there is no Add asset action; AC-API for `POST /api/assets`.
+- AC11 — AC-UI for the Add asset form.
 
-**Subtasks**: ST-021 asset table, sequence for asset number, create API with validation · ST-022 Add asset form (fields, validation messages AR/EN) · ST-023 history entry on create (with US-042)
+**Subtasks**: ST-021 asset table (incl. created_by, last_edited_by/at, version), sequence for asset number, create API with validation in BR-026 order · ST-022 Add asset form (fields, messages AR/EN) · ST-023 history entry on create (with US-042)
 
 ### US-010 · Set the asset location on the map or by coordinates
 Epic: EP-02 · Role: admin, data_entry · Priority: Must
-Traces to: FR-012, BR-018, BR-021 · Decision: D-025
+Traces to: FR-012, BR-018, BR-021 · Decision: D-025, D-032 (6)
 
 **As a** Data Entry user
-**I want** to set an asset's location by tapping the map or typing coordinates
+**I want** to set an asset's location on the map or by typing coordinates
 **So that** the asset is recorded at its real place
 
-**Acceptance criteria**
-- AC1 — Given the Add asset form, When I tap the map at P, Then a marker appears at P and the latitude/longitude fields show 24.713600 / 46.675300 (Arabic UI: ٢٤٫٧١٣٦٠٠ / ٤٦٫٦٧٥٣٠٠).
-- AC2 — Given a marker at P, When I drag it to Jeddah, Then the fields update to the new coordinates.
-- AC3 — Given I type latitude `٢٤٫٧١٣٦` and longitude `٤٦٫٦٧٥٣` (Arabic-Indic digits and `٫`), Then the marker moves to P and the saved values are 24.713600 / 46.675300.
-- AC4 — Given I type `24.71360049`, Then it is stored as 24.713600 (6 decimals).
-- AC5 — Given latitude `abc` or latitude `95`, When saving, Then "Enter a valid latitude between -90 and 90" appears and nothing is saved.
-- AC6 — Given no location set, When saving, Then "Location is required" appears and nothing is saved.
-- AC7 — AC-UI: the map is not mirrored in Arabic; its controls sit on the start side.
+**Acceptance criteria** (the map interaction itself is the Phase 02 design's choice; these ACs check outcomes)
+- AC1 — Given the Add asset form, When I set the location to P on the map, Then the latitude/longitude fields show 24.713600 / 46.675300 (Arabic: ٢٤٫٧١٣٦٠٠ / ٤٦٫٦٧٥٣٠٠).
+- AC2 — Given the location is P, When I change it on the map to Jeddah, Then the fields show Jeddah's coordinates.
+- AC3 — Given I type latitude `٢٤٫٧١٣٦` and longitude `٤٦٫٦٧٥٣`, Then the map shows P and the saved values are 24.713600 / 46.675300.
+- AC4 — Given I type `24.71360049`, Then it is stored as 24.713600; `24.7136005` is stored as 24.713601 (BR-021).
+- AC5 — Given latitude `abc` or `95`, Then `msg.latitude_invalid`; longitude `abc` or `181`, Then `msg.longitude_invalid`; nothing saved.
+- AC6 — Given no location, or latitude filled and longitude empty, Then `msg.location_required`; nothing saved.
+- AC7 — Given the coordinate fields, Then they have `inputmode="decimal"` (numeric keyboard on phones).
+- AC8 — AC-UI: the map isn't mirrored in Arabic; its controls sit on the start side.
 
-**Subtasks**: ST-024 map picker component (tap, drag) · ST-025 coordinate fields with `normalizeDigits()` and sync · ST-026 server coordinate parsing and rounding
+**Subtasks**: ST-024 map location picker (per Phase 02 design) · ST-025 coordinate fields with `normalizeDigits()` and sync · ST-026 server coordinate parsing and decimal rounding
 
 ### US-011 · Reject a location outside Saudi Arabia
 Epic: EP-02 · Role: admin, data_entry · Priority: Must
-Traces to: FR-014, BR-004 · Decision: D-027
+Traces to: FR-014, BR-004, BR-026, NFR-013 · Decision: D-027, D-032
 
 **As a** System Administrator
 **I want** locations outside Saudi Arabia rejected
 **So that** wrongly placed assets (e.g. swapped coordinates) don't enter the data
 
 **Acceptance criteria**
-- AC1 — Given location P (Riyadh), Jeddah or Dammam, When saving, Then the asset is saved.
-- AC2 — Given location Manama (Bahrain), Doha (Qatar) or Gulf water 27.000000, 51.000000, When saving, Then the save is refused with `msg.outside_ksa` ("This location is outside Saudi Arabia…") and nothing is saved.
-- AC3 — Given swapped P (latitude 46.675300, longitude 24.713600), When saving, Then the save is refused with `msg.outside_ksa`.
-- AC4 — Given a point 100 m inside the KSA boundary polygon, Then it is saved; given a point 100 m outside the polygon, Then it is refused; given a point exactly on a vertex of the polygon, Then it is saved.
-- AC5 — Given `admin1` sends the API request directly with the Manama point, Then the response is a validation error and nothing is saved (the server checks, not only the UI).
-- AC6 — Given an existing asset at P, When `de1` edits it and moves it to Manama, Then the save is refused and the asset stays at P.
+- AC1 — Given P, Jeddah, Dammam, or the Jeddah Corniche, Al Khobar Corniche and Farasan Island test points, When saving, Then the asset is saved.
+- AC2 — Given Manama, Doha, Gulf water, Kuwait City, Abu Dhabi, Aqaba, Basra, Saada or the Red Sea point, Then refused `msg.outside_ksa`.
+- AC3 — Given swapped P, Then refused `msg.outside_ksa`.
+- AC4 — Given a vertex of the loaded KSA polygon whose coordinates have ≤ 6 decimals, Then saved; a point 100 m outside the polygon (from the test-data file), Then refused.
+- AC5 — Given `admin1` sends the API request directly with Manama, Then refused `msg.outside_ksa` (server-side check).
+- AC6 — Given `admin1` sends Manama **with** the nearby confirmation (`Save anyway`) set, Then still refused `msg.outside_ksa` (BR-026).
+- AC7 — Given an asset at P, When `de1` moves it to Manama, Then refused and it stays at P.
 
-**Subtasks**: ST-027 load KSA boundary into `boundary` table (type `country`) · ST-028 `ST_Covers` check in create/update service · ST-029 message AR/EN and tests with the listed points
+**Subtasks**: ST-027 load KSA boundary (source/scale per Phase 03) into `boundary` (type `country`) · ST-028 `ST_Covers` check in the create/update service · ST-029 message AR/EN and tests with every listed point
 
 ### US-012 · Attach 1 to 3 photos
 Epic: EP-02 · Role: admin, data_entry · Priority: Must
-Traces to: FR-015, BR-003 · Decision: D-013
+Traces to: FR-015, BR-003 · Decision: D-013, D-037
 
 **As a** Data Entry user
 **I want** to attach between 1 and 3 photos of the asset
 **So that** others can see what the asset looks like and its condition
 
 **Acceptance criteria**
-- AC1 — Given 0 photos, When saving, Then "Add at least one photo" / "أضف صورة واحدة على الأقل" appears and nothing is saved.
-- AC2 — Given 1 photo, Then it saves; given 3 photos, Then it saves.
-- AC3 — Given 3 photos attached, Then the Add photo action is hidden; a direct API request with 4 photos is refused with "You can add up to 3 photos" and nothing is saved.
-- AC4 — Given a JPG of exactly 10 MB (10,485,760 bytes), Then it is accepted; given one of 10,485,761 bytes, Then it is refused with "Each photo must be 10 MB or less" (ASSUMPTION Q-028).
-- AC5 — Given a `.gif` file, or a `.jpg` file whose content is not an image, Then it is refused with "Only JPG, PNG or HEIC photos"; given a HEIC photo from an iPhone, Then it is accepted and its thumbnail displays in Chrome on desktop (ASSUMPTION Q-028).
-- AC6 — Given 2 attached photos, When I remove one before saving, Then 1 thumbnail remains and the asset saves with 1 photo.
-- AC7 — Given a phone, When I choose Add photo, Then I can take a photo with the camera or pick one from the gallery.
-- AC8 — AC-UI for the photo area (thumbnails, Remove, messages).
+- AC1 — Given 0 photos, When saving, Then refused `msg.photo_required`.
+- AC2 — Given 1 photo → saved; given 3 photos → saved.
+- AC3 — Given 3 photos attached, Then Add photo is hidden; a direct API request with 4 photos is refused `msg.photo_max`.
+- AC4 — Given a JPG of exactly 10,485,760 bytes → accepted; 10,485,761 bytes → refused `msg.photo_size`.
+- AC5 — Given a `.gif`, a `.heic`, or a `.jpg` whose content is not an image, Then refused `msg.photo_type`; a PNG is accepted.
+- AC6 — Given a 10 MB JPG is saved, Then the stored file is smaller than the original and opens in Chrome, Edge and Safari.
+- AC7 — Given 2 photos attached, When I remove one before saving, Then 1 thumbnail remains and the asset saves with 1 photo.
+- AC8 — Given a phone, When I tap Add photo, Then I can take a photo with the camera or pick one from the gallery (manual test on real iOS and Android devices).
+- AC9 (permission) — AC-API for the photo upload and photo remove endpoints (`viewer1`); logged out, `GET` of a photo URL returns `401`.
+- AC10 — AC-UI for the photo area (thumbnails, Remove, messages).
 
-**Subtasks**: ST-030 photo upload API with size/type/count checks and file storage · ST-031 photo picker with thumbnails and Remove · ST-032 photo display (thumbnail and full size)
+**Subtasks**: ST-030 photo upload API (count, type by content, size, compression, storage, auth on photo URLs) · ST-031 photo picker with thumbnails and Remove · ST-032 photo display (thumbnail and full size)
 
 ### US-013 · Warn about a nearby asset of the same category
 Epic: EP-02 · Role: admin, data_entry · Priority: Must
-Traces to: FR-016, BR-005, BR-006, BR-009 · Decision: D-002
+Traces to: FR-016, BR-005, BR-006, BR-009, BR-026 · Decision: D-002, D-032, D-053
 
 **As a** Data Entry user
 **I want** to be warned when I place an asset close to an existing asset of the same category
 **So that** the same asset isn't registered twice
 
-**Acceptance criteria** (existing asset `GA-000010` "Street light A", category Street lights, at P; Street lights distance 10 m)
-- AC1 — Given a new Street lights asset 9.9 m from P, When saving, Then nothing is saved yet and a dialog lists `GA-000010`, "Street light A", "10 m" (rounded whole metres) with **Save anyway** and **Cancel**.
-- AC2 — Given a new Street lights asset exactly 10.0 m from P, When saving, Then the warning appears (the limit is inclusive; ASSUMPTION Q-044).
-- AC3 — Given a new Street lights asset 10.1 m from P, When saving, Then it saves with no warning.
-- AC4 — Given a new Trees asset 1 m from P, When saving, Then it saves with no warning (different category).
-- AC5 — Given `GA-000010` is soft-deleted, When a Street lights asset is saved 1 m from P, Then no warning appears.
-- AC6 — Given the warning, When I choose Cancel, Then nothing is saved and the form still holds every value and photo I entered.
+**Acceptance criteria** (existing `GA-000010` "Street light A", Street lights, at P; Street lights distance 10 m; points from the Nearby test points table)
+- AC1 — Given a new Street lights asset at N-09, When saving, Then nothing is saved yet and the dialog lists `GA-000010`, "Street light A", "10 m" (9.858 rounded half up) with **Save anyway** and **Cancel** (`msg.nearby_warning`).
+- AC2 — Given a new Street lights asset at N-10 (≈ 9.969 m), Then the warning appears; at N-10x (≈ 10.080 m), Then it saves with no warning.
+- AC3 — Given a new Street lights asset at N-12, Then it saves with no warning.
+- AC4 — Given a new Trees asset at N-01, Then it saves with no warning (different category).
+- AC5 — Given `GA-000010` is soft-deleted, When a Street lights asset is saved at N-01, Then no warning.
+- AC6 — Given the warning, When I choose Cancel, Then nothing is saved and the form keeps every value and photo.
 - AC7 — Given the warning, When I choose Save anyway, Then the asset is saved and its history shows "Nearby warning confirmed: GA-000010".
-- AC8 — Given 7 Street lights assets within 10 m, Then the dialog lists the 5 nearest, nearest first.
-- AC9 — Given the Street lights distance is changed to 25 m (US-030), When a Street lights asset is saved 20 m from P, Then the warning appears.
-- AC10 — Given an API request without the Save anyway confirmation for a nearby case, Then the server returns the nearby list and saves nothing.
-- AC11 (permission) — Covered by US-009 AC8 (Viewer cannot add).
-- AC12 — AC-UI for the warning dialog; distances in Arabic-Indic digits in Arabic.
+- AC8 — Given 7 Street lights assets within 10 m of the new location, Then the dialog lists the 5 nearest, nearest first.
+- AC9 — Given Street lights distance changed to 25 m (US-030), Then a new Street lights asset at N-20 or N-25 warns; at N-25x, no warning.
+- AC10 — Given a category at 1 m with an asset at P, Then N-01 warns and N-01x doesn't; given a category at 100 m, Then N-100 warns and N-100x doesn't.
+- AC11 — Given a nearby case sent to the API without the Save anyway confirmation, Then the response lists the nearby assets and nothing is saved.
+- AC12 — Given a location that would fail an earlier check (outside KSA, geofence, no photo), Then that check's message appears and the nearby dialog is not shown (BR-026).
+- AC13 — AC-UI for the warning dialog (distances in Arabic-Indic digits in Arabic; names as literal text).
 
-**Subtasks**: ST-033 nearby query (`ST_DWithin` on geography, same category, not deleted, exclude self, limit 5) + tests from the geo-postgis table · ST-034 confirm flag and history marker · ST-035 warning dialog AR/EN
+**Subtasks**: ST-033 nearby query (`ST_DWithin` on geography, same category, not deleted, exclude self, limit 5) + database tests incl. radius = stored distance · ST-034 confirm flag (skips only nearby) and history marker · ST-035 warning dialog AR/EN
 
 ### US-014 · Edit an asset
 Epic: EP-02 · Role: admin, data_entry · Priority: Must
-Traces to: FR-017, FR-016, BR-005, BR-016 · Decision: D-004, D-006
+Traces to: FR-017, FR-016, BR-005, BR-016, BR-026, BR-027, BR-028 · Decision: D-004, D-006, D-032 (7), D-034, D-038, D-044
 
 **As a** Data Entry user
 **I want** to edit an asset's data, including its status
 **So that** the record stays correct when the asset changes or needs maintenance
 
 **Acceptance criteria**
-- AC1 — Given `GA-000010` has status Good condition, When `de1` changes it to Needs maintenance and saves, Then details and list show Needs maintenance and the history shows "Status: Good condition → Needs maintenance" by `de1`.
-- AC2 — Given the edit form, Then asset number and registration date are shown read-only.
-- AC3 — Given `GA-000010` is the only Street lights asset near P, When `de1` edits its notes without moving it, Then no nearby warning appears (it does not warn about itself).
-- AC4 — Given `GA-000011` (Street lights) is 30 m from `GA-000010`, When `de1` moves `GA-000011` to 5 m from `GA-000010`, Then the nearby warning lists `GA-000010` (US-013 rules apply).
-- AC5 — Given `GA-000012` is a Trees asset 3 m from `GA-000010`, When `de1` changes its category to Street lights without moving it, Then the nearby warning lists `GA-000010` (ASSUMPTION Q-029).
-- AC6 — Given an asset with 1 photo, When `de1` removes it and adds none, Then the save is refused with "Add at least one photo".
-- AC7 — Given an imported asset with no photo (BR-016), When `de1` edits its status and saves without adding a photo, Then the save is refused with "Add at least one photo"; with 1 photo added, it saves (ASSUMPTION Q-025).
-- AC8 — Given validation rules of US-009–US-012, Then the same messages appear on edit.
-- AC9 (permission) — Given `viewer1`, Then no Edit action appears on details; AC-API for `PUT /api/assets/{id}`.
-- AC10 — AC-UI for the Edit asset form.
+- AC1 — Given `GA-000010` is Good condition, When `de1` changes it to Needs maintenance, Then details and list show Needs maintenance, Last edited by = `de1`, Last edited on = now (Riyadh), and the history shows "Status: Good condition → Needs maintenance" by `de1`.
+- AC2 — Given the edit form, Then asset number, registration date and Created by are read-only; a `PUT` or `PATCH` that sends `asset_no`, `registered_at`, `created_by`, `deleted_at` or `deleted=true` has those values ignored and the asset is still listed.
+- AC3 — Given `GA-000010` is the only Street lights asset near P, When `de1` edits its notes without moving it, Then no nearby warning (it doesn't warn about itself).
+- AC4 — Given `GA-000011` (Street lights) at N-30, When `de1` moves it to N-03, Then the nearby warning lists `GA-000010` (D-038).
+- AC5 — Given `GA-000012` (Trees) at N-03, When `de1` changes its category to Street lights without moving it, Then the nearby warning lists `GA-000010` (D-038); When `de1` changes only its status, Then no nearby check runs.
+- AC6 — Given an asset with 1 photo, When `de1` removes it and adds none, Then refused `msg.photo_required`.
+- AC7 — Given an imported asset with no photo, When `de1` changes only its status and saves, Then refused `msg.photo_required`; with 1 photo added, it saves (D-034).
+- AC8 — Given `de1` and `admin1` both open `GA-000010`, When `admin1` saves first and then `de1` saves, Then `de1` is refused with `msg.edit_conflict` and `admin1`'s change stays (D-032 point 7).
+- AC9 — Given `GA-000099` is soft-deleted, When `de1` or `admin1` sends `PUT` for it, Then `404`.
+- AC10 — Given the validation rules of US-009–US-012, Then the same messages appear on edit.
+- AC11 (permission) — Given `viewer1`, Then no Edit action on details; AC-API for `PUT` and `PATCH /api/assets/{id}`.
+- AC12 — AC-UI for the Edit asset form and the conflict message.
 
-**Subtasks**: ST-036 update API (diff old → new for history, nearby on location/category change) · ST-037 Edit form reusing the Add form · ST-038 photo add/remove on edit
+**Subtasks**: ST-036 update API (diff for history, version check, nearby on location/category change, ignored fields) · ST-037 Edit form reusing the Add form · ST-038 photo add/remove on edit
 
 ### US-015 · Delete an asset (soft delete)
 Epic: EP-02 · Role: admin · Priority: Must
@@ -320,49 +379,50 @@ Traces to: FR-018, BR-007, BR-008 · Decision: D-004, D-005, D-014
 **So that** it no longer appears in the data, while its record is kept
 
 **Acceptance criteria**
-- AC1 — Given `GA-000010` on its details, When `admin1` chooses Delete, Then a dialog shows "Delete GA-000010 – Street light A?" with Delete and Cancel.
-- AC2 — Given the dialog, When `admin1` chooses Cancel, Then nothing changes.
-- AC3 — Given the dialog, When `admin1` chooses Delete, Then `GA-000010` no longer appears in the list, search, map, dashboard counts or category asset count, and appears in Deleted assets (US-044).
-- AC4 — Given `GA-000010` was deleted, Then its record and photos are still in the database and its history shows "Deleted" by `admin1` with the time.
-- AC5 (permission) — Given `de1` or `viewer1`, Then no Delete action appears; AC-API for `DELETE /api/assets/{id}`.
-- AC6 — AC-UI for the delete dialog.
+- AC1 — Given `GA-000010` on its details, When `admin1` chooses Delete, Then a dialog shows `GA-000010` and "Street light A" with Delete and Cancel.
+- AC2 — Given the dialog, When Cancel, Then nothing changes.
+- AC3 — Given the dialog, When Delete, Then `GA-000010` no longer appears in the list, search, map, dashboard counts or category asset count, and appears in Deleted assets (US-044).
+- AC4 — Given `GA-000010` was deleted, Then its record and photos are still stored and its history shows "Deleted" by `admin1` with the time; Last edited by/on are unchanged.
+- AC5 — Given `GA-000010` was deleted, When `viewer1` or `de1` request its photo URLs, Then `404`; `admin1` still gets them.
+- AC6 (permission) — Given `de1` or `viewer1`, Then no Delete action; AC-API for `DELETE /api/assets/{id}`.
+- AC7 — AC-UI for the delete dialog.
 
-**Subtasks**: ST-039 soft-delete API (`deleted_at`, `deleted_by`) and exclusion in all queries · ST-040 delete dialog AR/EN
+**Subtasks**: ST-039 soft-delete API (`deleted_at`, `deleted_by`) and exclusion in all queries and photo serving · ST-040 delete dialog AR/EN
 
 ### US-016 · Use my current location
-Epic: EP-02 · Role: admin, data_entry · Priority: Should (reason: speeds up field registration on a phone; tapping the map already works; ASSUMPTION Q-043; needs HTTPS, Q-030)
-Traces to: FR-013
+Epic: EP-02 · Role: admin, data_entry · Priority: Must
+Traces to: FR-013 · Decision: D-052, D-039
 
 **As a** Data Entry user in the field
-**I want** to fill the location from my phone's GPS
-**So that** I don't have to find the spot on the map by hand
+**I want** to fill the location from my phone's position
+**So that** I record where I'm standing without finding the spot on the map
 
-**Acceptance criteria**
-- AC1 — Given location permission is allowed and the device reports P, When I tap "Use my current location", Then the marker and the fields show P.
-- AC2 — Given permission is refused, When I tap it, Then the message "Location access is off. Tap the map to set the location." appears and the form stays usable.
-- AC3 — Given no position within 15 seconds, Then the message "Couldn't get your location. Tap the map to set the location." appears.
-- AC4 — Given the GPS returns a point outside KSA, When saving, Then US-011 rules apply.
+**Acceptance criteria** (automatable with emulated geolocation; also checked once on real phones over HTTPS)
+- AC1 — Given location permission is allowed and the device reports P, When I tap "Use my current location", Then the map and the fields show 24.713600 / 46.675300.
+- AC2 — Given permission is refused, Then `msg.location_denied` appears and the form stays usable.
+- AC3 — Given no position within 15 seconds, Then `msg.location_timeout` appears.
+- AC4 — Given the device reports Manama, When saving, Then refused `msg.outside_ksa` (US-011).
 - AC5 — AC-UI for the button and messages.
 
-**Subtasks**: ST-041 geolocation button with timeout and messages
+**Subtasks**: ST-041 geolocation button with 15 s timeout and messages
 
 ### US-017 · Register an asset in the field on a phone
 Epic: EP-02 · Role: data_entry, admin · Priority: Must
-Traces to: FR-011, FR-012, FR-015, NFR-003, NFR-006 · Decision: brief (phones)
+Traces to: FR-011, FR-012, FR-013, FR-015, NFR-003, NFR-004 · Decision: brief (phones), D-039, D-052
 
 **As a** Data Entry user standing next to an asset
 **I want** to complete the whole registration on my phone
 **So that** I record the asset on the spot without a computer
 
-**Acceptance criteria**
-- AC1 — Given a phone browser at 375 × 667 px (Safari iOS and Chrome Android), When `de1` adds an asset with name, category, status, location by tapping the map, 3 camera photos and notes, Then every field, the map and the Save button are reachable without horizontal scrolling, and the asset is saved.
-- AC2 — Given the on-screen keyboard is open on the coordinate fields, Then a numeric keyboard is offered and the fields stay visible.
-- AC3 — Given the nearby warning appears on the phone, Then Save anyway and Cancel are both visible without scrolling the page.
-- AC4 — Given 3 photos of 10 MB each, When saving on the local network, Then the save completes within 10 s (NFR-006, ASSUMPTION Q-042).
-- AC5 — Given the phone opens the app over HTTPS (Q-030), Then the camera and the location permission prompts work.
-- AC6 — AC-UI for the whole flow in Arabic at 375 px.
+**Acceptance criteria** (AC1, AC4 manual on one current iPhone/Safari and one current Android/Chrome at the HTTPS address)
+- AC1 — Given a phone in portrait at 360 or 375 px, When `de1` adds an asset with name, category, status, current location, 3 camera photos and notes, Then every field, the map and Save are reachable without page-level horizontal scrolling, and the asset is saved.
+- AC2 — Given the nearby warning appears on the phone, Then Save anyway and Cancel are both visible without scrolling.
+- AC3 — Given the network drops when Save is tapped, Then `msg.save_failed` appears, every field and photo is kept, and Save can be tapped again and succeeds once the network returns.
+- AC4 — Given the phone opens the app at its HTTPS address, When I tap Add photo, Then the camera opens; When I tap Use my current location, Then the browser asks for location permission.
+- AC5 — Given Save is tapped twice within 1 second, Then exactly one asset is created.
+- AC6 — AC-UI for the whole flow in Arabic at 360 px.
 
-**Subtasks**: ST-042 phone layout of the Add asset form and map picker · ST-043 end-to-end phone test (Playwright mobile viewport)
+**Subtasks**: ST-042 phone layout of the Add asset flow · ST-043 double-submit guard and retry keeping data · ST-044 end-to-end phone test (Playwright mobile viewport) + manual device checklist
 
 ---
 
@@ -370,25 +430,26 @@ Traces to: FR-011, FR-012, FR-015, NFR-003, NFR-006 · Decision: brief (phones)
 
 ### US-018 · Browse the asset list
 Epic: EP-03 · Role: admin, data_entry, viewer · Priority: Must
-Traces to: FR-020, BR-007 · Decision: brief
+Traces to: FR-020, BR-007, NFR-005, NFR-006 · Decision: brief, D-051
 
 **As a** Viewer
 **I want** to see a list of all assets
 **So that** I can find and review assets without the map
 
 **Acceptance criteria**
-- AC1 — Given 10,000 non-deleted assets, When `viewer1` opens the list, Then it shows asset number, name, category, status and registration date, a total of 10,000 (Arabic: ١٠٬٠٠٠), and is paged; the first page loads within 2 s (NFR-006).
-- AC2 — Given 1 soft-deleted asset among 10,001, Then the total shows 10,000 and the deleted asset is not listed.
-- AC3 — Given no assets match, Then "No assets found" / "لا توجد أصول" appears.
-- AC4 — Given the Arabic UI, Then category names show in Arabic and status labels in Arabic; in English, both in English.
-- AC5 — Given an imported asset without a photo, Then the list shows "No photo" for it.
-- AC6 — AC-UI for the list (at 375 px the list may become cards; no page-level horizontal scroll).
+- AC1 — Given only 10,000 non-deleted assets exist, When `viewer1` opens the list, Then it shows asset number, name, category, status, registration date, the total 10,000 (Arabic ١٠٬٠٠٠), is paged per the Phase 02 design, and meets NFR-006 (≤ 2 s under the Phase 03 test conditions).
+- AC2 — Given 10,001 assets of which 1 is soft-deleted, Then the total is 10,000 and the deleted asset is not listed.
+- AC3 — Given no assets match, Then `msg.no_assets`.
+- AC4 — Given the Arabic UI, Then category and status show in Arabic; in English, in English.
+- AC5 — Given an imported asset without a photo, Then the list shows `import.no_photo` for it.
+- AC6 — Given the list, Then Created by and Last edited are not columns (they are on the details, FR-020).
+- AC7 — AC-UI for the list, laid out as in the approved Phase 02 design at 360 px.
 
-**Subtasks**: ST-044 list API with paging, total count, deleted excluded · ST-045 list screen (table on desktop, cards on phone)
+**Subtasks**: ST-045 list API with paging, total count, deleted excluded · ST-046 list screen (desktop and phone layouts)
 
 ### US-019 · Search by asset number or name
 Epic: EP-03 · Role: admin, data_entry, viewer · Priority: Must
-Traces to: FR-021, BR-022 · Decision: brief, D-025
+Traces to: FR-021, BR-022 · Decision: brief, D-025, D-045
 
 **As a** Viewer
 **I want** to search assets by number or name
@@ -396,14 +457,16 @@ Traces to: FR-021, BR-022 · Decision: brief, D-025
 
 **Acceptance criteria**
 - AC1 — Given `GA-000123` exists, When I search `GA-000123`, `000123`, `٠٠٠١٢٣` or `GA-٠٠٠١٢٣`, Then `GA-000123` is in the results.
-- AC2 — Given an asset named `أشجار الحديقة`, When I search `اشجار`, Then it is found; given `مدرسة` stored, When I search `مدرسه`, Then it is found; given `مستشفى`, When I search `مستشفي`, Then it is found.
-- AC3 — Given an asset named `Light Pole 12`, When I search `light pole`, Then it is found.
-- AC4 — Given a name stored with tashkeel `شَجَرَة`, When I search `شجره`, Then it is found.
-- AC5 — Given a search with no match `zzz`, Then "No assets found" appears.
-- AC6 — Given a soft-deleted asset named `Tree X`, When I search `Tree X`, Then it is not found.
-- AC7 — AC-UI for the search box (accepts Arabic-Indic digits from an Arabic keyboard).
+- AC2 — Given stored names `أشجار الحديقة`, `إنارة الشارع`, `آبار المياه`, `مدرسة`, `مستشفى`, When I search `اشجار`, `انارة`, `ابار`, `مدرسه`, `مستشفي` respectively, Then each is found; given stored `اشجار السوق`, When I search `أشجار`, Then it is found.
+- AC3 — Given `Light Pole 12`, When I search `light pole`, Then found.
+- AC4 — Given `شَجَرَة` (with tashkeel), When I search `شجره`, Then found.
+- AC5 — Given `zzz`, Then `msg.no_assets`.
+- AC6 — Given a soft-deleted asset named `Tree X`, When I search `Tree X`, Then not found.
+- AC7 — Given notes containing `Olaya` and a name without it, When I search `Olaya`, Then that asset is not found (search covers number and name only, D-045).
+- AC8 — Given search `' OR 1=1--`, Then `msg.no_assets` and no error.
+- AC9 — AC-UI for the search box (accepts Arabic-Indic digits from an Arabic keyboard).
 
-**Subtasks**: ST-046 shared `normalizeArabic()` (also used by CSV import) + unit tests · ST-047 search on normalized columns · ST-048 search box
+**Subtasks**: ST-047 shared `normalizeArabic()` (used by search, categories and CSV) + unit tests · ST-048 search on normalized columns · ST-049 search box
 
 ### US-020 · Filter by category and status
 Epic: EP-03 · Role: admin, data_entry, viewer · Priority: Must
@@ -413,67 +476,69 @@ Traces to: FR-022, FR-025 · Decision: brief
 **I want** to filter assets by category and status
 **So that** I see, for example, only street lights that need maintenance
 
-**Acceptance criteria**
-- AC1 — Given 6 Street lights (4 Good condition, 2 Needs maintenance) and 4 Trees, When I filter category Street lights and status Needs maintenance, Then exactly 2 assets show.
-- AC2 — Given I select categories Street lights and Trees, Then all 10 show (OR within one filter).
-- AC3 — Given filter Street lights and search `Pole`, Then only Street lights whose number or name matches `Pole` show (AND between filters).
-- AC4 — Given filters set on the list, When I switch to the map and back, Then the same filters are still applied.
-- AC5 — Given Clear filters, Then all 10 show.
-- AC6 — AC-UI for the filter panel (on phone, opens as a panel and shows the number of active filters).
+**Acceptance criteria** (only these assets exist: 6 Street lights — 4 Good condition, 2 Needs maintenance; 4 Trees — Good condition)
+- AC1 — Given filter Street lights + Needs maintenance, Then exactly 2 assets.
+- AC2 — Given categories Street lights and Trees, Then 10 (OR within one filter).
+- AC3 — Given Street lights and search `Pole`, Then only Street lights whose number or name matches `Pole` (AND across filters).
+- AC4 — Given filters set on the list, When I switch to the map and back, Then the same filters still apply.
+- AC5 — Given Clear filters, Then 10.
+- AC6 — AC-UI for the filter panel (on a phone it shows the number of active filters).
 
-**Subtasks**: ST-049 filter parameters in list/map API · ST-050 filter panel shared by list and map
+**Subtasks**: ST-050 filter parameters in list/map API · ST-051 filter panel shared by list and map
 
 ### US-021 · Filter by district or municipality
 Epic: EP-03 · Role: admin, data_entry, viewer · Priority: Must
-Traces to: FR-023, NFR-013 · Decision: D-016, D-020
+Traces to: FR-023, NFR-013 · Decision: D-016, D-035
 
 **As a** Viewer
 **I want** to filter assets by district or municipality
 **So that** I see the assets of one area
 
-**Acceptance criteria**
-- AC1 — Given 3 assets inside Al Olaya and 2 inside Al Malaz, When I filter district Al Olaya, Then exactly 3 show (list and map).
-- AC2 — Given an asset exactly on the Al Olaya border, When I filter Al Olaya, Then it is included.
-- AC3 — Given the filter Al Olaya and category Trees, Then only Trees inside Al Olaya show.
-- AC4 — Given the district list, Then names show in the UI language (Arabic/English), sorted alphabetically.
-- AC5 — Given a municipality is chosen, Then only assets inside that municipality show.
-- AC6 — Given no district or municipality boundaries are loaded, Then the picker is shown disabled with "Boundaries are not available" and the other filters still work (ASSUMPTION Q-026).
-- AC7 — AC-UI for the district/municipality picker.
+**Acceptance criteria** (sample district fixture; only these assets exist)
+- AC1 — Given 3 assets at interior points of Al Olaya (B-OL, P and one more from the fixture) and 2 at interior points of Al Malaz, When I filter Al Olaya, Then exactly 3 (list and map).
+- AC2 — Given an asset at B-OLv (on the Al Olaya border), When I filter Al Olaya, Then it is included.
+- AC3 — Given an asset at B-SH (shared vertex), Then it is included when filtering Al Olaya and also when filtering Al Malaz.
+- AC4 — Given Al Olaya and category Trees, Then only Trees inside Al Olaya.
+- AC5 — Given the picker, Then district names show in the UI language, sorted alphabetically.
+- AC6 — Given a municipality is chosen, Then only assets inside that municipality.
+- AC7 — Given no district or municipality boundaries are loaded, Then the picker is disabled with `msg.boundaries_unavailable` and the other filters still work.
+- AC8 — AC-UI for the district/municipality picker.
 
-**Subtasks**: ST-051 load sample district and municipality boundaries (one module) · ST-052 `ST_Covers` filter · ST-053 district/municipality picker
+**Subtasks**: ST-052 boundary-loading module (BO files, sample fixture until then) · ST-053 `ST_Covers` filter · ST-054 district/municipality picker
 
 ### US-022 · Filter by registration date
-Epic: EP-03 · Role: admin, data_entry, viewer · Priority: Should (reason: D-026 defines how date filters look, but the brief does not require a date filter)
-Traces to: FR-024, BR-019 · Decision: D-026
+Epic: EP-03 · Role: admin, data_entry, viewer · Priority: Should (reason: D-026 defines how date filters look, but the brief doesn't require a date filter)
+Traces to: FR-024, BR-019 · Decision: D-026, D-032 (4)
 
 **As a** Viewer
 **I want** to filter assets by registration date range
 **So that** I see what was registered in a given period
 
-**Acceptance criteria**
-- AC1 — Given assets registered on 2026-12-01, 2026-12-05 and 2026-12-10, When I filter from 2026-12-05 to 2026-12-10, Then the last two show (both ends inclusive).
-- AC2 — Given the date picker, Then it uses the Gregorian calendar and shows the Hijri date next to each chosen value (e.g. 10 December 2026 — 1 Rajab 1448 AH).
-- AC3 — Given "from" later than "to", Then "The start date must be before the end date" appears and the filter is not applied.
-- AC4 — AC-UI for the date filter.
+**Acceptance criteria** (registration dates are seeded directly in the test database)
+- AC1 — Given assets registered on 2026-12-01, 2026-12-05 and 2026-12-10 (Riyadh), When I filter 2026-12-05 to 2026-12-10, Then the last two (both ends inclusive).
+- AC2 — Given an asset created at 2026-12-10 00:30 Riyadh (2026-12-09 21:30 UTC), Then it shows as 10 December 2026 and is included by the filter 2026-12-10 to 2026-12-10, whatever the browser's or server's time zone.
+- AC3 — Given the picker, Then it uses the Gregorian calendar and shows the Hijri date next to each chosen value (e.g. 10 December 2026 — 1 Rajab 1448 AH).
+- AC4 — Given "from" later than "to", Then `msg.date_range_invalid` and the filter isn't applied.
+- AC5 — AC-UI for the date filter.
 
-**Subtasks**: ST-054 date range parameter · ST-055 date filter with Hijri display
+**Subtasks**: ST-055 date range parameter in Riyadh days · ST-056 date filter with Hijri display
 
 ### US-023 · View an asset's details
 Epic: EP-03 · Role: admin, data_entry, viewer · Priority: Must
-Traces to: FR-019, BR-019 · Decision: brief, D-026
+Traces to: FR-019, BR-019, BR-027 · Decision: brief, D-026, D-044, D-032 (8)
 
 **As a** Viewer
 **I want** to open an asset and see all its data
 **So that** I know what it is, where it is and its condition
 
 **Acceptance criteria**
-- AC1 — Given `GA-000010`, When `viewer1` opens it, Then they see asset number, name, category, status (text + icon), coordinates, a small map with the marker, all photos, notes and registration date in Hijri and Gregorian.
+- AC1 — Given `GA-000010` created by `de1` and last edited by `admin1`, When `viewer1` opens it, Then they see asset number, name, category, status (text + icon), coordinates, a small map, all photos, notes, registration date (Hijri and Gregorian), Created by `de1`'s full name, Last edited by `admin1`'s full name and Last edited on (date and time).
 - AC2 — Given a photo thumbnail, When tapped, Then the photo opens full size and can be closed.
-- AC3 — Given `viewer1`, Then no Edit, Delete or History action appears; given `de1`, Then Edit appears but not Delete or History; given `admin1`, Then Edit, Delete and History appear.
-- AC4 — Given `/assets/GA-000099` is soft-deleted, When `viewer1` or `de1` open it by URL, Then "Asset not found" appears (`404`).
-- AC5 — AC-UI for the details screen (coordinates and asset number LTR-isolated, Arabic-Indic digits in Arabic).
+- AC3 — Given `viewer1`, Then no Edit, Delete or History; `de1`: Edit only; `admin1`: Edit, Delete and History.
+- AC4 — Given `GA-000099` is soft-deleted, When `viewer1` or `de1` open `/assets/GA-000099`, Then `msg.not_found` (`404`); When `admin1` opens it, Then the details show a "Deleted" label, Restore, and no Edit (ASSUMPTION A-02).
+- AC5 — AC-UI for the details screen and the not-found page (asset number and coordinates LTR-isolated, Arabic-Indic digits in Arabic).
 
-**Subtasks**: ST-056 asset details API · ST-057 details screen with mini map and photo viewer
+**Subtasks**: ST-057 asset details API · ST-058 details screen with mini map and photo viewer
 
 ---
 
@@ -481,24 +546,25 @@ Traces to: FR-019, BR-019 · Decision: brief, D-026
 
 ### US-024 · See all assets on the map by status
 Epic: EP-04 · Role: admin, data_entry, viewer · Priority: Must
-Traces to: FR-026, FR-027, NFR-005, NFR-006, NFR-014 · Decision: brief
+Traces to: FR-026, FR-027, NFR-005, NFR-006, NFR-008, NFR-014 · Decision: brief, D-033, D-051
 
 **As a** Viewer
 **I want** to see all assets on a map, with their status visible
 **So that** I understand where assets are and which need attention
 
 **Acceptance criteria**
-- AC1 — Given 10,000 non-deleted assets, When `viewer1` opens the map on desktop, Then all are shown (clustered with counts where they overlap) within 3 s (NFR-006).
+- AC1 — Given only 10,000 non-deleted assets, When `viewer1` opens the map on desktop, Then the Esri hybrid base map (satellite with labels) shows and all 10,000 assets appear in clusters whose counts total 10,000, within NFR-006 (≤ 3 s under the Phase 03 test conditions).
 - AC2 — Given zooming in to street level, Then clusters split into single markers.
-- AC3 — Given one asset of each status, Then each marker has a different colour **and** a different icon shape, and a legend lists Good condition, Needs maintenance, Out of service in the UI language.
-- AC4 — Given a soft-deleted asset, Then it does not appear on the map.
-- AC5 — AC-UI for the map screen: the map is not mirrored; zoom and layer controls are on the start side; legend translated.
+- AC3 — Given one asset of each status, Then each marker has a different colour **and** icon shape, and a legend lists the 3 statuses in the UI language.
+- AC4 — Given a soft-deleted asset, Then it isn't on the map.
+- AC5 — Given a network capture while using the map, Then the only external requests are Esri tile/SDK-service requests, none carries asset data, and their `Referer` is the app's origin only (NFR-008).
+- AC6 — AC-UI for the map screen: the map isn't mirrored; zoom and layer controls are on the start side; legend translated.
 
-**Subtasks**: ST-058 map data API (GeoJSON, filters applied) · ST-059 map screen with client clustering · ST-060 status markers and legend
+**Subtasks**: ST-059 map data API (filters applied) · ST-060 ArcGIS map with Esri hybrid base map, API key from local config, built-in clustering · ST-061 status symbols and legend
 
 ### US-025 · See an asset's data by selecting it on the map
 Epic: EP-04 · Role: admin, data_entry, viewer · Priority: Must
-Traces to: FR-028 · Decision: brief
+Traces to: FR-028, NFR-007 · Decision: brief, D-032 (3)
 
 **As a** Viewer
 **I want** to tap a marker and see that asset's data
@@ -506,11 +572,12 @@ Traces to: FR-028 · Decision: brief
 
 **Acceptance criteria**
 - AC1 — Given marker `GA-000010`, When tapped, Then a popup shows `GA-000010`, "Street light A", Street lights, Good condition and the first photo as a thumbnail.
-- AC2 — Given the popup, When I choose "View details", Then the details of `GA-000010` open (US-023).
-- AC3 — Given an imported asset without a photo, Then the popup shows "No photo" instead of a thumbnail.
-- AC4 — AC-UI for the popup at 375 px (fits inside the screen).
+- AC2 — Given the popup, When "View details", Then `GA-000010`'s details open.
+- AC3 — Given an imported asset without a photo, Then the popup shows `import.no_photo`.
+- AC4 — Given an asset named `<img src=x onerror=alert(1)>`, Then the popup shows those literal characters and no script runs.
+- AC5 — AC-UI for the popup at 360 px (fits inside the screen).
 
-**Subtasks**: ST-061 marker popup
+**Subtasks**: ST-062 marker popup built from text nodes (no HTML strings)
 
 ### US-026 · Search and filter on the map
 Epic: EP-04 · Role: admin, data_entry, viewer · Priority: Must
@@ -521,16 +588,17 @@ Traces to: FR-025, FR-026 · Decision: brief
 **So that** I can see, for example, where the out-of-service assets are
 
 **Acceptance criteria**
-- AC1 — Given status filter Out of service matching 12 assets, Then the map shows exactly 12 markers (counting cluster totals) and the result count shows 12.
-- AC2 — Given search `GA-000010` on the map, Then the map shows only that asset and centres on it.
+- AC1 — Given only 12 Out of service assets among 50, When I filter Out of service, Then the map shows markers/clusters totalling 12 and the result count shows 12.
+- AC2 — Given search `GA-000010` on the map, Then only that asset is shown and the map centres on it.
 - AC3 — Given filters set on the map, When I switch to the list, Then the list shows the same 12 assets.
-- AC4 — Given no match, Then the map shows no markers and "No assets found" appears.
+- AC4 — Given no match, Then no markers and `msg.no_assets`.
+- AC5 — AC-UI for the map search and the no-results state.
 
-**Subtasks**: ST-062 connect shared filter state to map · ST-063 centre-on-result behaviour
+**Subtasks**: ST-063 shared filter state on the map layer · ST-064 centre-on-result behaviour
 
 ### US-027 · Show district and municipality boundaries on the map
 Epic: EP-04 · Role: admin, data_entry, viewer · Priority: Must
-Traces to: FR-029, NFR-013 · Decision: D-016, D-020
+Traces to: FR-029, NFR-013 · Decision: D-016, D-020, D-035
 
 **As a** Viewer
 **I want** to switch district and municipality boundaries on and off
@@ -538,12 +606,13 @@ Traces to: FR-029, NFR-013 · Decision: D-016, D-020
 
 **Acceptance criteria**
 - AC1 — Given the map opens, Then both boundary layers are off.
-- AC2 — Given I turn on Districts, Then district outlines with their names in the UI language appear; Municipalities stay off.
-- AC3 — Given both are on, When I turn off Districts, Then only municipality outlines remain.
-- AC4 — Given any role, Then there is no action to edit a boundary.
-- AC5 — AC-UI for the layer control.
+- AC2 — Given I turn on Districts, Then district outlines with names in the UI language appear; Municipalities stay off.
+- AC3 — Given both on, When I turn off Districts, Then only municipality outlines remain.
+- AC4 — Given any role, Then there is no way to edit a boundary.
+- AC5 — Given no boundaries are loaded, Then the layer toggles are disabled with `msg.boundaries_unavailable`.
+- AC6 — AC-UI for the layer control.
 
-**Subtasks**: ST-064 boundaries API (read-only, from the boundary module) · ST-065 layer toggle control
+**Subtasks**: ST-065 boundaries API (read-only, from the loading module) · ST-066 layer toggle control
 
 ---
 
@@ -551,71 +620,74 @@ Traces to: FR-029, NFR-013 · Decision: D-016, D-020
 
 ### US-028 · View the categories
 Epic: EP-05 · Role: admin, data_entry · Priority: Must
-Traces to: FR-030, FR-034, BR-007 · Decision: brief, D-014
+Traces to: FR-030, FR-034, BR-007 · Decision: brief, D-014, D-046
 
 **As a** Data Entry user
 **I want** to see all categories with their nearby distance and number of assets
 **So that** I know which categories exist and how they are set up
 
 **Acceptance criteria**
-- AC1 — Given a new installation, Then the list shows أعمدة الإنارة / Street lights, الأشجار / Trees, اللوحات الإرشادية / Guide signs, each 10 m and 0 assets (ASSUMPTION Q-037).
-- AC2 — Given 6 Street lights assets of which 1 is soft-deleted, Then Street lights shows 5 assets.
+- AC1 — Given a new installation, Then the list shows أعمدة الإنارة / Street lights, الأشجار / Trees, اللوحات الإرشادية / Guide signs, each 10 m and 0 assets.
+- AC2 — Given 6 Street lights assets of which 1 is soft-deleted, Then Street lights shows 5.
 - AC3 (permission) — Given `viewer1`, Then Categories is not in the menu; AC-API for the category-management endpoints. (Reading category names for filters stays allowed for all roles.)
 - AC4 — AC-UI for the category list.
 
-**Subtasks**: ST-066 category table, seed data, list API with counts · ST-067 categories screen
+**Subtasks**: ST-067 category table, seed data, list API with counts · ST-068 categories screen
 
 ### US-029 · Add a category
 Epic: EP-05 · Role: admin, data_entry · Priority: Must
-Traces to: FR-031, BR-006, BR-017 · Decision: D-002, D-014, D-015
+Traces to: FR-031, BR-006, BR-017, BR-024 · Decision: D-002, D-014, D-015, D-040, D-045, D-046
 
 **As a** Data Entry user
-**I want** to add a new category with Arabic and English names and a nearby distance
+**I want** to add a category with Arabic and English names and a nearby distance
 **So that** new types of assets can be registered
 
 **Acceptance criteria**
-- AC1 — Given I add `حاويات النفايات` / `Waste bins` with the prefilled distance 10, Then it appears in the list and in the category drop-downs of the asset form and filters.
-- AC2 — Given the English name is empty, Then "English name is required" appears and nothing is saved; same for the Arabic name.
-- AC3 — Given the distance 1, Then it saves; 100, Then it saves; 0 or 101 or 2.5, Then "Enter a whole number from 1 to 100" appears (ASSUMPTION Q-037).
-- AC4 — Given `الاشجار` (without hamza) as Arabic name or `trees` as English name, Then "A category with this name already exists" appears (ASSUMPTION Q-031).
-- AC5 — Given the distance typed as `١٥`, Then it saves as 15.
-- AC6 (permission) — Given `viewer1`, AC-API for `POST /api/categories`.
-- AC7 — AC-UI for the category form.
+- AC1 — Given `حاويات النفايات` / `Waste bins` with the prefilled distance 10, Then it appears in the list and in the category drop-downs of the asset form and filters.
+- AC2 — Given the English or the Arabic name empty, Then `msg.required` on it and nothing saved; 60 characters → saved; 61 → `msg.max_length` (60).
+- AC3 — Given distance 1 → saved; 100 → saved; 0, 101 or 2.5 → `msg.distance_range`.
+- AC4 — Given Arabic name `الاشجار` (no hamza) or English name `trees`, Then `msg.category_exists` (D-040).
+- AC5 — Given distance typed `١٥`, Then it saves as 15.
+- AC6 — Given English name `<script>x</script>`, Then it shows as literal text wherever category names appear.
+- AC7 (permission) — AC-API for `POST /api/categories` (`viewer1`).
+- AC8 — AC-UI for the category form.
 
-**Subtasks**: ST-068 create category API with validation · ST-069 category form AR/EN
+**Subtasks**: ST-069 create category API with validation · ST-070 category form AR/EN
 
 ### US-030 · Edit a category and its nearby distance
 Epic: EP-05 · Role: admin, data_entry · Priority: Must
-Traces to: FR-032, BR-006 · Decision: D-002, D-014
+Traces to: FR-032, BR-006 · Decision: D-002, D-014, D-046
 
 **As a** Data Entry user
 **I want** to change a category's names or nearby distance
 **So that** the nearby warning fits that type of asset
 
 **Acceptance criteria**
-- AC1 — Given Street lights at 10 m, When I change it to 25 and save, Then the next Street lights asset saved 20 m from an existing one shows the nearby warning (US-013 AC9).
-- AC2 — Given the change to 25 m, Then existing assets are not changed or re-checked.
-- AC3 — Given I rename the English name to `Street lamps`, Then every screen in English shows `Street lamps`; existing assets keep their category.
-- AC4 — Given the validation rules of US-029, Then the same messages appear on edit.
-- AC5 (permission) — Given `viewer1`, AC-API for `PUT /api/categories/{id}`.
+- AC1 — Given Street lights at 10 m, When I change it to 25, Then the next Street lights asset saved at N-20 shows the nearby warning (US-013 AC9).
+- AC2 — Given the change, Then existing assets are not changed or re-checked.
+- AC3 — Given I rename the English name to `Street lamps`, Then in English the category list, asset form drop-down, filter panel, asset details, map popup, dashboard and the Excel template drop-down show `Street lamps`; existing assets keep their category.
+- AC4 — Given US-029's validation rules, Then the same messages on edit.
+- AC5 (permission) — AC-API for `PUT /api/categories/{id}` (`viewer1`).
+- AC6 — AC-UI for the edit form.
 
-**Subtasks**: ST-070 update category API · ST-071 edit mode of the category form
+**Subtasks**: ST-071 update category API · ST-072 edit mode of the category form
 
 ### US-031 · Delete an unused category
-Epic: EP-05 · Role: admin, data_entry · Priority: Should (reason: a wrong category can be renamed instead; deleting is a convenience; ASSUMPTION Q-031)
-Traces to: FR-033, BR-023 · Decision: brief
+Epic: EP-05 · Role: admin, data_entry · Priority: Should (reason: a wrong category can be renamed instead. Deleting is a convenience, and D-040 sets its rule)
+Traces to: FR-033, BR-023 · Decision: D-040
 
 **As a** Data Entry user
 **I want** to delete a category that was created by mistake
 **So that** the category list stays clean
 
 **Acceptance criteria**
-- AC1 — Given `Waste bins` has 0 assets (none deleted either), When I delete it and confirm, Then it disappears from the list and from all drop-downs.
-- AC2 — Given Trees has 4 assets, Then delete is refused with "This category is used by 4 assets and can't be deleted".
-- AC3 — Given `Benches` has 0 visible assets but 1 soft-deleted asset, Then delete is refused with the same message showing 1.
-- AC4 (permission) — Given `viewer1`, AC-API for `DELETE /api/categories/{id}`.
+- AC1 — Given `Waste bins` has no assets (none deleted either), When I delete it and confirm, Then it disappears from the list and every drop-down.
+- AC2 — Given Trees has 4 assets, Then refused `msg.category_in_use` showing 4.
+- AC3 — Given `Benches` has 0 visible assets and 1 soft-deleted asset, Then refused `msg.category_in_use` showing 1.
+- AC4 (permission) — AC-API for `DELETE /api/categories/{id}` (`viewer1`).
+- AC5 — AC-UI for the delete confirmation and the refusal message.
 
-**Subtasks**: ST-072 delete category API with usage check · ST-073 delete action and message
+**Subtasks**: ST-073 delete category API with usage check · ST-074 delete action and messages
 
 ---
 
@@ -623,21 +695,22 @@ Traces to: FR-033, BR-023 · Decision: brief
 
 ### US-032 · View the dashboard
 Epic: EP-06 · Role: admin · Priority: Must
-Traces to: FR-035, BR-007, NFR-006 · Decision: brief, D-014
+Traces to: FR-035, BR-007, NFR-006, NFR-014 · Decision: brief, D-014, D-051
 
 **As a** System Administrator
 **I want** a simple dashboard with asset totals by category and status
 **So that** I see the overall state of the assets at a glance
 
 **Acceptance criteria**
-- AC1 — Given 10 non-deleted assets (6 Street lights, 4 Trees, 0 Guide signs; statuses 5 Good condition, 3 Needs maintenance, 2 Out of service) and 1 soft-deleted asset, When `admin1` opens the dashboard, Then it shows total 10; Street lights 6, Trees 4, Guide signs 0; Good condition 5, Needs maintenance 3, Out of service 2.
+- AC1 — Given only 10 non-deleted assets (6 Street lights, 4 Trees, 0 Guide signs; 5 Good condition, 3 Needs maintenance, 2 Out of service) and 1 soft-deleted asset, When `admin1` opens the dashboard, Then total 10; Street lights 6, Trees 4, Guide signs 0; Good condition 5, Needs maintenance 3, Out of service 2.
 - AC2 — Given `admin1` adds a Trees asset and reopens the dashboard, Then total 11 and Trees 5.
-- AC3 — Given 10,000 assets, Then the dashboard loads within 2 s (NFR-006).
-- AC4 — Given the Arabic UI, Then all numbers use Arabic-Indic digits (e.g. ١٠) and labels are Arabic; status is shown with text, not colour alone.
-- AC5 (permission) — Given `de1` or `viewer1`, Then Dashboard is not in the menu and its URL shows the "You don't have permission" page; AC-API for `GET /api/dashboard`.
-- AC6 — AC-UI for the dashboard.
+- AC3 — Given 0 assets, Then total 0, every category and every status shows 0, and the chart area shows no error.
+- AC4 — Given 10,000 assets, Then it meets NFR-006 (≤ 2 s under the Phase 03 conditions).
+- AC5 — Given the Arabic UI, Then numbers use Arabic-Indic digits and labels are Arabic; statuses are labelled with text.
+- AC6 (permission) — Given `de1` or `viewer1`, Then no Dashboard menu item and its URL shows the no-permission page; AC-API for `GET /api/dashboard`.
+- AC7 — AC-UI for the dashboard.
 
-**Subtasks**: ST-074 dashboard counts API · ST-075 dashboard screen (counts and simple bar charts)
+**Subtasks**: ST-075 dashboard counts API · ST-076 dashboard screen (counts and simple bar charts)
 
 ---
 
@@ -645,80 +718,125 @@ Traces to: FR-035, BR-007, NFR-006 · Decision: brief, D-014
 
 ### US-033 · Download the Excel template
 Epic: EP-07 · Role: admin, data_entry · Priority: Must
-Traces to: FR-036, NFR-010 · Decision: D-008, D-018
+Traces to: FR-036, NFR-010 · Decision: D-008, D-018, D-048, D-055
 
 **As a** Data Entry user
-**I want** an Excel template with the required columns and examples
-**So that** I can prepare existing records correctly for import
+**I want** an Excel template with the required columns, photo columns and examples
+**So that** I can prepare my survey data in the format the import accepts
 
 **Acceptance criteria**
-- AC1 — Given I download the template, Then it is an `.xlsx` that opens in Excel 2016 without warnings, with a data sheet whose header is `name, category, status, latitude, longitude, notes` and 3 filled sample rows inside KSA.
-- AC2 — Given the data sheet in Excel 2016, Then the category cells offer a drop-down with the current category names and the status cells a drop-down with the 3 statuses.
-- AC3 — Given a category `Waste bins` was added today, When I download the template, Then `Waste bins` is in the drop-down.
-- AC4 — Given the instructions sheet, Then it explains in Arabic and English: required fields, KSA-only locations, duplicate and nearby handling, and how to save as "CSV UTF-8 (Comma delimited)".
-- AC5 — Given the template is saved from Excel 2016 as CSV with the 3 sample rows unchanged, When imported, Then the 3 rows are saved (round trip, NFR-010).
-- AC6 (permission) — Given `viewer1`, Then no template download appears; AC-API for the template endpoint.
+- AC1 — Given I download the template, Then it is an `.xlsx` with a data sheet whose header is `name, category, status, latitude, longitude, notes, photo_1, photo_2, photo_3` and 3 sample rows inside KSA, one with a photo file name in `photo_1` and one without (checked automatically, e.g. with `openpyxl`).
+- AC2 — Given the data sheet, Then category cells have a validation list of the current category names, status cells a list of the 3 statuses, and the workbook uses no XLOOKUP or dynamic-array functions (checked automatically).
+- AC3 — Given `Waste bins` was added today, When I download the template, Then `Waste bins` is in the category list.
+- AC4 — Given the instructions sheet, Then it explains in Arabic and English: required fields, KSA-only locations, duplicate and nearby handling, the photo columns (file names; JPG/PNG ≤ 10 MB; upload the photos or one ZIP with the CSV; ≤ 500 MB per import), and both save paths: "CSV UTF-8 (Comma delimited)" and plain "CSV (Comma delimited)".
+- AC5 — Given the template opened in Excel 2016 on the BO's build (manual), Then it opens with no warning and the drop-downs work; saved as CSV with the 3 sample rows and the named sample photo uploaded, When imported, Then the 3 rows are saved.
+- AC6 (permission) — Given `viewer1`, Then no template download; AC-API for the template endpoint.
+- AC7 — AC-UI for the template download action.
 
-**Subtasks**: ST-076 template generator (.xlsx, validation lists, no newer functions) · ST-077 instructions text AR/EN · ST-078 Excel 2016 round-trip test
+**Subtasks**: ST-077 template generator (.xlsx, validation lists, photo columns) · ST-078 instructions text AR/EN · ST-079 structural test + Excel 2016 manual round-trip checklist
 
-### US-034 · Import assets from a CSV file
+### US-034 · Import a CSV file and validate its rows
 Epic: EP-07 · Role: admin, data_entry · Priority: Must
-Traces to: FR-037, FR-038, FR-041, BR-015, BR-016, BR-020 · Decision: D-008, D-027
+Traces to: FR-037, FR-038, BR-015, BR-020, BR-026, BR-027, NFR-010 · Decision: D-008, D-027, D-048
 
 **As a** Data Entry user
-**I want** to upload a CSV of existing assets and see which rows were saved or rejected
-**So that** I don't have to type existing records one by one
+**I want** to upload a CSV of assets and have every row checked like a form entry
+**So that** I can load many assets at once without bad data getting in
 
-**Acceptance criteria**
-- AC1 — Given a CSV of 5 valid rows (UTF-8 with BOM, Arabic names), When imported, Then 5 assets are saved with new asset numbers, today's registration date, no photos, and the report shows Saved 5.
-- AC2 — Given the same file without BOM, Then the result is the same and the Arabic names are identical.
-- AC3 — Given row 3 has an empty name, row 4 category `Bridges` (not existing), row 5 status `Broken`, row 6 latitude `abc`, row 7 the Manama point, Then those 5 rows are Rejected with the reasons "Asset name is required", "Unknown category", "Unknown status", "Invalid latitude", "Outside Saudi Arabia", and every other valid row is saved.
-- AC4 — Given a row with swapped P (latitude 46.675300, longitude 24.713600), Then it is Rejected "Outside Saudi Arabia".
+**Acceptance criteria** (no photo columns filled unless stated; photos are US-049)
+- AC1 — Given a UTF-8 CSV with BOM of 5 valid rows with Arabic names, When `de1` imports it, Then 5 assets are saved with new asset numbers, registration date = now (Riyadh), Created by = `de1`, "No photo".
+- AC2 — Given the same file without BOM, Then the same result, with identical names.
+- AC3 — Given the same 5 rows saved from Excel 2016 as plain "CSV" (Windows-1256), Then the 5 Arabic names are saved character-for-character identical to the source cells (D-048, CG-17).
+- AC4 — Given an 8-row file (rows 2–9): row 2 valid; row 3 empty name; row 4 category `Bridges`; row 5 status `Broken`; row 6 latitude `abc`; row 7 Manama; row 8 valid; row 9 swapped P, Then Saved 2 (rows 2, 8) and Rejected 6 with `import.name_required`, `import.unknown_category`, `import.unknown_status`, `import.invalid_latitude`, `import.outside_ksa`, `import.outside_ksa`.
 - AC5 — Given latitude `٢٤٫٧١٣٦` and longitude `٤٦٫٦٧٥٣`, Then the row is saved at 24.713600, 46.675300.
-- AC6 — Given status `يحتاج إلى صيانة`, `Needs maintenance` or `needs_maintenance`, Then each is accepted as Needs maintenance; category `الأشجار` or `Trees` both match Trees.
-- AC7 — Given a file with 10,000 data rows, Then it is processed; with 10,001 rows, or larger than 10 MB, or without the `latitude` column, Then the whole file is refused with a message and nothing is saved (ASSUMPTION Q-039).
-- AC8 — Given the report, Then it shows counts of Saved, Saved – nearby, Duplicate, Rejected, and each non-plain row with row number (header = row 1), result and reason in the UI language.
-- AC9 — Given each saved row, Then the asset history shows "Created by import" with the user and time.
-- AC10 (permission) — Given `viewer1`, Then Import is not in the menu; AC-API for `POST /api/imports`.
-- AC11 — AC-UI for the upload screen and the report.
+- AC6 — Given status `يحتاج إلى صيانة`, `Needs maintenance` or `needs_maintenance`, Then each is accepted; category `الأشجار` or `Trees` both match Trees.
+- AC7 — Given 10,000 data rows, Then the file is accepted; 10,001 rows, or 10,485,761 bytes, or no `latitude` column, or a header only, or a semicolon-separated file, Then the whole file is refused `msg.import_file_invalid` with the reason, and nothing is saved.
+- AC8 — Given columns in another order, an extra column `remarks`, a blank line, a notes value `"a, b"` with a comma and a quoted line break, and values with leading/trailing spaces, Then the rows are read correctly by header name, the extra column and blank line are ignored, and values are trimmed (ASSUMPTION A-06).
+- AC9 — Given a row named `<img src=x onerror=alert(1)>`, Then it is saved and shown as literal text in the report, list and history.
+- AC10 — Given each saved row, Then its history shows "Created by import" with the user and time.
+- AC11 (permission) — Given `viewer1`, Then no Import in the menu; AC-API for `POST /api/imports`.
+- AC12 — AC-UI for the upload screen.
 
-**Subtasks**: ST-079 CSV reader (BOM, encoding, header check, limits) · ST-080 row validation reusing the asset validation service · ST-081 import report screen · ST-082 history entries for imported rows
+**Subtasks**: ST-080 CSV reader (BOM, UTF-8 / Windows-1256, header by name, limits, RFC 4180) · ST-081 row validation reusing the asset validation service in BR-026 order · ST-082 history entries for imported rows
 
 ### US-035 · Skip exact duplicates and flag nearby rows in an import
 Epic: EP-07 · Role: admin, data_entry · Priority: Must
-Traces to: FR-039, FR-040, BR-013, BR-014, BR-022 · Decision: D-031
+Traces to: FR-039, FR-040, BR-013, BR-014, BR-021, BR-022 · Decision: D-031, D-041
 
 **As a** Data Entry user
 **I want** exact duplicates skipped and near matches flagged during import
 **So that** re-importing a file doesn't create copies, and I can review near matches
 
 **Acceptance criteria** (existing `GA-000010` "Street light A", Street lights, at P)
-- AC1 — Given a row Street lights, P, name `Street light A`, Then it is not saved and is reported "Duplicate of GA-000010".
-- AC2 — Given the same row with name `street light a` and status Out of service and different notes, Then it is still a Duplicate (status and notes not compared; case ignored).
-- AC3 — Given an existing asset named `أشجار الحديقة` (Trees, at Jeddah) and a row `اشجار الحديقة`, Trees, Jeddah, Then it is a Duplicate (Arabic normalization).
-- AC4 — Given a row Street lights at P with latitude 24.7136004 (rounds to 24.713600) and name `Street light A`, Then it is a Duplicate; with latitude 24.713601, Then it is not a duplicate and is "Saved – nearby: GA-000010".
-- AC5 — Given a row Street lights 5 m from P with name `Street light B`, Then it is saved and reported "Saved – nearby: GA-000010".
-- AC6 — Given a row Trees at P with name `Street light A`, Then it is saved with no flag (different category).
-- AC7 — Given `GA-000010` is soft-deleted, and the row Street lights, P, `Street light A`, Then the row is saved (no duplicate, no nearby flag).
-- AC8 — Given rows 2 and 3 of the same file are identical and valid, Then row 2 is saved and row 3 is a Duplicate of the asset created from row 2 (ASSUMPTION Q-032).
-- AC10 — Given row 2 (Trees, Jeddah, `Tree 1`) and row 3 (Trees, 4 m from Jeddah, `Tree 2`) in the same file and no existing Trees near Jeddah, Then both are saved and row 3 is reported "Saved – nearby" with the asset number created from row 2 (ASSUMPTION Q-032).
-- AC9 — Given 12 m from P in Street lights (10 m distance), Then the row is saved without a nearby flag.
+- AC1 — Given a row Street lights, P, `Street light A`, Then not saved, reported `import.duplicate` with GA-000010.
+- AC2 — Given the same row with name `street light a`, status Out of service and different notes, Then still Duplicate (status and notes not compared; case ignored).
+- AC3 — Given existing `أشجار الحديقة` (Trees, Jeddah) and a row `اشجار الحديقة`, Trees, Jeddah, Then Duplicate.
+- AC4 — Given existing `عمود 12` (Street lights, Dammam) and a row `عمود  ١٢ ` (double space, Arabic-Indic digits, trailing space), Street lights, Dammam, Then Duplicate.
+- AC5 — Given a row Street lights, latitude 24.7136004 (stored 24.713600), longitude 46.675300, `Street light A`, Then Duplicate; with latitude 24.7136005 (stored 24.713601), Then not a duplicate and reported `import.saved_nearby` with GA-000010.
+- AC6 — Given a row Street lights at N-05, `Street light B`, Then saved and reported `import.saved_nearby` with GA-000010.
+- AC7 — Given a row Trees at P, `Street light A`, Then saved with no flag (different category).
+- AC8 — Given `GA-000010` is soft-deleted and the row Street lights, P, `Street light A`, Then saved with no flag.
+- AC9 — Given rows 2 and 3 identical and valid, Then row 2 saved and row 3 Duplicate of the asset created from row 2 (D-041).
+- AC10 — Given row 2 Trees at Jeddah `Tree 1` and row 3 Trees ≈ 4 m from it `Tree 2`, with no other Trees near Jeddah, Then both saved and row 3 `import.saved_nearby` with row 2's asset number (D-041).
+- AC11 — Given a row Street lights at N-12, Then saved with no flag.
 
-**Subtasks**: ST-083 exact-duplicate check (category + rounded location + normalized name, not deleted) · ST-084 nearby flag using the US-013 query · ST-085 tests from the geo-postgis CSV table
+**Subtasks**: ST-083 exact-duplicate check (category + stored location + normalized name, not deleted, incl. earlier rows) · ST-084 nearby flag using the US-013 query · ST-085 tests from the geo-postgis CSV table
+
+### US-049 · Import photos together with the CSV
+Epic: EP-07 · Role: admin, data_entry · Priority: Must
+Traces to: FR-055, BR-016, BR-029, BR-003 · Decision: D-034, D-037, D-052, D-055
+
+**As a** Data Entry user who photographed assets during a survey
+**I want** to upload the photos together with the CSV
+**So that** each imported asset gets its photos without editing it afterwards
+
+**Acceptance criteria**
+- AC1 — Given a CSV row with `photo_1 = pole12.jpg`, `photo_2 = pole12b.png`, and both files uploaded as separate images, Then the asset is saved with those 2 photos (compressed like manual uploads).
+- AC2 — Given the same files uploaded inside one ZIP (in a folder `survey/`), Then the same result.
+- AC3 — Given `photo_1 = missing.jpg` and no such file in the upload, Then the row is rejected `import.photo_missing` and nothing of that row is saved; the other rows are processed.
+- AC4 — Given `photo_1 = pic.gif` (uploaded), Then rejected `import.photo_type`; given a JPG of 10,485,761 bytes, Then rejected `import.photo_size`; one of 10,485,760 bytes is accepted.
+- AC5 — Given a row with no photo names, Then saved and marked `import.no_photo` (D-034).
+- AC6 — Given `photo_1 = POLE12.JPG` and an uploaded `pole12.jpg`, Then matched (case-insensitive); given 2 rows naming the same file, Then each asset gets its own copy; given an uploaded photo no row names, Then it is ignored and counted as "unused photos" in the report (ASSUMPTION A-06).
+- AC7 — Given a total upload (CSV + photos) of 500 MB, Then accepted; over 500 MB, Then the whole import is refused `msg.import_file_invalid` and nothing saved.
+- AC8 — Given a geofenced or outside-KSA row that names valid photos, Then the row is rejected for location (BR-026 order) and its photos aren't stored.
+- AC9 — AC-UI for the photo upload part of the import screen.
+
+**Subtasks**: ST-086 multi-file / ZIP upload with 500 MB limit · ST-087 photo-name matching and per-row photo checks · ST-088 tests incl. ZIP folders and the size boundary
+
+### US-050 · See import progress and the import report
+Epic: EP-07 · Role: admin, data_entry · Priority: Must
+Traces to: FR-041, NFR-007 · Decision: D-008, D-031, D-032 (8)
+
+**As a** Data Entry user
+**I want** to see that a large import is running and then which rows were saved, flagged or rejected
+**So that** I know the result and can fix the rejected rows
+
+**Acceptance criteria**
+- AC1 — Given an import with Saved 3, Saved – nearby 1, Duplicate 1, Rejected 2, Then the report shows those 4 counts and lists the 4 non-plain rows with row number (header = row 1), result and reason in the UI language.
+- AC2 — Given a 10,000-row file, Then the UI shows the import is in progress until it finishes, without a timeout (time target per Phase 03), and then the report.
+- AC3 — Given the connection drops before the upload is complete, Then nothing is saved and `msg.upload_failed` appears.
+- AC4 — Given `de1` ran an import, Then `de1` and `admin1` can open its report; `de2` gets `403` for it (ASSUMPTION A-01).
+- AC5 (permission) — AC-API for the report endpoint (`viewer1`).
+- AC6 — AC-UI for the progress state and the report (row list stacks on a phone).
+
+**Subtasks**: ST-089 import job with progress state · ST-090 import report screen and report API with ownership check
 
 ### US-036 · Download the import report
-Epic: EP-07 · Role: admin, data_entry · Priority: Should (reason: the on-screen report is enough to act; a file helps fix large imports)
-Traces to: FR-042 · Decision: D-031
+Epic: EP-07 · Role: admin, data_entry · Priority: Should (reason: the on-screen report is enough to act on; a file helps when fixing large imports)
+Traces to: FR-042, NFR-007 · Decision: D-031, D-032 (3), D-032 (8)
 
 **As a** Data Entry user
 **I want** to download the import report
 **So that** I can fix rejected rows in Excel and import them again
 
 **Acceptance criteria**
-- AC1 — Given an import with 2 Rejected rows, When I download the report, Then I get a CSV (UTF-8 with BOM) with columns row number, result, reason, asset number, which, opened in Excel 2016 by double-click, shows the Arabic reasons as Arabic letters (not `Ø§...` characters).
-- AC2 — Given the report file, Then it lists every row of the import with its result, and saved rows have their asset number.
+- AC1 — Given an import with 2 Rejected rows, When I download the report, Then I get a CSV (UTF-8 with BOM) with columns row number, result, reason, asset number, listing every row; saved rows have their asset number.
+- AC2 — Given the report opened in Excel 2016 by double-click (manual), Then Arabic reasons show as Arabic letters (not `Ø§…`).
+- AC3 — Given a rejected row whose name was `=HYPERLINK("x")`, `+1`, `-1` or `@SUM(A1)`, Then that cell in the file starts with `'`.
+- AC4 — Given `de1`'s report, Then `de1` and `admin1` can download it; `de2` gets `403`; AC-API for the download (`viewer1`).
+- AC5 — AC-UI for the download action.
 
-**Subtasks**: ST-086 report CSV export
+**Subtasks**: ST-091 report CSV export with formula-cell prefix
 
 ---
 
@@ -726,77 +844,82 @@ Traces to: FR-042 · Decision: D-031
 
 ### US-037 · Turn geofencing on for a Data Entry user and assign districts
 Epic: EP-08 · Role: admin · Priority: Must
-Traces to: FR-043, BR-012 · Decision: D-010, D-012, D-019, D-030
+Traces to: FR-043, BR-012 · Decision: D-010, D-012, D-019, D-030, D-035, D-049
 
 **As a** System Administrator
 **I want** to limit a Data Entry user to one or more districts
 **So that** each field team only registers and edits assets in its own area
 
 **Acceptance criteria**
-- AC1 — Given `de2` is a Data Entry user, When I turn geofencing On and select Al Olaya and Al Malaz and save, Then the Users list shows geofencing On for `de2` and the account shows both districts.
-- AC2 — Given I turn geofencing On with no district selected, Then "Select at least one district" appears and the setting is not saved (ASSUMPTION Q-040).
-- AC8 — Given no district boundaries are loaded, Then the district picker is shown disabled with "District boundaries are not available" (ASSUMPTION Q-026).
-- AC3 — Given `de2` has geofencing On, When I turn it Off, Then `de2` can add assets anywhere in KSA.
-- AC4 — Given an admin or Viewer account, Then no geofencing option appears, and an API request to set geofencing on such an account is refused.
-- AC5 — Given the district picker, Then it lists the districts from the district boundary layer in the UI language.
-- AC6 (permission) — Given `de1` or `viewer1`, AC-API for the geofence settings endpoint.
-- AC7 — AC-UI for the geofencing section.
+- AC1 — Given `de2` is Data Entry, When I turn geofencing On with Al Olaya and Al Malaz, Then the Users list shows geofencing On and the account shows both districts.
+- AC2 — Given On with no district selected, Then `msg.select_district` and nothing saved (D-049).
+- AC3 — Given `de2` has geofencing On, When I turn it Off, Then `de2` can save an asset at Jeddah.
+- AC4 — Given an admin or Viewer account, Then no geofencing option, and an API request to set it on such an account is refused.
+- AC5 — Given the picker, Then it lists the loaded districts in the UI language; with no boundaries loaded it is disabled with `msg.boundaries_unavailable`.
+- AC6 — Given `de2` (Al Olaya) has the Add form open at B-OL, When `admin1` replaces Al Olaya with Al Malaz, Then `de2`'s next save at B-OL is refused `msg.geofence_blocked`.
+- AC7 (permission) — AC-API for the geofence settings endpoint (`de1`, `viewer1`).
+- AC8 — AC-UI for the geofencing section.
 
-**Subtasks**: ST-087 `user_district` table and settings API · ST-088 geofencing section (toggle + multi-select districts) on the Data Entry account
+**Subtasks**: ST-092 `user_district` table and settings API · ST-093 geofencing section (toggle + district multi-select) on Data Entry accounts
 
 ### US-038 · Block a geofenced user from adding an asset outside their districts
 Epic: EP-08 · Role: data_entry · Priority: Must
-Traces to: FR-044, BR-012 · Decision: D-010, D-012, D-019, D-030
+Traces to: FR-044, BR-012, BR-026 · Decision: D-010, D-012, D-019, D-030, D-032 (2), D-035
 
 **As a** System Administrator
 **I want** a geofenced Data Entry user blocked from adding assets outside their districts
-**So that** teams can't register assets in areas they are not responsible for
+**So that** teams can't register assets in areas they aren't responsible for
 
 **Acceptance criteria** (`de2` geofencing On, districts Al Olaya and Al Malaz)
-- AC1 — Given a location inside Al Olaya, When `de2` saves, Then the asset is saved.
-- AC2 — Given a location exactly on the Al Olaya border, Then it is saved.
-- AC3 — Given a location inside Al Malaz (the second district), Then it is saved.
-- AC4 — Given Jeddah (outside both districts, inside KSA), Then the save is blocked with "You can only save assets inside your assigned districts: Al Olaya, Al Malaz" / "لا يمكنك حفظ أصل خارج الأحياء المسندة إليك: العليا، الملز" and nothing is saved; there is no Save anyway option.
-- AC5 — Given a location 10 m outside the Al Olaya border, Then the save is blocked.
-- AC6 — Given `de2` sends the API request directly with Jeddah, Then the response is `403` with the same message and nothing is saved.
-- AC7 — Given `admin1` saves at Jeddah, Then it is saved (admins are never geofenced); given `de1` (geofencing Off) at Jeddah, Then it is saved.
-- AC8 — Given a location both outside KSA and outside the districts, Then the KSA message (`msg.outside_ksa`) is shown.
-- AC9 — Given no district boundaries are loaded, When `de2` saves at any location, Then the save is blocked with "District boundaries are not available. You can't save assets until they are restored." (`msg.boundaries_unavailable`); `admin1` and `de1` can still save (ASSUMPTION Q-026).
+- AC1 — Given B-OL, Then saved.
+- AC2 — Given B-OLv (Al Olaya border) or B-SH (shared vertex), Then saved.
+- AC3 — Given B-MZ (second district), Then saved.
+- AC4 — Given Jeddah (inside KSA, outside both), Then refused `msg.geofence_blocked` naming "Al Olaya, Al Malaz" (Arabic: "العليا، الملز"); there is no Save anyway option.
+- AC5 — Given B-OLout, Then refused `msg.geofence_blocked`.
+- AC6 — Given `de2` sends the API request directly with Jeddah, Then `403` with `msg.geofence_blocked`.
+- AC7 — Given `de2` sends Jeddah **with** the nearby confirmation set, Then still `403` `msg.geofence_blocked` (BR-026).
+- AC8 — Given `admin1` saves at Jeddah → saved (admins are never geofenced); `de1` (Off) at Jeddah → saved.
+- AC9 — Given a location outside KSA and outside the districts, Then `msg.outside_ksa` (KSA is checked first).
+- AC10 — Given no district boundaries are loaded, When `de2` saves anywhere, Then refused `msg.boundaries_unavailable`; `admin1` and `de1` can still save.
+- AC11 — AC-UI for the blocked message.
 
-**Subtasks**: ST-089 geofence check (`ST_Covers`) in the create service · ST-090 blocked message AR/EN with district names · ST-091 tests: inside / border / outside / second district / off / admin
+**Subtasks**: ST-094 geofence check (`ST_Covers`) in the create service · ST-095 blocked message AR/EN with district names · ST-096 tests: inside / vertex / shared vertex / outside / second district / Off / admin / no boundaries
 
 ### US-039 · Block a geofenced user from editing or moving an asset outside their districts
 Epic: EP-08 · Role: data_entry · Priority: Must
-Traces to: FR-045, BR-012 · Decision: D-010, D-012
+Traces to: FR-045, BR-012 · Decision: D-036, D-035
 
 **As a** System Administrator
 **I want** a geofenced Data Entry user blocked from editing assets outside their districts
 **So that** teams only change assets in their own area
 
 **Acceptance criteria** (`de2` geofencing On, district Al Olaya only)
-- AC1 — Given `GA-000020` inside Al Olaya, When `de2` changes its status, Then it is saved.
-- AC2 — Given `GA-000020`, When `de2` moves it to another point inside Al Olaya, Then it is saved.
-- AC3 — Given `GA-000020`, When `de2` moves it to Jeddah, Then the save is blocked with `msg.geofence_blocked` and the asset stays at its old location.
-- AC4 — Given `GA-000030` at Jeddah (outside Al Olaya), When `de2` changes only its status through the API, Then the save is blocked with `403` (ASSUMPTION Q-027).
-- AC5 — Given `GA-000030` at Jeddah, When `de2` tries to move it into Al Olaya through the API, Then the save is blocked (ASSUMPTION Q-027: both the current and the new location must be inside).
-- AC6 — Given `de2` can view `GA-000030` in list, map and details (geofencing never limits viewing), Then the Edit action is hidden for it, and a direct API request returns `403`.
+- AC1 — Given `GA-000020` at B-OL, When `de2` changes its status, Then saved.
+- AC2 — Given `GA-000020`, When `de2` moves it to B-OLv, Then saved.
+- AC3 — Given `GA-000020`, When `de2` moves it to Jeddah, Then refused `msg.geofence_blocked` and it stays at B-OL.
+- AC4 — Given `GA-000030` at Jeddah, Then `de2` can view it in the list, map and details, but Edit is hidden.
+- AC5 — Given `GA-000030`, When `de2` sends a status change through the API, Then `403` `msg.geofence_blocked` (D-036).
+- AC6 — Given `GA-000030`, When `de2` tries to move it to B-OL through the API, Then `403` (D-036: an outside asset can't be moved in).
+- AC7 — Given no district boundaries are loaded, When `de2` edits `GA-000020`, Then refused `msg.boundaries_unavailable`.
+- AC8 — AC-UI for the blocked message on edit.
 
-**Subtasks**: ST-092 geofence check on update (current and new location) · ST-093 hide Edit for out-of-district assets · ST-094 tests
+**Subtasks**: ST-097 geofence check on update (current and new location) · ST-098 hide Edit for out-of-district assets · ST-099 tests
 
 ### US-040 · Apply geofencing to CSV import
 Epic: EP-08 · Role: data_entry · Priority: Must
-Traces to: FR-046, BR-012, BR-015 · Decision: D-012, D-031
+Traces to: FR-046, BR-012, BR-015 · Decision: D-012, D-031, D-036
 
 **As a** System Administrator
 **I want** import rows outside a geofenced user's districts rejected
 **So that** the import can't be used to get around geofencing
 
 **Acceptance criteria** (`de2` geofencing On, district Al Olaya)
-- AC1 — Given a file with 2 rows inside Al Olaya, 1 row on the Al Olaya border and 1 row at Jeddah, When `de2` imports it, Then 3 rows are saved and the Jeddah row is Rejected "Outside your assigned districts".
-- AC2 — Given `admin1` imports the same file, Then all 4 rows are saved.
-- AC3 — Given a row outside KSA, Then the reason is "Outside Saudi Arabia" (the KSA check comes first).
+- AC1 — Given rows at B-OL, P, B-OLv and Jeddah, When `de2` imports, Then 3 saved and the Jeddah row rejected `import.outside_districts`.
+- AC2 — Given `admin1` imports the same file, Then 4 saved.
+- AC3 — Given a row outside KSA, Then the reason is `import.outside_ksa` (KSA first).
+- AC4 — AC-UI for the outside-districts reason in the report.
 
-**Subtasks**: ST-095 geofence check in the import row validator · ST-096 tests
+**Subtasks**: ST-100 geofence check in the import row validator · ST-101 tests
 
 ### US-041 · See my assigned districts on the map while adding
 Epic: EP-08 · Role: data_entry · Priority: Could (reason: helps the user avoid a blocked save, but the block message already names the districts)
@@ -807,11 +930,11 @@ Traces to: FR-047 · Decision: D-012
 **So that** I place the asset inside my area the first time
 
 **Acceptance criteria**
-- AC1 — Given `de2` with districts Al Olaya and Al Malaz opens Add asset, Then both districts are outlined on the map with their names.
-- AC2 — Given `de1` (geofencing Off) or `admin1`, Then no district outline is shown by default.
-- AC3 — AC-UI: outlines and names readable in Arabic at 375 px.
+- AC1 — Given `de2` with Al Olaya and Al Malaz opens Add asset, Then both are outlined on the map with their names.
+- AC2 — Given `de1` (Off) or `admin1`, Then no district outline by default.
+- AC3 — AC-UI: outlines and names readable in Arabic at 360 px.
 
-**Subtasks**: ST-097 own-districts layer on the asset form map
+**Subtasks**: ST-102 own-districts layer on the asset form map
 
 ---
 
@@ -819,23 +942,23 @@ Traces to: FR-047 · Decision: D-012
 
 ### US-042 · Record every change to an asset
 Epic: EP-09 · Role: admin, data_entry (actors) · Priority: Must
-Traces to: FR-048, BR-009, NFR-009 · Decision: D-006, D-002
+Traces to: FR-048, BR-009, BR-027, NFR-009 · Decision: D-006, D-002, D-044
 
 **As a** System Administrator
 **I want** every change to an asset recorded with who, what and when
 **So that** I can trace mistakes and changes of status
 
 **Acceptance criteria**
-- AC1 — Given `de1` creates `GA-000040`, Then one history entry "Created" with `de1`, the time and all initial values exists.
-- AC2 — Given `de1` changes name `Tree 1` → `Tree 01` and status Good condition → Out of service in one save, Then one entry lists both fields with old → new values.
-- AC3 — Given `de1` adds a photo and removes another, Then the entry records "Photo added" and "Photo removed".
-- AC4 — Given `de1` saves with no change, Then no entry is written.
-- AC5 — Given Save anyway after a nearby warning listing `GA-000010`, Then the entry includes "Nearby warning confirmed: GA-000010".
-- AC6 — Given `admin1` deletes and later restores `GA-000040`, Then entries "Deleted" and "Restored" exist with `admin1` and the times.
-- AC7 — Given a denied request (403) or a refused save (outside KSA, geofence, validation), Then no entry is written.
-- AC8 — Given any role, Then there is no API to edit or delete history entries.
+- AC1 — Given `de1` creates `GA-000040`, Then one entry "Created" with `de1`, the time and all initial values.
+- AC2 — Given `de1` changes name `Tree 1` → `Tree 01` and status Good condition → Out of service in one save, Then one entry lists both fields old → new.
+- AC3 — Given `de1` adds one photo and removes another, Then the entry records "Photo added" and "Photo removed".
+- AC4 — Given `de1` saves with no change, Then no entry is written and Last edited by/on don't change.
+- AC5 — Given Save anyway after a warning listing `GA-000010`, Then the entry includes "Nearby warning confirmed: GA-000010".
+- AC6 — Given `admin1` deletes and later restores `GA-000040`, Then entries "Deleted" and "Restored" with `admin1` and the times.
+- AC7 — Given a refused request (403, outside KSA, geofence, validation, edit conflict), Then no entry.
+- AC8 — Given any role sends `PUT`, `PATCH` or `DELETE` to any history route, Then the response is not 2xx and the number of history rows is unchanged.
 
-**Subtasks**: ST-098 history table and write helper used by every asset write · ST-099 field diff (old → new) · ST-100 tests per action
+**Subtasks**: ST-103 history table and write helper used by every asset write · ST-104 field diff (old → new) · ST-105 tests per action
 
 ### US-043 · View an asset's change history
 Epic: EP-09 · Role: admin · Priority: Must
@@ -846,12 +969,13 @@ Traces to: FR-049, BR-010, BR-019 · Decision: D-028, D-026
 **So that** I know who changed what and when
 
 **Acceptance criteria**
-- AC1 — Given `GA-000040` with 3 entries, When `admin1` opens History from its details, Then the 3 entries show newest first, each with date and time in Hijri and Gregorian, the user's full name, the action, and changed fields old → new.
-- AC2 — Given a status change, Then the old and new status show as labels in the UI language (not keys); given a category change, the category names in the UI language.
-- AC3 (permission) — Given `de1` or `viewer1` on the details of `GA-000040`, Then no History action appears; AC-API for `GET /api/assets/{id}/history`.
-- AC4 — AC-UI for the history screen (on a phone, entries stack vertically).
+- AC1 — Given `GA-000040` with 3 entries, When `admin1` opens History from its details, Then the 3 show newest first with date and time (Hijri and Gregorian, Riyadh), the user's full name, the action and changed fields old → new.
+- AC2 — Given a status or category change, Then old and new values show as labels/names in the UI language (not keys).
+- AC3 — Given a changed name `<b>x</b>`, Then it shows as literal text.
+- AC4 (permission) — Given `de1` or `viewer1`, Then no History action; AC-API for `GET /api/assets/{id}/history`.
+- AC5 — AC-UI for the history screen (entries stack on a phone).
 
-**Subtasks**: ST-101 history API (admin only) · ST-102 history screen
+**Subtasks**: ST-106 history API (admin only) · ST-107 history screen
 
 ### US-044 · View deleted assets
 Epic: EP-09 · Role: admin · Priority: Must
@@ -863,28 +987,30 @@ Traces to: FR-050, BR-007, BR-008 · Decision: D-029
 
 **Acceptance criteria**
 - AC1 — Given `GA-000010` and `GA-000011` were deleted, When `admin1` opens Deleted assets, Then both show with asset number, name, category, status, deleted by and deleted on (Hijri and Gregorian).
-- AC2 — Given a search `GA-000011` in Deleted assets, Then only `GA-000011` shows.
-- AC3 — Given no deleted assets, Then "No deleted assets" / "لا توجد أصول محذوفة" appears.
-- AC4 (permission) — Given `de1` or `viewer1`, Then Deleted assets is not in the menu and its URL shows the "You don't have permission" page; AC-API for `GET /api/assets/deleted`.
+- AC2 — Given search `GA-000011`, Then only `GA-000011`.
+- AC3 — Given no deleted assets, Then `msg.no_deleted_assets`.
+- AC4 (permission) — Given `de1` or `viewer1`, Then no menu item and the URL shows the no-permission page; AC-API for `GET /api/assets/deleted`.
 - AC5 — AC-UI for the Deleted assets screen.
 
-**Subtasks**: ST-103 deleted-assets API · ST-104 Deleted assets screen
+**Subtasks**: ST-108 deleted-assets API · ST-109 Deleted assets screen
 
 ### US-045 · Restore a deleted asset
 Epic: EP-09 · Role: admin · Priority: Must
-Traces to: FR-051, BR-008, BR-009 · Decision: D-029
+Traces to: FR-051, BR-008, BR-009 · Decision: D-029, D-032 (8)
 
 **As a** System Administrator
 **I want** to restore an asset that was deleted by mistake
 **So that** it comes back with all its data and history
 
 **Acceptance criteria**
-- AC1 — Given `GA-000010` is deleted, When `admin1` chooses Restore and confirms, Then `GA-000010` returns to the list, search, map, dashboard counts and nearby checks with the same asset number, registration date, photos and data.
-- AC2 — Given the restore, Then the history shows "Restored" by `admin1` with the time, after the earlier "Deleted" entry.
-- AC3 — Given the confirm dialog, When `admin1` chooses Cancel, Then the asset stays deleted.
-- AC4 (permission) — Given `de1` or `viewer1`, AC-API for `POST /api/assets/{id}/restore`.
+- AC1 — Given `GA-000010` is deleted, When `admin1` restores it and confirms, Then it returns to the list, search, map, dashboard counts and nearby checks with the same asset number, registration date, Created by, Last edited by/on, photos and data.
+- AC2 — Given the restore, Then the history shows "Restored" by `admin1` after the earlier "Deleted".
+- AC3 — Given Cancel in the confirm dialog, Then it stays deleted.
+- AC4 — Given a new Street lights asset was saved at N-01 while `GA-000010` was deleted, When `GA-000010` is restored, Then no nearby warning appears and it is restored as it was (ASSUMPTION A-03).
+- AC5 (permission) — AC-API for `POST /api/assets/{id}/restore` (`de1`, `viewer1`).
+- AC6 — AC-UI for the restore dialog.
 
-**Subtasks**: ST-105 restore API · ST-106 restore action and confirm dialog
+**Subtasks**: ST-110 restore API · ST-111 restore action and confirm dialog
 
 ---
 
@@ -892,21 +1018,22 @@ Traces to: FR-051, BR-008, BR-009 · Decision: D-029
 
 ### US-046 · Switch between Arabic and English
 Epic: EP-10 · Role: admin, data_entry, viewer · Priority: Must
-Traces to: FR-052, NFR-001, NFR-002, BR-017 · Decision: brief, D-015
+Traces to: FR-052, NFR-001, NFR-002, BR-017 · Decision: brief, D-015, D-050
 
 **As a** user of any role
 **I want** to use the system in Arabic or English
 **So that** I work in the language I read best
 
 **Acceptance criteria**
-- AC1 — Given a first visit, Then the login screen is in Arabic, right-to-left (ASSUMPTION Q-041).
-- AC2 — Given I switch to English on any screen, Then that screen is redrawn in English, left-to-right, without losing what I typed in a form.
+- AC1 — Given a first visit, Then the login screen is in Arabic, right-to-left (D-050).
+- AC2 — Given I switch to English on any screen, Then that screen is redrawn in English, left-to-right, keeping what I typed in a form.
 - AC3 — Given `viewer1` chose English and logs out, When they log in on another device, Then the UI is in English.
-- AC4 — Given the English UI, Then category names show their English name; in Arabic, their Arabic name; asset names show as entered in both.
+- AC4 — Given English, Then category names show their English name; in Arabic, their Arabic name; asset names as entered in both.
 - AC5 — Given every screen in both languages, Then no raw translation key (e.g. `asset.save`) appears and the automated key-parity test passes.
-- AC6 — AC-UI for the language switch on every screen.
+- AC6 — Given `viewer1` saves English, Then it succeeds; a request to the same endpoint that also sends `role=admin` or another user's ID changes nothing but `viewer1`'s language.
+- AC7 — AC-UI for the language switch on every screen.
 
-**Subtasks**: ST-107 i18n setup, `ar.json`/`en.json` with key-parity test · ST-108 language switch and per-user preference · ST-109 `dir`/`lang` on root, logical CSS check
+**Subtasks**: ST-112 i18n set-up, `ar.json`/`en.json` with key-parity test · ST-113 language switch and per-user preference endpoint (own language only) · ST-114 `dir`/`lang` on root, logical-CSS lint
 
 ### US-047 · Show numbers in the digits of the chosen language
 Epic: EP-10 · Role: admin, data_entry, viewer · Priority: Must
@@ -917,27 +1044,49 @@ Traces to: FR-053, BR-018 · Decision: D-025
 **So that** the Arabic screens read naturally and my keyboard always works
 
 **Acceptance criteria**
-- AC1 — Given the Arabic UI, Then counts, asset numbers, coordinates, distances and dates show Arabic-Indic digits (e.g. `GA-٠٠٠١٢٣`, `٢٤٫٧١٣٦٠٠`, `١٠ م`); in English the same values show Western digits.
-- AC2 — Given any numeric or search input, When I type `١٥` or `15`, Then both are accepted and stored as `15`.
-- AC3 — Given the API, CSV report, Excel template and URLs, Then they contain only Western digits (e.g. `/assets/GA-000123`).
-- AC4 — Given an asset number or coordinates inside an Arabic sentence, Then they display left-to-right and are not reordered.
+- AC1 — Given Arabic, Then counts, asset numbers, coordinates, distances and dates show Arabic-Indic digits (e.g. `GA-٠٠٠١٢٣`, `٢٤٫٧١٣٦٠٠`, `١٠ م`); in English, Western digits.
+- AC2 — Given the coordinate fields, nearby-distance field, search box and date filter, When I type `١٥` or `15`, Then both are accepted and stored/searched as `15`.
+- AC3 — Given the API, CSV report, Excel template and URLs, Then only Western digits (e.g. `/assets/GA-000123`).
+- AC4 — Given an asset number or coordinates inside an Arabic sentence, Then they display left-to-right and aren't reordered.
 
-**Subtasks**: ST-110 shared `normalizeDigits()` + tests · ST-111 number/asset-number formatter with `Intl`
+**Subtasks**: ST-115 shared `normalizeDigits()` + tests · ST-116 number/asset-number formatter with `Intl`
 
 ### US-048 · Show dates in Hijri and Gregorian
 Epic: EP-10 · Role: admin, data_entry, viewer · Priority: Must
-Traces to: FR-054, BR-019 · Decision: D-026
+Traces to: FR-054, BR-019 · Decision: D-026, D-032 (4)
 
 **As a** user in Saudi Arabia
 **I want** dates shown in both Hijri and Gregorian
 **So that** I can read them in the calendar I use
 
 **Acceptance criteria**
-- AC1 — Given an asset registered on 2026-12-10, Then the Arabic details show `١ رجب ١٤٤٨ هـ — ١٠ ديسمبر ٢٠٢٦` and the English details `1 Rajab 1448 AH — 10 December 2026` (Hijri computed with Umm al-Qura).
-- AC2 — Given the database and API, Then the stored value is a Gregorian timestamp.
-- AC3 — Given a table cell chosen by the Designer for the short form, Then it shows the Gregorian date and the Hijri date appears in a tooltip (and on tap on a phone).
+- AC1 — Given an asset registered on 2026-12-10 12:00 Riyadh, Then the Arabic details show `١ رجب ١٤٤٨ هـ — ١٠ ديسمبر ٢٠٢٦` and the English details `1 Rajab 1448 AH — 10 December 2026` (`en-GB`, Umm al-Qura, `Asia/Riyadh`).
+- AC2 — Given a browser set to UTC, Then the same dates show (Riyadh time is always used).
+- AC3 — Given the API, Then the stored value is a timestamp with time zone.
+- AC4 — Given a table cell the approved Phase 02 design marks as "short date", Then it shows the Gregorian date and the Hijri date in a tooltip (and on tap on a phone).
 
-**Subtasks**: ST-112 date formatter with `Intl` (Umm al-Qura + Gregorian) + tests
+**Subtasks**: ST-117 date formatter with `Intl` (Umm al-Qura + Gregorian, `Asia/Riyadh`, `en-GB`) + tests
+
+---
+
+## EP-11 · Operations
+
+### US-051 · Back up the data every night
+Epic: EP-11 · Role: admin (operator of the machine) · Priority: Must (reason: the BO agreed in D-054, and all the data lives on one local machine, so without a backup a disk failure loses every asset and photo)
+Traces to: FR-056 · Decision: D-054, D-017
+
+**As a** System Administrator
+**I want** the database and photos backed up every night to a local folder, with a documented way to restore them
+**So that** a machine or disk failure doesn't lose the asset register
+
+**Acceptance criteria** (backup time may be set to "in 2 minutes" for the test)
+- AC1 — Given the backup time is 02:00 and the folder `D:\GeoAssets-backup` is configured at installation, When 02:00 Riyadh passes, Then a new dated backup appears in that folder containing the database and every photo file.
+- AC2 — Given 7 backups are kept and an 8th is made, Then the oldest is removed and 7 remain.
+- AC3 — Given a backup taken when 3 assets with 3 photos existed, When the documented restore step is followed on a clean installation, Then the 3 assets, their photos, users, categories and history are back.
+- AC4 — Given the backup folder is missing or full, Then the failure is written to the application log with the time and reason, and the next night's backup is attempted again.
+- AC5 — Given the restore step in the Phase 06 guide, Then it is written in Arabic and English and is no more than one page.
+
+**Subtasks**: ST-118 backup job (database dump + photo copy, retention) and schedule (mechanism per Phase 03) · ST-119 restore procedure document and restore test
 
 ---
 
@@ -945,9 +1094,10 @@ Traces to: FR-054, BR-019 · Decision: D-026
 
 | Priority | Count | Stories |
 |---|---|---|
-| Must | 41 | US-001–006, US-009–015, US-017–021, US-023–030, US-032–035, US-037–040, US-042–048 |
-| Should | 6 | US-007, US-008, US-016, US-022, US-031, US-036 |
+| Must | 45 | US-001–006, US-009–021, US-023–030, US-032–035, US-037–040, US-042–051 |
+| Should | 5 | US-007, US-008, US-022, US-031, US-036 |
 | Could | 1 | US-041 |
 | Won't (v1) | — | See `requirements-spec.md` section 7 |
 
-Note for the Lead (timeline, D-022): the Musts are what the brief and D-002…D-031 require; most are small (≤ 1 day) and several share code (asset form, validation service, filter state). If the Phase 03 plan shows they don't fit by 2026-12-15, the first candidates to move to Should, with BO agreement, are US-021 and US-027 (they depend on boundary data that is still sample data, Q-016) and US-017 (covered in part by AC-UI on US-009–US-013).
+Change from revision 1: US-016 Should → Must (D-052); new Musts US-049, US-050 (split out of US-034) and US-051 (D-054).
+Timeline note (D-022): if the Phase 03 plan shows the Musts don't fit by 2026-12-15, the first candidates for the BO to move down are US-021 and US-027 (they depend on boundary files the BO hasn't delivered yet, D-035) and US-050 AC2 progress display (needed only for very large files).

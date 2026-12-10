@@ -6,8 +6,8 @@
 | Assignee | business-analyst |
 | Depends on | none |
 | Can run in parallel with | TASK-002 (Designer drafts), TASK-003 (QA review of the draft) |
-| Status | IN PROGRESS |
-| Time spent | Started 2026-12-10 16:11 |
+| Status | APPROVED (Lead), awaiting BO gate |
+| Time spent | 2026-12-10 16:11 → ~18:30 (draft ~14 min agent time + revision ~11 min; Lead review ~40 min) |
 
 ## Goal
 Turn the BO's brief and decisions D-001…D-031 into a complete, testable Phase 01 specification organised as **Epics → User Stories → Subtasks**. A developer and a tester must be able to act on it without asking anyone.

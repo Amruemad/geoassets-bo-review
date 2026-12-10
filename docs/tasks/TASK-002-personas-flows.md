@@ -6,8 +6,8 @@
 | Assignee | product-designer |
 | Depends on | TASK-001 for final approval. Stays **DRAFT** until TASK-001 is approved |
 | Can run in parallel with | TASK-001, TASK-003 |
-| Status | IN PROGRESS |
-| Time spent | Started 2026-12-10 16:11 |
+| Status | SUBMITTED, held as DRAFT until Phase 01 gate |
+| Time spent | ~7 min agent time |
 
 ## Goal
 Give the BA and the BO an early, concrete picture of who uses GeoAssets and how, so that gaps in the requirements show up now rather than in Phase 02. **No screen designs yet**: wireframes come in Phase 02.

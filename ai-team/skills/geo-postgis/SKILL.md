@@ -28,7 +28,7 @@ Load the BO's boundary files into the `boundary` table through **one small loadi
 ## Coordinate validation
 
 - A location is required, and it must be a valid number pair.
-- **The point must be inside Saudi Arabia (D-027), otherwise it is rejected**, in the form, the API and CSV. Check it on the server with `ST_Covers(ksa.geom, :p)` against a KSA national boundary polygon in the `boundary` table (`type = 'country'`). Don't use a rectangle: it lets in Bahrain, Qatar, the UAE, parts of Jordan and Iraq, and the Gulf. The boundary comes from the map server once Q-016 is answered; until then use the simplified public-domain Natural Earth admin-0 polygon.
+- **The point must be inside Saudi Arabia (D-027), otherwise it is rejected**, in the form, the API and CSV. Check it on the server with `ST_Covers(ksa.geom, :p)` against a KSA national boundary polygon in the `boundary` table (`type = 'country'`). Don't use a rectangle: it lets in Bahrain, Qatar, the UAE, parts of Jordan and Iraq, and the Gulf. Use the BO's national boundary if one is supplied with the boundary files (D-035); otherwise a public-domain polygon detailed enough that the Jeddah, Al Khobar and Farasan Islands test points are accepted. The exact source and scale are chosen in Phase 03 (D-032).
 - Normalize Arabic-Indic digits (٠–٩) and the Arabic decimal separator (٫) to Western digits before parsing any coordinate (D-025).
 - The CSV import runs exactly the same validation on every row.
 

@@ -44,7 +44,7 @@ One role per user.
 - When it is on, the user can only **add** an asset, or **edit** an asset, if the location is inside **any** of their districts. On edit, both the current and the new location must be inside (D-036): an asset outside their districts can't be edited at all, and can't be moved in. Anything else is **blocked** with a clear message that names the allowed districts. This is a block, not a warning.
 - CSV import applies the same rule to each row. Rows outside the user's districts are rejected and listed in the import report.
 - Geofencing never limits what a user can **view**.
-- District boundaries come from the enterprise map server (D-016, D-020). For how the boundary check works, see the `geo-postgis` skill.
+- District boundaries come from files supplied by the BO (D-035), loaded into the `boundary` table. For how the boundary check works, see the `geo-postgis` skill.
 
 ## Enforcement rules (Developer)
 

@@ -6,8 +6,8 @@
 | Assignee | qa-engineer |
 | Depends on | TASK-001 first draft (SUBMITTED) |
 | Can run in parallel with | TASK-002 |
-| Status | OPEN |
-| Time spent | |
+| Status | APPROVED |
+| Time spent | ~7 min agent time; Lead review ~15 min |
 
 ## Goal
 Make sure every requirement and acceptance criterion can be tested objectively before the BO approves Phase 01, and that test coverage of the risky areas is planned from the start.
