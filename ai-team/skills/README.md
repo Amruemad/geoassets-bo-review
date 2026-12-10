@@ -14,6 +14,7 @@ Each agent lists its skills in the `skills:` field of its frontmatter (`ai-team/
 | `geo-postgis` | Project | ✅ | | ✅ | ✅ |
 | `frontend-design` | Anthropic | | ✅ | ✅ | |
 | `apple-design-interaction` | s1gmamale1 | | ✅ | | |
+| `apple-design-materials` | s1gmamale1 (added 2026-12-10, D-067) | | ✅ | | |
 | `test-driven-development` | obra/superpowers | | | ✅ | |
 | `systematic-debugging` | obra/superpowers | | | ✅ | |
 | `webapp-testing` | Anthropic | | | | ✅ |
@@ -29,6 +30,7 @@ Each was copied unmodified from a shallow clone, after the Lead read every file.
 | `test-driven-development` | github.com/obra/superpowers @ 22f0b46 | MIT (`LICENSE`) | Required for server-side rules only |
 | `systematic-debugging` | github.com/obra/superpowers @ 22f0b46 | MIT (`LICENSE`) | Its links to other superpowers skills are not installed |
 | `apple-design-interaction` | github.com/s1gmamale1/apple-design-skills @ 8a3fbea | MIT (`LICENSE`) | 1 of 9 skills in the family. Links to the others are not installed |
+| `apple-design-materials` | github.com/s1gmamale1/apple-design-skills @ 8a3fbea | MIT (`LICENSE`) | Added when the BO chose a glass style (D-067). Only the CSS glass recipes 1–2 are used |
 | `user-stories-ac` (ideas only) | github.com/45ck/business-analysis-skills | MIT (`LICENSE-45ck`) | Quality gate and MoSCoW steps rewritten for this project |
 
 ## Considered and not used
@@ -42,7 +44,7 @@ Each was copied unmodified from a shallow clone, after the Lead read every file.
 | clamp-sh analytics-skills | SQL and product analytics are out of scope, and it installs with `npx`, which runs outside code |
 | Jeffallan claude-skills | Depends on the framework, so it's revisited after the stack is chosen in Phase 03 |
 | obra/superpowers as a full plugin | Its own planning and coordination of subagents would clash with the Lead-driven process |
-| Other 8 apple-design skills | Apple's visual style, Liquid Glass, platform-specific styling, scroll effects and marketing (about 17k lines), with nothing on Arabic or RTL |
+| Other 7 apple-design skills | Apple's visual style, Liquid Glass, platform-specific styling, scroll effects and marketing (about 17k lines), with nothing on Arabic or RTL |
 
 ## How skills were installed
 

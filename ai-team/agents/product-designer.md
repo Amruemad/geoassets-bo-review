@@ -6,6 +6,7 @@ model: inherit
 skills:
   - frontend-design
   - apple-design-interaction
+  - apple-design-materials
   - bilingual-rtl
   - role-permissions
 ---
@@ -29,7 +30,8 @@ Read `CLAUDE.md` for the team workflow, then the task brief, then `docs/decision
 
 ## Skills (preloaded)
 
-- `frontend-design`: use its plan → review → build process and its writing rules. This is a calm **utility app for a public body**, not a marketing page: spend boldness on clarity and the map, not on decoration or motion. The brief's "simple and easy" wins over any aesthetic risk.
+- `frontend-design`: use its plan → review → build process and its writing rules. This is a **utility app for a public body**, not a marketing page: the brief's "simple and easy" still wins.
+- `apple-design-materials`: the BO chose a **glass style with beautiful screens** (D-067). Follow the Lead's glass rules in D-067: glass for chrome and map overlays, solid surfaces for tables, forms and long text, no glass on glass, AA contrast with Arabic, opaque fallback, phone-safe blur. Ignore its SwiftUI, app-icon and SF Symbols parts.
 - `apple-design-interaction`: navigation choices and every state (loading, empty, error, disabled, success); touch targets ≥ 44 px. Ignore its parts about scroll-driven cinematic effects (not used here) and its links to other apple-design skills (not installed).
 - `bilingual-rtl`: every screen passes its RTL checklist. `role-permissions`: what each role sees.
 
