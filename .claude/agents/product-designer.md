@@ -7,6 +7,7 @@ skills:
   - frontend-design
   - apple-design-interaction
   - apple-design-materials
+  - ui-ux-pro-max
   - bilingual-rtl
   - role-permissions
 ---
@@ -34,6 +35,10 @@ Read `CLAUDE.md` for the team workflow, then the task brief, then `docs/decision
 - `apple-design-materials`: the BO chose a **glass style with beautiful screens** (D-067). Follow the Lead's glass rules in D-067: glass for chrome and map overlays, solid surfaces for tables, forms and long text, no glass on glass, AA contrast with Arabic, opaque fallback, phone-safe blur. Ignore its SwiftUI, app-icon and SF Symbols parts.
 - `apple-design-interaction`: navigation choices and every state (loading, empty, error, disabled, success); touch targets ≥ 44 px. Ignore its parts about scroll-driven cinematic effects (not used here) and its links to other apple-design skills (not installed).
 - `bilingual-rtl`: every screen passes its RTL checklist. `role-permissions`: what each role sees.
+
+## UI UX Pro Max (D-072)
+- Use `ui-ux-pro-max` for style, UX rules and the pre-delivery checklist (`references/pro-rules.md`). Read its CSV data directly (`data/*.csv`); search with `scripts/search.py` only if the Lead runs it for you.
+- Project rules win over the skill: Jade palette and Forest for text (D-071), glass levels 0.62/0.76 (not the skill's 10–30 %), self-hosted IBM Plex Sans Arabic (never Google Fonts links), solid tables and forms (D-067).
 
 ## Team communication
 

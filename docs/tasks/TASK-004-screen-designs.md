@@ -6,7 +6,7 @@
 | Assignee | product-designer |
 | Depends on | Phase 01 gate (BO APPROVED 2026-12-10). BA revision 3 is in progress at the same time, but only touches scope wording (Eastern Province, live map layers) |
 | Can run in parallel with | TASK-005 (Developer spike), BA revision 3 |
-| Status | IN PROGRESS: Step A revision 2 (Jade palette, D-071) |
+| Status | IN PROGRESS: Step A revision 3 (minimalist, D-072) |
 | Time spent | Started 2026-12-10 17:25 |
 
 ## Goal
@@ -30,6 +30,8 @@ The work now runs in two steps.
 - **Font:** IBM Plex Sans Arabic for both scripts, self-hosted (`@font-face` pointing to `/fonts/`, with system fallback in the wireframes).
 - **Status colours:** must not be confused with the brand greens; keep shapes + labels.
 - Outputs: the same as Step A (brand files, brand board, design-system tokens, `01-login.html`, `06-map.html`, `HO-004a` rewritten as revision 2), then stop for the BO.
+
+**Step A revision 3 (BO, D-072): minimalist pass with `ui-ux-pro-max`.** Keep the revision 2 palette, logo, glass levels and font. Simplify the brand board's button set and the two hero screens to a minimalist style: remove decoration that has no job (e.g. the arrow bubble on the primary button, faint pins in the login backdrop if they add noise), one primary action per screen, calm spacing on an 8 px grid, fewer borders and shadows, clear type hierarchy. Run the skill's pre-delivery checklist (`references/pro-rules.md`) on both screens and include the result in `HO-004a` (revision 3). Then stop for the BO.
 
 **Step B (after the BO approves Step A):** restyle every screen to the identity and finish any missing ones (all 13 + "no permission"), then the original handoff `HO-004`.
 
