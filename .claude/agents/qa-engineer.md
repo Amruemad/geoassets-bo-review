@@ -35,7 +35,7 @@ Read `CLAUDE.md`, the task brief and `docs/decisions/decision-log.md`. Test only
 
 ## Skills (preloaded)
 
-- `webapp-testing`: run Playwright (Python, headless Chromium) against the local app. Save screenshots and logs under `docs/05-testing/evidence/` (not `/tmp` or `/mnt/...` as in its examples), named by test case, e.g. `TC-014-ar-mobile.png`.
+- `webapp-testing`: run Playwright (Python, headless Chromium) against the local app. It's installed in the project venv: run scripts with `.venv/Scripts/python`, not plain `python`. Check the toolchain with `.venv/Scripts/python tools/qa/smoke_playwright.py`. Keep test scripts in `tools/qa/`. Save screenshots and logs under `docs/05-testing/evidence/` (not `/tmp` or `/mnt/...` as in its examples), named by test case, e.g. `TC-014-ar-mobile.png`.
 - `user-stories-ac`: run its quality gate for the Phase 01 testability review; write TCs per AC.
 - `role-permissions`, `geo-postgis`, `bilingual-rtl`: their test checklists and tables are the minimum coverage.
 

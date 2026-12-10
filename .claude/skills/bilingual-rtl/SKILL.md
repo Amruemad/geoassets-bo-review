@@ -5,7 +5,7 @@ description: GeoAssets rules for Arabic (RTL, default) and English (LTR). Covers
 
 # GeoAssets — Arabic / English and RTL
 
-Decisions: D-015 (interface and category names are bilingual; asset names are stored as entered). The brief requires Arabic and English, phone and desktop, use in Saudi Arabia.
+Decisions: D-015 (interface and category names are bilingual; asset names are stored as entered), D-025 (digits), D-026 (Hijri and Gregorian dates). The brief requires Arabic and English, phone and desktop, use in Saudi Arabia.
 
 ## Language and direction
 
@@ -25,9 +25,17 @@ Decisions: D-015 (interface and category names are bilingual; asset names are st
 
 ## Numbers and dates
 
-- Default: **Western digits (0–9)** in both languages for asset numbers, coordinates, counts and dates, because these are easier to copy and match the CSV and Excel files. This is an open question for the BA to confirm with the BO.
-- Dates use the Gregorian calendar, shown as `2026-12-10` plus a localized month name where there is space. Whether a Hijri date is shown as well is a BO question; default no.
-- Use `Intl.NumberFormat` and `Intl.DateTimeFormat` with the active locale instead of formatting by hand.
+- **Display (D-025):** the Arabic interface shows **Arabic-Indic digits (٠–٩)** everywhere: counts, dates, asset numbers, coordinates. The English interface uses Western digits.
+- **Data (D-025):** the database, the API, CSV and Excel files and URLs always use **Western digits**. Convert only when displaying.
+- **Input:** every field accepts both digit forms and the Arabic decimal separator `٫`, and normalizes them to Western digits before validating, saving or searching. Use one shared `normalizeDigits()` function.
+- **Dates (D-026):** show **Hijri (Umm al-Qura) and Gregorian together**, e.g. `١ رجب ١٤٤٨ هـ — ١٠ ديسمبر ٢٠٢٦`, or `1 Rajab 1448 AH — 10 December 2026` in English. Store a Gregorian timestamp; compute Hijri only for display. In tight table cells show the Gregorian date with the Hijri date in a tooltip; the Designer decides which cells.
+- Format with `Intl` only, never by hand:
+  - `new Intl.NumberFormat('ar-SA-u-nu-arab')` / `'en-US'`
+  - `new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', {dateStyle:'long'})` for Hijri
+  - `new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab', {dateStyle:'long'})` for Gregorian
+  
+  These were verified in headless Chromium on 2026-12-10 (`tools/qa/smoke_playwright.py`).
+- Date pickers and filters use the Gregorian calendar, with the Hijri date shown next to the selected value.
 
 ## Fonts
 
@@ -53,7 +61,7 @@ The status and role terms come from the brief. "District" and "municipality" are
 
 ## Search
 
-Normalize Arabic before matching, so that a search finds names whatever spelling the user typed: treat أ, إ and آ as ا; ة as ه; ى as ي; and strip tashkeel (short-vowel marks). Do this in one function used by both search and the CSV import.
+Normalize Arabic before matching, so that a search finds names whatever spelling the user typed: treat أ, إ and آ as ا; ة as ه; ى as ي; strip tashkeel (short-vowel marks); and convert Arabic-Indic digits to Western, so that `GA-٠٠٠١٢٣` finds `GA-000123`. Do this in one function used by both search and the CSV import.
 
 ## RTL review checklist (Designer, Developer, QA)
 
@@ -62,7 +70,10 @@ Check every screen in **Arabic at 375 px**, **Arabic at desktop width** and **En
 - [ ] Navigation, form labels, table columns and breadcrumbs are mirrored.
 - [ ] Back/next arrows are mirrored; other icons are not.
 - [ ] Mixed-direction names and notes display correctly, and punctuation is in the right place.
-- [ ] Asset numbers, coordinates and dates are readable and LTR-isolated.
+- [ ] In Arabic, every number shows Arabic-Indic digits; in English, Western digits.
+- [ ] Dates show both Hijri and Gregorian.
+- [ ] Asset numbers and coordinates are LTR-isolated and readable.
+- [ ] Fields accept Arabic-Indic digits typed on an Arabic keyboard.
 - [ ] No text is hard-coded or missing a translation (no raw keys such as `asset.save` on screen).
 - [ ] Error, empty and loading states are translated too.
 - [ ] Text doesn't overflow or get truncated, especially English text, which can be longer than the Arabic.

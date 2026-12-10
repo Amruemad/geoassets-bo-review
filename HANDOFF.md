@@ -28,11 +28,11 @@ The user is doing an assignment: build **GeoAssets**, a bilingual (Arabic/Englis
 | Agent definitions in `ai-team/agents/*.md` | Done — copied to `.claude/agents/` |
 | Folder skeleton `docs/00-inputs` … `docs/06-release`, tasks, handoffs, approvals, decisions, questions | Done |
 | Task template `docs/tasks/_TEMPLATE.md` | Done |
-| BO answered 15 of 16 questions → decisions D-002 … D-021 (Q-016 partly) | Done |
+| BO answered all questions except Q-016 (deferred) → decisions D-002 … D-031 | Done |
 | `.gitignore` | Done |
 | `.mcp.json` (GitHub MCP) | Done — needs a Claude Code restart to load |
 | Local Git repo + first commit | Done — **local only, never push** (D-021) |
-| Skills for each agent (`.claude/skills/` + copy in `ai-team/skills/`) | Done (D-024) — 9 skills wired in through agent frontmatter; see `ai-team/skills/README.md`. Needs a session restart to load. Playwright (for `webapp-testing`) is **not installed** yet: set it up in Phase 03/04 |
+| Skills for each agent (`.claude/skills/` + copy in `ai-team/skills/`) | Done (D-024) — 9 skills wired in through agent frontmatter; see `ai-team/skills/README.md`. Needs a session restart to load. Playwright installed in `.venv` (Chromium); smoke test `tools/qa/smoke_playwright.py` passes (Arabic RTL, Arabic-Indic digits, Hijri) |
 | Private GitHub repo `asyadko/mapassets-a-elmahdi` + labels, milestones, board (#35) | Done (D-023) — **no push, no remote** |
 | GitHub CLI | Installed; use `GH_TOKEN` = user env `GITHUB_PAT` |
 | Issues for Epics/Stories | Not started — created after Phase 01 approval |
@@ -58,7 +58,9 @@ The user is doing an assignment: build **GeoAssets**, a bilingual (Arabic/Englis
 - **Q-016** DEFERRED by the BO. Map server product/protocol and URL unknown; layers known: districts + municipalities only (D-020). Plan with a stub/sample boundary layer.
 - **Deadline: Tuesday 2026-12-15** (D-022) — confirmed by the BO. Draft schedule: Thu 10 skills review + P01 · Fri 11 P01 gate, P02 · Sat 12 P02 + P03 gates, build starts · Sun 13 – Mon 14 build (QA writes tests in parallel) · Mon 14 P05 testing + fixes · Tue 15 P06 release, user guide, final report.
 
-Answered this session: several districts per user (D-019); assets live in PostgreSQL/PostGIS, map server is read-only for boundaries (D-020); local repo, no push (D-021).
+Latest BO answers (D-025 … D-031): Arabic-Indic digits in the Arabic UI; Hijri + Gregorian dates; reject points outside KSA (polygon); history and deleted/restore are admin-only; geofencing applies to Data Entry only; CSV exact duplicates skipped, other rows saved and flagged. **To confirm with the BO:** the definition of an "exact duplicate" in D-031.
+
+Earlier answers: several districts per user (D-019); assets live in PostgreSQL/PostGIS, map server is read-only for boundaries (D-020); local repo, no push (D-021).
 
 ## 5. One-time setup on the user's laptop (check each; help if missing)
 

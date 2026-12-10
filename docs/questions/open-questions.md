@@ -21,3 +21,10 @@ Once answered, the decision is copied into `docs/decisions/decision-log.md`.
 | Q-014 | Lead | BO | Can the Data Entry user manage categories or import CSV? | No categories; CSV import allowed | ANSWERED | D-014 |
 | Q-015 | Lead | BO | Districts: where do district boundaries come from, and can one user be assigned several districts? | Admin uploads district boundaries (GeoJSON) once; a user can have one or more districts | ANSWERED | D-016, D-019 (several districts per user: yes) |
 | Q-016 | Lead | BO | Map server: which product and protocol (e.g. ArcGIS Server REST, GeoServer WMS/WFS), its URL, and which layers (districts, municipalities, …)? | — | DEFERRED | BO: leave for now. Partly answered → D-020: layers = districts and municipalities only; assets in PostGIS. Still open: product, protocol, URL. |
+| Q-017 | Lead | BO | Arabic UI: Western digits (0–9) or Arabic-Indic digits (٠–٩)? | Western digits | ANSWERED | D-025 (Arabic-Indic in Arabic UI) |
+| Q-018 | Lead | BO | Show a Hijri date as well as the Gregorian date? | No | ANSWERED | D-026 (both) |
+| Q-019 | Lead | BO | Reject coordinates outside Saudi Arabia? | Yes, sanity box | ANSWERED | D-027 (yes, KSA polygon) |
+| Q-020 | Lead | BO | Who can see an asset's change history? | Admin and Data Entry | ANSWERED | D-028 (admin only) |
+| Q-021 | Lead | BO | Can soft-deleted assets be viewed and restored, and by whom? | Admin only | ANSWERED | D-029 (admin only) |
+| Q-022 | Lead | BO | Does geofencing apply to admins? | Data Entry only | ANSWERED | D-030 (Data Entry only) |
+| Q-023 | Lead | BO | CSV import: is a row near an existing asset imported or held? | Import and flag | ANSWERED | D-031 (exact duplicate skipped; otherwise saved and flagged). Definition of 'exact' to confirm |
