@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GeoAssets wireframe: 06 Map</title>
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
 <style>
-:root{--gulf:#0D5C7A;--gulf-d:#0A4760;--gulf-l:#E4F0F4;--ink:#1D2B33;--slate:#3D4C55;--mist:#F3F6F7;--line:#CCD6DB;--edge:#7B8C95;--paper:#fff;--good:#00805E;--maint:#F0B323;--out:#B3261E;--e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--s-bg:#E3F3EE;--s-ink:#0B5641;--r:8px;--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+/* identity tokens (D-068): Tide = --gulf, Deep tide = --gulf-d, Haze = --mist, Pearl = --paper; see brand/brand-board.html */
+:root{--gulf:#0D5C7A;--gulf-d:#0A4760;--gulf-l:#E4F0F4;--ink:#1D2B33;--slate:#3D4C55;--mist:#EDF2F3;--line:#CCD6DB;--edge:#7B8C95;--paper:#FAFCFC;--dune:#C29A5B;--good:#00805E;--maint:#F0B323;--out:#B3261E;--e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--s-bg:#E3F3EE;--s-ink:#0B5641;--r:8px;--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:#D5DDE1;color:var(--ink)}
 .wf{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:#26343B;color:#fff;font:13px/1.4 system-ui,sans-serif}
@@ -23,7 +25,7 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
 .i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sy{width:20px;height:20px;flex:none}
 [dir=rtl] .flip{transform:scaleX(-1)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:var(--r);border:1px solid var(--edge);background:var(--paper);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:12px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn.pri{background:var(--gulf);border-color:var(--gulf);color:#fff}.btn.gh{border-color:transparent;background:none}.btn.ic{padding:0}.btn.bk{width:100%}
 :focus-visible{outline:3px solid var(--gulf);outline-offset:2px}
 .hdr{display:flex;align-items:center;gap:4px;min-height:56px;padding-inline:4px 8px;background:var(--paper);border-block-end:1px solid var(--line);z-index:6}
@@ -85,8 +87,28 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
 .pop .card{inset-block-end:auto}
 .hdr{border-block-end-color:rgba(255,255,255,.5)}.bnav{border-block-start-color:rgba(255,255,255,.5)}
 @container (min-width:1024px){.app{--t:60px;--b:0px}}
+/* identity (D-068): brand mark in the bars, softer corners, Tide-ringed clusters, Pearl chips */
+.hdr .bm{width:28px;height:28px;flex:none;margin-inline-start:8px}
+.hdr h1{padding-inline:10px 4px}
+.tnav .brand .bm{width:32px;height:32px}
+.tnav .brand span{font-size:1.05em;letter-spacing:0}
+.tnav a.n{border-radius:10px}
+.sbox{border-radius:14px;padding-inline:14px 6px}
+.fb,.mctl .btn{background:var(--g-chip);border:1px solid var(--g-edge);box-shadow:0 1px 4px rgba(10,40,55,.3)}
+.mctl .btn[aria-expanded=true]{background:var(--gulf-d);color:#fff;border-color:var(--gulf-d)}
+.cnt{background:var(--g-chip);border:1px solid var(--g-edge);border-radius:999px;padding:4px 14px;box-shadow:0 1px 4px rgba(10,40,55,.3)}
+.legend,.panel{border-radius:16px;padding:10px 14px}
+.legend h2,.panel h2{color:var(--gulf-d)}
+.card{border-radius:20px;padding:14px}
+.card .thumb{border-radius:12px}
+.center .box{border-radius:20px;padding:20px}
+.cl{background:var(--paper);border-color:var(--gulf);color:var(--gulf-d);box-shadow:0 0 0 4px rgba(250,252,252,.45),0 1px 4px rgba(0,0,0,.45)}
+.dlabel{background:rgba(250,252,252,.9);border-radius:6px;padding-inline:8px}
+.pill{background:var(--gulf-d);border-radius:999px;padding:6px 16px}
+.badge{background:var(--gulf-d)}
+.bnav .add .i{background:var(--gulf)}
 /* ===== Glass layer (D-067). Same block in every screen; tokens and recipes: design-system.md section 4 ===== */
-:root{--g-l1:rgba(255,255,255,.78);--g-l2:rgba(255,255,255,.9);--g-chip:rgba(255,255,255,.94);--g-tint:rgba(10,71,96,.84);--g-blur:blur(20px) saturate(160%);--g-edge:rgba(255,255,255,.7);--g-edge-t:rgba(255,255,255,.22);--g-sheen:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%);--g-shadow:0 8px 24px rgba(10,40,55,.14),0 1px 3px rgba(10,40,55,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.8);--g-solid:#F7F9FA;--g-solid-t:#0A4760;--scrim:rgba(13,30,38,.55)}
+:root{--g-l1:rgba(250,252,252,.78);--g-l2:rgba(250,252,252,.9);--g-chip:rgba(250,252,252,.94);--g-tint:rgba(10,71,96,.84);--g-blur:blur(20px) saturate(160%);--g-edge:rgba(255,255,255,.7);--g-edge-t:rgba(255,255,255,.22);--g-sheen:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%);--g-shadow:0 8px 24px rgba(10,40,55,.14),0 1px 3px rgba(10,40,55,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.8);--g-solid:#F4F8F8;--g-solid-t:#0A4760;--scrim:rgba(13,30,38,.55)}
 .hdr,.bnav,.gl{background:var(--g-sheen),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi)}
 .gl{border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
 .sheet,.gl2{background:var(--g-sheen),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
@@ -101,7 +123,9 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="logo" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="5" fill="#0D5C7A" stroke="none"/><path d="M12 19s-5-5.2-5-8.6a5 5 0 0 1 10 0C17 13.8 12 19 12 19z" fill="#fff" stroke="none"/><circle cx="12" cy="10.4" r="1.8" fill="#0D5C7A" stroke="none"/></symbol>
+<!-- brand mark (brand/logo-mark.svg) and its dark-bar variant (lighter tile and rim, as in brand/logo-dark.svg) -->
+<symbol id="mark" viewBox="0 0 64 64"><defs><linearGradient id="ga-t6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13708C"/><stop offset="1" stop-color="#0A4760"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ga-t6)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z" fill="#FAFCFC"/><g fill="#0D5C7A"><rect x="23" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="33.5" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="23" y="28" width="7.5" height="7.5" rx="2"/></g><rect x="33.5" y="28" width="7.5" height="7.5" rx="2" fill="#C29A5B"/></symbol>
+<symbol id="mark-d" viewBox="0 0 64 64"><defs><linearGradient id="ga-t6d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B7E9B"/><stop offset="1" stop-color="#0D5C7A"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ga-t6d)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z" fill="#FAFCFC"/><g fill="#0D5C7A"><rect x="23" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="33.5" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="23" y="28" width="7.5" height="7.5" rx="2"/></g><rect x="33.5" y="28" width="7.5" height="7.5" rx="2" fill="#C29A5B"/></symbol>
 <symbol id="map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
 <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -130,7 +154,7 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
 <div class="stage"><div class="device"><div class="app">
 
 <nav class="tnav dk" data-al="nav.main">
- <span class="brand"><svg class="i" aria-hidden="true"><use href="#logo"/></svg><span data-k="app.name"></span></span>
+ <span class="brand"><svg class="bm" aria-hidden="true"><use href="#mark-d"/></svg><span data-k="app.name"></span></span>
  <a class="n" href="06-map.html" aria-current="page" data-k="nav.map"></a>
  <a class="n" href="03-asset-list.html" data-k="nav.assets"></a>
  <a class="n" href="09-import.html" data-ro="admin de" data-k="action.import"></a>
@@ -144,6 +168,7 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
  <a class="btn gh ic" href="02-home-navigation.html#state=account" data-al="nav.account"><svg class="i" aria-hidden="true"><use href="#user"/></svg></a>
 </nav>
 <header class="hdr ph">
+ <svg class="bm" role="img" data-al="app.name"><use href="#mark"/></svg>
  <h1 data-k="nav.map"></h1>
  <button class="btn gh" data-s="lang:toggle" data-k="lang.switch"></button>
  <a class="btn gh ic" href="02-home-navigation.html#state=account" data-al="nav.account"><svg class="i" aria-hidden="true"><use href="#user"/></svg></a>
@@ -230,8 +255,9 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
 </div></div></div>
 
 <section class="note" dir="ltr">
-<h2>Screen note: 06 Map</h2>
+<h2>Screen note: 06 Map (Step A hero screen, identity D-068)</h2>
 <ul>
+<li><b>Identity:</b> the brand mark opens the phone header (28 px, before the screen title) and the desktop top bar (32 px, the lighter dark-bar variant so it stands out on Deep tide). The map is the product, so the identity stays in the chrome: Tide-ringed Pearl clusters, Deep tide for active and selected controls, Pearl chips and 14–20 px corners on floating glass. Status markers keep the status colours and shapes and are never tinted by the brand. Favicon: <code>brand/favicon.svg</code>.</li>
 <li><b>Stories:</b> US-024 (all assets in clusters on the Esri hybrid base map; marker colour <b>and</b> shape per status; legend in the UI language), US-025 (tap a marker: popup with number, name, category, status, first photo or <code>import.no_photo</code>, View details), US-026 (search and filters drive the map; result count; centre on a single result; <code>msg.no_assets</code>), US-027 (Districts and Municipalities layers, both off at start, names in the UI language, disabled with <code>msg.boundaries_unavailable</code>, no editing), US-020 AC4 (filters shared with the list).</li>
 <li><b>Base map and clustering</b> are the ArcGIS Maps SDK's own (D-033, D-051, D-059). The wireframe draws clusters as white discs with a Gulf-blue ring and the count, so clusters never look like a status. At street level clusters split into the status markers.</li>
 <li><b>Status markers:</b> circle + check (Good condition), triangle + "!" (Needs maintenance), square + ✕ (Out of service), each with a white or dark outline so it stands out on satellite imagery. A selected marker is drawn larger.</li>
@@ -239,7 +265,7 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
 <li><b>Layout:</b> the map is never mirrored. Zoom and the layer button sit on the start side (right in Arabic); the result count is on the end side; the legend sits at the bottom start. On a phone the popup is a card above the tab bar, and it hides the legend while open. On desktop the popup is a popover anchored to the marker.</li>
 <li><b>Search on the map</b> uses the same box as the list (number or name). One result: the map centres on it and opens its popup. Several results: the map fits them all.</li>
 <li><b>States:</b> loading keeps the base map usable and shows "Loading assets…" (no full-page spinner); error and no-match show a card with one action. Filters open the shared filter panel (see 03).</li>
-<li><b>Glass (D-067), the main showcase:</b> the map runs full-bleed under the header and the tab bar (phone) or the Gulf-tinted top bar (desktop). Level 1, light glass (white 0.78, blur 20 px): header, tab bar, search box, legend. Level 2, near-solid glass (white 0.90): the layer panel (it holds switches), the popup card or popover, and the no-match and error cards. Zoom, layer and filter buttons and the result count are near-solid chips (white 0.94, no blur) to keep the number of blurred areas low on phones. Panels never overlap: the popup hides the legend, the layer panel hides the count. Contrast is checked over a black worst case: Ink 8.6:1, Slate 5.3:1 and Gulf-dark 6.0:1 on level 1; on level 2, 11.6:1, 7.1:1 and 8.0:1. Status markers sit on the map itself (filled shapes with outlines), never on glass. No backdrop moves except when the user pans. The popover has no ancestor with <code>transform</code> or <code>filter</code>, so the blur samples the map in Safari as well. Fallback: opaque <code>#F7F9FA</code> panels and a <code>#0A4760</code> top bar.</li>
+<li><b>Glass (D-067), the main showcase:</b> the map runs full-bleed under the header and the tab bar (phone) or the Gulf-tinted top bar (desktop). Level 1, light glass (white 0.78, blur 20 px): header, tab bar, search box, legend. Level 2, near-solid glass (white 0.90): the layer panel (it holds switches), the popup card or popover, and the no-match and error cards. Zoom, layer and filter buttons and the result count are near-solid chips (white 0.94, no blur) to keep the number of blurred areas low on phones. Panels never overlap: the popup hides the legend, the layer panel hides the count. Contrast is checked over a black worst case: Ink 8.6:1, Slate 5.3:1 and Gulf-dark 6.0:1 on level 1; on level 2, 11.6:1, 7.1:1 and 8.0:1. Status markers sit on the map itself (filled shapes with outlines), never on glass. No backdrop moves except when the user pans. The popover has no ancestor with <code>transform</code> or <code>filter</code>, so the blur samples the map in Safari as well. Fallback: opaque <code>#F4F8F8</code> panels and a <code>#0A4760</code> top bar.</li>
 </ul>
 </section>
 

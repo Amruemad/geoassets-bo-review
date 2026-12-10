@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoAssets brand board (Step A, D-068)</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+ --tide:#0D5C7A;--deep:#0A4760;--tide-l:#E4F0F4;--ink:#1D2B33;--slate:#3D4C55;--haze:#EDF2F3;--pearl:#FAFCFC;--dune:#C29A5B;--night:#10262E;
+ --line:#CCD6DB;--edge:#7B8C95;--good:#00805E;--maint:#F0B323;--out:#B3261E;
+ --f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+ --g-l1:rgba(250,252,252,.78);--g-l2:rgba(250,252,252,.9);--g-chip:rgba(250,252,252,.94);--g-tint:rgba(10,71,96,.84);
+ --g-blur:blur(20px) saturate(160%);--g-edge:rgba(255,255,255,.7);--g-edge-t:rgba(255,255,255,.22);
+ --g-sheen:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%);
+ --g-shadow:0 8px 24px rgba(10,40,55,.14),0 1px 3px rgba(10,40,55,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.8);--g-solid:#F4F8F8;--g-solid-t:#0A4760}
+*{box-sizing:border-box}
+body{margin:0;background:var(--haze);color:var(--ink);font:16px/1.55 var(--f)}
+:focus-visible{outline:3px solid var(--tide);outline-offset:2px}
+main{max-width:1120px;margin-inline:auto;padding:32px 24px 64px}
+header.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding-block:8px 32px;border-block-end:1px solid var(--line);margin-block-end:40px}
+header.top p{margin:0;max-width:52ch;color:var(--slate)}
+h1{font-size:2rem;line-height:1.2;margin:0 0 8px;color:var(--deep)}
+h2{font-size:1.5rem;line-height:1.25;margin:56px 0 8px;color:var(--deep)}
+h3{font-size:1.1rem;margin:24px 0 8px}
+p.lead{max-width:68ch;color:var(--slate);margin:0 0 20px}
+section{scroll-margin-top:24px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.tile{background:var(--pearl);border:1px solid var(--line);border-radius:16px;padding:20px}
+.tile.dark{background:var(--deep);border-color:var(--deep);color:#F2F6F7}
+.tile.night{background:var(--night);border-color:var(--night);color:#F2F6F7}
+.tile .cap{display:block;margin-block-start:12px;font-size:.9rem;color:var(--slate)}
+.tile.dark .cap,.tile.night .cap{color:#C3D5DB}
+.tile img{display:block;max-width:100%;height:auto}
+.sizes{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.sizes figure{margin:0;text-align:center;font-size:.85rem;color:var(--slate)}
+.sizes img{margin-inline:auto;margin-block-end:6px}
+.clear{position:relative;display:inline-block;padding:16px;background:repeating-linear-gradient(45deg,rgba(194,154,91,.18) 0 6px,transparent 6px 12px);border-radius:8px}
+.clear img{background:var(--pearl);display:block}
+/* palette */
+.sw{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--pearl)}
+.sw .c{height:96px;display:flex;align-items:flex-end;padding:10px 12px;font-weight:600}
+.sw .m{padding:10px 12px 14px;font-size:.9rem;color:var(--slate)}
+.sw .m b{display:block;color:var(--ink);font-size:1rem}
+code,pre{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86rem}
+pre{background:var(--night);color:#E3EEF1;padding:14px 16px;border-radius:12px;overflow:auto;line-height:1.5;margin:8px 0 0;direction:ltr;text-align:start}
+table{border-collapse:collapse;width:100%;background:var(--pearl);border-radius:12px;overflow:hidden;font-size:.95rem}
+th,td{text-align:start;padding:8px 12px;border-block-end:1px solid var(--line);vertical-align:middle}
+th{background:var(--tide-l);color:var(--deep);font-weight:600}
+td .chip{display:inline-block;inline-size:18px;block-size:18px;border-radius:5px;vertical-align:-4px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.12)}
+.pass{color:#0B5641;font-weight:600}.note-s{color:var(--slate);font-size:.9rem}
+/* type */
+.spec{display:grid;gap:4px}
+.spec .row{display:grid;grid-template-columns:140px 1fr 1fr;gap:16px;align-items:baseline;padding-block:10px;border-block-end:1px solid var(--line)}
+.spec .row small{color:var(--slate)}
+.ar{font-family:var(--f);direction:rtl;text-align:right}
+/* status */
+.status{display:flex;flex-wrap:wrap;gap:12px}
+.status span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;background:var(--pearl);border:1px solid var(--line);border-radius:999px;font-weight:600}
+.status svg{width:24px;height:24px}
+/* glass demo */
+.stagebd{position:relative;border-radius:20px;overflow:hidden;min-height:380px;padding:24px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-content:start}
+.stagebd .bd{position:absolute;inset:0;width:100%;height:100%}
+.gl{position:relative;border-radius:16px;padding:16px;background:var(--g-sheen),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
+.gl2{position:relative;border-radius:16px;padding:16px;background:var(--g-sheen),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
+.glt{position:relative;border-radius:16px;padding:16px;background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge-t);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.gchip{position:relative;border-radius:12px;padding:10px 14px;background:var(--g-chip);border:1px solid var(--g-edge);box-shadow:0 1px 4px rgba(10,40,55,.3);justify-self:start;align-self:start;font-weight:600}
+.gl b,.gl2 b,.glt b{display:block;margin-block-end:4px}
+.gl small,.gl2 small{color:var(--slate)}.glt small{color:#D7E7EE}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.gl,.gl2{background:var(--g-solid)}.glt{background:var(--g-solid-t)}}
+@media (prefers-reduced-transparency:reduce){.gl,.gl2,.gchip{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:var(--line)}.glt{background:var(--g-solid-t);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* do / don't */
+.dd{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.dd figure{margin:0;background:var(--pearl);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.dd .ex{position:relative;height:150px;display:grid;place-items:center;overflow:hidden}
+.dd figcaption{padding:10px 14px 14px;font-size:.92rem}
+.dd figcaption b{display:inline-flex;align-items:center;gap:6px}
+.dd .yes b{color:#0B5641}.dd .no b{color:#8A1C15}
+.dd svg.ic{width:18px;height:18px}
+.sat{background:radial-gradient(ellipse 34% 90% at 100% 50%,#3F6E7C 0 68%,transparent 71%),radial-gradient(ellipse 30% 22% at 22% 30%,#7E8C6A 0 60%,transparent 63%),linear-gradient(160deg,#A99E80,#9C9479 45%,#B0A68A)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;min-height:44px;padding-inline:14px;border-radius:10px;background:var(--pearl);border:1px solid var(--line);color:var(--deep);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="s-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#00805E" stroke="#fff" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="s-maint" viewBox="0 0 24 24"><path d="M12 2.5 22.5 21h-21z" fill="#F0B323" stroke="#5C4200" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5M12 17.6v.2" stroke="#3D2C00" stroke-width="2.4" stroke-linecap="round"/></symbol>
+ <symbol id="s-out" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="#B3261E" stroke="#fff" stroke-width="2"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+ <symbol id="yes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#0B5641"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="no" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#8A1C15"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+ <!-- the brand backdrop: Eastern Province coastline contours (decorative, static) -->
+ <symbol id="coast" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="800" fill="#EDF2F3"/>
+  <ellipse cx="90" cy="610" rx="230" ry="170" fill="#E9E1CF" opacity=".7"/>
+  <path d="M262 0C248 90 292 150 276 230C262 300 318 352 300 430C286 500 336 560 322 640C312 700 346 750 340 800L400 800L400 0Z" fill="#D3E5EA"/>
+  <g fill="none" stroke="#0D5C7A" stroke-opacity=".16" stroke-width="1.5">
+   <path id="cl" d="M262 0C248 90 292 150 276 230C262 300 318 352 300 430C286 500 336 560 322 640C312 700 346 750 340 800"/>
+   <use href="#cl" transform="translate(-26 0)"/><use href="#cl" transform="translate(-54 0)"/><use href="#cl" transform="translate(-86 0)"/><use href="#cl" transform="translate(-124 0)"/><use href="#cl" transform="translate(-170 0)"/><use href="#cl" transform="translate(-224 0)"/>
+  </g>
+  <g fill="none" stroke="#0D5C7A" stroke-opacity=".14" stroke-width="1.2" stroke-dasharray="3 7"><use href="#cl" transform="translate(30 0)"/><use href="#cl" transform="translate(66 0)"/></g>
+ </symbol>
+ <symbol id="pinmono" viewBox="0 0 64 64"><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z M23 17.5v7.5h7.5v-7.5z M33.5 17.5v7.5h7.5v-7.5z M23 28v7.5h7.5V28z M33.5 28v7.5h7.5V28z" fill-rule="evenodd"/></symbol>
+</svg>
+
+<main>
+<header class="top">
+ <div><h1>GeoAssets identity</h1><p>Step A of TASK-004 (D-067 glass style, D-068 identity). A calm, Gulf-coast identity for a public body's asset map: one mark, two colours that carry the brand, and glass used only for chrome.</p></div>
+ <img src="logo.svg" width="340" height="72" alt="الأصول الجغرافية — GeoAssets">
+</header>
+
+<nav aria-label="Sections"><ul class="toc">
+ <li><a href="#logo">Logo</a></li><li><a href="#palette">Palette</a></li><li><a href="#type">Typography</a></li><li><a href="#status">Status</a></li><li><a href="#glass">Glass</a></li><li><a href="#dodont">Do and don't</a></li>
+</ul></nav>
+
+<section id="logo">
+<h2>Logo</h2>
+<p class="lead">The mark is a map pin that holds a register: a grid of four assets. Three squares are the assets already on the map; the sand square is the one being placed now. That is the product in one shape: put assets on the map, keep them in order. The tile behind it is the app icon. The logo is never mirrored in Arabic; in the bilingual lockup the mark sits on the right, where Arabic reading begins.</p>
+<div class="grid g2">
+ <div class="tile"><img src="logo.svg" width="340" height="72" alt="Primary bilingual logo"><span class="cap"><b>logo.svg</b>: primary, bilingual. Login, user guide, release notes.</span></div>
+ <div class="tile dark"><img src="logo-dark.svg" width="340" height="72" alt="Bilingual logo for dark backgrounds"><span class="cap"><b>logo-dark.svg</b>: on Deep tide or Night.</span></div>
+ <div class="tile"><img src="logo-ar.svg" width="330" height="64" alt="Arabic logo"><span class="cap"><b>logo-ar.svg</b>: Arabic screens where space is short.</span></div>
+ <div class="tile"><img src="logo-en.svg" width="250" height="64" alt="English logo"><span class="cap"><b>logo-en.svg</b>: English screens and documents.</span></div>
+ <div class="tile"><img src="logo-mono.svg" width="340" height="72" alt="One-colour logo"><span class="cap"><b>logo-mono.svg</b>: one colour (stamps, single-colour print). The grid becomes holes in the pin.</span></div>
+ <div class="tile"><div class="sizes">
+  <figure><img src="logo-mark.svg" width="64" height="64" alt="Mark 64 px">64</figure>
+  <figure><img src="logo-mark.svg" width="40" height="40" alt="Mark 40 px">40</figure>
+  <figure><img src="favicon.svg" width="32" height="32" alt="Small mark 32 px">32</figure>
+  <figure><img src="favicon.svg" width="24" height="24" alt="Small mark 24 px">24</figure>
+  <figure><img src="favicon.svg" width="16" height="16" alt="Small mark 16 px">16</figure>
+  <figure><img src="logo-mark-mono.svg" width="32" height="32" alt="One-colour mark">mono</figure>
+ </div><span class="cap"><b>logo-mark.svg</b> from 40 px up; <b>favicon.svg</b> from 16 to 32 px: the four squares merge into one bold square so the pin still reads at 16 px. <b>logo-mark-mono.svg</b>: one colour.</span></div>
+</div>
+<h3>Clear space and minimum sizes</h3>
+<div class="grid g2">
+ <div class="tile"><span class="clear"><img src="logo-en.svg" width="200" height="51" alt="Clear space example"></span><span class="cap">Keep free space around the logo equal to one quarter of the mark's height on every side (the striped area). Nothing else enters it.</span></div>
+ <div class="tile"><table><thead><tr><th>Version</th><th>Smallest on screen</th><th>Smallest in print</th></tr></thead><tbody>
+  <tr><td>Bilingual lockup</td><td>160 px wide</td><td>40 mm wide</td></tr>
+  <tr><td>Arabic or English lockup</td><td>120 px wide</td><td>30 mm wide</td></tr>
+  <tr><td>Mark (tile, grid of four)</td><td>40 px</td><td>10 mm</td></tr>
+  <tr><td>Small mark (favicon.svg)</td><td>16 px</td><td>5 mm</td></tr>
+  <tr><td>In the app header</td><td colspan="2">mark 28 px (phone), 32 px (desktop), next to the name set in live text</td></tr>
+ </tbody></table></div>
+</div>
+</section>
+
+<section id="palette">
+<h2>Palette</h2>
+<p class="lead">Easy on the eye for long sessions and for the sun outdoors: the page is a soft cool haze, not pure white, and text is a deep blue-grey, not black. Body text still reaches 12.9:1, well above AA, so it stays readable in daylight on a phone, but without the glare and halo of black on pure white. Colour is saved for meaning: Tide marks the brand and the main action; the status colours appear only for status.</p>
+<div class="grid g3">
+ <div class="sw"><div class="c" style="background:#0D5C7A;color:#fff">Tide</div><div class="m"><b>#0D5C7A</b>Brand, primary buttons, links on solid surfaces, focus ring.</div></div>
+ <div class="sw"><div class="c" style="background:#0A4760;color:#fff">Deep tide</div><div class="m"><b>#0A4760</b>Desktop top bar (as glass tint), headings, accent text on glass.</div></div>
+ <div class="sw"><div class="c" style="background:#EDF2F3;color:#1D2B33">Haze</div><div class="m"><b>#EDF2F3</b>Page canvas. Replaces pure white to cut glare.</div></div>
+ <div class="sw"><div class="c" style="background:#FAFCFC;color:#1D2B33;border-block-end:1px solid #CCD6DB">Pearl</div><div class="m"><b>#FAFCFC</b>Cards, tables, forms (solid surfaces) and the glass tint.</div></div>
+ <div class="sw"><div class="c" style="background:#1D2B33;color:#fff">Ink</div><div class="m"><b>#1D2B33</b>Body text. Secondary text: Slate <b style="display:inline">#3D4C55</b>.</div></div>
+ <div class="sw"><div class="c" style="background:#C29A5B;color:#1D2B33">Dune</div><div class="m"><b>#C29A5B</b>Brand accent only: the placed square in the mark and the backdrop. Never text, never status.</div></div>
+</div>
+<h3>Supporting colours</h3>
+<ul class="note-s"><li>Tide light <code>#E4F0F4</code>: info banners, selected rows.</li><li>Line <code>#CCD6DB</code>: dividers.</li><li>Edge <code>#7B8C95</code>: input borders (3.4:1).</li><li>Night <code>#10262E</code>: dark background for the logo only; the app has no dark mode in v1.</li><li>Message tints: error <code>#FBEAE8</code> / <code>#8A1C15</code>, warning <code>#FDF3D8</code> / <code>#5C4200</code>, success <code>#E3F3EE</code> / <code>#0B5641</code>.</li></ul>
+<h3>Contrast (WCAG 2.2, computed)</h3>
+<table>
+ <thead><tr><th>Foreground</th><th>Background</th><th>Ratio</th><th>Use</th><th>Result</th></tr></thead>
+ <tbody>
+ <tr><td><span class="chip" style="background:#1D2B33"></span>Ink</td><td><span class="chip" style="background:#FAFCFC"></span>Pearl</td><td>14.1:1</td><td>body text on cards</td><td class="pass">AAA</td></tr>
+ <tr><td><span class="chip" style="background:#1D2B33"></span>Ink</td><td><span class="chip" style="background:#EDF2F3"></span>Haze</td><td>12.9:1</td><td>body text on canvas</td><td class="pass">AAA</td></tr>
+ <tr><td><span class="chip" style="background:#3D4C55"></span>Slate</td><td><span class="chip" style="background:#FAFCFC"></span>Pearl</td><td>8.6:1</td><td>secondary text</td><td class="pass">AAA</td></tr>
+ <tr><td><span class="chip" style="background:#3D4C55"></span>Slate</td><td><span class="chip" style="background:#EDF2F3"></span>Haze</td><td>7.9:1</td><td>secondary text</td><td class="pass">AAA</td></tr>
+ <tr><td><span class="chip" style="background:#0D5C7A"></span>Tide</td><td><span class="chip" style="background:#FAFCFC"></span>Pearl</td><td>7.2:1</td><td>links, outline buttons</td><td class="pass">AAA</td></tr>
+ <tr><td><span class="chip" style="background:#FFFFFF"></span>White</td><td><span class="chip" style="background:#0D5C7A"></span>Tide</td><td>7.4:1</td><td>primary button text</td><td class="pass">AAA</td></tr>
+ <tr><td><span class="chip" style="background:#FFFFFF"></span>White</td><td><span class="chip" style="background:#0A4760"></span>Deep tide</td><td>10.1:1</td><td>top bar (opaque fallback)</td><td class="pass">AAA</td></tr>
+ <tr><td><span class="chip" style="background:#0A4760"></span>Deep tide</td><td><span class="chip" style="background:#E4F0F4"></span>Tide light</td><td>8.7:1</td><td>info banner</td><td class="pass">AAA</td></tr>
+ <tr><td><span class="chip" style="background:#8A1C15"></span>Error ink</td><td><span class="chip" style="background:#FBEAE8"></span>Error tint</td><td>8.0:1</td><td>error banner</td><td class="pass">AAA</td></tr>
+ <tr><td><span class="chip" style="background:#5C4200"></span>Warning ink</td><td><span class="chip" style="background:#FDF3D8"></span>Warning tint</td><td>8.5:1</td><td>nearby warning</td><td class="pass">AAA</td></tr>
+ <tr><td><span class="chip" style="background:#0B5641"></span>Success ink</td><td><span class="chip" style="background:#E3F3EE"></span>Success tint</td><td>7.6:1</td><td>saved message</td><td class="pass">AAA</td></tr>
+ <tr><td><span class="chip" style="background:#7B8C95"></span>Edge</td><td><span class="chip" style="background:#FAFCFC"></span>Pearl</td><td>3.4:1</td><td>input borders (non-text)</td><td class="pass">AA (3:1)</td></tr>
+ <tr><td><span class="chip" style="background:#C29A5B"></span>Dune</td><td><span class="chip" style="background:#0A4760"></span>Deep tide</td><td>3.9:1</td><td>logo accent on dark (graphic)</td><td class="pass">AA (3:1)</td></tr>
+ </tbody>
+</table>
+<p class="note-s">Dune on Pearl is 3.0:1, so Dune is used only as a decorative accent; the mark is still complete without it (see the one-colour version).</p>
+</section>
+
+<section id="type">
+<h2>Typography</h2>
+<p class="lead">One family for both scripts: <b>IBM Plex Sans Arabic</b> (SIL Open Font License), self-hosted from the app, because the app runs on the BO's own server (D-017). Its Arabic is a clear naskh-based sans with open counters that stays readable at small sizes, and its Latin is the matching Plex Sans, so mixed lines such as an English asset name in an Arabic row look like one voice. Weights: 400 text, 600 labels and headings, 700 the brand name and large numbers. Arabic is set one step larger with more line height than Latin, and Arabic is never letter-spaced.</p>
+<div class="spec">
+ <div class="row"><small>Display 32 / 40<br>Arabic 34 / 52</small><span style="font-size:32px;line-height:40px;font-weight:700;color:var(--deep)">GeoAssets</span><span class="ar" style="font-size:34px;line-height:52px;font-weight:700;color:var(--deep)">الأصول الجغرافية</span></div>
+ <div class="row"><small>Title 24 / 32<br>Arabic 25 / 40</small><span style="font-size:24px;line-height:32px;font-weight:600">Deleted assets</span><span class="ar" style="font-size:25px;line-height:40px;font-weight:600">الأصول المحذوفة</span></div>
+ <div class="row"><small>Heading 20 / 28<br>Arabic 21 / 34</small><span style="font-size:20px;line-height:28px;font-weight:600">Assets by status</span><span class="ar" style="font-size:21px;line-height:34px;font-weight:600">عدد الأصول حسب الحالة</span></div>
+ <div class="row"><small>Body 16 / 24<br>Arabic 17 / 29</small><span>There are assets of the same category within 10 m of this location. Save anyway?</span><span class="ar" style="font-size:17px;line-height:29px">توجد أصول من التصنيف نفسه ضمن ١٠ م من هذا الموقع. هل تريد الحفظ على أي حال؟</span></div>
+ <div class="row"><small>Small 14 / 20<br>Arabic 15 / 24</small><span style="font-size:14px;line-height:20px;color:var(--slate)">Registration date</span><span class="ar" style="font-size:15px;line-height:24px;color:var(--slate)">تاريخ التسجيل</span></div>
+ <div class="row"><small>Caption 13 / 18<br>Arabic 14 / 22</small><span style="font-size:13px;line-height:18px;color:var(--slate)">1 Rajab 1448 AH — 10 December 2026</span><span class="ar" style="font-size:14px;line-height:22px;color:var(--slate)">١ رجب ١٤٤٨ هـ — ١٠ ديسمبر ٢٠٢٦</span></div>
+</div>
+<p class="note-s">Captions are the smallest size; nothing in the app is set below 13 px (Latin) or 14 px (Arabic). Numbers in tables use tabular figures.</p>
+</section>
+
+<section id="status">
+<h2>Status colours and shapes</h2>
+<p class="lead">Status is never colour alone: each one has its own filled shape, an inner sign and its label (D-066). On satellite imagery each shape has an outline. The three colours differ in lightness as well as hue, and the shapes carry the difference for colour-blind users (green and red look alike under deuteranopia, a circle and a square do not).</p>
+<div class="status">
+ <span><svg aria-hidden="true"><use href="#s-good"/></svg><bdi lang="ar">بحالة جيدة</bdi> / Good condition</span>
+ <span><svg aria-hidden="true"><use href="#s-maint"/></svg><bdi lang="ar">يحتاج إلى صيانة</bdi> / Needs maintenance</span>
+ <span><svg aria-hidden="true"><use href="#s-out"/></svg><bdi lang="ar">خارج الخدمة</bdi> / Out of service</span>
+</div>
+<table style="margin-block-start:16px">
+ <thead><tr><th>Status</th><th>Fill</th><th>Shape and sign</th><th>Contrast of the shape</th></tr></thead>
+ <tbody>
+ <tr><td>Good condition</td><td><span class="chip" style="background:#00805E"></span>#00805E</td><td>filled circle, white check</td><td>4.8:1 on Pearl</td></tr>
+ <tr><td>Needs maintenance</td><td><span class="chip" style="background:#F0B323"></span>#F0B323</td><td>filled triangle, dark "!", outline #5C4200</td><td>outline 9.1:1 on Pearl (fill alone 1.9:1)</td></tr>
+ <tr><td>Out of service</td><td><span class="chip" style="background:#B3261E"></span>#B3261E</td><td>filled square, white ✕</td><td>6.3:1 on Pearl</td></tr>
+ </tbody>
+</table>
+</section>
+
+<section id="glass">
+<h2>Glass surfaces (D-067)</h2>
+<p class="lead">Glass is for chrome only: bars, side panels, sheets and dialogs, panels floating over the map, and dashboard cards over a backdrop. Tables, form fields and long text sit on solid Pearl. Two depth levels at most, never glass on glass, blur 20 px at most, and an opaque fallback when the browser can't blur or the user asks for less transparency. Below: the four levels over the brand backdrop.</p>
+<div class="stagebd">
+ <svg class="bd" aria-hidden="true"><use href="#coast"/></svg>
+ <div class="gl"><b>Level 1, light glass</b><small>Header, tab bar, map search, legend, side panel, dashboard cards.</small></div>
+ <div class="gl2"><b>Level 2, near-solid glass</b><small>Sheets, dialogs, map popup, layer panel: anything with controls.</small></div>
+ <div class="glt"><b>Tinted glass</b><small>Desktop top bar, white text.</small></div>
+ <div class="gchip">Chip: 10,000 assets</div>
+</div>
+<div class="grid g2" style="margin-block-start:16px">
+<div><h3>Tokens</h3><pre>--g-l1:    rgba(250,252,252,.78);  /* level 1 fill */
+--g-l2:    rgba(250,252,252,.90);  /* level 2 fill */
+--g-chip:  rgba(250,252,252,.94);  /* chips: no blur */
+--g-tint:  rgba(10,71,96,.84);     /* Deep tide bar */
+--g-blur:  blur(20px) saturate(160%);
+--g-edge:  rgba(255,255,255,.70);  /* 1px rim */
+--g-sheen: linear-gradient(180deg,
+           rgba(255,255,255,.45), transparent 60%);
+--g-hi:    inset 0 1px 0 rgba(255,255,255,.8);
+--g-shadow:0 8px 24px rgba(10,40,55,.14),
+           0 1px 3px rgba(10,40,55,.10);
+--g-solid: #F4F8F8;  /* opaque fallback */
+--g-solid-t: #0A4760;</pre></div>
+<div><h3>Recipe</h3><pre>.gl{
+  background: var(--g-sheen), var(--g-l1);
+  -webkit-backdrop-filter: var(--g-blur);
+  backdrop-filter: var(--g-blur);
+  border: 1px solid var(--g-edge);
+  box-shadow: var(--g-shadow), var(--g-hi);
+}
+@supports not ((-webkit-backdrop-filter:blur(1px))
+            or (backdrop-filter:blur(1px))){
+  .gl{ background: var(--g-solid); }
+}
+@media (prefers-reduced-transparency: reduce){
+  .gl{ background: var(--g-solid);
+       backdrop-filter: none;
+       -webkit-backdrop-filter: none; }
+}</pre></div>
+</div>
+<h3>Text on glass, worst case (pure black behind the glass)</h3>
+<table>
+ <thead><tr><th>Text</th><th>Level 1 (0.78)</th><th>Level 2 (0.90)</th><th>Rule</th></tr></thead>
+ <tbody>
+ <tr><td>Ink #1D2B33</td><td>8.6:1</td><td>11.6:1</td><td>body text on glass</td></tr>
+ <tr><td>Slate #3D4C55</td><td>5.3:1</td><td>7.1:1</td><td>secondary text on glass</td></tr>
+ <tr><td>Deep tide #0A4760</td><td>6.0:1</td><td>8.0:1</td><td>accent text and active tab on glass</td></tr>
+ <tr><td>Tide #0D5C7A</td><td>4.4:1</td><td>5.9:1</td><td>not used as text on level 1</td></tr>
+ <tr><td>White on tinted glass</td><td colspan="2">at least 6.1:1 even over a white backdrop</td><td>desktop top bar</td></tr>
+ </tbody>
+</table>
+<p class="note-s">Rules for the build: no <code>transform</code>, <code>filter</code> or <code>opacity</code> below 1 on any parent of a glass element (it would stop the blur in Safari); no SVG refraction filters; no moving backdrop on working screens; while a phone sheet is open, the bars under its scrim turn solid so glass never sits on glass.</p>
+</section>
+
+<section id="dodont">
+<h2>Do and don't</h2>
+<div class="dd">
+ <figure class="yes"><div class="ex" style="background:var(--haze)"><img src="logo.svg" width="240" height="51" alt=""></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#yes"/></svg>Do</b> place the logo on Haze, Pearl, Deep tide or Night.</figcaption></figure>
+ <figure class="no"><div class="ex sat"><img src="logo.svg" width="240" height="51" alt=""></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> place it straight on satellite imagery; put it on a glass bar or a Pearl plate.</figcaption></figure>
+ <figure class="no"><div class="ex" style="background:var(--haze)"><img src="logo.svg" width="240" height="51" alt="" style="transform:scaleX(-1)"></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> mirror the logo for Arabic, stretch it or redraw the pin.</figcaption></figure>
+ <figure class="no"><div class="ex" style="background:var(--haze)"><svg width="72" height="72" aria-hidden="true" style="color:#B3261E;fill:currentColor"><use href="#pinmono"/></svg></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> colour the mark with a status colour; it would read as a status.</figcaption></figure>
+ <figure class="yes"><div class="ex sat"><div class="gl" style="padding:10px 14px"><span style="display:inline-flex;gap:8px;align-items:center;font-weight:600"><svg width="22" height="22" aria-hidden="true"><use href="#s-maint"/></svg>يحتاج إلى صيانة</span></div></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#yes"/></svg>Do</b> show status as shape plus label; Ink text on glass over the map.</figcaption></figure>
+ <figure class="no"><div class="ex sat"><div class="gl" style="inline-size:200px;block-size:96px;padding:12px"><div class="gl" style="padding:8px 12px;color:#0D5C7A">Glass on glass</div></div></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> stack glass on glass or set Tide text on light glass (4.4:1).</figcaption></figure>
+ <figure class="no"><div class="ex" style="background:var(--haze)"><span style="display:inline-flex;gap:10px;align-items:center;font-weight:600"><span style="inline-size:14px;block-size:14px;border-radius:50%;background:#F0B323"></span>GA-000123</span></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> show status with a colour dot alone.</figcaption></figure>
+ <figure class="yes"><div class="ex" style="background:var(--pearl)"><span style="display:grid;gap:6px;inline-size:220px"><span style="font-weight:600">اسم الأصل</span><span style="display:block;border:1px solid #7B8C95;border-radius:8px;padding:8px 12px;background:#fff;text-align:right">عمود ١٢ - شارع العليا</span></span></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#yes"/></svg>Do</b> keep form fields and tables on solid Pearl.</figcaption></figure>
+</div>
+</section>
+</main>
+</body>
+</html>
