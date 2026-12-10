@@ -30,7 +30,8 @@ Decisions: D-015 (interface and category names are bilingual; asset names are st
 - **Input:** every field accepts both digit forms and the Arabic decimal separator `٫`, and normalizes them to Western digits before validating, saving or searching. Use one shared `normalizeDigits()` function.
 - **Dates (D-026):** show **Hijri (Umm al-Qura) and Gregorian together**, e.g. `١ رجب ١٤٤٨ هـ — ١٠ ديسمبر ٢٠٢٦`, or `1 Rajab 1448 AH — 10 December 2026` in English. Store a Gregorian timestamp; compute Hijri only for display. In tight table cells show the Gregorian date with the Hijri date in a tooltip; the Designer decides which cells.
 - Format with `Intl` only, never by hand:
-  - `new Intl.NumberFormat('ar-SA-u-nu-arab')` / `'en-US'`
+  - Always pass `timeZone: 'Asia/Riyadh'`, and use `en-GB` for English dates so they read `1 Rajab 1448 AH — 10 December 2026` (D-032). Date filters use Riyadh days, not UTC days.
+  - `new Intl.NumberFormat('ar-SA-u-nu-arab')` / `'en-GB'`
   - `new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', {dateStyle:'long'})` for Hijri
   - `new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab', {dateStyle:'long'})` for Gregorian
   

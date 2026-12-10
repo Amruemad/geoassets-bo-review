@@ -41,7 +41,7 @@ One role per user.
 
 - Geofencing exists **only for Data Entry users**. Admins are never geofenced, and Viewers make no changes. The toggle and district picker appear only on Data Entry accounts.
 - The admin turns geofencing on or off per Data Entry user and assigns that user **one or more districts**.
-- When it is on, the user can only **add** an asset, **move** an asset or **edit** an asset if the asset's location is inside **any** of their districts. Anything else is **blocked** with a clear message that names the allowed districts. This is a block, not a warning.
+- When it is on, the user can only **add** an asset, or **edit** an asset, if the location is inside **any** of their districts. On edit, both the current and the new location must be inside (D-036): an asset outside their districts can't be edited at all, and can't be moved in. Anything else is **blocked** with a clear message that names the allowed districts. This is a block, not a warning.
 - CSV import applies the same rule to each row. Rows outside the user's districts are rejected and listed in the import report.
 - Geofencing never limits what a user can **view**.
 - District boundaries come from the enterprise map server (D-016, D-020). For how the boundary check works, see the `geo-postgis` skill.

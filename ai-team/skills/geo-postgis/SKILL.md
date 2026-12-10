@@ -5,7 +5,7 @@ description: GeoAssets spatial rules on PostgreSQL + PostGIS. Covers storing ass
 
 # GeoAssets — Spatial rules (PostgreSQL + PostGIS)
 
-Decisions: D-002 (nearby check), D-012/D-019/D-030 (geofence), D-016/D-020 (data sources), D-008/D-031 (CSV import), D-025 (digits), D-027 (inside KSA only).
+Decisions: D-002 (nearby check), D-012/D-019/D-030 (geofence), D-016/D-020 (data sources), D-008/D-031 (CSV import), D-025 (digits), D-027 (inside KSA only), D-032 (distance and check order), D-033/D-051 (Esri map), D-035 (BO boundary files), D-036 (geofenced edits), D-041 (in-file duplicates), D-055 (import with photos).
 The decision log wins if this file and the log ever differ.
 
 ## Data sources (D-020)
@@ -13,9 +13,10 @@ The decision log wins if this file and the log ever differ.
 | Data | Where it lives | Access |
 |---|---|---|
 | Assets (points) | Our PostgreSQL + PostGIS database | Read and write |
-| District and municipality boundaries | The BO's enterprise map server | **Read only.** Product, protocol and URL are still open (Q-016). |
+| District and municipality boundaries | **Files supplied by the BO, with geometries** (D-035) | **Read only.** Loaded into the `boundary` table. The live map server (Q-016) stays deferred. |
+| Base map | **Esri hybrid**: World Imagery + reference labels (D-033) | Tiles over the internet with the BO's ArcGIS API key. The key goes in local config and is never committed. |
 
-Until Q-016 is answered, load **sample** district and municipality polygons from a GeoJSON file into a local `boundary` table. Keep all boundary loading in **one small module**, so that switching to the real map server later changes only that module. Do not build a generic GIS layer.
+Load the BO's boundary files into the `boundary` table through **one small loading module**, reprojecting to EPSG:4326 if needed. Until the files arrive, use **sample** polygons (a test fixture with known corner points, D-032). Switching to the live map server later changes only that module. Do not build a generic GIS layer.
 
 ## Storage
 
@@ -35,7 +36,7 @@ Until Q-016 is answered, load **sample** district and municipality polygons from
 
 - Search radius = the asset's category setting `nearby_distance_m`, **default 10**.
 - Match **only assets in the same category** that are not soft-deleted. When editing, exclude the asset being edited.
-- Measure distance in metres by using `geography`:
+- Measure distance in metres by using `geography` on the **stored** 6-decimal coordinates (D-032):
 
 ```sql
 SELECT id, asset_no, name, ST_Distance(location::geography, :p::geography) AS dist_m
@@ -50,7 +51,9 @@ LIMIT 5;
 
 - `ST_DWithin` is **inclusive**: an asset exactly at the radius counts as nearby. The BA confirms this in the acceptance criteria.
 - The result is a **warning, never a block**. The UI lists the nearby assets with their distances and offers **Save anyway** or **Cancel**. Save anyway sends a flag such as `confirm_nearby=true`, and the server records that the user confirmed in the audit log.
-- **CSV import (D-031):** a row that is an **exact duplicate** of an existing, non-deleted asset is **not saved** and is reported as a duplicate. Exact duplicate = same category **and** the same location rounded to 6 decimals **and** the same name after normalization (`bilingual-rtl` → Search). Status and notes are **not** compared (BO confirmed). Any other row is **saved**; if it falls within the nearby distance it is flagged "nearby" in the report, with the matching asset numbers.
+- **Order of checks on save (D-032):** field validation → inside KSA → geofence → photos → nearby warning. `confirm_nearby=true` only skips the nearby warning; it never skips any other check.
+- **CSV import (D-031):** a row that is an **exact duplicate** of an existing, non-deleted asset is **not saved** and is reported as a duplicate. Exact duplicate = same category **and** the same location rounded to 6 decimals **and** the same name after normalization (`bilingual-rtl` → Search). Status and notes are **not** compared (BO confirmed). Any other row is **saved**; if it falls within the nearby distance it is flagged "nearby" in the report, with the matching asset numbers. Rows are processed in file order, so a row identical to an earlier saved row of the same file is a duplicate too, and a row near one is flagged nearby (D-041).
+- **Import with photos (D-055):** optional CSV columns `photo_1`–`photo_3` name photo files uploaded together with the CSV (several images or one ZIP, ≤ 500 MB in total). A named photo that is missing, not JPG/PNG or over 10 MB rejects the row. Rows with no photo names are saved as "No photo".
 
 ## Geofence check (D-012, D-019)
 
@@ -66,11 +69,12 @@ SELECT EXISTS (
 ```
 
 - Use `ST_Covers`, not `ST_Contains`, so that a point **on the border counts as inside**.
-- The check runs on the server on every create, on every edit that changes the location, and on every CSV row.
+- The check runs on the server on every create, **every edit** and every CSV row. On edit, **both** the asset's current location and the new location must be inside the user's districts (D-036). A geofenced user can't edit an asset outside their districts at all, and can't move one in.
 
 ## Map display (10,000 assets, 50 users)
 
-- Cluster the points on the client. 10k points is small, so one GeoJSON response, or one per bounding box, is enough. Do not add a tile server unless the Phase 03 plan approves it.
+- Map library: **ArcGIS Maps SDK for JavaScript** (D-051), using its built-in point clustering (`featureReduction` of type `cluster`) on a client-side layer. 10k points is small, so one response, or one per extent, is enough. Do not add a tile server or an ArcGIS feature service unless the Phase 03 plan approves it.
+- Base map: Esri hybrid (D-033). Check the map controls' position in RTL (`bilingual-rtl`).
 - Color the markers by status and **also** use an icon or shape, because color alone isn't enough (Designer rule).
 - Draw district and municipality boundaries as a toggleable layer.
 - Filtering by district or municipality is done on the server with `ST_Covers` against the chosen boundary.
@@ -91,6 +95,9 @@ Generated by the server from a database sequence, so it's unique even when two u
 | Editing an asset without moving it | It doesn't warn about itself |
 | Category radius changed to 25 m | Uses 25 m |
 | Geofenced user: inside / on the border / outside / second district | Allow / allow / block / allow |
+| Geofenced user edits the status of an asset outside their districts | Blocked (D-036) |
+| `confirm_nearby=true` sent for a point outside KSA | Rejected: outside KSA (D-032) |
+| CSV row names `photo_1` but the file isn't in the upload | Row rejected |
 | Point in Riyadh / Jeddah / Dammam | Accepted |
 | Point in Bahrain, Qatar or the Gulf (inside a rectangle around KSA) | Rejected: outside KSA |
 | Swapped lat/lng in CSV (lands outside KSA) | Row rejected with a message |
