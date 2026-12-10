@@ -1,11 +1,52 @@
-# HO-004a · Designer → Lead · TASK-004 Step A, revision 3 (minimalist, modern map)
+# HO-004a · Designer → Lead · TASK-004 Step A, revision 4 (Liquid Glass on the minimalist map)
 
 ```
-From: Product Designer   To: Lead (then BO checkpoint)   Ref: TASK-004 (D-067, D-068, D-071, D-072)
+From: Product Designer   To: Lead (then BO checkpoint)   Ref: TASK-004 (D-067, D-068, D-071, D-072, D-074)
 Type: Handoff
 Status: SUBMITTED
-Revision: 3 (replaces revision 2; revisions 1 and 2 were rejected or superseded by the BO)
+Revision: 4 (adds the Liquid Glass pass of D-074 to revision 3; revision 3 sections below are kept as the base)
 ```
+
+## Revision 4: Liquid Glass (D-074)
+
+Files changed: `brand/brand-board.html` (glass section rewritten, buttons and language switch updated), `design-system.md` (section 4a new, buttons and chips updated), `screens/01-login.html`, `screens/06-map.html`. Screens 02–05 and 07–12 untouched. The palette, logo, Phosphor icons, layout, states, `data-test` hooks, RTL behaviour and the `.on-phone` / `.on-desk` helpers (no `.ph` clash) are unchanged. New in both screens: a "Play transitions" switch in the state bar.
+
+### Principle to application
+
+| # | D-074 principle | Where it is applied |
+|---|---|---|
+| 1 | Sibling glass = one container | Map: control stack (already one, now `.gc` with edge, wash and shared hover); status chips floating over the map are now **one level-1 rail** (were separate plates); Legend chip + scale + Esri attribution are **one container** (were two pills); language switch = one track with one sliding thumb (map header, desktop bar, login card, brand board); phone tab bar = one glass bar. Brand board shows a vertical stack and a horizontal bar as `.gc`. |
+| 2 | Glass only on chrome, never nested, max 2 layers | Glass: bars, stack, rail, legend container, sheet, layers panel, popover, login card. Solid: results panel, rows, inputs, tables. Inside-glass controls (buttons, thumb, selected chip, tab indicator) are tints with an edge and no blur. Search pill stays a white plate. No two blurred surfaces overlap: the layers panel replaces the sheet (the sheet fades out) instead of stacking on it. |
+| 3 | Prominent and plain glass | Primary = Forest tint 0.80, white text, top hairline, soft bottom shade (Add asset, View details on phone, Log in, selected chip, layers button while open). Secondary = Pale jade 0.72, Forest text (View details on desktop, Retry, Clear filters). Desktop bar: Add asset stays the inverse Paper pill (a Forest tint on a Forest bar would vanish). |
+| 4 | Interactive only on controls | Hover: white 0.6 on icon buttons in glass, lighter jade on plain, deeper tint (0.90) on prominent. Press: inset shadow plus darker fill (also on touch, `:active` is no longer inside the hover media query). Focus ring unchanged. Surfaces do not react. |
+| 5 | Morphing | Phone sheet is now **one element**: height morphs between peek, asset card and results list (JS measures the content and sets `--sh`; content fades in). Layers panel: rises from the bottom on a phone; on desktop grows out of the layers button (44 px circle to 304 px panel, radius 22 to 24). Search pill widens and grows (16 to 8 px margin, 48 to 56 px) on focus while the chip rail fades. Language thumb slides. 0.25–0.32 s, ease-out; no motion under `prefers-reduced-motion`; "Play transitions" switch in the state bar and the brand board; transitions only after first paint. |
+| 6 | Look | 1 px top highlight (white 0.5) and a 48 px specular wash (white 0.30 to 0) on level 1, level 2 and chip glass; blur 18 px; one shadow. |
+| 7 | Readability | Levels 0.62 / 0.76 / 0.80 unchanged; Ink-only on level 1; plates unchanged; fallbacks kept. |
+
+### Contrast, and the places it shaped the design
+
+| Item | Worst case | Result |
+|---|---|---|
+| White on prominent tint (0.80) | over white backdrop | 5.11:1 pass. Hover 0.90: 6.65. Pressed 0.96: 12.2. Computed live on the brand board. |
+| White specular wash on a prominent control | white 6% on top of the tint over white | about 4.4:1, **fails**. So prominent controls and the tinted bar get no wash (hairline and a darker bottom shade instead). This is the one place the skill's reflection look is limited by contrast. |
+| Ink on level 1 rail (chips) over black | 4.81 | pass (Ink only; the wash only lightens, so it can only help) |
+| Forest on the chip-glass stack and the legend container over black | 5.07 | pass |
+| Plain secondary Forest on jade 0.72 over level 2 over black | 4.9 | pass |
+| Glass-in-glass | n/a | No fallback to solid Forest was needed for contrast. Solid Forest is used only in the opaque fallback (reduced transparency, no `backdrop-filter`); the fallback is now one variable swap per file. |
+
+One structural limit: the prominent button over a glass card has no blur of its own (blur would be glass on glass). It still reads as glass through the tint, highlight and shade; floating alone over the map it could take the blur, but no screen needs that.
+
+### Limits and open points
+
+- No browser run here: transitions, `:has()` and the sheet-height measuring are by code reading; please run the Playwright probe (phone: peek, list, card, layers, search focus; desktop: layers panel growth, popover) and the reduced-motion check. The pre-delivery checklist table below is from revision 3 and still stands; the rendered rows stay open.
+- `:has()` (language thumb, search focus) needs a current browser; without it the thumb stays on the first option visually but the text colour still shows the state. Flag if the target browsers are older.
+- Layers button position (`top = bar + 161 px`) assumes the stack order; if the stack changes, update the one number in the desktop block.
+- Sheet height is measured in JS in the wireframe; the Developer can use any equivalent that animates the shape's height.
+- No new questions for the BO; Q-053, Q-054, Q-059 and Q-060 are still open from revision 3.
+
+---
+
+# Revision 3 (kept as the base)
 
 ## Change round after the Lead's render review (map only; login and brand board approved)
 

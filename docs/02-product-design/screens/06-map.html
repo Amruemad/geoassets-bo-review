@@ -32,40 +32,52 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3;font-size:1em}
 .ph{width:24px;height:24px;flex:none;fill:currentColor}
 .sy{width:20px;height:20px;flex:none}
 /* ===== Button kit, minimalist (D-072). Same block in every screen ===== */
-.btn{--bg:transparent;--bg-h:rgba(64,78,59,.08);--bg-a:rgba(64,78,59,.16);--fx:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 24px;border:0;border-radius:999px;background-color:var(--bg);color:var(--forest);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--fx);outline:2px solid transparent;outline-offset:3px;transition:background-color .15s var(--ease),box-shadow .15s var(--ease);-webkit-tap-highlight-color:transparent}
-.btn.pri{min-height:48px;color:#fff;--bg:var(--forest);--bg-h:var(--forest-p);--bg-a:var(--ink)}
-.btn.sec{--bg:rgba(186,200,177,.72);--bg-h:rgba(186,200,177,.92);--bg-a:#BAC8B1}
-.btn.inv{color:var(--forest);--bg:var(--paper);--bg-h:#fff;--bg-a:var(--mist)}
+.btn{--bg:transparent;--bg-h:rgba(64,78,59,.08);--bg-a:rgba(64,78,59,.16);--fx:0 0 0 0 transparent;--hi:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 24px;border:0;border-radius:999px;background-color:var(--bg);color:var(--forest);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--fx),var(--hi);outline:2px solid transparent;outline-offset:3px;transition:background-color .15s var(--ease),box-shadow .15s var(--ease);-webkit-tap-highlight-color:transparent}
+/* Liquid Glass buttons (D-074): primary = prominent glass (Forest tint, white text), secondary = plain glass (jade tint, Forest text). Both sit inside a glass surface here, so they carry tint, edge highlight and shade but no second blur. */
+.btn.pri{min-height:48px;color:#fff;--bg:var(--g-ptint);--bg-h:var(--g-ptint-h);--bg-a:var(--g-ptint-a);--hi:var(--hi-pri);background-image:var(--p-shade)}
+.btn.sec{--bg:var(--g-sec);--bg-h:var(--g-sec-h);--bg-a:#BAC8B1;--hi:var(--hi-sec)}
+.btn.inv{color:var(--forest);--bg:var(--paper);--bg-h:#fff;--bg-a:var(--mist);--hi:0 0 0 0 transparent;background-image:none}
 .btn.ic{width:44px;height:44px;padding:0}
 .btn.bk{width:100%}
 .btn.is-focus,.btn:focus-visible{--fx:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
-@media (hover:hover){.btn:hover{background-color:var(--bg-h)}.btn:active{background-color:var(--bg-a)}}
-.btn.btn[disabled],.btn.btn[aria-disabled=true]{--bg:rgba(64,78,59,.1);--bg-h:rgba(64,78,59,.1);--bg-a:rgba(64,78,59,.1);color:rgba(64,78,59,.58);cursor:not-allowed}
+@media (hover:hover){.btn:hover{background-color:var(--bg-h)}}
+.btn:active{background-color:var(--bg-a);--hi:var(--hi-press)}
+.btn.btn[disabled],.btn.btn[aria-disabled=true]{--bg:rgba(64,78,59,.1);--bg-h:rgba(64,78,59,.1);--bg-a:rgba(64,78,59,.1);--hi:0 0 0 0 transparent;background-image:none;color:rgba(64,78,59,.58);cursor:not-allowed}
 .btn[aria-busy=true]{pointer-events:none}
 .btn[aria-busy=true]::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:2px solid currentColor;border-inline-end-color:transparent;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.seg{display:inline-flex;border-radius:999px;background:rgba(186,200,177,.85);isolation:isolate}
-.seg button{position:relative;z-index:0;min-height:32px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--forest);font:inherit;font-size:.85em;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:color .15s}
-.seg button::before{content:"";position:absolute;inset:3px;z-index:-1;border-radius:999px;transition:background-color .15s var(--ease)}
+/* Language switch = one glass container (D-074): one track, one sliding thumb (the shape morphs between the two options). The track is a flat tint on the bar's glass, with no blur of its own. */
+.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border-radius:999px;background:var(--seg-bg,rgba(186,200,177,.85));box-shadow:var(--g-hi);isolation:isolate}
+.seg::before{content:"";position:absolute;z-index:0;inset-block:3px;inset-inline-start:3px;inline-size:calc(50% - 3px);border-radius:999px;background:var(--seg-th,var(--forest));box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.seg:has(button:nth-child(2)[aria-pressed=true])::before{inset-inline-start:50%}
+.seg button{position:relative;z-index:1;min-height:32px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--forest);font:inherit;font-size:.85em;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:color .2s,background-color .15s}
 .seg button::after{content:"";position:absolute;inset-block:-6px;inset-inline:0}
 .seg button[aria-pressed=true]{color:#fff}
-.seg button[aria-pressed=true]::before{background:var(--forest)}
-@media (hover:hover){.seg button[aria-pressed=false]:hover::before{background:rgba(255,255,255,.5)}}
+@media (hover:hover){.seg button[aria-pressed=false]:hover{background:rgba(255,255,255,.4)}}
+.seg button[aria-pressed=false]:active{background:rgba(64,78,59,.14)}
 .seg button:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
-.on-dark{--ring-in:var(--forest-p);--ring-out:#fff}
-.on-dark .seg{background:rgba(38,47,35,.4)}
+.on-dark{--ring-in:var(--forest-p);--ring-out:#fff;--seg-bg:rgba(38,47,35,.4);--seg-th:var(--paper)}
 .on-dark .seg button{color:#fff}.on-dark .seg button[aria-pressed=true]{color:var(--forest)}
-.on-dark .seg button[aria-pressed=true]::before{background:var(--paper)}
-@media (hover:hover){.on-dark .seg button[aria-pressed=false]:hover::before{background:rgba(255,255,255,.16)}}
+@media (hover:hover){.on-dark .seg button[aria-pressed=false]:hover{background:rgba(255,255,255,.16)}}
+.ready .seg::before{transition:inset-inline-start .3s var(--ease)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.btn[aria-busy=true]::before{border-inline-end-color:currentColor;opacity:.6}}
-/* ===== Glass layer (D-067, D-071, D-072): no sheen, no inner highlight, one shadow level ===== */
-:root{--g-l1:rgba(245,245,245,.62);--g-l2:rgba(245,245,245,.76);--g-chip:rgba(245,245,245,.8);--g-tint:rgba(64,78,59,.8);--g-blur:blur(18px) saturate(170%);--g-edge:rgba(255,255,255,.6);--g-edge-t:rgba(255,255,255,.22);--shadow:0 4px 16px rgba(38,47,35,.16);--g-solid:#F5F5F5;--g-solid-t:#404E3B;--scrim:rgba(38,47,35,.5)}
-.hdr,.bnav,.gl{background:var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
-.gl{border:1px solid var(--g-edge);box-shadow:var(--shadow)}
-.sheet,.gl2{background:var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow)}
-.tnav,.glt{background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-block-end:1px solid var(--g-edge-t)}
-@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.hdr,.bnav,.gl,.sheet,.gl2{background:var(--g-solid)}.tnav,.glt{background:var(--g-solid-t)}}
-@media (prefers-reduced-transparency:reduce){.hdr,.bnav,.gl,.sheet,.gl2{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}.gl,.sheet,.gl2{border-color:var(--line)}.tnav,.glt{background:var(--g-solid-t);-webkit-backdrop-filter:none;backdrop-filter:none}.mctl,.lgd{background:var(--g-solid)}}
+body.still *,body.still *::before,body.still *::after{transition:none!important;animation:none!important}
+/* ===== Liquid Glass layer (D-067, D-071, D-072, D-074). Opacity levels unchanged; added: thin top edge highlight, soft specular wash (48 px band), glass containers, prominent and plain glass. Blur 18 px. One shadow level. Fallbacks are variable swaps (see the two blocks below the rules). ===== */
+:root{--g-l1:rgba(245,245,245,.62);--g-l2:rgba(245,245,245,.76);--g-chip:rgba(245,245,245,.8);--g-tint:rgba(64,78,59,.8);--g-blur:blur(18px) saturate(170%);--g-edge:rgba(255,255,255,.3);--g-edge-t:rgba(255,255,255,.22);--shadow:0 4px 16px rgba(38,47,35,.16);--g-hi:inset 0 1px 0 rgba(255,255,255,.5);--g-spec:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,0) 48px);--g-ptint:rgba(64,78,59,.8);--g-ptint-h:rgba(64,78,59,.9);--g-ptint-a:rgba(38,47,35,.96);--p-shade:linear-gradient(180deg,rgba(38,47,35,0) 0,rgba(38,47,35,.14) 100%);--g-sec:rgba(186,200,177,.72);--g-sec-h:rgba(208,218,201,.92);--hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.5);--hi-press:inset 0 2px 4px rgba(38,47,35,.26);--g-solid:#F5F5F5;--g-solid-t:#404E3B;--scrim:rgba(38,47,35,.5);--dur:.3s}
+.hdr,.bnav,.gl{background:var(--g-spec),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi)}
+.gl{border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi)}
+.sheet,.gl2,.lyr{background:var(--g-spec),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi)}
+.mctl,.mapfoot,.on-map .chips{background:var(--g-spec),var(--g-chip);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi)}
+.on-map .chips{background:var(--g-spec),var(--g-l1)}
+.tnav,.glt{background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-block-end:1px solid var(--g-edge-t);box-shadow:var(--g-hi)}
+/* Fallback 1: no backdrop-filter. Fallback 2: the user asks for reduced transparency. Same result: opaque Paper and a solid Forest bar and button, no wash, no highlight. */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root{--g-l1:#F5F5F5;--g-l2:#F5F5F5;--g-chip:#F5F5F5;--g-tint:#404E3B;--g-ptint:#404E3B;--g-ptint-h:#303B2C;--g-ptint-a:#262F23;--g-sec:#BAC8B1;--g-sec-h:#D0DAC9;--g-spec:none;--p-shade:none;--g-hi:0 0 0 0 transparent;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-edge:#D0D7CC}}
+@media (prefers-reduced-transparency:reduce){:root{--g-l1:#F5F5F5;--g-l2:#F5F5F5;--g-chip:#F5F5F5;--g-tint:#404E3B;--g-ptint:#404E3B;--g-ptint-h:#303B2C;--g-ptint-a:#262F23;--g-sec:#BAC8B1;--g-sec-h:#D0DAC9;--g-spec:none;--p-shade:none;--g-hi:0 0 0 0 transparent;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-blur:none;--g-edge:#D0D7CC}}
+/* interactive glass (D-074): feedback only on controls. Hover brightens, press insets and darkens, focus keeps the double ring. */
+.gc .btn.ic{--bg-h:rgba(255,255,255,.6);--bg-a:rgba(64,78,59,.16)}
+.gc .btn.ic[aria-expanded=true]{--bg:var(--g-ptint);--bg-h:var(--g-ptint-h);--bg-a:var(--g-ptint-a);--hi:var(--hi-pri);background-image:var(--p-shade);color:#fff}
+.gc .btn.ic[aria-expanded=true]:active{--hi:var(--hi-press)}
+@keyframes gin{from{opacity:0}}
 /* ===== layout ===== */
 .app{--t:56px;--b:64px;--sh:88px;height:100%;display:flex;flex-direction:column;overflow:hidden;position:relative}
 .mapw{position:absolute;inset:0}
@@ -86,7 +98,10 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3;font-size:1em}
 .bnav{display:flex;border-block-start:1px solid var(--g-edge)}
 .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--b);color:var(--ink);text-decoration:none;font-size:.85em;font-weight:600}
 .bnav a .ph{box-sizing:content-box;width:24px;height:24px;padding:4px 16px;border-radius:999px}
-.bnav a[aria-current] .ph{background:rgba(186,200,177,.85);color:var(--forest)}
+.bnav a[aria-current] .ph{background:rgba(186,200,177,.85);color:var(--forest);box-shadow:var(--g-hi)}
+.bnav a .ph{transition:background-color .15s}
+@media (hover:hover){.bnav a:not([aria-current]):hover .ph{background:rgba(255,255,255,.55)}}
+.bnav a:active .ph{background:rgba(64,78,59,.16)}
 .bnav a:focus-visible{outline:2px solid transparent;box-shadow:inset 0 0 0 2px var(--ring-in),inset 0 0 0 4px var(--ring-out)}
 .st{display:inline-flex;align-items:center;gap:8px;font-weight:600}
 /* ===== imagery and map objects (the map never mirrors) ===== */
@@ -106,6 +121,7 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3;font-size:1em}
 .cl:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 2px #fff,0 0 0 5px var(--forest)}
 .pop{position:absolute;width:320px;z-index:4}
 html[dir=rtl] .pop .card{direction:rtl}
+.pop:not([hidden]) .card{animation:gin .25s var(--ease)}
 /* phone: search pill + status chips */
 .topph{position:absolute;inset-inline:0;inset-block-start:calc(var(--t) + 8px);z-index:3}
 .sbox{display:flex;align-items:center;gap:8px;min-height:48px;margin-inline:16px;padding-inline:16px 2px;background:rgba(255,255,255,.94);color:var(--forest);border-radius:999px;box-shadow:var(--shadow)}
@@ -119,24 +135,40 @@ html[dir=rtl] .pop .card{direction:rtl}
 .chip[aria-pressed=true]{background:var(--forest);color:#fff}
 .chip:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
 @media (hover:hover){.chip[aria-pressed=false]:hover{background:var(--jade)}}
-.on-map .chip[aria-pressed=false]{background:rgba(255,255,255,.94);box-shadow:var(--shadow)}.on-map .chip[aria-pressed=true]{box-shadow:var(--shadow)}
-@media (hover:hover){.on-map .chip[aria-pressed=false]:hover{background:#fff}}
+/* status chips floating over the map = ONE glass container (level 1, Ink text); the selected chip is prominent glass */
+.on-map .chips{margin:8px 16px 0;padding:4px;border-radius:999px;gap:4px}
+.on-map .chip{background:transparent;color:var(--ink)}
+.on-map .chip[aria-pressed=true]{background:var(--p-shade),var(--g-ptint);color:#fff;box-shadow:var(--hi-pri)}
+@media (hover:hover){.on-map .chip[aria-pressed=false]:hover{background:rgba(255,255,255,.55)}.on-map .chip[aria-pressed=true]:hover{background:var(--p-shade),var(--g-ptint-h)}}
+.on-map .chip:active{background:rgba(64,78,59,.16);box-shadow:var(--hi-press)}.on-map .chip[aria-pressed=true]:active{background:var(--p-shade),var(--g-ptint-a)}
+/* search pill expands on focus (morph: margin, height) while the chip container fades out */
+.ready .sbox{transition:margin-inline var(--dur) var(--ease),min-height var(--dur) var(--ease),box-shadow .2s}
+.ready .on-map .chips{transition:opacity .2s,visibility 0s}
+.on-map:has(.sbox input:focus) .sbox{margin-inline:8px;min-height:56px}
+.on-map:has(.sbox input:focus) .chips{opacity:0;visibility:hidden}
 /* map controls: one glass stack on the start side (right in Arabic, left in English; D-066) */
-.mctl{position:absolute;inset-inline-start:16px;inset-block-start:calc(var(--t) + 120px);z-index:3;display:flex;flex-direction:column;align-items:center;padding:4px;border-radius:26px;background:var(--g-chip);border:1px solid var(--g-edge);box-shadow:var(--shadow)}
+.mctl{position:absolute;inset-inline-start:16px;inset-block-start:calc(var(--t) + 120px);z-index:3;display:flex;flex-direction:column;align-items:center;padding:4px;border-radius:26px}
 .mctl hr{width:24px;height:1px;border:0;margin:4px 0;background:var(--slate)}
-.mctl .btn.ic[aria-expanded=true]{--bg:var(--forest);--bg-h:var(--forest-p);--bg-a:var(--ink);color:#fff}
+.ready .mctl{transition:opacity .25s,visibility 0s}
 @container (min-width:1024px){.mctl{inset-block-start:calc(var(--t) + 16px)}}
-.mapfoot{position:absolute;inset-inline-start:16px;inset-block-end:calc(var(--b) + var(--sh) + 16px);z-index:3;display:grid;justify-items:start;gap:8px}
-.lgd{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--g-chip);color:var(--forest);font:inherit;font-weight:600;box-shadow:var(--shadow);cursor:pointer;outline:2px solid transparent;outline-offset:3px}
+/* legend chip + scale + attribution = ONE glass container (chip level, no second pill) */
+.mapfoot{position:absolute;inset-inline-start:16px;inset-block-end:calc(var(--b) + var(--sh) + 16px);z-index:3;display:grid;justify-items:stretch;padding:4px;border-radius:24px}
+.lgd{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:20px 20px 8px 8px;background:transparent;color:var(--forest);font:inherit;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;border-block-end:1px solid rgba(108,132,128,.5);transition:background-color .15s}
 .lgd::after{content:"";position:absolute;inset-block:-2px;inset-inline:0}
 .lgd .sy{width:16px;height:16px;margin-inline-end:-4px}.lgd .sy+.sy{margin-inline-start:0}
-.lgd:focus-visible{box-shadow:var(--shadow),0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
-.mapinfo{display:flex;align-items:center;gap:8px;padding:0 8px;border-radius:8px;background:rgba(245,245,245,.92);color:var(--ink);font-size:.85em}
+@media (hover:hover){.lgd:hover{background:rgba(255,255,255,.6)}}.lgd:active{background:rgba(64,78,59,.16);box-shadow:var(--hi-press)}
+.lgd:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.mapinfo{display:flex;align-items:center;gap:8px;min-height:28px;padding:0 12px;color:var(--ink);font-size:.85em}
 .scale{display:inline-block;width:48px;height:8px;border:2px solid var(--ink);border-block-start:0}
 /* phone: while a tall sheet is open, keep the start side clear of the stack */
-@container (max-width:1023px){.app.lyr-open .mctl,.app.hide-foot .mapfoot{display:none}.app.hide-lgd .lgd{display:none}}
-/* phone bottom sheet and layers sheet */
-.sheet{position:absolute;inset-inline:0;inset-block-end:var(--b);z-index:5;border-radius:24px 24px 0 0;border-block-end:0;padding:0 16px 16px}
+@container (max-width:1023px){.app.lyr-open .mctl{opacity:0;visibility:hidden;pointer-events:none}.app.hide-foot .mapfoot{display:none}.app.hide-lgd .lgd{display:none}}
+/* phone bottom sheet: ONE glass shape. Its height morphs between peek, asset card and results list (JS sets --sh to the content height); content cross-fades in. */
+.sheet{position:absolute;inset-inline:0;inset-block-end:var(--b);z-index:5;height:var(--sh);overflow:hidden;border-radius:24px 24px 0 0;border-block-end:0;padding:0}
+.si{padding:0 16px 16px}
+.sheet.off{opacity:0;visibility:hidden;pointer-events:none}
+.ready .sheet{transition:height var(--dur) var(--ease),opacity .25s,visibility 0s}
+.ready .sheet.off{transition:height var(--dur) var(--ease),opacity .25s,visibility 0s linear .25s}
+.si>:not([hidden]),.lyr .li div:not([hidden]){animation:gin .25s var(--ease)}
 .grab{position:relative;display:flex;justify-content:center;align-items:center;width:100%;height:24px;padding:0;border:0;background:none;cursor:pointer;outline:2px solid transparent}
 .grab::before{content:"";width:40px;height:4px;border-radius:2px;background:var(--ink2)}
 .grab::after{content:"";position:absolute;inset-block:-10px;inset-inline:0}
@@ -150,7 +182,13 @@ html[dir=rtl] .pop .card{direction:rtl}
 .acard .top{display:flex;gap:16px;align-items:flex-start;margin-block-end:16px}
 .acard .grow{flex:1;min-width:0}.acard b{display:block;overflow-wrap:anywhere;color:var(--ink)}.acard small{display:block;color:var(--forest);font-size:.85em;font-weight:600}
 .card{border-radius:24px;padding:16px;color:var(--ink)}
-.lyr{position:absolute;inset-inline:0;inset-block-end:var(--b);z-index:5;border-radius:24px 24px 0 0;border-block-end:0;padding:0 16px 16px;color:var(--ink)}
+/* layers panel: phone = rises from the bottom as a sheet; desktop = grows out of the layers button (size and radius morph) */
+.lyr{position:absolute;inset-inline:0;inset-block-end:var(--b);z-index:5;height:0;overflow:hidden;border-radius:24px 24px 0 0;border-block-end:0;padding:0;color:var(--ink);opacity:0;visibility:hidden;pointer-events:none}
+.lyr.open{height:var(--lh,320px);opacity:1;visibility:visible;pointer-events:auto}
+.li{padding:0 16px 16px}
+.ready .lyr{transition:height var(--dur) var(--ease),width var(--dur) var(--ease),border-radius var(--dur) var(--ease),opacity .25s,visibility 0s linear var(--dur)}
+.ready .lyr.open{transition:height var(--dur) var(--ease),width var(--dur) var(--ease),border-radius var(--dur) var(--ease),opacity .25s,visibility 0s}
+.li{opacity:0}.lyr.open .li{opacity:1}.ready .li{transition:opacity .2s}.ready .lyr.open .li{transition:opacity .2s .1s}
 .lyr .lh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-inline-end:-8px}
 .lyr h2{color:var(--ink)}.lyr h3{margin-block:8px 0;color:var(--ink)}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;color:var(--ink)}
@@ -158,7 +196,7 @@ html[dir=rtl] .pop .card{direction:rtl}
 .lg{list-style:none;margin:0;padding:0}.lg li{min-height:40px}.lg .st{min-height:40px}
 .ban{display:flex;gap:8px;align-items:flex-start;padding:8px 16px;border-radius:16px;margin-block:8px}
 .ban.w{background:var(--w-bg);color:var(--w-ink)}.ban.e{background:var(--e-bg);color:var(--e-ink)}.ban p{margin:0}
-@container (min-width:1024px){.lyr{inset-inline:80px auto;inset-block:calc(var(--t) + 16px) auto;width:304px;border-radius:24px;border-block-end:1px solid var(--g-edge)}.lyr .grab{display:none}}
+@container (min-width:1024px){.lyr{inset-inline:72px auto;inset-block:calc(var(--t) + 161px) auto;width:44px;height:44px;border-radius:22px;border-block-end:1px solid var(--g-edge)}.lyr.open{width:304px;height:var(--lh,320px);border-radius:24px}.li{inline-size:302px}.lyr .grab{display:none}}
 /* desktop: results panel (solid) */
 .panel{position:absolute;inset-block:var(--t) 0;inset-inline-start:0;width:360px;z-index:4;display:flex;flex-direction:column;background:var(--paper);border-inline-end:1px solid var(--line)}
 .panel .pt{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 16px 0}
@@ -208,7 +246,8 @@ html[dir=rtl] .pop .card{direction:rtl}
 <button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
 <label>Role <select data-sel="role"><option value="viewer">Viewer</option><option value="de">Data Entry</option><option value="admin">System Administrator</option></select></label>
 <label>State <select data-sel="state"><option value="default">Province view: clusters</option><option value="zoomed">Street level: markers</option><option value="popup">Marker selected</option><option value="nophoto">Selected: imported, no photo</option><option value="list">Phone: sheet expanded to results</option><option value="layers">Layers and legend open</option><option value="nobound">Boundary layers unavailable</option><option value="filtered">Filtered by status chip</option><option value="search">Search GA-000010</option><option value="empty">No match</option><option value="loading">Loading assets</option><option value="error">Assets failed to load</option></select></label>
-<label><input type="checkbox" id="keys"> Show text keys</label></div>
+<label><input type="checkbox" id="keys"> Show text keys</label>
+<label><input type="checkbox" id="mo" checked> Play transitions</label></div>
 
 <div class="stage"><div class="device"><div class="app" id="app">
 
@@ -305,35 +344,37 @@ html[dir=rtl] .pop .card{direction:rtl}
  </div>
 
  <!-- controls: one glass stack on the start side (D-066, bilingual-rtl) -->
- <div class="mctl" role="group" data-al="map.controls" data-test="ctrl-stack">
+ <div class="mctl gc" role="group" data-al="map.controls" data-test="ctrl-stack">
   <button class="btn ic" data-al="map.zoom_in"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg></button>
   <button class="btn ic" data-al="map.zoom_out"><svg class="ph" aria-hidden="true"><use href="#ph-minus"/></svg></button>
   <hr aria-hidden="true">
   <button class="btn ic" data-al="map.locate"><svg class="ph" aria-hidden="true"><use href="#ph-crosshair"/></svg></button>
-  <button class="btn ic" data-go="layers" data-al="boundary_layers" aria-expanded="false" data-st="!layers !nobound"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button>
-  <button class="btn ic" data-go="default" data-al="boundary_layers" aria-expanded="true" data-st="layers nobound"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button>
+  <button class="btn ic" id="lybtn" data-go="layers" data-al="boundary_layers" aria-expanded="false"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button>
  </div>
 
  <!-- small legend chip (opens the layers panel) and the Esri attribution with a scale bar -->
- <div class="mapfoot">
+ <div class="mapfoot gc">
   <button class="lgd" data-go="layers"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><svg class="sy" aria-hidden="true"><use href="#s-out"/></svg><span data-k="map.legend"></span></button>
   <div class="mapinfo"><span class="scale" aria-hidden="true"></span><span data-k="map.scale"></span><bdi dir="ltr">Esri, Maxar</bdi></div>
  </div>
 
  <!-- layers and legend: bottom sheet on a phone, popover on desktop -->
- <section class="lyr gl2" data-st="layers nobound" role="dialog" aria-labelledby="lyh">
+ <section class="lyr gl2 gc" id="lyr" role="dialog" aria-labelledby="lyh">
+  <div class="li" id="li">
   <button class="grab on-phone" data-go="default" data-al="sheet.toggle"></button>
   <div class="lh"><h2 id="lyh" data-k="boundary_layers"></h2><button class="btn ic" data-go="default" data-al="action.close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
   <div data-st="layers"><label class="sw"><span data-k="layer.districts"></span><input type="checkbox" role="switch" checked></label><label class="sw"><span data-k="layer.municipalities"></span><input type="checkbox" role="switch"></label></div>
   <div data-st="nobound"><div class="ban w" role="status"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><p data-k="msg.boundaries_unavailable"></p></div><label class="sw"><span data-k="layer.districts"></span><input type="checkbox" role="switch" disabled></label><label class="sw"><span data-k="layer.municipalities"></span><input type="checkbox" role="switch" disabled></label></div>
   <h3 data-k="map.legend"></h3>
   <ul class="lg"><li class="st"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></li><li class="st"><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><span data-k="status.needs_maintenance"></span></li><li class="st"><svg class="sy" aria-hidden="true"><use href="#s-out"/></svg><span data-k="status.out_of_service"></span></li></ul>
+  </div>
  </section>
 
- <!-- phone bottom sheet: peek (count + Add asset) -->
- <div class="sheet gl2 on-phone" data-test="sheet" data-st="!popup !nophoto !search !layers !nobound">
-  <button class="grab" type="button" data-go="list" data-st="!list" data-al="sheet.toggle" aria-expanded="false"></button>
+ <!-- phone bottom sheet: ONE glass shape (D-074). Peek, results list and asset card are contents of the same sheet; its height morphs between them. -->
+ <div class="sheet gl2 on-phone" id="sheet" data-test="sheet"><div class="si" id="si">
+  <button class="grab" type="button" data-go="list" data-st="!list !popup !nophoto !search" data-al="sheet.toggle" aria-expanded="false"></button>
   <button class="grab" type="button" data-go="default" data-st="list" data-al="sheet.toggle" aria-expanded="true"></button>
+  <button class="grab" type="button" data-go="zoomed" data-st="popup nophoto search" data-al="sheet.toggle"></button>
   <div class="peek" data-st="default zoomed filtered list">
    <p data-count></p>
    <a class="btn pri" href="05-asset-form.html" data-ro="admin de"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
@@ -342,15 +383,14 @@ html[dir=rtl] .pop .card{direction:rtl}
   <div class="peek" data-st="loading"><p role="status" data-k="map.loading"></p><div class="sk" style="flex:1;min-width:96px"></div></div>
   <div class="peek" data-st="empty" role="status"><p data-k="msg.no_assets"></p><button class="btn sec" data-go="default"><span data-k="action.clear_filters"></span></button></div>
   <div class="peek" data-st="error" role="alert"><p data-k="msg.load_failed"></p><button class="btn sec" data-go="default"><span data-k="action.retry"></span></button></div>
- </div>
- <!-- phone bottom sheet: marker selected, asset card -->
- <div class="sheet gl2 on-phone acard" data-test="sheet" data-st="popup nophoto search" role="dialog" aria-labelledby="pc">
-  <button class="grab" data-go="zoomed" data-al="sheet.toggle"></button>
+ <!-- same sheet, marker selected: the asset card -->
+ <div class="acard" data-st="popup nophoto search" role="dialog" aria-labelledby="pc">
   <div class="top"><span class="thumb" aria-hidden="true" data-st="!nophoto"></span><span class="thumb none" data-st="nophoto" data-k="import.no_photo"></span>
    <span class="grow"><b id="pc" data-f="nm"></b><small data-f="no"></small><small data-f="cat"></small><span class="st" data-f="st"></span></span>
    <button class="btn ic" data-go="zoomed" data-al="action.close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
   <a class="btn pri bk" href="04-asset-details.html"><span data-k="action.view_details"></span></a>
  </div>
+ </div></div>
 </div>
 
 <nav class="bnav on-phone" data-al="nav.main">
@@ -362,7 +402,7 @@ html[dir=rtl] .pop .card{direction:rtl}
 </div></div></div>
 
 <section class="note" dir="ltr">
-<h2>Screen note: 06 Map (Step A hero screen, revision 3: minimalist and modern map UI, D-072)</h2>
+<h2>Screen note: 06 Map (Step A hero screen, revision 4: Liquid Glass, D-074, on the minimalist map UI, D-072)</h2>
 <ul>
 <li><b>Stories:</b> US-024 (all assets in clusters on the Esri hybrid base map; status by shape and label; legend in the UI language), US-025 (tap a marker: asset card with photo or <code>import.no_photo</code>, number, name, category, status, View details), US-026 (search and filters drive the map; result count; centre on a single result; <code>msg.no_assets</code>), US-027 (Districts and Municipalities layers, both off at start, names in the UI language, disabled with <code>msg.boundaries_unavailable</code>, no editing), US-020 AC4 (the filter button opens the same filters as the list), US-046 (language switch always visible).</li>
 <li><b>One primary action:</b> Add asset (Forest pill, Data Entry and Admin only). On a phone it sits in the bottom sheet's peek; when a marker is selected the sheet becomes the asset card and its View details is the primary instead. On desktop Add asset is the inverse pill in the top bar and View details in the popover is secondary. Viewers see neither.</li>
@@ -376,7 +416,14 @@ html[dir=rtl] .pop .card{direction:rtl}
 <li><b>Boundary layers</b> are the BO's map-service layers shown live (D-061): white outlines, labels on a Paper plate (0.92) in Forest. In English a district without an English name shows its Arabic name (D-064), here "حي الاختبار". Fixture names (Al Olaya, Al Malaz) are sample data.</li>
 <li><b>States:</b> loading = skeleton in the sheet or panel, the map stays usable; error and no match = a message with one action in the sheet or panel (no floating cards); boundaries unavailable = warning in the layers panel with disabled switches. Wording uses the glossary keys.</li>
 <li><b>Icons:</b> one family, Phosphor Regular (MIT), as an inline <code>&lt;symbol id="ph-…"&gt;</code> sprite. The paths are the official Phosphor SVGs from <code>brand/icons/sprite.svg</code> (filled, <code>fill: currentColor</code>, no stroke), pasted into the hidden sprite. The full list and mapping is in HO-004a. No emoji. Decorative icons are hidden from screen readers; icon buttons have an accessible name.</li>
-<li><b>Glass (D-067, D-071, D-072):</b> level 1 (0.62): header, tab bar. Level 2 (0.76): the sheet, the layers panel, the popover. Chip (0.80, no blur): the control stack and the Legend chip. One shadow level for everything floating, no sheen or inner highlight. Worst-case contrast over black imagery: level 1 Ink 4.8:1; level 2 Ink 7.1, Forest 4.6; chip Forest 5.1. Plates (no blur): search pill (white 0.94), status chips (white 0.94 or Forest), district labels, scale plate. Fallback: opaque Paper and a Forest bar. No ancestor of a glass element has <code>transform</code> or <code>filter</code> (the markers and clusters use <code>transform</code> but are not glass and have no glass children).</li>
+<li><b>Liquid Glass (D-074), translated to CSS:</b>
+<br>(1) <i>Containers.</i> Sibling glass controls are one shape: the control stack (zoom, my location, layers, inner dividers), the status chips floating over the map (one level-1 rail, Ink text), the Legend chip with the scale and Esri attribution (one chip-level shape), the language switch (one track, one thumb that slides) and the phone tab bar.
+<br>(2) <i>Where.</i> Glass only on the bars, the floating stack, the rail, the legend container, the sheet, the layers panel and the popover. Not on lists, rows, forms or the results panel (solid). Never nested: the buttons inside a glass surface are tints with an edge highlight and no blur of their own, and the search pill is a white plate. No two blurred layers overlap at any point.
+<br>(3) <i>Prominent and plain.</i> Primary = prominent glass: Forest tint 0.80, white text, 1 px top highlight and a soft bottom shade (Add asset, View details on a phone, the selected chip, the layers button while open). Contrast of white on the tint over the worst backdrop (white) is 5.1:1; a white specular wash would drop it to 4.2:1, so prominent controls get no wash. Secondary = plain glass: jade tint 0.72, Forest text (View details in the desktop popover, Retry, Clear filters). In the desktop top bar, which is already a Forest glass bar, Add asset is the inverse Paper pill.
+<br>(4) <i>Interactive.</i> Hover brightens (white 0.6 on icon buttons, a lighter jade on plain, a deeper tint on prominent so white text keeps its contrast), press insets and darkens, the double focus ring is unchanged. Only controls respond; the glass surfaces do not.
+<br>(5) <i>Morph.</i> The phone sheet is one shape whose height morphs between peek, asset card and results list (content cross-fades). The layers panel rises from the bottom on a phone and grows out of the layers button on desktop (size, radius, opacity). The search pill widens when focused while the chip rail fades out. The language thumb slides. 250 to 320 ms, ease-out; nothing moves under <code>prefers-reduced-motion</code>; the state bar has a "Play transitions" switch.
+<br>(6) <i>Look.</i> 1 px inner top highlight (white 0.5) and a 48 px specular wash (white 0.30 fading to 0) on level 1, level 2 and chip glass. Blur 18 px. One shadow level.
+<br>(7) <i>Readability (unchanged).</i> Levels 0.62, 0.76, 0.80 and the Forest bar; worst-case contrast over black imagery: level 1 Ink 4.8:1; level 2 Ink 7.1, Forest 4.6; chip Forest 5.1; plates keep search, district labels and the scale text safe. Fallback (no backdrop-filter, or reduced transparency): opaque Paper, solid Forest bar and solid Forest primary, no wash, no highlight. No ancestor of a glass element has <code>transform</code> or <code>filter</code> or opacity below 1.</li>
 <li><b>Type:</b> three sizes only: 1.1em (title), 1em, 0.85em. Spacing is on an 8 px grid.</li>
 </ul>
 </section>
@@ -428,7 +475,8 @@ function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr
  if(st=='search'||st=='nophoto')S.sel=1;
  const sel=['popup','nophoto','search'].includes(st),showAll=['zoomed','popup','nophoto','list'].includes(st);
  const cnt=st=='search'?1:st=='filtered'?CNT[S.chip]:st=='empty'?0:CNT.all;
- const app=$('#app');app.classList.toggle('lyr-open',st=='layers'||st=='nobound');app.classList.toggle('hide-foot',st=='layers'||st=='nobound'||st=='list');app.classList.toggle('hide-lgd',sel);app.style.setProperty('--sh',st=='list'?'336px':sel?'208px':(st=='empty'||st=='error')?'136px':'88px');
+ const app=$('#app');app.classList.toggle('lyr-open',st=='layers'||st=='nobound');app.classList.toggle('hide-foot',st=='layers'||st=='nobound'||st=='list');app.classList.toggle('hide-lgd',sel);
+ const lo=st=='layers'||st=='nobound';$('#sheet').classList.toggle('off',lo);$('#lyr').classList.toggle('open',lo);const lb=$('#lybtn');lb.setAttribute('aria-expanded',String(lo));lb.dataset.go=lo?'default':'layers';
  /* markers */
  A.forEach(a=>{const e=$('#m-'+a.id);let v=showAll||(st=='filtered'&&a.s==S.chip)||(st=='search'&&a.id==1);e.hidden=!v;e.classList.toggle('sel',v&&sel&&a.id==S.sel);e.setAttribute('aria-label',a.nm+', '+dg(a.no)+', '+tx('data:cat.'+a.c)+', '+tx(SS[a.s][1]))});
  /* clusters */
@@ -448,7 +496,10 @@ function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr
  $$('input[type=search]').forEach(i=>{i.value=st=='search'?'GA-000010':st=='empty'?'zzz':'';i.dir=i.value?'ltr':'auto'});
  $$('[data-count]').forEach(e=>e.textContent=tx('list.count',{n:cnt}));$$('[data-n]').forEach(e=>e.textContent=nf(+e.dataset.n));$$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));
  $$('[data-st],[data-ro]').forEach(e=>{if(e.classList.contains('mk'))return;e.hidden=!((!e.dataset.st||ok(e.dataset.st,S.state))&&(!e.dataset.ro||ok(e.dataset.ro,S.role)))});
- $$('[data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
+ $$('[data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel]);fit()}
+/* glass shapes size to their content: the sheet and the layers panel get an explicit height so the CSS can morph it */
+function fit(){const app=$('#app'),si=$('#si'),li=$('#li');app.style.setProperty('--sh',(si.offsetHeight||0)+'px');app.style.setProperty('--lh',(li.offsetHeight||320)+'px')}
+if(window.ResizeObserver){const ro=new ResizeObserver(fit);ro.observe($('#si'));ro.observe($('#li'))}
 $$('.wf [data-sel]').forEach(s=>S[s.dataset.sel]=s.value);
 {const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state']){let v=q.get(k);if(v==null)continue;if(k=='role'&&v=='de2')v='de';if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');S[k]=k=='w'?+v:v;R();return}
@@ -458,8 +509,10 @@ const a=e.target.closest('a[href*=".html"]');if(a){const[f,hs]=a.getAttribute('h
 /* hovering or focusing a result row rings its marker */
 function hl(e){$$('.mk.hl').forEach(m=>m.classList.remove('hl'));const r=e.target.closest&&e.target.closest('.row');if(r){const m=document.getElementById('m-'+r.dataset.id);if(m&&!m.hidden)m.classList.add('hl')}}
 document.addEventListener('mouseover',hl);document.addEventListener('focusin',hl);document.addEventListener('mouseout',()=>$$('.mk.hl').forEach(m=>m.classList.remove('hl')));
-document.addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(s){S[s.dataset.sel]=s.value;R()}if(e.target.id=='keys')document.body.classList.toggle('keys',e.target.checked)});
+document.addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(s){S[s.dataset.sel]=s.value;R()}if(e.target.id=='keys')document.body.classList.toggle('keys',e.target.checked);if(e.target.id=='mo')document.body.classList.toggle('still',!e.target.checked)});
 R();
+/* transitions are switched on after the first paint so the page does not animate on load */
+requestAnimationFrame(()=>requestAnimationFrame(()=>$('#app').classList.add('ready')));
 </script>
 </body>
 </html>

@@ -28,26 +28,32 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
 /* icons: official Phosphor Regular, filled paths (sprite below) */
 .ph{width:24px;height:24px;flex:none;fill:currentColor}
 /* ===== Button kit, minimalist (D-072). Same block in every screen ===== */
-.btn{--bg:transparent;--bg-h:rgba(64,78,59,.08);--bg-a:rgba(64,78,59,.16);--fx:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 24px;border:0;border-radius:999px;background-color:var(--bg);color:var(--forest);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--fx);outline:2px solid transparent;outline-offset:3px;transition:background-color .15s var(--ease),box-shadow .15s var(--ease);-webkit-tap-highlight-color:transparent}
-.btn.pri{min-height:48px;color:#fff;--bg:var(--forest);--bg-h:var(--forest-p);--bg-a:var(--ink)}
-.btn.sec{--bg:rgba(186,200,177,.72);--bg-h:rgba(186,200,177,.92);--bg-a:#BAC8B1}
+.btn{--bg:transparent;--bg-h:rgba(64,78,59,.08);--bg-a:rgba(64,78,59,.16);--fx:0 0 0 0 transparent;--hi:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 24px;border:0;border-radius:999px;background-color:var(--bg);color:var(--forest);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--fx),var(--hi);outline:2px solid transparent;outline-offset:3px;transition:background-color .15s var(--ease),box-shadow .15s var(--ease);-webkit-tap-highlight-color:transparent}
+/* Liquid Glass buttons (D-074): primary = prominent glass (Forest tint, white text), secondary = plain glass. Inside the glass card they carry tint, edge highlight and shade but no second blur. */
+.btn.pri{min-height:48px;color:#fff;--bg:var(--g-ptint);--bg-h:var(--g-ptint-h);--bg-a:var(--g-ptint-a);--hi:var(--hi-pri);background-image:var(--p-shade)}
+.btn.sec{--bg:var(--g-sec);--bg-h:var(--g-sec-h);--bg-a:#BAC8B1;--hi:var(--hi-sec)}
 .btn.ic{width:44px;height:44px;padding:0}
 .btn.bk{width:100%}
 .btn.is-focus,.btn:focus-visible{--fx:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
-@media (hover:hover){.btn:hover{background-color:var(--bg-h)}.btn:active{background-color:var(--bg-a)}}
-.btn.btn[disabled],.btn.btn[aria-disabled=true]{--bg:rgba(64,78,59,.1);--bg-h:rgba(64,78,59,.1);--bg-a:rgba(64,78,59,.1);color:rgba(64,78,59,.58);cursor:not-allowed}
+@media (hover:hover){.btn:hover{background-color:var(--bg-h)}}
+.btn:active{background-color:var(--bg-a);--hi:var(--hi-press)}
+.btn.btn[disabled],.btn.btn[aria-disabled=true]{--bg:rgba(64,78,59,.1);--bg-h:rgba(64,78,59,.1);--bg-a:rgba(64,78,59,.1);--hi:0 0 0 0 transparent;background-image:none;color:rgba(64,78,59,.58);cursor:not-allowed}
 .btn[aria-busy=true]{pointer-events:none}
 .btn[aria-busy=true]::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:2px solid currentColor;border-inline-end-color:transparent;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.seg{display:inline-flex;border-radius:999px;background:rgba(186,200,177,.85);isolation:isolate}
-.seg button{position:relative;z-index:0;min-height:32px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--forest);font:inherit;font-size:.85em;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:color .15s}
-.seg button::before{content:"";position:absolute;inset:3px;z-index:-1;border-radius:999px;transition:background-color .15s var(--ease)}
+/* Language switch = one glass container (D-074): one track, one sliding thumb. Flat tint on the card's glass, no blur of its own. */
+.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border-radius:999px;background:rgba(186,200,177,.85);box-shadow:var(--g-hi);isolation:isolate}
+.seg::before{content:"";position:absolute;z-index:0;inset-block:3px;inset-inline-start:3px;inline-size:calc(50% - 3px);border-radius:999px;background:var(--forest);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.seg:has(button:nth-child(2)[aria-pressed=true])::before{inset-inline-start:50%}
+.seg button{position:relative;z-index:1;min-height:32px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--forest);font:inherit;font-size:.85em;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:color .2s,background-color .15s}
 .seg button::after{content:"";position:absolute;inset-block:-6px;inset-inline:0}
 .seg button[aria-pressed=true]{color:#fff}
-.seg button[aria-pressed=true]::before{background:var(--forest)}
-@media (hover:hover){.seg button[aria-pressed=false]:hover::before{background:rgba(255,255,255,.5)}}
+@media (hover:hover){.seg button[aria-pressed=false]:hover{background:rgba(255,255,255,.4)}}
+.seg button[aria-pressed=false]:active{background:rgba(64,78,59,.14)}
 .seg button:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.ready .seg::before{transition:inset-inline-start .3s var(--ease)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.btn[aria-busy=true]::before{border-inline-end-color:currentColor;opacity:.6}}
+body.still *,body.still *::before,body.still *::after{transition:none!important;animation:none!important}
 /* fields */
 .fld{display:block;margin-block-end:16px}.lb{display:block;font-weight:600;margin-block-end:8px}
 .in{display:block;width:100%;min-height:48px;padding:8px 16px;border:1px solid var(--slate);border-radius:12px;background:#fff;color:inherit;font:inherit;outline:2px solid transparent;transition:box-shadow .15s var(--ease),border-color .15s}
@@ -67,11 +73,14 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
 .pw{position:relative;display:block}.pw .in{padding-inline-end:56px}.pw .btn{position:absolute;inset-block-start:2px;inset-inline-end:2px}
 .go{margin-block-start:24px}
 @container (min-width:1024px){.lgn{justify-content:flex-start;padding-inline:112px}.card{max-width:432px;padding:16px 40px 40px}}
-/* ===== Glass layer (D-067, D-071, D-072): no sheen, no inner highlight, one shadow level ===== */
-:root{--g-l2:rgba(245,245,245,.76);--g-blur:blur(18px) saturate(170%);--g-edge:rgba(255,255,255,.6);--shadow:0 4px 16px rgba(38,47,35,.16);--g-solid:#F5F5F5;--line:#D0D7CC}
-.gl2{background:var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow)}
-@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.gl2{background:var(--g-solid)}}
-@media (prefers-reduced-transparency:reduce){.gl2{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:var(--line)}}
+/* ===== Liquid Glass layer (D-067, D-071, D-072, D-074): level 2 (0.76), blur 18 px, 1 px top highlight, 48 px specular wash, one shadow ===== */
+:root{--g-l2:rgba(245,245,245,.76);--g-blur:blur(18px) saturate(170%);--g-edge:rgba(255,255,255,.3);--shadow:0 4px 16px rgba(38,47,35,.16);--g-hi:inset 0 1px 0 rgba(255,255,255,.5);--g-spec:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,0) 48px);--g-ptint:rgba(64,78,59,.8);--g-ptint-h:rgba(64,78,59,.9);--g-ptint-a:rgba(38,47,35,.96);--p-shade:linear-gradient(180deg,rgba(38,47,35,0) 0,rgba(38,47,35,.14) 100%);--g-sec:rgba(186,200,177,.72);--g-sec-h:rgba(208,218,201,.92);--hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.5);--hi-press:inset 0 2px 4px rgba(38,47,35,.26);--line:#D0D7CC}
+.gl2{background:var(--g-spec),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi)}
+/* Fallback (no backdrop-filter, or reduced transparency): opaque Paper card, solid Forest primary, no wash, no highlight */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root{--g-l2:#F5F5F5;--g-spec:none;--g-hi:0 0 0 0 transparent;--g-ptint:#404E3B;--g-ptint-h:#303B2C;--g-ptint-a:#262F23;--p-shade:none;--g-sec:#BAC8B1;--g-sec-h:#D0DAC9;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-edge:#D0D7CC}}
+@media (prefers-reduced-transparency:reduce){:root{--g-l2:#F5F5F5;--g-spec:none;--g-blur:none;--g-hi:0 0 0 0 transparent;--g-ptint:#404E3B;--g-ptint-h:#303B2C;--g-ptint-a:#262F23;--p-shade:none;--g-sec:#BAC8B1;--g-sec-h:#D0DAC9;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-edge:#D0D7CC}}
+@keyframes gin{from{opacity:0}}
+.card .ban:not([hidden]){animation:gin .25s var(--ease)}
 </style>
 </head>
 <body>
@@ -95,7 +104,8 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
 <button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
 <button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
 <label>State <select data-sel="state"><option value="default">Empty</option><option value="busy">Logging in</option><option value="failed">Wrong username or password</option><option value="locked">Locked (5 failed)</option><option value="session">Session ended / asked for a link</option></select></label>
-<label><input type="checkbox" id="keys"> Show text keys</label></div>
+<label><input type="checkbox" id="keys"> Show text keys</label>
+<label><input type="checkbox" id="mo" checked> Play transitions</label></div>
 
 <div class="stage"><div class="device"><div class="app">
 <main class="lgn">
@@ -118,13 +128,14 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
 </div></div></div>
 
 <section class="note" dir="ltr">
-<h2>Screen note: 01 Login (Step A hero screen, revision 3: minimalist, D-072)</h2>
+<h2>Screen note: 01 Login (Step A hero screen, revision 4: Liquid Glass, D-074, on the minimalist base, D-072)</h2>
 <ul>
 <li><b>Stories:</b> US-001 (log in, AC2–AC5, AC7), US-008 (locked message, AC2, AC5), US-046 (Arabic by default, switch visible before login, AC1), US-006 (no self-service reset: the help line points to the System Administrator).</li>
 <li><b>Roles:</b> everyone, logged out. A deactivated account gets the same <code>msg.login_failed</code> (US-001 AC4), so there is no extra state for it.</li>
-<li><b>One primary action:</b> the full-width Forest "Log in" pill. No arrow bubble, no highlight, no shadow. The show-password button is a flat 44 px icon button (Phosphor <code>eye</code>).</li>
+<li><b>One primary action:</b> the full-width prominent-glass "Log in" pill. No arrow bubble, no drop shadow. The show-password button is a flat 44 px icon button (Phosphor <code>eye</code>).</li>
 <li><b>Calmer backdrop:</b> Mist land, a Pale jade sea and three Slate green contour lines. Removed from revision 2: the dashed Sage lines, the faint pins, the extra contour lines and the Paper patch. Static, decorative, hidden from screen readers, never mirrored. The darkest drawn colour is lighter than Slate green, so the contrast figures use solid Slate green as the worst case.</li>
-<li><b>Card:</b> one level-2 glass card (Paper at 0.76, blur 18 px, saturate 170%), 24 px corners, one shadow, no sheen or inner highlight. It holds fields, so the inputs and button are solid. Worst case over solid Slate green: Ink 9.8:1, Forest 6.3:1, Slate ink 5.5:1 (all pass AA; no plate needed). Fallback (reduced transparency or no <code>backdrop-filter</code>): opaque <code>#F5F5F5</code>.</li>
+<li><b>Liquid Glass (D-074):</b> the card is the only glass layer on this screen (floating card, never nested). It has a 1 px top highlight (white 0.5) and a 48 px specular wash. The language switch is one glass container (one track, one thumb that slides between the two options). "Log in" is prominent glass: Forest tint 0.80, white text, top highlight and soft bottom shade; it sits inside the card, so it has no blur of its own. White on the tint over the worst backdrop (white) is 5.1:1; a white wash on it would give 4.2:1, so it has none. Hover deepens the tint, press insets and darkens. Banners fade in. Transitions are 250 to 300 ms and stop under <code>prefers-reduced-motion</code>; the state bar has a "Play transitions" switch. Fallback: opaque card and solid Forest button.</li>
+<li><b>Card:</b> one level-2 glass card (Paper at 0.76, blur 18 px, saturate 170%), 24 px corners, one shadow. It holds fields, so the inputs are solid. Worst case over solid Slate green: Ink 9.8:1, Forest 6.3:1, Slate ink 5.5:1 (all pass AA; no plate needed). Fallback (reduced transparency or no <code>backdrop-filter</code>): opaque <code>#F5F5F5</code>.</li>
 <li><b>Identity:</b> the Forest mark (48 px) and the product name in the UI language as the page title, with the other language's name under it in small Slate ink. The mark is never mirrored. Three type sizes only: 1.25em (name), 1em, 0.85em (hint, other name, language switch).</li>
 <li><b>Language switch:</b> small (32 px tall, with a 44 px tap area), top end of the card, visible before login. The options keep their own script.</li>
 <li><b>Messages:</b> flat tinted banners with an icon and text, no coloured stripe: session ended (info, <code>lock-key</code>), wrong username or password (error, <code>warning-circle</code>), locked (error, <code>lock-key</code>). The error never says which field was wrong. Session ended is shown when the 8-hour session or the 60-minute idle timeout ends (D-056), or when a logged-out user opens a link such as <code>/assets/GA-000001</code>; after login the user lands on the page they asked for (US-001 AC5), and unsaved form input is kept.</li>
@@ -167,8 +178,9 @@ $$('.wf [data-sel]').forEach(s=>S[s.dataset.sel]=s.value);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');S[k]=k=='w'?+v:v;R();return}
 const g=e.target.closest('[data-go]');if(g){e.preventDefault();S.state=g.dataset.go;R();return}
 const a=e.target.closest('a[href*=".html"]');if(a){const[f,hs]=a.getAttribute('href').split('#');const p=new URLSearchParams(hs||'');p.set('lang',S.lang);p.set('w',S.w);if(S.role&&!p.has('role'))p.set('role',S.role);a.href=f+'#'+p;return}});
-document.addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(s){S[s.dataset.sel]=s.value;R()}if(e.target.id=='keys')document.body.classList.toggle('keys',e.target.checked)});
+document.addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(s){S[s.dataset.sel]=s.value;R()}if(e.target.id=='keys')document.body.classList.toggle('keys',e.target.checked);if(e.target.id=='mo')document.body.classList.toggle('still',!e.target.checked)});
 R();
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.app').classList.add('ready')));
 </script>
 </body>
 </html>

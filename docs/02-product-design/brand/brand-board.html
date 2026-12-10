@@ -17,8 +17,11 @@
  --f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
  --ring-in:var(--paper);--ring-out:var(--forest);--ease:cubic-bezier(.2,.8,.2,1);
  --g-l1:rgba(245,245,245,.62);--g-l2:rgba(245,245,245,.76);--g-chip:rgba(245,245,245,.8);--g-tint:rgba(64,78,59,.8);
- --g-blur:blur(18px) saturate(170%);--g-edge:rgba(255,255,255,.6);--g-edge-t:rgba(255,255,255,.22);
- --shadow:0 4px 16px rgba(38,47,35,.16);--g-solid:#F5F5F5;--g-solid-t:#404E3B}
+ --g-blur:blur(18px) saturate(170%);--g-edge:rgba(255,255,255,.3);--g-edge-t:rgba(255,255,255,.22);
+ --shadow:0 4px 16px rgba(38,47,35,.16);--g-solid:#F5F5F5;--g-solid-t:#404E3B;
+ --g-hi:inset 0 1px 0 rgba(255,255,255,.5);--g-spec:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,0) 48px);
+ --g-ptint:rgba(64,78,59,.8);--g-ptint-h:rgba(64,78,59,.9);--g-ptint-a:rgba(38,47,35,.96);--p-shade:linear-gradient(180deg,rgba(38,47,35,0) 0,rgba(38,47,35,.14) 100%);
+ --g-sec:rgba(186,200,177,.72);--g-sec-h:rgba(208,218,201,.92);--hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.5);--hi-press:inset 0 2px 4px rgba(38,47,35,.26);--dur:.3s}
 *{box-sizing:border-box}
 body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.5 var(--f)}
 main{max-width:1040px;margin-inline:auto;padding:32px 24px 64px}
@@ -60,36 +63,37 @@ td .chip{display:inline-block;inline-size:16px;block-size:16px;border-radius:4px
 .status svg{width:24px;height:24px}
 .toc{display:flex;flex-wrap:wrap;gap:0;margin:0;padding:0;list-style:none}
 /* ===== Button kit, minimalist (D-072). Same block in every screen ===== */
-.btn{--bg:transparent;--bg-h:rgba(64,78,59,.08);--bg-a:rgba(64,78,59,.16);--fx:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 24px;border:0;border-radius:999px;background-color:var(--bg);color:var(--forest);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--fx);outline:2px solid transparent;outline-offset:3px;transition:background-color .15s var(--ease),box-shadow .15s var(--ease);-webkit-tap-highlight-color:transparent}
-.btn.pri{min-height:48px;color:#fff;--bg:var(--forest);--bg-h:var(--forest-p);--bg-a:var(--ink)}
-.btn.sec{--bg:rgba(186,200,177,.72);--bg-h:rgba(186,200,177,.92);--bg-a:#BAC8B1}
-.btn.inv{color:var(--forest);--bg:var(--paper);--bg-h:#fff;--bg-a:var(--mist)}
+.btn{--bg:transparent;--bg-h:rgba(64,78,59,.08);--bg-a:rgba(64,78,59,.16);--fx:0 0 0 0 transparent;--hi:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 24px;border:0;border-radius:999px;background-color:var(--bg);color:var(--forest);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--fx),var(--hi);outline:2px solid transparent;outline-offset:3px;transition:background-color .15s var(--ease),box-shadow .15s var(--ease);-webkit-tap-highlight-color:transparent}
+.btn.pri{min-height:48px;color:#fff;--bg:var(--g-ptint);--bg-h:var(--g-ptint-h);--bg-a:var(--g-ptint-a);--hi:var(--hi-pri);background-image:var(--p-shade)}
+.btn.sec{--bg:var(--g-sec);--bg-h:var(--g-sec-h);--bg-a:#BAC8B1;--hi:var(--hi-sec)}
+.btn.inv{color:var(--forest);--bg:var(--paper);--bg-h:#fff;--bg-a:var(--mist);--hi:0 0 0 0 transparent;background-image:none}
 .btn.ic{width:44px;height:44px;padding:0}
 .btn.bk{width:100%}
 .ph{width:24px;height:24px;flex:none;fill:currentColor}
 .btn.is-hover{background-color:var(--bg-h)}
-.btn.is-active{background-color:var(--bg-a)}
+.btn.is-active{background-color:var(--bg-a);--hi:var(--hi-press)}
 .btn.is-focus,.btn:focus-visible{--fx:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
-@media (hover:hover){.btn:hover{background-color:var(--bg-h)}.btn:active{background-color:var(--bg-a)}}
-.btn.btn[disabled],.btn.btn[aria-disabled=true]{--bg:rgba(64,78,59,.1);--bg-h:rgba(64,78,59,.1);--bg-a:rgba(64,78,59,.1);color:rgba(64,78,59,.58);cursor:not-allowed}
+@media (hover:hover){.btn:hover{background-color:var(--bg-h)}}
+.btn:active{background-color:var(--bg-a);--hi:var(--hi-press)}
+.btn.btn[disabled],.btn.btn[aria-disabled=true]{--bg:rgba(64,78,59,.1);--bg-h:rgba(64,78,59,.1);--bg-a:rgba(64,78,59,.1);--hi:0 0 0 0 transparent;background-image:none;color:rgba(64,78,59,.58);cursor:not-allowed}
 .btn[aria-busy=true]{pointer-events:none}
 .btn[aria-busy=true]::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:2px solid currentColor;border-inline-end-color:transparent;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.seg{display:inline-flex;border-radius:999px;background:rgba(186,200,177,.85);isolation:isolate}
-.seg button{position:relative;z-index:0;min-height:32px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--forest);font:inherit;font-size:.85em;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:color .15s}
-.seg button::before{content:"";position:absolute;inset:3px;z-index:-1;border-radius:999px;transition:background-color .15s var(--ease)}
+.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border-radius:999px;background:var(--seg-bg,rgba(186,200,177,.85));box-shadow:var(--g-hi);isolation:isolate}
+.seg::before{content:"";position:absolute;z-index:0;inset-block:3px;inset-inline-start:3px;inline-size:calc(50% - 3px);border-radius:999px;background:var(--seg-th,var(--forest));box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:inset-inline-start var(--dur) var(--ease)}
+.seg:has(button:nth-child(2)[aria-pressed=true])::before{inset-inline-start:50%}
+.seg button{position:relative;z-index:1;min-height:32px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--forest);font:inherit;font-size:.85em;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:color .2s,background-color .15s}
 .seg button::after{content:"";position:absolute;inset-block:-6px;inset-inline:0}
 .seg button[aria-pressed=true]{color:#fff}
-.seg button[aria-pressed=true]::before{background:var(--forest)}
-@media (hover:hover){.seg button[aria-pressed=false]:hover::before{background:rgba(255,255,255,.5)}}
-.seg button.is-hover[aria-pressed=false]::before{background:rgba(255,255,255,.5)}
+@media (hover:hover){.seg button[aria-pressed=false]:hover{background:rgba(255,255,255,.4)}}
+.seg button.is-hover[aria-pressed=false]{background:rgba(255,255,255,.4)}
+.seg button[aria-pressed=false]:active{background:rgba(64,78,59,.14)}
 .seg button:focus-visible,.seg button.is-focus{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
 .seg button[disabled]{color:rgba(64,78,59,.55);cursor:not-allowed}
-.on-dark{--ring-in:var(--forest-p);--ring-out:#fff}
-.on-dark .seg{background:rgba(38,47,35,.4)}
+.on-dark{--ring-in:var(--forest-p);--ring-out:#fff;--seg-bg:rgba(38,47,35,.4);--seg-th:var(--paper)}
 .on-dark .seg button{color:#fff}.on-dark .seg button[aria-pressed=true]{color:var(--forest)}
-.on-dark .seg button[aria-pressed=true]::before{background:var(--paper)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.btn[aria-busy=true]::before{border-inline-end-color:currentColor;opacity:.6}}
+body.still *,body.still *::before,body.still *::after{transition:none!important;animation:none!important}
 /* button matrix */
 .bm{width:100%;min-width:760px}
 .bm th,.bm td{padding:16px;text-align:center}.bm th:first-child,.bm td:first-child{text-align:start;font-weight:600;white-space:nowrap}
@@ -98,15 +102,26 @@ td .chip{display:inline-block;inline-size:16px;block-size:16px;border-radius:4px
 /* glass demo (no sheen, no inner highlight, one shadow) */
 .stagebd{position:relative;border-radius:24px;overflow:hidden;min-height:320px;padding:24px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-content:start;background:radial-gradient(ellipse 60% 22% at 20% 0,#151D18 0 62%,transparent 70%),radial-gradient(ellipse 34% 90% at 100% 50%,#3F6E7C 0 68%,transparent 71%),radial-gradient(ellipse 30% 22% at 22% 40%,#7E8C6A 0 60%,transparent 63%),linear-gradient(160deg,#A99E80,#9C9479 45%,#B0A68A)}
 .gl,.gl2,.glt,.gchip{position:relative;border-radius:24px;padding:16px}
-.gl{background:var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow);color:var(--ink)}
-.gl2{background:var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow);color:var(--ink)}
-.glt{background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge-t);color:#fff}
-.gchip{border-radius:999px;padding:8px 16px;background:var(--g-chip);box-shadow:var(--shadow);justify-self:start;align-self:start;font-weight:700;color:var(--forest)}
+.gl{background:var(--g-spec),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi);color:var(--ink)}
+.gl2{background:var(--g-spec),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi);color:var(--ink)}
+.glt{background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge-t);box-shadow:var(--g-hi);color:#fff}
+.gchip{border-radius:999px;padding:8px 16px;background:var(--g-spec),var(--g-chip);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi);justify-self:start;align-self:start;font-weight:700;color:var(--forest)}
 .gl b,.gl2 b,.glt b{display:block;margin-block-end:4px}
 .gl2 small{color:var(--forest)}.gl small{color:var(--ink)}.glt small{color:#fff}
 .plate{display:inline-block;margin-block-start:8px;padding:4px 16px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink2);font-size:.9rem}
-@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.gl,.gl2{background:var(--g-solid)}.glt{background:var(--g-solid-t)}}
-@media (prefers-reduced-transparency:reduce){.gl,.gl2,.gchip{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:var(--line)}.glt{background:var(--g-solid-t);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* glass container: one shape, several controls, inner dividers */
+.gc{display:inline-flex;align-items:center;padding:4px;border-radius:26px;background:var(--g-spec),var(--g-chip);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi);justify-self:start;align-self:start}
+.gc.v{flex-direction:column}.gc hr{width:24px;height:1px;border:0;margin:4px 0;background:var(--slate)}.gc.h hr{width:1px;height:24px;margin:0 4px}
+.gc .btn.ic{--bg-h:rgba(255,255,255,.6);--bg-a:rgba(64,78,59,.16)}
+.gc .btn.ic[aria-pressed=true]{--bg:var(--g-ptint);--bg-h:var(--g-ptint-h);--bg-a:var(--g-ptint-a);--hi:var(--hi-pri);background-image:var(--p-shade);color:#fff}
+.sep{display:flex;gap:4px;padding:4px;border-radius:26px;background:rgba(245,245,245,.5)}
+/* morph demo: one glass shape that changes size and radius */
+.morph{position:relative;width:96px;height:48px;overflow:hidden;border-radius:24px;background:var(--g-spec),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi);color:var(--ink);transition:width var(--dur) var(--ease),height var(--dur) var(--ease),border-radius var(--dur) var(--ease);justify-self:start;align-self:start}
+.morph.open{width:100%;height:140px;border-radius:16px}
+.morph>div{padding:12px 16px}.morph>div>span{display:none}.morph.open>div>span{display:block}
+.morph>div>b{display:block}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root{--g-l1:#F5F5F5;--g-l2:#F5F5F5;--g-chip:#F5F5F5;--g-tint:#404E3B;--g-ptint:#404E3B;--g-ptint-h:#303B2C;--g-ptint-a:#262F23;--g-sec:#BAC8B1;--g-sec-h:#D0DAC9;--g-spec:none;--p-shade:none;--g-hi:0 0 0 0 transparent;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-edge:#D0D7CC}}
+@media (prefers-reduced-transparency:reduce){:root{--g-l1:#F5F5F5;--g-l2:#F5F5F5;--g-chip:#F5F5F5;--g-tint:#404E3B;--g-ptint:#404E3B;--g-ptint-h:#303B2C;--g-ptint-a:#262F23;--g-sec:#BAC8B1;--g-sec-h:#D0DAC9;--g-spec:none;--p-shade:none;--g-blur:none;--g-hi:0 0 0 0 transparent;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-edge:#D0D7CC}}
 /* icons, markers, clusters */
 .icons{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
 .icons figure{margin:0;background:var(--paper);border-radius:16px;padding:16px 8px;text-align:center;font-size:.85rem;color:var(--ink2)}
@@ -253,7 +268,7 @@ td .chip{display:inline-block;inline-size:16px;block-size:16px;border-radius:4px
 
 <section id="buttons">
 <h2>Buttons</h2>
-<p class="lead">Four types, one main action per screen. <b>Primary</b>: solid Forest pill, nothing else. <b>Secondary</b>: flat Pale jade tint. <b>Tertiary</b>: text. <b>Icon</b>: 44 px round, flat. No shadows, gradients, arrow bubbles or lift; hover and pressed only change the fill. Focus is a clean double ring (2 px Paper, 3 px Forest; white outside on a dark bar). Targets are at least 44 px. Under <code>prefers-reduced-motion</code> the spinner becomes a static ring. States below are forced with classes; the real ones are <code>:hover</code> (pointer devices only), <code>:active</code>, <code>:focus-visible</code>, <code>[disabled]</code> and <code>[aria-busy=true]</code>.</p>
+<p class="lead">Four types, one main action per screen. <b>Primary</b>: prominent glass, a Forest tint (0.80) with white text, a 1 px top highlight and a soft bottom shade. <b>Secondary</b>: plain glass, a Pale jade tint with Forest text. <b>Tertiary</b>: text. <b>Icon</b>: 44 px round. Buttons sit inside a glass surface, so they carry tint and edge but no blur of their own (no glass on glass); in the fallback the primary is solid Forest. No arrow bubbles or lift. Hover deepens a prominent button and brightens the others; pressed insets and darkens. Focus is a clean double ring (2 px Paper, 3 px Forest; white outside on a dark bar). Targets are at least 44 px. Under <code>prefers-reduced-motion</code> the spinner becomes a static ring. States below are forced with classes; the real ones are <code>:hover</code> (pointer devices only), <code>:active</code>, <code>:focus-visible</code>, <code>[disabled]</code> and <code>[aria-busy=true]</code>.</p>
 <div class="tw"><table class="bm">
  <thead><tr><th>Type</th><th>Default</th><th>Hover</th><th>Pressed</th><th>Focus-visible</th><th>Disabled</th><th>Loading</th></tr></thead>
  <tbody>
@@ -312,10 +327,9 @@ td .chip{display:inline-block;inline-size:16px;block-size:16px;border-radius:4px
 <div class="tw"><table>
  <thead><tr><th>Part</th><th>Foreground</th><th>Background</th><th>Ratio</th><th>Result</th></tr></thead>
  <tbody>
- <tr data-fg="#FFFFFF" data-bg="#404E3B"><td>Primary, default</td><td>White</td><td>Forest</td><td class="r">8.86:1</td><td class="v"></td></tr>
- <tr data-fg="#FFFFFF" data-bg="#303B2C"><td>Primary, hover</td><td>White</td><td>Forest pressed</td><td class="r">11.75:1</td><td class="v"></td></tr>
- <tr data-fg="#FFFFFF" data-bg="#262F23"><td>Primary, pressed</td><td>White</td><td>Ink</td><td class="r">13.88:1</td><td class="v"></td></tr>
- <tr data-fg="#404E3B" data-bg="#BAC8B1" data-a=".72" data-fill="#BAC8B1" data-under="#BABABA"><td>Secondary, worst case: tint over level-2 glass over black imagery</td><td>Forest</td><td>Pale jade 0.72 over #BABABA</td><td class="r">4.91:1</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#404E3B" data-a=".8" data-fill="#404E3B" data-under="#FFFFFF"><td>Primary (prominent glass), default: worst case over a white backdrop</td><td>White</td><td>Forest 0.80 over white</td><td class="r">5.11:1</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#404E3B" data-a=".9" data-fill="#404E3B" data-under="#FFFFFF"><td>Primary, hover (deeper tint 0.90)</td><td>White</td><td>Forest 0.90 over white</td><td class="r">6.65:1</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#262F23" data-a=".96" data-fill="#262F23" data-under="#FFFFFF"><td>Primary, pressed (0.96)</td><td>White</td><td>Ink 0.96 over white</td><td class="r">12.2:1</td><td class="v"></td></tr> <tr data-fg="#404E3B" data-bg="#BAC8B1" data-a=".72" data-fill="#BAC8B1" data-under="#BABABA"><td>Secondary, worst case: tint over level-2 glass over black imagery</td><td>Forest</td><td>Pale jade 0.72 over #BABABA</td><td class="r">4.91:1</td><td class="v"></td></tr>
  <tr data-fg="#404E3B" data-bg="#BAC8B1"><td>Secondary, pressed (solid)</td><td>Forest</td><td>Pale jade</td><td class="r">5.05:1</td><td class="v"></td></tr>
  <tr data-fg="#404E3B" data-bg="#BAC8B1" data-a=".85" data-fill="#BAC8B1" data-under="#989898"><td>Language switch track (0.85) over level-1 glass over black imagery</td><td>Forest</td><td>Pale jade 0.85 over #989898</td><td class="r">4.72:1</td><td class="v"></td></tr>
  <tr data-fg="#404E3B" data-bg="#F5F5F5" data-a=".8" data-fill="#F5F5F5" data-under="#000000" data-min="3"><td>Icon in the glass chip (0.80) over black imagery (non-text)</td><td>Forest</td><td>Paper 0.80 over black</td><td class="r">5.07:1</td><td class="v"></td></tr>
@@ -339,37 +353,85 @@ td .chip{display:inline-block;inline-size:16px;block-size:16px;border-radius:4px
 </section>
 
 <section id="glass">
-<h2>Glass</h2>
-<p class="lead">For chrome only: bars, floating map panels, popups, the login card. Tables, form fields and long text sit on solid Paper or white. Two levels at most, never glass on glass, blur 18 px, one shadow for anything floating, no inner highlight or sheen. Opaque fallback when the browser can't blur or the user asks for less transparency. Shown over dark satellite imagery, the worst case.</p>
+<h2>Liquid Glass</h2>
+<p class="lead">The glass style (D-067, D-074) with the principles of the Liquid Glass skill translated to CSS. Glass is for chrome only: bars, floating map controls, the sheet, popups, the login card. Tables, form fields, lists and long text sit on solid Paper or white. Never glass on glass. Blur 18 px, one shadow level, a 1 px top highlight and a soft specular wash. Sibling controls merge into one glass container. The primary action is prominent glass, the rest plain glass. Shapes morph between states. Opaque fallback when the browser can't blur or the user asks for less transparency. Shown over dark satellite imagery, the worst case.</p>
+<h3>Surfaces</h3>
 <div class="stagebd">
  <div class="gl"><b>Level 1 (0.62)</b><small>Header, tab bar, legend. Ink text only.</small><br><span class="plate">Secondary text sits on a plate</span></div>
  <div class="gl2"><b>Level 2 (0.76)</b><small>Popups, panels, dialogs, login card: anything with controls.</small></div>
  <div class="glt"><b>Tinted (Forest 0.80)</b><small>Desktop top bar, white text.</small></div>
  <div class="gchip">Chip 10,000 assets</div>
 </div>
+<h3>Containers: sibling controls are one shape</h3>
+<p class="note-s">Instead of separate floating pills, adjacent controls share one glass surface with inner dividers. Used for the map control stack, the status chips over the map, the Legend with scale and attribution, the language switch and the phone tab bar. The shape is a container of buttons; the buttons inside have a tint on hover and press but no blur of their own.</p>
+<div class="stagebd" style="min-height:220px">
+ <div class="gc v" role="group" aria-label="Map controls (demo)">
+  <button class="btn ic" aria-label="Zoom in"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg></button>
+  <button class="btn ic" aria-label="Zoom out"><svg class="ph" aria-hidden="true"><use href="#ph-minus"/></svg></button>
+  <hr aria-hidden="true">
+  <button class="btn ic" aria-label="My location"><svg class="ph" aria-hidden="true"><use href="#ph-crosshair"/></svg></button>
+  <button class="btn ic" aria-pressed="true" aria-label="Layers (open)"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button>
+ </div>
+ <div class="gc h" role="group" aria-label="Tab bar (demo)">
+  <button class="btn ic" aria-label="Map"><svg class="ph" aria-hidden="true"><use href="#ph-map-trifold"/></svg></button>
+  <hr aria-hidden="true">
+  <button class="btn ic" aria-label="Assets"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg></button>
+  <hr aria-hidden="true">
+  <button class="btn ic" aria-label="More"><svg class="ph" aria-hidden="true"><use href="#ph-list"/></svg></button>
+ </div>
+</div>
+<h3>Prominent and plain glass</h3>
+<p class="note-s">Primary = prominent glass: Forest tint 0.80, white text, 1 px top highlight and a soft bottom shade. A white specular wash is not used on it, because it would lower white text below 4.5:1 over a white backdrop. Secondary = plain glass: jade tint 0.72, Forest text. Both live inside a glass surface here, so they have no blur of their own. In the fallback the primary is solid Forest.</p>
+<div class="demo" style="background:transparent;padding-inline:0">
+ <div class="gl2" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn pri">Add asset</button><button class="btn sec">Clear filters</button><button class="btn ic" aria-label="Close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
+</div>
+<h3>Interactive: feedback on controls only</h3>
+<p class="note-s">Surfaces never react; buttons do. Hover brightens (icon and plain buttons) or deepens the tint (prominent, so white text keeps its contrast). Pressed insets and darkens. Focus is the double ring. Forced states: Default, Hover, Pressed, Focus.</p>
+<div class="stagebd" style="min-height:0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+ <div class="gc"><button class="btn ic" aria-label="Default"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button><span style="padding-inline:8px;font-weight:600">Default</span></div>
+ <div class="gc"><button class="btn ic is-hover" style="background-color:rgba(255,255,255,.6)" aria-label="Hover"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button><span style="padding-inline:8px;font-weight:600">Hover</span></div>
+ <div class="gc"><button class="btn ic is-active" style="background-color:rgba(64,78,59,.16)" aria-label="Pressed"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button><span style="padding-inline:8px;font-weight:600">Pressed</span></div>
+ <div class="gc"><button class="btn ic is-focus" aria-label="Focus"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button><span style="padding-inline:8px;font-weight:600">Focus</span></div>
+</div>
+<h3>Morph: a shape changes size, not content swap</h3>
+<p class="note-s">The phone sheet goes peek, asset card and results list as one shape; the layers panel opens from its button; the search pill widens when focused; the language thumb slides. Only size, radius, opacity and the thumb position change, 250 to 320 ms, and nothing moves under <code>prefers-reduced-motion</code>.</p>
+<div class="stagebd" style="min-height:200px">
+ <div class="morph" id="morph"><div><button class="btn" id="morphBtn" aria-expanded="false" style="min-height:44px;padding:0 12px"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg><span style="display:inline">Layers</span></button><span>Districts<br>Municipalities</span></div></div>
+</div>
+<p><label><input type="checkbox" id="mo" checked> Play transitions</label></p>
 <div class="grid g2" style="margin-block-start:16px">
 <div><h3>Tokens</h3><pre>--g-l1:    rgba(245,245,245,.62);
 --g-l2:    rgba(245,245,245,.76);
---g-chip:  rgba(245,245,245,.80);  /* no blur */
---g-tint:  rgba(64,78,59,.80);
+--g-chip:  rgba(245,245,245,.80);
+--g-tint:  rgba(64,78,59,.80);  /* bars */
+--g-ptint: rgba(64,78,59,.80);  /* prominent */
+--g-sec:   rgba(186,200,177,.72);/* plain */
 --g-blur:  blur(18px) saturate(170%);
---g-edge:  rgba(255,255,255,.60);  /* 1px rim */
+--g-edge:  rgba(255,255,255,.30);
+--g-hi:    inset 0 1px 0 rgba(255,255,255,.50);
+--g-spec:  linear-gradient(180deg,
+   rgba(255,255,255,.30) 0,
+   rgba(255,255,255,0) 48px);
+--p-shade: linear-gradient(180deg,
+   rgba(38,47,35,0), rgba(38,47,35,.14));
 --shadow:  0 4px 16px rgba(38,47,35,.16);
---g-solid: #F5F5F5;   /* opaque fallback */
---g-solid-t: #404E3B;</pre></div>
+--dur: .3s;  --ease: cubic-bezier(.2,.8,.2,1)
+--g-solid: #F5F5F5;  --g-solid-t: #404E3B;</pre></div>
 <div><h3>Recipe</h3><pre>.gl{
-  background: var(--g-l1);
+  background: var(--g-spec), var(--g-l1);
   -webkit-backdrop-filter: var(--g-blur);
   backdrop-filter: var(--g-blur);
   border: 1px solid var(--g-edge);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow), var(--g-hi);
 }
+/* fallback: swap the variables, not the rules */
 @media (prefers-reduced-transparency: reduce){
-  .gl{ background: var(--g-solid);
-       backdrop-filter: none;
-       -webkit-backdrop-filter: none; }
+  :root{ --g-l1:#F5F5F5; --g-l2:#F5F5F5;
+    --g-chip:#F5F5F5; --g-ptint:#404E3B;
+    --g-spec:none; --g-blur:none;
+    --g-hi:0 0 0 0 transparent; }
 }
-/* same for no-backdrop-filter via @supports not */</pre></div>
+/* same for no backdrop-filter via @supports not */</pre></div>
 </div>
 <h3>Text on glass, worst case</h3>
 <div class="tw"><table>
@@ -386,7 +448,7 @@ td .chip{display:inline-block;inline-size:16px;block-size:16px;border-radius:4px
  <tr data-fg="#465653" data-bg="#FFFFFF" data-a=".94" data-fill="#FFFFFF" data-under="#000000"><td>Plate (white 0.94): search field</td><td>black imagery</td><td>Slate ink</td><td class="r">6.78:1</td><td class="v"></td></tr>
  <tr data-fg="#404E3B" data-bg="#F5F5F5" data-a=".92" data-fill="#F5F5F5" data-under="#000000"><td>Plate (Paper 0.92): district labels</td><td>black imagery</td><td>Forest</td><td class="r">6.77:1</td><td class="v"></td></tr>
  </tbody></table></div>
-<p class="note-s" style="margin-block-start:8px">Rules that follow: over imagery, text on level 1 is Ink only; on level 2 and chips it is Ink or Forest; anything paler goes on a plate (white 0.92–0.94, no blur) or a solid surface. Buttons inside glass are flat, with no blur of their own. No <code>transform</code>, <code>filter</code> or <code>opacity</code> below 1 on any parent of a glass element (Safari stops the blur).</p>
+<p class="note-s" style="margin-block-start:8px">Rules that follow: over imagery, text on level 1 is Ink only; on level 2 and chips it is Ink or Forest; anything paler goes on a plate (white 0.92–0.94, no blur) or a solid surface. Buttons inside glass carry a tint and an edge but no blur of their own. At most two glass surfaces ever overlap, and never one inside another. No <code>transform</code>, <code>filter</code> or <code>opacity</code> below 1 on any parent of a glass element (Safari stops the blur); the sheet and panel fade their own opacity, never an ancestor's. The specular wash (white 0.30 over the top 48 px) only lightens the surface, so it can only raise the contrast of Ink and Forest text; it is left off prominent buttons and the tinted bar, whose white text it would lower.</p>
 </section>
 
 <section id="status">
@@ -443,6 +505,8 @@ const SH={good:'s-good',maint:'s-maint',out:'s-out'},CAT=[['lightbulb','Street l
 document.getElementById('mgrid').innerHTML=CAT.map(c=>['good','maint','out'].map(s=>'<div><button class="mk" aria-label="'+c[1]+', '+s+'"><svg class="ph" aria-hidden="true"><use href="#ph-'+c[0]+'"/></svg><svg class="sb" aria-hidden="true"><use href="#'+SH[s]+'"/></svg></button></div>').join('')+'<div><button class="mk sel" aria-label="'+c[1]+', selected"><svg class="ph" aria-hidden="true"><use href="#ph-'+c[0]+'"/></svg><svg class="sb" aria-hidden="true"><use href="#s-good"/></svg></button></div>').join('');
 function ring(g,m,o){const seg=[[g,'#1A62B5'],[m,'#F0B323'],[o,'#B3261E']].filter(s=>s[0]>0);if(seg.length==1)return seg[0][1];const t=g+m+o;let w=seg.map(s=>Math.max(s[0]/t*100,8));const sum=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/sum*100);let p=0,out=[];seg.forEach((s,i)=>{out.push(s[1]+' '+p+'% '+(p+w[i]-2)+'%','#fff '+(p+w[i]-2)+'% '+(p+w[i])+'%');p+=w[i]});return 'conic-gradient('+out.join(',')+')'}
 document.getElementById('cgrid').innerHTML=[[60,30,10],[80,15,5],[1700,436,4],[4900,1410,5],[12,0,0],[0,0,9]].map(a=>{const n=a[0]+a[1]+a[2];return '<div class="l-wrap"><div class="cl '+(n<100?'s1':n<1000?'s2':'s3')+'" style="background:'+ring(a[0],a[1],a[2])+'" role="img" aria-label="'+n+' assets"><span>'+n.toLocaleString('en-GB')+'</span></div></div>'}).join('');
+document.getElementById('morphBtn').addEventListener('click',e=>{const m=document.getElementById('morph'),o=m.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(o))});
+document.getElementById('mo').addEventListener('change',e=>document.body.classList.toggle('still',!e.target.checked));
 document.querySelectorAll('.demo .seg button').forEach(b=>b.addEventListener('click',()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
 </script>
 </body>

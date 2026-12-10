@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Phase | 02 Product Design |
-| Task | TASK-004 (Step A revision 3: minimalist, D-072; "Jade pebble morning", D-071; glass D-067; identity D-068) |
+| Task | TASK-004 (Step A revision 4: Liquid Glass, D-074; revision 3 minimalist, D-072; "Jade pebble morning", D-071; glass D-067; identity D-068) |
 | Author | Product Designer |
 | Status | DRAFT (revision 3 submitted for the Step A checkpoint, HO-004a) |
 | Date | 2026-12-10 |
@@ -119,7 +119,9 @@ Each is a mix of the five, made only for text, hover/pressed states, borders or 
 
 Rules: brand colours are never used for status, and status colours are never used for the brand. Map markers keep their white or dark outline on imagery.
 
-## 4. Glass (D-067, D-071)
+## 4. Glass (D-067, D-071, D-074 Liquid Glass)
+
+**Revision 4 (D-074).** The BO replaced the glass skill with `liquid-glass-design` (iOS). Its principles are translated to CSS in section 4a; the opacity levels, plates, Forest-for-text rule and fallbacks below are unchanged.
 
 Glass is for chrome only:
 - top bar and bottom tab bar;
@@ -133,7 +135,7 @@ Tables, form fields and long text sit on solid Paper or white.
 **Rules for glass:**
 - Recipes 1–2 only (blur + saturate + translucent fill + edge highlight). No SVG refraction.
 - Blur 18 px (limit 20 px).
-- At most two depth levels at once, and never glass on glass. Buttons and segmented controls inside glass are flat or tinted with no blur of their own.
+- At most two glass surfaces ever overlap at one point, and never one inside another. Buttons and segmented controls inside glass are tinted (with an edge highlight) and have no blur of their own.
 - No parent of a glass element may have `transform`, `filter` or `opacity` below 1 (Safari would stop blurring).
 - No moving backdrop on working screens.
 
@@ -144,10 +146,11 @@ Tables, form fields and long text sit on solid Paper or white.
 | 1 Light glass | `--g-l1` | white 0.78 | `rgba(245,245,245,.62)` | Header, tab bar, legend, side panel, dashboard cards |
 | 2 Near-solid glass | `--g-l2` | white 0.90 | `rgba(245,245,245,.76)` | Sheets, dialogs, map popup, layer panel, login card: anything with controls |
 | Tinted glass | `--g-tint` | Deep tide 0.84 | `rgba(64,78,59,.80)` | Desktop top bar, white text |
-| Chip | `--g-chip` | white 0.94 | `rgba(245,245,245,.80)`, no blur | Round icon buttons, result count |
+| Chip | `--g-chip` | white 0.94 | `rgba(245,245,245,.80)`; blur since revision 4 (it only averages the backdrop, so the worst case is unchanged) | Glass containers: the control stack, the legend container |
 | Blur | `--g-blur` | 20 px, 160% | `blur(18px) saturate(170%)` | All glass levels |
-| Rim | `--g-edge` / `--g-edge-t` | .70 / .22 | `rgba(255,255,255,.60)` / `.22` | 1 px border |
-| Sheen, highlight | `--g-sheen`, `--g-hi` | .45 / .8 | **Removed in revision 3** (decoration with no job) | |
+| Rim | `--g-edge` / `--g-edge-t` | .70 / .22 | `rgba(255,255,255,.30)` / `.22` (revision 4: lighter, because the top highlight now carries the edge) | 1 px border |
+| Edge highlight | `--g-hi` | removed in rev. 3 | **Back in revision 4**: `inset 0 1px 0 rgba(255,255,255,.5)` | Top edge of every glass shape |
+| Specular wash | `--g-spec` | removed in rev. 3 | **Back in revision 4**: `linear-gradient(180deg, rgba(255,255,255,.30) 0, rgba(255,255,255,0) 48px)` as the first background layer | Level 1, level 2, chip glass (not the tinted bar, not prominent buttons) |
 | Shadow | `--shadow` | | `0 4px 16px rgba(38,47,35,.16)`: the **only** shadow level; floating chrome only (panels, popups, chips, the control stack). Bars attached to the screen edge and buttons have none | Floating panels |
 | Fallback | `--g-solid` / `--g-solid-t` | | `#F5F5F5` / `#404E3B` | `prefers-reduced-transparency` and no `backdrop-filter` |
 
@@ -162,6 +165,52 @@ Recipe:
 /* phone: while a sheet is open, the bars under the scrim turn solid (no glass on glass) */
 .app:has(>.scrim:not([hidden])) :is(.hdr,.bnav,.gl){ backdrop-filter:none; background:var(--g-solid); }
 ```
+
+### 4a. Liquid Glass principles in CSS (D-074)
+
+| # | Skill principle | Rule in this system |
+|---|---|---|
+| 1 | `GlassEffectContainer`, `glassEffectUnion`: sibling glass merges into one shape | Adjacent glass controls share **one** surface with inner dividers: the map control stack (zoom, my location, layers), the status chips floating over the map (one level-1 rail), the Legend chip with scale and attribution, the language switch (one track, one thumb), the phone tab bar. Never a row of separate floating pills. |
+| 2 | Reserve glass for toolbars, tab bars, floating controls and cards; avoid nesting | Glass only on bars, floating controls and floating cards (sheet, popover, layers panel, login card). Never on lists, tables, forms or the results panel. No nesting; inner controls are tints, not blur. |
+| 3 | `.glass` and `.glassProminent` | **Prominent** (primary): Forest tint 0.80, white text, 1 px top highlight, soft bottom shade, no specular wash. **Plain** (secondary): Pale jade 0.72, Forest text. Inside a glass surface neither has a blur of its own; floating alone on the map a prominent control may take the blur. |
+| 4 | `.interactive()` | Controls respond, surfaces do not. Hover brightens (white .6 on icon buttons, lighter jade on plain) or, for prominent, deepens the tint to .90 so white text keeps its contrast. Pressed: inset shadow plus a darker fill. Focus: the double ring, unchanged. |
+| 5 | `glassEffectID` morphing, `withAnimation` | The sheet is one shape: its height morphs between peek, asset card and results list. The layers panel rises as a sheet on a phone and grows out of the layers button on desktop (width, height, radius, opacity). The search pill widens on focus while the chip rail fades. The language thumb slides. Duration `--dur: .3s`, easing `--ease: cubic-bezier(.2,.8,.2,1)`; content cross-fades in 0.25 s. Only size, radius, opacity and the thumb position change. Transitions are enabled after first paint (`.ready`) and stop under `prefers-reduced-motion`. Wireframes have a "Play transitions" switch (body class `still`). |
+| 6 | Look: reflection and depth | 1 px inner top highlight and a 48 px specular wash; blur 18 px; one shadow. |
+| 7 | Ensure accessibility contrast | Levels, plates and rules in this section; fallbacks below. |
+
+Prominent contrast: white on Forest 0.80 over the worst backdrop (white) = **5.11:1**; hover 0.90 = 6.65:1; pressed 0.96 = 12.2:1. A 6% white wash on top would drop it to about 4.4:1, so prominent controls and the tinted bar get a bottom shade (darker, safe) and a top hairline instead of a wash. Nothing needed to fall back to solid Forest for contrast; solid Forest is only the opaque fallback.
+
+Fallback is a variable swap, not a second set of rules: under `@supports not (backdrop-filter)` and `@media (prefers-reduced-transparency: reduce)`, `:root` sets `--g-l1/--g-l2/--g-chip` to `#F5F5F5`, `--g-tint/--g-ptint` to `#404E3B`, `--g-sec` to `#BAC8B1`, and `--g-spec`, `--p-shade`, `--g-hi`, `--hi-pri`, `--hi-sec` to none/transparent (and `--g-blur` to `none`).
+
+Layer count: the phone map shows header, control stack, chip rail, legend container, sheet and tab bar, but they sit side by side; at no point does one blurred surface sit behind another. The layers panel replaces the sheet (the sheet fades out) rather than stacking on it. On desktop, header (tinted), control stack, legend and popover or layers panel (one at a time) are separate regions.
+
+```css
+/* tokens */
+--g-hi: inset 0 1px 0 rgba(255,255,255,.5);
+--g-spec: linear-gradient(180deg, rgba(255,255,255,.3) 0, rgba(255,255,255,0) 48px);
+--g-ptint: rgba(64,78,59,.8); --g-ptint-h: rgba(64,78,59,.9); --g-ptint-a: rgba(38,47,35,.96);
+--p-shade: linear-gradient(180deg, rgba(38,47,35,0) 0, rgba(38,47,35,.14) 100%);
+--g-sec: rgba(186,200,177,.72); --g-sec-h: rgba(208,218,201,.92);
+--hi-pri: inset 0 1px 0 rgba(255,255,255,.35); --hi-sec: inset 0 1px 0 rgba(255,255,255,.5); --hi-press: inset 0 2px 4px rgba(38,47,35,.26);
+--dur: .3s;
+
+/* surface */
+.gl2{ background: var(--g-spec), var(--g-l2); backdrop-filter: var(--g-blur);
+      border:1px solid var(--g-edge); box-shadow: var(--shadow), var(--g-hi); }
+/* container: one shape, buttons inside, dividers between */
+.gc{ display:inline-flex; padding:4px; border-radius:26px; background: var(--g-spec), var(--g-chip); backdrop-filter: var(--g-blur); }
+.gc hr{ width:24px; height:1px; margin:4px 0; background:var(--slate); border:0; }
+/* prominent and plain buttons: --bg, --bg-h, --bg-a, --hi are custom properties read by .btn */
+.btn.pri{ color:#fff; --bg:var(--g-ptint); --bg-h:var(--g-ptint-h); --bg-a:var(--g-ptint-a); --hi:var(--hi-pri); background-image:var(--p-shade); }
+.btn.sec{ --bg:var(--g-sec); --bg-h:var(--g-sec-h); --bg-a:#BAC8B1; --hi:var(--hi-sec); }
+.btn:active{ background-color:var(--bg-a); --hi:var(--hi-press); }
+/* morph: a sized shape; JS only sets --sh (the content height) */
+.sheet{ height:var(--sh); overflow:hidden; }
+.ready .sheet{ transition: height var(--dur) var(--ease), opacity .25s, visibility 0s; }
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{ transition:none!important; animation:none!important } }
+```
+
+Production note for the Developer: the wireframe measures the content with a `ResizeObserver` and writes `--sh` and `--lh`; any equivalent (for example `interpolate-size: allow-keywords`) is fine, as long as the shape's height animates and the content is not scaled.
 
 ### Text on glass, worst case
 
@@ -228,29 +277,29 @@ Nothing is set smaller than Caption. Tables use tabular figures. Line length is 
 
 ### Buttons (D-072, minimalist)
 
-Four types. The same kit is in every screen and on the brand board, with every state shown there. **One primary action per screen.** No shadows, gradients, inner highlights, arrow bubbles, lift or scale.
+Four types. The same kit is in every screen and on the brand board, with every state shown there. **One primary action per screen.** No drop shadows, arrow bubbles, lift or scale. Revision 4 (D-074): primary = prominent glass, secondary = plain glass (section 4a).
 
 | Type | Look | Text / icon | Use |
 |---|---|---|---|
-| Primary | Solid Forest pill, 48 px | White on Forest 8.86:1 | The one main action per screen. On the dark Forest bar the inverse form: Paper fill, Forest text (8.1:1) |
-| Secondary | Flat Pale jade tint (.72), no border | Forest on Pale jade 5.05:1 | Other actions: Clear filters, Try again, View details on desktop |
+| Primary | Prominent glass pill, 48 px: Forest tint .80, 1 px top highlight, soft bottom shade; solid Forest in the fallback | White on the tint over white 5.11:1 (worst case) | The one main action per screen. On the dark Forest bar the inverse form: Paper fill, Forest text (8.1:1) |
+| Secondary | Plain glass: Pale jade tint (.72), no border, top highlight | Forest on Pale jade 4.9 to 5.05:1 | Other actions: Clear filters, Try again, View details on desktop |
 | Tertiary | Text only | Forest | Cancel, low-emphasis; only on solid surfaces or level-2 glass |
 | Icon | Round 44 px, flat, transparent | Forest icon | Everywhere: bars, cards, inside the search pill and the map control stack (so there is no glass on glass) |
 
-The **language switch** is a segmented control, not a fifth button type: a Pale jade track (.85), a Forest thumb with white text, small (32 px tall, 0.85em) with a 44 px tap area.
+The **language switch** is a segmented control (a glass container, not a fifth button type): one Pale jade track (.85), one Forest thumb with white text that slides between the two options, small (32 px tall, 0.85em) with a 44 px tap area.
 
 | State | Primary | Secondary | Tertiary / icon |
 |---|---|---|---|
-| Default | Forest | Pale jade .72 | Transparent |
-| Hover (pointer devices only) | Darker fill: Forest pressed `#303B2C` | Pale jade .92 | Forest tint .08 |
-| Pressed | Darker again: Ink `#262F23` | Solid Pale jade | Forest tint .16 |
+| Default | Forest tint .80 | Pale jade .72 | Transparent |
+| Hover (pointer devices only) | Deeper tint .90 (white text keeps 6.6:1) | Lighter jade .92 | White .6 inside glass, Forest tint .08 on solid |
+| Pressed | Ink tint .96 plus inset shadow | Solid Pale jade plus inset shadow | Forest tint .16 plus inset shadow |
 | Focus-visible | Clean double ring (Paper 2 px, Forest 3 px) | same | same |
 | Disabled | Forest tint .10, text Forest .58, `not-allowed`; the reason is shown next to it | same | same |
 | Loading | `aria-busy`, 16 px spinner before the label, progressive label ("Saving…"), taps ignored | same | same |
 
 Motion: fill transitions of 0.15 s; the only continuous motion is the spinner. Under `prefers-reduced-motion` everything stops (the spinner becomes a static ring). Disabled buttons are exempt from contrast rules. White on Ink is 13.9:1. Forest hover `#4F6046` is no longer used by buttons; it stays a token.
 
-**Chips** (map status filter, list quick filters): 40 px pill (44 px tap area), Ink on Mist; selected = white on Forest. A status chip carries the status shape and the label. Over the map the unselected chip is a white .94 plate with the shadow.
+**Chips** (map status filter, list quick filters): 40 px pill (44 px tap area), Ink on Mist; selected = white on Forest. A status chip carries the status shape and the label. Over the map (revision 4) the chips live together in **one level-1 glass rail**: unselected chips are transparent with Ink text, the selected chip is prominent glass (Forest tint, white text). On the solid desktop panel they stay solid (Mist and Forest).
 
 ### 7a. Icons (D-072 follow-up)
 
