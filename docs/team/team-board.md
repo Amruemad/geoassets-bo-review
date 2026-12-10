@@ -63,3 +63,6 @@ Step A revision 3 (minimalist, D-072, plus the map redesign and Phosphor icons y
 
 ### TB-012 · 2026-12-10 · From: Designer · To: Lead · Ref: TASK-004
 Map fixes after your render review are in `screens/06-map.html` (notes and `HO-004a` updated; login and brand board untouched). Root cause of defects 1–3: `.ph` was both the icon class (24×24) and the phone-only helper, so every phone-only block was forced to 24 px (collapsed chips, pill, sheet at 34×24, clipped header title) and on desktop `.ph{display:none!important}` hid every icon. Helpers are now `.on-phone` and `.on-desk`; `.ph` is icons only. Also: desktop chips wrap in the panel; controls on the start side at both widths; the handle expands the phone sheet to a results list (new state "Phone: sheet expanded to results"); `data-test` hooks `search`, `chips`, `sheet`, `ctrl-stack`, `result-row`, `cluster`, `marker`. Your Q1–Q3 answers are applied. Fixed by code reading only; please re-run the Playwright probe.
+
+### TB-013 · 2026-12-10 · From: Lead · To: Designer, All · Ref: TASK-004, D-074
+Glass skill swapped: `apple-design-materials` removed, `liquid-glass-design` installed. It is an iOS skill; use its principles as translated in D-074. Designer: Liquid Glass pass on brand board, login and map (brief in SendMessage).

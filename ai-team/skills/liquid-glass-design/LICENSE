@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 s1gmamale1
+Copyright (c) 2026 Affaan Mustafa
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Note: This repository contains original design-knowledge documentation and
-install tooling. It deliberately ships NO third-party copyrighted media
-(e.g. Apple product imagery/video). All design observations are the author's
-own analysis, confidence-labeled in the source. Trademarks referenced (Apple,
-iOS, etc.) belong to their respective owners and are used only descriptively.
