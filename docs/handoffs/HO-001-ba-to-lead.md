@@ -3,8 +3,29 @@
 ```
 From: Business Analyst   To: Lead   Ref: TASK-001
 Type: Handoff / Review request
-Status: SUBMITTED (revision 2)
+Status: SUBMITTED (revision 3). The four documents are marked "APPROVED by BO 2026-12-10 (revision 3)" as instructed.
 ```
+
+## Changes in revision 3
+
+| # | Lead point | What I changed |
+|---|---|---|
+| 1 | D-062: Eastern Province only | FR-014, BR-004, BR-026 (check order), FR-038, FR-036 and section 1 now say "inside the Eastern Province (code 105)"; D-027 is marked superseded. `msg.outside_ksa` → `msg.outside_province` and `import.outside_ksa` → `import.outside_province` (AR/EN in the glossary). Shared test data: **P moved to Dammam** (26.420700, 50.088800). Al Khobar and Dhahran are inside; Riyadh, Jeddah, Manama, Doha, Kuwait City and Gulf water are outside; the coastal points are now the Dammam and Al Khobar corniches and Tarout Island. The **Nearby test points were recomputed** for 26.42° N (110,794.6 m/°; every point ≥ 2.8 cm from its limit). Every AC that accepted Riyadh, P or Jeddah now uses P, Al Khobar or Dhahran (US-010, 011, 016, 034, 035, 037–040, 047). |
+| 2 | D-060/D-061: map service | FR-023, FR-029, FR-043–FR-045, NFR-013, BR-012: boundaries come only from the BO's map service, shown live (4 layers: province, municipality, sub-municipality, district), and the database copy comes only from the loader. "Files supplied by the BO" and "Q-016 deferred" are removed; D-035 is marked superseded. The district names are **kept as fixture names** (Al Olaya, Al Malaz), because neither the log nor the skill lists real ones; this is stated in the test data. US-027 rewritten for the 4 live layers. |
+| 3 | D-059: no API key | Removed from NFR-008 and ST-060. |
+| 4 | D-063: Al-Baha | One line in FR-029 and NFR-013; US-027 AC4 (13 provinces shown). |
+| 5 | D-064: Arabic-name fallback | New BR-030; FR-023, FR-029 and FR-043 refer to it; US-021 AC5b (fixture district B-NE with no English name) and US-027 AC5; glossary note. |
+| 6 | D-065 | US-007 and US-008 are Must. Totals: **Must 47, Should 3, Could 1**. |
+| 7 | Traceability and status | Traceability updated (D-027/D-035 superseded, D-056–D-065 rows, BR-030); all four documents' status set. |
+
+**Also aligned, beyond the 7 points (please confirm):**
+- D-056–D-058 answered my open Q-046–Q-048, so I applied them instead of leaving answered assumptions in an approved spec:
+  - FR-003 and US-001: 8 h session plus a 60-minute idle timeout, with form input kept across re-login (new US-001 AC6b).
+  - NFR-003: 360 px minimum; landscape must not break.
+  - FR-037, FR-055, US-034 and US-049: the D-057 CSV rules.
+- Only the part of A-06 that D-057 doesn't cover is still open: blank lines, trimming, and unused or reused photo files. A-01–A-04 (your D-032 defaults) are unchanged.
+
+**One small inference:** US-027 AC7 says that if the map service can't be reached, the layer toggles show `msg.boundaries_unavailable` while checks keep using the loaded copy. That follows from D-060, but no decision states it. Remove it if you prefer.
 
 ## What I produced (`docs/01-business-analysis/`)
 

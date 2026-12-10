@@ -5,11 +5,11 @@
 | Phase | 01 Business Analysis |
 | Task | TASK-001 |
 | Owner | Business Analyst |
-| Revision | 2 |
-| Status | DRAFT (SUBMITTED for Lead review, then BO approval) |
+| Revision | 3 |
+| Status | APPROVED by BO 2026-12-10 (revision 3) |
 
 Use these terms **exactly** in the UI (`ar.json` / `en.json`), in the documents and in tests. Seeded from the `bilingual-rtl` skill; status and role terms come verbatim from the brief.
-Arabic is Modern Standard Arabic in a professional register. Rows marked *proposed* need a native-speaker check by the BO before release. The BO's boundary files may use other words for "district" and "municipality" (D-035); align when they arrive.
+Arabic is Modern Standard Arabic in a professional register. Rows marked *proposed* need a native-speaker check by the BO before release. Boundary names (provinces, municipalities, sub-municipalities, districts) come from the BO's map service. When an English name is missing there, the English UI shows the Arabic name (D-064).
 Keys are the translation-file keys. **Acceptance criteria cite message keys; the text in section 8 is the expected result.** The Designer may shorten wording in Phase 02 only by updating this file.
 
 ## 1. Core business terms
@@ -38,8 +38,12 @@ Keys are the translation-file keys. **Acceptance criteria cite message keys; the
 | category.nearby_distance | مسافة التحقق من الأصول القريبة (م) | Nearby-check distance (m) | Whole metres 1–100; default 10 | D-002, D-046 |
 | nearby_asset | أصل قريب | Nearby asset | A non-deleted asset of the same category within the category's distance (inclusive) | D-002, D-053 |
 | duplicate | أصل مكرر | Duplicate | In import: same category, location (6 decimals) and normalized name as an existing non-deleted asset | D-031 |
-| district | حي (الجمع: أحياء) | District | Predefined area from the BO's boundary files; used for filters and geofencing (*proposed*) | D-012, D-035 |
-| municipality | بلدية (الجمع: بلديات) | Municipality | Predefined area from the BO's boundary files; used for filters (*proposed*) | D-016, D-035 |
+| eastern_province | المنطقة الشرقية | Eastern Province | The only area where v1 accepts asset locations (Province_Boundary code 105) | D-062 |
+| province | منطقة (الجمع: مناطق) | Province | Province boundary layer from the map service; Al-Baha added for display (*proposed*) | D-060, D-063 |
+| district | حي (الجمع: أحياء) | District | Area from the map service's district layer; used for filters and geofencing (*proposed*) | D-012, D-060 |
+| municipality | بلدية (الجمع: بلديات) | Municipality | Area from the map service's municipality layer; used for filters (*proposed*) | D-016, D-060 |
+| sub_municipality | بلدية فرعية (الجمع: بلديات فرعية) | Sub-municipality | Area from the map service's sub-municipality layer; map display (*proposed*) | D-060, D-061 |
+| map_service | خدمة الخرائط | Map service | The BO's ArcGIS map service, the source of all boundaries | D-060, D-061 |
 | boundary_layers | طبقات الحدود | Boundary layers | Map layers with district and municipality outlines | D-016 |
 | base_map | خريطة الأساس (صور فضائية) | Base map (satellite) | Esri hybrid: satellite imagery with labels and roads | D-033 |
 | cluster | مجموعة أصول | Cluster | Several nearby markers shown as one circle with a count | D-051 |
@@ -62,7 +66,7 @@ Keys are the translation-file keys. **Acceptance criteria cite message keys; the
 | photo_columns | أعمدة الصور (photo_1 – photo_3) | Photo columns (photo_1 – photo_3) | CSV columns holding photo file names | D-055 |
 | zip_file | ملف مضغوط (ZIP) | ZIP file | | D-055 |
 | backup | نسخة احتياطية | Backup | Nightly copy of the database and photos to a local folder | D-054 |
-| ksa | المملكة العربية السعودية | Saudi Arabia | | brief, D-027 |
+| ksa | المملكة العربية السعودية | Saudi Arabia | Country of use (brief); asset locations are limited to the Eastern Province (D-062) | brief |
 | hijri | هجري (هـ) | Hijri (AH) | Umm al-Qura calendar | D-026 |
 | gregorian | ميلادي (م) | Gregorian | | D-026 |
 
@@ -130,8 +134,10 @@ Keys are the translation-file keys. **Acceptance criteria cite message keys; the
 | action.restore | استعادة | Restore |
 | action.history | سجل التغييرات | Change history |
 | action.reload | إعادة التحميل | Reload |
-| layer.districts | الأحياء | Districts |
+| layer.provinces | المناطق | Provinces |
 | layer.municipalities | البلديات | Municipalities |
+| layer.sub_municipalities | البلديات الفرعية | Sub-municipalities |
+| layer.districts | الأحياء | Districts |
 | map.legend | دليل الرموز | Legend |
 | lang.ar | العربية | العربية |
 | lang.en | English | English |
@@ -154,7 +160,7 @@ Keys are the translation-file keys. **Acceptance criteria cite message keys; the
 | import.unknown_status | حالة غير معروفة | Unknown status |
 | import.invalid_latitude | خط العرض غير صحيح | Invalid latitude |
 | import.invalid_longitude | خط الطول غير صحيح | Invalid longitude |
-| import.outside_ksa | خارج المملكة العربية السعودية | Outside Saudi Arabia |
+| import.outside_province | خارج المنطقة الشرقية | Outside the Eastern Province |
 | import.outside_districts | خارج الأحياء المسندة إليك | Outside your assigned districts |
 | import.photo_missing | الصورة {file} غير موجودة ضمن الملفات المرفوعة | Photo {file} is not in the upload |
 | import.photo_type | الصورة {file} ليست بصيغة JPG أو PNG | Photo {file} is not JPG or PNG |
@@ -177,7 +183,7 @@ Keys are the translation-file keys. **Acceptance criteria cite message keys; the
 | msg.latitude_invalid | أدخل خط عرض صحيحًا بين -٩٠ و٩٠. | Enter a valid latitude between -90 and 90. |
 | msg.longitude_invalid | أدخل خط طول صحيحًا بين -١٨٠ و١٨٠. | Enter a valid longitude between -180 and 180. |
 | msg.location_required | الموقع مطلوب. | Location is required. |
-| msg.outside_ksa | الموقع خارج المملكة العربية السعودية. اختر موقعًا داخل المملكة. | This location is outside Saudi Arabia. Choose a location inside the Kingdom. |
+| msg.outside_province | الموقع خارج المنطقة الشرقية. اختر موقعًا داخل المنطقة الشرقية. | This location is outside the Eastern Province. Choose a location inside the Eastern Province. |
 | msg.geofence_blocked | لا يمكنك حفظ أصل خارج الأحياء المسندة إليك: {districts}. | You can only save assets inside your assigned districts: {districts}. |
 | msg.boundaries_unavailable | حدود الأحياء والبلديات غير متاحة حاليًا. | District and municipality boundaries are not available. |
 | msg.nearby_warning | توجد أصول من التصنيف نفسه ضمن {distance} م من هذا الموقع. هل تريد الحفظ على أي حال؟ | There are assets of the same category within {distance} m of this location. Save anyway? |
@@ -207,7 +213,7 @@ Arabic plurals with `{count}` use ICU plural rules (Developer); the wording abov
 
 - Use "أصل/أصول" for asset; never "موجود" or "عهدة".
 - Use "التصنيف" for category everywhere (not "الفئة" or "النوع").
-- Use "حي/أحياء" and "بلدية/بلديات" until the BO's boundary files confirm their terms (D-035).
+- Use "منطقة" (province), "بلدية" (municipality), "بلدية فرعية" (sub-municipality) and "حي" (district) for the layer types. Names of individual areas are shown exactly as the map service gives them (D-064).
 - Status and role labels are never shortened or paraphrased.
 - Asset numbers, coordinates, usernames and file names are shown in an LTR isolate, with Arabic-Indic digits in the Arabic UI (D-025).
 - User-entered text (names, notes, file names) is always shown as text, never as HTML (D-032).

@@ -9,3 +9,4 @@
 
 Result values: `APPROVED` · `CHANGES REQUESTED` · `BO APPROVED` (phase gate) · `BO REJECTED`
 | 2026-12-10 | **Phase 01 gate** (requirements spec, stories, glossary, traceability) | Lead | BO | BO APPROVED | With D-061…D-065: Eastern Province scope, live boundary layers, Al-Baha, English-name fallback, US-007/US-008 Must. BA applies these as revision 3 (no new scope). |
+| 2026-12-10 | TASK-001 revision 3 (BO gate changes D-059…D-065) | Business Analyst | Lead | APPROVED | Eastern Province scope, live layers, Al-Baha, English-name fallback, US-007/008 Must (47 Must, 3 Should, 1 Could). Applied D-056…D-058 into the spec. US-027 AC7 (layers unavailable → message; checks use loaded copy) accepted as consistent with D-060. |

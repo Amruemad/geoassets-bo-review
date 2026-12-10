@@ -5,8 +5,8 @@
 | Phase | 01 Business Analysis |
 | Task | TASK-001 |
 | Author | Business Analyst |
-| Revision | 2 (BO answers D-032…D-055; QA testability review TASK-003) |
-| Status | DRAFT (SUBMITTED for Lead review, then BO approval) |
+| Revision | 3 (BO gate changes D-059…D-065; aligned with D-056…D-058) |
+| Status | APPROVED by BO 2026-12-10 (revision 3) |
 | Date | 2026-12-10 |
 
 Requirements (FR/NFR/BR) are in `requirements-spec.md`; terms and message texts in `glossary.md` (ACs cite message **keys**, and the glossary text is the expected result); the matrix in `traceability.md`.
@@ -20,10 +20,10 @@ Every count-based AC assumes **only the assets named in the AC exist** (plus the
 | Name | Value |
 |---|---|
 | Users | `admin1` (System Administrator), `admin2` (second admin, only where stated), `de1` (Data Entry, geofencing Off), `de2` (Data Entry, geofencing On, districts stated in the AC), `viewer1` (Viewer) |
-| Point P (Riyadh) | latitude 24.713600, longitude 46.675300 |
-| Other KSA points | Jeddah 21.485800, 39.192500 · Dammam 26.420700, 50.088800 |
-| Coastal / island KSA points (CG-13) | A point ≤ 100 m inland on the Jeddah Corniche, on the Al Khobar Corniche, and on Farasan Island. QA fixes their coordinates in the test-data file and checks them against imagery (D-032 point 5). |
-| Points outside KSA | Manama 26.228500, 50.586000 · Doha 25.285400, 51.531000 · Gulf water 27.000000, 51.000000 · Kuwait City 29.375900, 47.977400 · Abu Dhabi 24.453900, 54.377300 · Aqaba 29.532100, 35.006300 · Basra 30.508500, 47.780400 · Saada (Yemen) 16.940000, 43.760000 · Red Sea 22.000000, 38.000000 · swapped P (latitude 46.675300, longitude 24.713600) |
+| Point P (Dammam) | latitude 26.420700, longitude 50.088800 |
+| Other Eastern Province points (inside) | Al Khobar 26.279400, 50.198000 · Dhahran 26.288600, 50.114000 |
+| Coastal / island points (inside) | A point ≤ 100 m inland on the Dammam Corniche and on the Al Khobar Corniche, and one on Tarout Island. QA fixes their coordinates in the test-data file and checks them against imagery (D-032 point 5). |
+| Points outside the Eastern Province | Riyadh 24.713600, 46.675300 · Jeddah 21.485800, 39.192500 · Manama 26.228500, 50.586000 · Doha 25.285400, 51.531000 · Kuwait City 29.375900, 47.977400 · Gulf water 27.000000, 51.000000 · swapped P (latitude 50.088800, longitude 26.420700) |
 | Categories | أعمدة الإنارة / Street lights, الأشجار / Trees, اللوحات الإرشادية / Guide signs (10 m each, D-046) |
 | **Distance** | PostGIS `ST_Distance(a::geography, b::geography)` (WGS84 spheroid) between **stored** 6-decimal coordinates (D-032 point 1) |
 | **AC-UI** | "Given this screen or dialog in Arabic at 360 px and 375 px, Arabic at 1366 px and English at 1366 px, Then it passes the `bilingual-rtl` RTL review checklist (NFR-002, NFR-003)." |
@@ -32,25 +32,25 @@ Every count-based AC assumes **only the assets named in the AC exist** (plus the
 
 ### Nearby test points (TR-01)
 
-All points are due north of P (longitude 46.675300). Distances are computed as Δlatitude × 110,768.6 m/° (WGS84 meridian at 24.71° N); QA records the exact `ST_Distance` value in each TC. Every pair is at least 2 cm from its limit, so the expected results don't depend on rounding.
+All points are due north of P (longitude 50.088800). Distances are computed as Δlatitude × 110,794.6 m/° (WGS84 meridian at 26.42° N); QA records the exact `ST_Distance` value in each TC. Every point is at least 2.8 cm from its limit, so the expected results don't depend on rounding.
 
 | Point | Latitude | Distance from P | Used for |
 |---|---|---|---|
-| N-01 | 24.713609 | ≈ 0.997 m | 1 m category inside; "different category 1 m" |
-| N-01x | 24.713610 | ≈ 1.108 m | 1 m category outside |
-| N-03 | 24.713627 | ≈ 2.991 m | edits (US-014) |
-| N-04 | 24.713636 | ≈ 3.988 m | in-file nearby (US-035) |
-| N-05 | 24.713645 | ≈ 4.985 m | CSV nearby (US-035) |
-| N-09 | 24.713689 | ≈ 9.858 m | "9.9 m" case |
-| N-10 | 24.713690 | ≈ 9.969 m | last stored point **inside** 10 m |
-| N-10x | 24.713691 | ≈ 10.080 m | first stored point **outside** 10 m |
-| N-12 | 24.713708 | ≈ 11.963 m | outside 10 m |
-| N-20 | 24.713780 | ≈ 19.938 m | inside 25 m |
-| N-25 | 24.713825 | ≈ 24.923 m | inside 25 m |
-| N-25x | 24.713826 | ≈ 25.034 m | outside 25 m |
-| N-30 | 24.713871 | ≈ 30.018 m | outside 25 m; edits |
-| N-100 | 24.714502 | ≈ 99.913 m | inside 100 m |
-| N-100x | 24.714503 | ≈ 100.024 m | outside 100 m |
+| N-01 | 26.420708 | ≈ 0.886 m | 1 m category inside; "different category 1 m" |
+| N-01x | 26.420710 | ≈ 1.108 m | 1 m category outside |
+| N-03 | 26.420727 | ≈ 2.991 m | edits (US-014) |
+| N-04 | 26.420736 | ≈ 3.989 m | in-file nearby (US-035) |
+| N-05 | 26.420745 | ≈ 4.986 m | CSV nearby (US-035) |
+| N-09 | 26.420789 | ≈ 9.861 m | "9.9 m" case |
+| N-10 | 26.420790 | ≈ 9.972 m | last stored point **inside** 10 m |
+| N-10x | 26.420791 | ≈ 10.082 m | first stored point **outside** 10 m |
+| N-12 | 26.420808 | ≈ 11.966 m | outside 10 m |
+| N-20 | 26.420880 | ≈ 19.943 m | inside 25 m |
+| N-25 | 26.420925 | ≈ 24.929 m | inside 25 m |
+| N-25x | 26.420926 | ≈ 25.040 m | outside 25 m |
+| N-30 | 26.420971 | ≈ 30.025 m | outside 25 m; edits |
+| N-100 | 26.421602 | ≈ 99.937 m | inside 100 m |
+| N-100x | 26.421603 | ≈ 100.048 m | outside 100 m |
 
 "Exactly at the distance" (inclusive, D-053) is tested at database level: a radius equal to the computed `ST_Distance` of a stored point includes that point (ST-033).
 
@@ -65,7 +65,10 @@ The sample district file is a project fixture built in Phase 04 (D-032 point 5) 
 | B-OLv | A vertex of Al Olaya with ≤ 6 decimals (so it stays exactly on the border after storage). |
 | B-SH | A vertex shared by Al Olaya and Al Malaz (on both borders). |
 | B-OLout | A point 10 m outside the Al Olaya border, not in any district. |
-| Jeddah, Dammam | Outside every sample district. |
+| Al Khobar, Dhahran | Outside every sample district (but inside the Eastern Province). |
+| B-PRv | A vertex of the fixture Eastern Province polygon with ≤ 6 decimals; a point 100 m outside it. |
+
+The district names العليا / Al Olaya and الملز / Al Malaz are **fixture names** from the test fixture, not geometry from the map service. The fixture also contains one district with an empty English name (B-NE, Arabic name `حي الاختبار`) for the D-064 fallback test.
 
 ## Epics
 
@@ -89,7 +92,7 @@ The sample district file is a project fixture built in Phase 04 (D-032 point 5) 
 
 ### US-001 · Log in
 Epic: EP-01 · Role: admin, data_entry, viewer · Priority: Must
-Traces to: FR-001, FR-003, BR-011, BR-025 · Decision: D-003, D-004, D-047
+Traces to: FR-001, FR-003, BR-011, BR-025 · Decision: D-003, D-004, D-047, D-056
 
 **As a** user of any role
 **I want** to log in with my username and password
@@ -101,7 +104,8 @@ Traces to: FR-001, FR-003, BR-011, BR-025 · Decision: D-003, D-004, D-047
 - AC3 — Given the username `nobody` doesn't exist, When it is submitted, Then `msg.login_failed` appears, the same as AC2.
 - AC4 — Given a deactivated user (US-007) enters correct credentials, Then `msg.login_failed` appears and no session is created.
 - AC5 — Given I am logged out, When I open `/assets/GA-000001`, Then I see login, and after a successful login I land on that asset's details.
-- AC6 — Given the session length is set to 8 h (the test environment may shorten it, FR-003), When a request is made 7 h 59 min after login, Then it succeeds; at 8 h 01 min, even with activity in between, Then it returns `401` and the UI shows login (ASSUMPTION A-05).
+- AC6 — Given the session settings are 8 h total and 60 min idle (the test environment may shorten them, FR-003), When requests are made every 30 min, Then a request at 7 h 59 min after login succeeds and one at 8 h 01 min returns `401` and the UI shows login (D-056).
+- AC6b — Given `de1` is idle for 59 min, Then the next request succeeds; idle for 61 min, Then it returns `401`; if `de1` had an Add asset form half-filled, Then after logging in again the entered values are still in the form (D-056).
 - AC7 — AC-UI for the login screen, including the language switch.
 
 **Subtasks**: ST-001 login API, password hash check, session cookie · ST-002 login screen AR/EN · ST-003 redirect-after-login and session expiry setting
@@ -198,7 +202,7 @@ Traces to: FR-008, BR-025 · Decision: D-047
 **Subtasks**: ST-015 reset-password API (ends sessions, clears lock) · ST-016 reset dialog AR/EN
 
 ### US-007 · Deactivate and reactivate a user
-Epic: EP-01 · Role: admin · Priority: Should (reason: removes access for someone who leaves while keeping their name in the history. v1 can work without it by resetting the password. D-042 sets the rules if it is built)
+Epic: EP-01 · Role: admin · Priority: Must (D-065)
 Traces to: FR-009, BR-025 · Decision: D-042
 
 **As a** System Administrator
@@ -217,7 +221,7 @@ Traces to: FR-009, BR-025 · Decision: D-042
 **Subtasks**: ST-017 active flag, login check, session end · ST-018 deactivate/reactivate actions in Users list
 
 ### US-008 · Lock a username after repeated failed logins
-Epic: EP-01 · Role: admin, data_entry, viewer · Priority: Should (reason: protects against password guessing; the BO set the rule in D-047 as a Should; v1 on a local network works without it)
+Epic: EP-01 · Role: admin, data_entry, viewer · Priority: Must (D-065)
 Traces to: FR-010, FR-001, NFR-007 · Decision: D-047
 
 **As a** System Administrator
@@ -269,10 +273,10 @@ Traces to: FR-012, BR-018, BR-021 · Decision: D-025, D-032 (6)
 **So that** the asset is recorded at its real place
 
 **Acceptance criteria** (the map interaction itself is the Phase 02 design's choice; these ACs check outcomes)
-- AC1 — Given the Add asset form, When I set the location to P on the map, Then the latitude/longitude fields show 24.713600 / 46.675300 (Arabic: ٢٤٫٧١٣٦٠٠ / ٤٦٫٦٧٥٣٠٠).
-- AC2 — Given the location is P, When I change it on the map to Jeddah, Then the fields show Jeddah's coordinates.
-- AC3 — Given I type latitude `٢٤٫٧١٣٦` and longitude `٤٦٫٦٧٥٣`, Then the map shows P and the saved values are 24.713600 / 46.675300.
-- AC4 — Given I type `24.71360049`, Then it is stored as 24.713600; `24.7136005` is stored as 24.713601 (BR-021).
+- AC1 — Given the Add asset form, When I set the location to P on the map, Then the latitude/longitude fields show 26.420700 / 50.088800 (Arabic: ٢٦٫٤٢٠٧٠٠ / ٥٠٫٠٨٨٨٠٠).
+- AC2 — Given the location is P, When I change it on the map to Al Khobar, Then the fields show Al Khobar's coordinates.
+- AC3 — Given I type latitude `٢٦٫٤٢٠٧` and longitude `٥٠٫٠٨٨٨`, Then the map shows P and the saved values are 26.420700 / 50.088800.
+- AC4 — Given I type `26.42070049`, Then it is stored as 26.420700; `26.4207005` is stored as 26.420701 (BR-021).
 - AC5 — Given latitude `abc` or `95`, Then `msg.latitude_invalid`; longitude `abc` or `181`, Then `msg.longitude_invalid`; nothing saved.
 - AC6 — Given no location, or latitude filled and longitude empty, Then `msg.location_required`; nothing saved.
 - AC7 — Given the coordinate fields, Then they have `inputmode="decimal"` (numeric keyboard on phones).
@@ -280,24 +284,24 @@ Traces to: FR-012, BR-018, BR-021 · Decision: D-025, D-032 (6)
 
 **Subtasks**: ST-024 map location picker (per Phase 02 design) · ST-025 coordinate fields with `normalizeDigits()` and sync · ST-026 server coordinate parsing and decimal rounding
 
-### US-011 · Reject a location outside Saudi Arabia
+### US-011 · Reject a location outside the Eastern Province
 Epic: EP-02 · Role: admin, data_entry · Priority: Must
-Traces to: FR-014, BR-004, BR-026, NFR-013 · Decision: D-027, D-032
+Traces to: FR-014, BR-004, BR-026, NFR-013 · Decision: D-062, D-032
 
 **As a** System Administrator
-**I want** locations outside Saudi Arabia rejected
+**I want** locations outside the Eastern Province rejected
 **So that** wrongly placed assets (e.g. swapped coordinates) don't enter the data
 
 **Acceptance criteria**
-- AC1 — Given P, Jeddah, Dammam, or the Jeddah Corniche, Al Khobar Corniche and Farasan Island test points, When saving, Then the asset is saved.
-- AC2 — Given Manama, Doha, Gulf water, Kuwait City, Abu Dhabi, Aqaba, Basra, Saada or the Red Sea point, Then refused `msg.outside_ksa`.
-- AC3 — Given swapped P, Then refused `msg.outside_ksa`.
-- AC4 — Given a vertex of the loaded KSA polygon whose coordinates have ≤ 6 decimals, Then saved; a point 100 m outside the polygon (from the test-data file), Then refused.
-- AC5 — Given `admin1` sends the API request directly with Manama, Then refused `msg.outside_ksa` (server-side check).
-- AC6 — Given `admin1` sends Manama **with** the nearby confirmation (`Save anyway`) set, Then still refused `msg.outside_ksa` (BR-026).
+- AC1 — Given P (Dammam), Al Khobar, Dhahran, or the Dammam Corniche, Al Khobar Corniche and Tarout Island test points, When saving, Then the asset is saved.
+- AC2 — Given Riyadh or Jeddah (inside Saudi Arabia, outside the province), Manama, Doha, Kuwait City or Gulf water, Then refused `msg.outside_province`.
+- AC3 — Given swapped P, Then refused `msg.outside_province`.
+- AC4 — Given B-PRv (a vertex of the fixture province polygon), Then saved; the point 100 m outside it, Then refused.
+- AC5 — Given `admin1` sends the API request directly with Riyadh, Then refused `msg.outside_province` (server-side check).
+- AC6 — Given `admin1` sends Manama **with** the nearby confirmation (`Save anyway`) set, Then still refused `msg.outside_province` (BR-026).
 - AC7 — Given an asset at P, When `de1` moves it to Manama, Then refused and it stays at P.
 
-**Subtasks**: ST-027 load KSA boundary (source/scale per Phase 03) into `boundary` (type `country`) · ST-028 `ST_Covers` check in the create/update service · ST-029 message AR/EN and tests with every listed point
+**Subtasks**: ST-027 load the Eastern Province polygon (code 105) from the map service into `boundary` (type `province`) via the loader · ST-028 `ST_Covers` check in the create/update service · ST-029 message AR/EN and tests with every listed point
 
 ### US-012 · Attach 1 to 3 photos
 Epic: EP-02 · Role: admin, data_entry · Priority: Must
@@ -341,7 +345,7 @@ Traces to: FR-016, BR-005, BR-006, BR-009, BR-026 · Decision: D-002, D-032, D-0
 - AC9 — Given Street lights distance changed to 25 m (US-030), Then a new Street lights asset at N-20 or N-25 warns; at N-25x, no warning.
 - AC10 — Given a category at 1 m with an asset at P, Then N-01 warns and N-01x doesn't; given a category at 100 m, Then N-100 warns and N-100x doesn't.
 - AC11 — Given a nearby case sent to the API without the Save anyway confirmation, Then the response lists the nearby assets and nothing is saved.
-- AC12 — Given a location that would fail an earlier check (outside KSA, geofence, no photo), Then that check's message appears and the nearby dialog is not shown (BR-026).
+- AC12 — Given a location that would fail an earlier check (outside the Eastern Province, geofence, no photo), Then that check's message appears and the nearby dialog is not shown (BR-026).
 - AC13 — AC-UI for the warning dialog (distances in Arabic-Indic digits in Arabic; names as literal text).
 
 **Subtasks**: ST-033 nearby query (`ST_DWithin` on geography, same category, not deleted, exclude self, limit 5) + database tests incl. radius = stored distance · ST-034 confirm flag (skips only nearby) and history marker · ST-035 warning dialog AR/EN
@@ -398,10 +402,10 @@ Traces to: FR-013 · Decision: D-052, D-039
 **So that** I record where I'm standing without finding the spot on the map
 
 **Acceptance criteria** (automatable with emulated geolocation; also checked once on real phones over HTTPS)
-- AC1 — Given location permission is allowed and the device reports P, When I tap "Use my current location", Then the map and the fields show 24.713600 / 46.675300.
+- AC1 — Given location permission is allowed and the device reports P, When I tap "Use my current location", Then the map and the fields show 26.420700 / 50.088800.
 - AC2 — Given permission is refused, Then `msg.location_denied` appears and the form stays usable.
 - AC3 — Given no position within 15 seconds, Then `msg.location_timeout` appears.
-- AC4 — Given the device reports Manama, When saving, Then refused `msg.outside_ksa` (US-011).
+- AC4 — Given the device reports Riyadh, When saving, Then refused `msg.outside_province` (US-011).
 - AC5 — AC-UI for the button and messages.
 
 **Subtasks**: ST-041 geolocation button with 15 s timeout and messages
@@ -488,7 +492,7 @@ Traces to: FR-022, FR-025 · Decision: brief
 
 ### US-021 · Filter by district or municipality
 Epic: EP-03 · Role: admin, data_entry, viewer · Priority: Must
-Traces to: FR-023, NFR-013 · Decision: D-016, D-035
+Traces to: FR-023, NFR-013, BR-030 · Decision: D-016, D-061, D-064
 
 **As a** Viewer
 **I want** to filter assets by district or municipality
@@ -500,11 +504,12 @@ Traces to: FR-023, NFR-013 · Decision: D-016, D-035
 - AC3 — Given an asset at B-SH (shared vertex), Then it is included when filtering Al Olaya and also when filtering Al Malaz.
 - AC4 — Given Al Olaya and category Trees, Then only Trees inside Al Olaya.
 - AC5 — Given the picker, Then district names show in the UI language, sorted alphabetically.
+- AC5b — Given district B-NE has no English name in the boundary data, When the UI is in English, Then the picker lists it as `حي الاختبار` (its Arabic name) and filtering by it works (D-064).
 - AC6 — Given a municipality is chosen, Then only assets inside that municipality.
 - AC7 — Given no district or municipality boundaries are loaded, Then the picker is disabled with `msg.boundaries_unavailable` and the other filters still work.
 - AC8 — AC-UI for the district/municipality picker.
 
-**Subtasks**: ST-052 boundary-loading module (BO files, sample fixture until then) · ST-053 `ST_Covers` filter · ST-054 district/municipality picker
+**Subtasks**: ST-052 boundary loader module (from the BO's map service only; test fixture for tests) · ST-053 `ST_Covers` filter · ST-054 district/municipality picker
 
 ### US-022 · Filter by registration date
 Epic: EP-03 · Role: admin, data_entry, viewer · Priority: Should (reason: D-026 defines how date filters look, but the brief doesn't require a date filter)
@@ -560,7 +565,7 @@ Traces to: FR-026, FR-027, NFR-005, NFR-006, NFR-008, NFR-014 · Decision: brief
 - AC5 — Given a network capture while using the map, Then the only external requests are Esri tile/SDK-service requests, none carries asset data, and their `Referer` is the app's origin only (NFR-008).
 - AC6 — AC-UI for the map screen: the map isn't mirrored; zoom and layer controls are on the start side; legend translated.
 
-**Subtasks**: ST-059 map data API (filters applied) · ST-060 ArcGIS map with Esri hybrid base map, API key from local config, built-in clustering · ST-061 status symbols and legend
+**Subtasks**: ST-059 map data API (filters applied) · ST-060 ArcGIS map with Esri hybrid base map (no API key, D-059), built-in clustering · ST-061 status symbols and legend
 
 ### US-025 · See an asset's data by selecting it on the map
 Epic: EP-04 · Role: admin, data_entry, viewer · Priority: Must
@@ -596,23 +601,25 @@ Traces to: FR-025, FR-026 · Decision: brief
 
 **Subtasks**: ST-063 shared filter state on the map layer · ST-064 centre-on-result behaviour
 
-### US-027 · Show district and municipality boundaries on the map
+### US-027 · Show boundary layers on the map
 Epic: EP-04 · Role: admin, data_entry, viewer · Priority: Must
-Traces to: FR-029, NFR-013 · Decision: D-016, D-020, D-035
+Traces to: FR-029, NFR-013, BR-030 · Decision: D-016, D-020, D-060, D-061, D-063, D-064
 
 **As a** Viewer
-**I want** to switch district and municipality boundaries on and off
+**I want** to switch the province, municipality, sub-municipality and district boundaries on and off
 **So that** I can see which area an asset belongs to
 
 **Acceptance criteria**
-- AC1 — Given the map opens, Then both boundary layers are off.
-- AC2 — Given I turn on Districts, Then district outlines with names in the UI language appear; Municipalities stay off.
-- AC3 — Given both on, When I turn off Districts, Then only municipality outlines remain.
-- AC4 — Given any role, Then there is no way to edit a boundary.
-- AC5 — Given no boundaries are loaded, Then the layer toggles are disabled with `msg.boundaries_unavailable`.
-- AC6 — AC-UI for the layer control.
+- AC1 — Given the map opens, Then all four boundary layers are off.
+- AC2 — Given I turn on Districts, Then district outlines with names in the UI language appear, loaded live from the BO's map service (network capture shows requests to its MapServer layer 2); the other layers stay off.
+- AC3 — Given Districts and Municipalities on, When I turn off Districts, Then only municipality outlines remain; Sub-municipalities and Provinces toggle the same way.
+- AC4 — Given Provinces on, Then 13 provinces are outlined, including Al-Baha (D-063).
+- AC5 — Given a district with no English name in the service, When the UI is in English, Then its label shows the Arabic name (D-064).
+- AC6 — Given any role, Then there is no way to edit a boundary.
+- AC7 — Given the map service can't be reached, Then the layer toggles show `msg.boundaries_unavailable`, and the asset map, filters and checks keep working from the loaded copy.
+- AC8 — AC-UI for the layer control.
 
-**Subtasks**: ST-065 boundaries API (read-only, from the loading module) · ST-066 layer toggle control
+**Subtasks**: ST-065 live map-service layers (14, 0, 1, 2) + Al-Baha display layer · ST-066 layer toggle control
 
 ---
 
@@ -725,10 +732,10 @@ Traces to: FR-036, NFR-010 · Decision: D-008, D-018, D-048, D-055
 **So that** I can prepare my survey data in the format the import accepts
 
 **Acceptance criteria**
-- AC1 — Given I download the template, Then it is an `.xlsx` with a data sheet whose header is `name, category, status, latitude, longitude, notes, photo_1, photo_2, photo_3` and 3 sample rows inside KSA, one with a photo file name in `photo_1` and one without (checked automatically, e.g. with `openpyxl`).
+- AC1 — Given I download the template, Then it is an `.xlsx` with a data sheet whose header is `name, category, status, latitude, longitude, notes, photo_1, photo_2, photo_3` and 3 sample rows inside the Eastern Province, one with a photo file name in `photo_1` and one without (checked automatically, e.g. with `openpyxl`).
 - AC2 — Given the data sheet, Then category cells have a validation list of the current category names, status cells a list of the 3 statuses, and the workbook uses no XLOOKUP or dynamic-array functions (checked automatically).
 - AC3 — Given `Waste bins` was added today, When I download the template, Then `Waste bins` is in the category list.
-- AC4 — Given the instructions sheet, Then it explains in Arabic and English: required fields, KSA-only locations, duplicate and nearby handling, the photo columns (file names; JPG/PNG ≤ 10 MB; upload the photos or one ZIP with the CSV; ≤ 500 MB per import), and both save paths: "CSV UTF-8 (Comma delimited)" and plain "CSV (Comma delimited)".
+- AC4 — Given the instructions sheet, Then it explains in Arabic and English: required fields, Eastern-Province-only locations, duplicate and nearby handling, the photo columns (file names; JPG/PNG ≤ 10 MB; upload the photos or one ZIP with the CSV; ≤ 500 MB per import), and both save paths: "CSV UTF-8 (Comma delimited)" and plain "CSV (Comma delimited)".
 - AC5 — Given the template opened in Excel 2016 on the BO's build (manual), Then it opens with no warning and the drop-downs work; saved as CSV with the 3 sample rows and the named sample photo uploaded, When imported, Then the 3 rows are saved.
 - AC6 (permission) — Given `viewer1`, Then no template download; AC-API for the template endpoint.
 - AC7 — AC-UI for the template download action.
@@ -737,7 +744,7 @@ Traces to: FR-036, NFR-010 · Decision: D-008, D-018, D-048, D-055
 
 ### US-034 · Import a CSV file and validate its rows
 Epic: EP-07 · Role: admin, data_entry · Priority: Must
-Traces to: FR-037, FR-038, BR-015, BR-020, BR-026, BR-027, NFR-010 · Decision: D-008, D-027, D-048
+Traces to: FR-037, FR-038, BR-015, BR-020, BR-026, BR-027, NFR-010 · Decision: D-008, D-048, D-057, D-062
 
 **As a** Data Entry user
 **I want** to upload a CSV of assets and have every row checked like a form entry
@@ -747,11 +754,11 @@ Traces to: FR-037, FR-038, BR-015, BR-020, BR-026, BR-027, NFR-010 · Decision: 
 - AC1 — Given a UTF-8 CSV with BOM of 5 valid rows with Arabic names, When `de1` imports it, Then 5 assets are saved with new asset numbers, registration date = now (Riyadh), Created by = `de1`, "No photo".
 - AC2 — Given the same file without BOM, Then the same result, with identical names.
 - AC3 — Given the same 5 rows saved from Excel 2016 as plain "CSV" (Windows-1256), Then the 5 Arabic names are saved character-for-character identical to the source cells (D-048, CG-17).
-- AC4 — Given an 8-row file (rows 2–9): row 2 valid; row 3 empty name; row 4 category `Bridges`; row 5 status `Broken`; row 6 latitude `abc`; row 7 Manama; row 8 valid; row 9 swapped P, Then Saved 2 (rows 2, 8) and Rejected 6 with `import.name_required`, `import.unknown_category`, `import.unknown_status`, `import.invalid_latitude`, `import.outside_ksa`, `import.outside_ksa`.
-- AC5 — Given latitude `٢٤٫٧١٣٦` and longitude `٤٦٫٦٧٥٣`, Then the row is saved at 24.713600, 46.675300.
+- AC4 — Given an 8-row file (rows 2–9): row 2 valid; row 3 empty name; row 4 category `Bridges`; row 5 status `Broken`; row 6 latitude `abc`; row 7 Riyadh; row 8 valid; row 9 swapped P, Then Saved 2 (rows 2, 8) and Rejected 6 with `import.name_required`, `import.unknown_category`, `import.unknown_status`, `import.invalid_latitude`, `import.outside_province`, `import.outside_province`.
+- AC5 — Given latitude `٢٦٫٤٢٠٧` and longitude `٥٠٫٠٨٨٨`, Then the row is saved at 26.420700, 50.088800.
 - AC6 — Given status `يحتاج إلى صيانة`, `Needs maintenance` or `needs_maintenance`, Then each is accepted; category `الأشجار` or `Trees` both match Trees.
 - AC7 — Given 10,000 data rows, Then the file is accepted; 10,001 rows, or 10,485,761 bytes, or no `latitude` column, or a header only, or a semicolon-separated file, Then the whole file is refused `msg.import_file_invalid` with the reason, and nothing is saved.
-- AC8 — Given columns in another order, an extra column `remarks`, a blank line, a notes value `"a, b"` with a comma and a quoted line break, and values with leading/trailing spaces, Then the rows are read correctly by header name, the extra column and blank line are ignored, and values are trimmed (ASSUMPTION A-06).
+- AC8 — Given columns in another order, an extra column `remarks`, a blank line, a notes value `"a, b"` with a comma and a quoted line break, and values with leading/trailing spaces, Then the rows are read correctly by header name, the extra column and blank line are ignored, and values are trimmed (D-057; blank lines and trimming ASSUMPTION A-06). Given a semicolon-separated file, Then it is refused with a message explaining how to save as CSV (D-057).
 - AC9 — Given a row named `<img src=x onerror=alert(1)>`, Then it is saved and shown as literal text in the report, list and history.
 - AC10 — Given each saved row, Then its history shows "Created by import" with the user and time.
 - AC11 (permission) — Given `viewer1`, Then no Import in the menu; AC-API for `POST /api/imports`.
@@ -770,14 +777,14 @@ Traces to: FR-039, FR-040, BR-013, BR-014, BR-021, BR-022 · Decision: D-031, D-
 **Acceptance criteria** (existing `GA-000010` "Street light A", Street lights, at P)
 - AC1 — Given a row Street lights, P, `Street light A`, Then not saved, reported `import.duplicate` with GA-000010.
 - AC2 — Given the same row with name `street light a`, status Out of service and different notes, Then still Duplicate (status and notes not compared; case ignored).
-- AC3 — Given existing `أشجار الحديقة` (Trees, Jeddah) and a row `اشجار الحديقة`, Trees, Jeddah, Then Duplicate.
-- AC4 — Given existing `عمود 12` (Street lights, Dammam) and a row `عمود  ١٢ ` (double space, Arabic-Indic digits, trailing space), Street lights, Dammam, Then Duplicate.
-- AC5 — Given a row Street lights, latitude 24.7136004 (stored 24.713600), longitude 46.675300, `Street light A`, Then Duplicate; with latitude 24.7136005 (stored 24.713601), Then not a duplicate and reported `import.saved_nearby` with GA-000010.
+- AC3 — Given existing `أشجار الحديقة` (Trees, Al Khobar) and a row `اشجار الحديقة`, Trees, Al Khobar, Then Duplicate.
+- AC4 — Given existing `عمود 12` (Street lights, Dhahran) and a row `عمود  ١٢ ` (double space, Arabic-Indic digits, trailing space), Street lights, Dhahran, Then Duplicate.
+- AC5 — Given a row Street lights, latitude 26.4207004 (stored 26.420700), longitude 50.088800, `Street light A`, Then Duplicate; with latitude 26.4207005 (stored 26.420701), Then not a duplicate and reported `import.saved_nearby` with GA-000010.
 - AC6 — Given a row Street lights at N-05, `Street light B`, Then saved and reported `import.saved_nearby` with GA-000010.
 - AC7 — Given a row Trees at P, `Street light A`, Then saved with no flag (different category).
 - AC8 — Given `GA-000010` is soft-deleted and the row Street lights, P, `Street light A`, Then saved with no flag.
 - AC9 — Given rows 2 and 3 identical and valid, Then row 2 saved and row 3 Duplicate of the asset created from row 2 (D-041).
-- AC10 — Given row 2 Trees at Jeddah `Tree 1` and row 3 Trees ≈ 4 m from it `Tree 2`, with no other Trees near Jeddah, Then both saved and row 3 `import.saved_nearby` with row 2's asset number (D-041).
+- AC10 — Given row 2 Trees at Dhahran `Tree 1` and row 3 Trees ≈ 4 m from it `Tree 2`, with no other Trees near Dhahran, Then both saved and row 3 `import.saved_nearby` with row 2's asset number (D-041).
 - AC11 — Given a row Street lights at N-12, Then saved with no flag.
 
 **Subtasks**: ST-083 exact-duplicate check (category + stored location + normalized name, not deleted, incl. earlier rows) · ST-084 nearby flag using the US-013 query · ST-085 tests from the geo-postgis CSV table
@@ -796,9 +803,9 @@ Traces to: FR-055, BR-016, BR-029, BR-003 · Decision: D-034, D-037, D-052, D-05
 - AC3 — Given `photo_1 = missing.jpg` and no such file in the upload, Then the row is rejected `import.photo_missing` and nothing of that row is saved; the other rows are processed.
 - AC4 — Given `photo_1 = pic.gif` (uploaded), Then rejected `import.photo_type`; given a JPG of 10,485,761 bytes, Then rejected `import.photo_size`; one of 10,485,760 bytes is accepted.
 - AC5 — Given a row with no photo names, Then saved and marked `import.no_photo` (D-034).
-- AC6 — Given `photo_1 = POLE12.JPG` and an uploaded `pole12.jpg`, Then matched (case-insensitive); given 2 rows naming the same file, Then each asset gets its own copy; given an uploaded photo no row names, Then it is ignored and counted as "unused photos" in the report (ASSUMPTION A-06).
+- AC6 — Given `photo_1 = POLE12.JPG` and an uploaded `pole12.jpg`, Then matched (case-insensitive, D-057); given 2 rows naming the same file, Then each asset gets its own copy; given an uploaded photo no row names, Then it is ignored and counted as "unused photos" in the report (these two: ASSUMPTION A-06).
 - AC7 — Given a total upload (CSV + photos) of 500 MB, Then accepted; over 500 MB, Then the whole import is refused `msg.import_file_invalid` and nothing saved.
-- AC8 — Given a geofenced or outside-KSA row that names valid photos, Then the row is rejected for location (BR-026 order) and its photos aren't stored.
+- AC8 — Given a geofenced or outside-the-province row that names valid photos, Then the row is rejected for location (BR-026 order) and its photos aren't stored.
 - AC9 — AC-UI for the photo upload part of the import screen.
 
 **Subtasks**: ST-086 multi-file / ZIP upload with 500 MB limit · ST-087 photo-name matching and per-row photo checks · ST-088 tests incl. ZIP folders and the size boundary
@@ -844,7 +851,7 @@ Traces to: FR-042, NFR-007 · Decision: D-031, D-032 (3), D-032 (8)
 
 ### US-037 · Turn geofencing on for a Data Entry user and assign districts
 Epic: EP-08 · Role: admin · Priority: Must
-Traces to: FR-043, BR-012 · Decision: D-010, D-012, D-019, D-030, D-035, D-049
+Traces to: FR-043, BR-012, BR-030 · Decision: D-010, D-012, D-019, D-030, D-049, D-061, D-064
 
 **As a** System Administrator
 **I want** to limit a Data Entry user to one or more districts
@@ -853,7 +860,7 @@ Traces to: FR-043, BR-012 · Decision: D-010, D-012, D-019, D-030, D-035, D-049
 **Acceptance criteria**
 - AC1 — Given `de2` is Data Entry, When I turn geofencing On with Al Olaya and Al Malaz, Then the Users list shows geofencing On and the account shows both districts.
 - AC2 — Given On with no district selected, Then `msg.select_district` and nothing saved (D-049).
-- AC3 — Given `de2` has geofencing On, When I turn it Off, Then `de2` can save an asset at Jeddah.
+- AC3 — Given `de2` has geofencing On, When I turn it Off, Then `de2` can save an asset at Al Khobar.
 - AC4 — Given an admin or Viewer account, Then no geofencing option, and an API request to set it on such an account is refused.
 - AC5 — Given the picker, Then it lists the loaded districts in the UI language; with no boundaries loaded it is disabled with `msg.boundaries_unavailable`.
 - AC6 — Given `de2` (Al Olaya) has the Add form open at B-OL, When `admin1` replaces Al Olaya with Al Malaz, Then `de2`'s next save at B-OL is refused `msg.geofence_blocked`.
@@ -864,7 +871,7 @@ Traces to: FR-043, BR-012 · Decision: D-010, D-012, D-019, D-030, D-035, D-049
 
 ### US-038 · Block a geofenced user from adding an asset outside their districts
 Epic: EP-08 · Role: data_entry · Priority: Must
-Traces to: FR-044, BR-012, BR-026 · Decision: D-010, D-012, D-019, D-030, D-032 (2), D-035
+Traces to: FR-044, BR-012, BR-026 · Decision: D-010, D-012, D-019, D-030, D-032 (2), D-061
 
 **As a** System Administrator
 **I want** a geofenced Data Entry user blocked from adding assets outside their districts
@@ -874,12 +881,12 @@ Traces to: FR-044, BR-012, BR-026 · Decision: D-010, D-012, D-019, D-030, D-032
 - AC1 — Given B-OL, Then saved.
 - AC2 — Given B-OLv (Al Olaya border) or B-SH (shared vertex), Then saved.
 - AC3 — Given B-MZ (second district), Then saved.
-- AC4 — Given Jeddah (inside KSA, outside both), Then refused `msg.geofence_blocked` naming "Al Olaya, Al Malaz" (Arabic: "العليا، الملز"); there is no Save anyway option.
+- AC4 — Given Al Khobar (inside the province, outside both districts), Then refused `msg.geofence_blocked` naming "Al Olaya, Al Malaz" (Arabic: "العليا، الملز"); there is no Save anyway option.
 - AC5 — Given B-OLout, Then refused `msg.geofence_blocked`.
-- AC6 — Given `de2` sends the API request directly with Jeddah, Then `403` with `msg.geofence_blocked`.
-- AC7 — Given `de2` sends Jeddah **with** the nearby confirmation set, Then still `403` `msg.geofence_blocked` (BR-026).
-- AC8 — Given `admin1` saves at Jeddah → saved (admins are never geofenced); `de1` (Off) at Jeddah → saved.
-- AC9 — Given a location outside KSA and outside the districts, Then `msg.outside_ksa` (KSA is checked first).
+- AC6 — Given `de2` sends the API request directly with Al Khobar, Then `403` with `msg.geofence_blocked`.
+- AC7 — Given `de2` sends Al Khobar **with** the nearby confirmation set, Then still `403` `msg.geofence_blocked` (BR-026).
+- AC8 — Given `admin1` saves at Al Khobar → saved (admins are never geofenced); `de1` (Off) at Al Khobar → saved.
+- AC9 — Given Riyadh (outside the province and the districts), Then `msg.outside_province` (the province is checked first).
 - AC10 — Given no district boundaries are loaded, When `de2` saves anywhere, Then refused `msg.boundaries_unavailable`; `admin1` and `de1` can still save.
 - AC11 — AC-UI for the blocked message.
 
@@ -887,7 +894,7 @@ Traces to: FR-044, BR-012, BR-026 · Decision: D-010, D-012, D-019, D-030, D-032
 
 ### US-039 · Block a geofenced user from editing or moving an asset outside their districts
 Epic: EP-08 · Role: data_entry · Priority: Must
-Traces to: FR-045, BR-012 · Decision: D-036, D-035
+Traces to: FR-045, BR-012 · Decision: D-036, D-061
 
 **As a** System Administrator
 **I want** a geofenced Data Entry user blocked from editing assets outside their districts
@@ -896,8 +903,8 @@ Traces to: FR-045, BR-012 · Decision: D-036, D-035
 **Acceptance criteria** (`de2` geofencing On, district Al Olaya only)
 - AC1 — Given `GA-000020` at B-OL, When `de2` changes its status, Then saved.
 - AC2 — Given `GA-000020`, When `de2` moves it to B-OLv, Then saved.
-- AC3 — Given `GA-000020`, When `de2` moves it to Jeddah, Then refused `msg.geofence_blocked` and it stays at B-OL.
-- AC4 — Given `GA-000030` at Jeddah, Then `de2` can view it in the list, map and details, but Edit is hidden.
+- AC3 — Given `GA-000020`, When `de2` moves it to Al Khobar, Then refused `msg.geofence_blocked` and it stays at B-OL.
+- AC4 — Given `GA-000030` at Al Khobar, Then `de2` can view it in the list, map and details, but Edit is hidden.
 - AC5 — Given `GA-000030`, When `de2` sends a status change through the API, Then `403` `msg.geofence_blocked` (D-036).
 - AC6 — Given `GA-000030`, When `de2` tries to move it to B-OL through the API, Then `403` (D-036: an outside asset can't be moved in).
 - AC7 — Given no district boundaries are loaded, When `de2` edits `GA-000020`, Then refused `msg.boundaries_unavailable`.
@@ -914,9 +921,9 @@ Traces to: FR-046, BR-012, BR-015 · Decision: D-012, D-031, D-036
 **So that** the import can't be used to get around geofencing
 
 **Acceptance criteria** (`de2` geofencing On, district Al Olaya)
-- AC1 — Given rows at B-OL, P, B-OLv and Jeddah, When `de2` imports, Then 3 saved and the Jeddah row rejected `import.outside_districts`.
+- AC1 — Given rows at B-OL, P, B-OLv and Al Khobar, When `de2` imports, Then 3 saved and the Al Khobar row rejected `import.outside_districts`.
 - AC2 — Given `admin1` imports the same file, Then 4 saved.
-- AC3 — Given a row outside KSA, Then the reason is `import.outside_ksa` (KSA first).
+- AC3 — Given a row at Riyadh, Then the reason is `import.outside_province` (the province is checked first).
 - AC4 — AC-UI for the outside-districts reason in the report.
 
 **Subtasks**: ST-100 geofence check in the import row validator · ST-101 tests
@@ -955,7 +962,7 @@ Traces to: FR-048, BR-009, BR-027, NFR-009 · Decision: D-006, D-002, D-044
 - AC4 — Given `de1` saves with no change, Then no entry is written and Last edited by/on don't change.
 - AC5 — Given Save anyway after a warning listing `GA-000010`, Then the entry includes "Nearby warning confirmed: GA-000010".
 - AC6 — Given `admin1` deletes and later restores `GA-000040`, Then entries "Deleted" and "Restored" with `admin1` and the times.
-- AC7 — Given a refused request (403, outside KSA, geofence, validation, edit conflict), Then no entry.
+- AC7 — Given a refused request (403, outside the province, geofence, validation, edit conflict), Then no entry.
 - AC8 — Given any role sends `PUT`, `PATCH` or `DELETE` to any history route, Then the response is not 2xx and the number of history rows is unchanged.
 
 **Subtasks**: ST-103 history table and write helper used by every asset write · ST-104 field diff (old → new) · ST-105 tests per action
@@ -1044,7 +1051,7 @@ Traces to: FR-053, BR-018 · Decision: D-025
 **So that** the Arabic screens read naturally and my keyboard always works
 
 **Acceptance criteria**
-- AC1 — Given Arabic, Then counts, asset numbers, coordinates, distances and dates show Arabic-Indic digits (e.g. `GA-٠٠٠١٢٣`, `٢٤٫٧١٣٦٠٠`, `١٠ م`); in English, Western digits.
+- AC1 — Given Arabic, Then counts, asset numbers, coordinates, distances and dates show Arabic-Indic digits (e.g. `GA-٠٠٠١٢٣`, `٢٦٫٤٢٠٧٠٠`, `١٠ م`); in English, Western digits.
 - AC2 — Given the coordinate fields, nearby-distance field, search box and date filter, When I type `١٥` or `15`, Then both are accepted and stored/searched as `15`.
 - AC3 — Given the API, CSV report, Excel template and URLs, Then only Western digits (e.g. `/assets/GA-000123`).
 - AC4 — Given an asset number or coordinates inside an Arabic sentence, Then they display left-to-right and aren't reordered.
@@ -1094,10 +1101,10 @@ Traces to: FR-056 · Decision: D-054, D-017
 
 | Priority | Count | Stories |
 |---|---|---|
-| Must | 45 | US-001–006, US-009–021, US-023–030, US-032–035, US-037–040, US-042–051 |
-| Should | 5 | US-007, US-008, US-022, US-031, US-036 |
+| Must | 47 | US-001–021, US-023–030, US-032–035, US-037–040, US-042–051 |
+| Should | 3 | US-022, US-031, US-036 |
 | Could | 1 | US-041 |
 | Won't (v1) | — | See `requirements-spec.md` section 7 |
 
-Change from revision 1: US-016 Should → Must (D-052); new Musts US-049, US-050 (split out of US-034) and US-051 (D-054).
-Timeline note (D-022): if the Phase 03 plan shows the Musts don't fit by 2026-12-15, the first candidates for the BO to move down are US-021 and US-027 (they depend on boundary files the BO hasn't delivered yet, D-035) and US-050 AC2 progress display (needed only for very large files).
+Changes: revision 2 made US-016 Must (D-052) and added US-049, US-050 and US-051 as Musts; revision 3 made US-007 and US-008 Must (D-065).
+Timeline note (D-022): if the Phase 03 plan shows the Musts don't fit by 2026-12-15, the Should and Could stories (US-022, US-031, US-036, US-041) go first, then the progress display in US-050 AC2 (needed only for very large files).

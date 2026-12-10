@@ -1,0 +1,707 @@
+{
+  "chromium_version": "159.0.8154.6",
+  "ar_desktop_cold_runs": [
+    {
+      "metrics": {
+        "lang": "ar",
+        "errors": [],
+        "sdkLoaded": 465.4000000357628,
+        "basemapMode": "hybrid",
+        "uiPosition": "top-leading",
+        "pointsFetched": 598.4000000357628,
+        "basemapTitle": "صور ذات تسميات",
+        "viewReady": 1513.5,
+        "layerViewCreated": 1904.300000011921,
+        "boundariesLoaded": 2437.100000023842,
+        "clustersRendered": 5266.400000035763,
+        "featureCount": 10000
+      },
+      "ui": {
+        "zoom": {
+          "left": 1319,
+          "right": 15,
+          "side": "right"
+        },
+        "layerlist": {
+          "left": 1319,
+          "right": 15,
+          "side": "right"
+        },
+        "attribution": {
+          "left": 0,
+          "right": 0,
+          "side": "right"
+        },
+        "dir": "rtl"
+      },
+      "hosts": {
+        "127.0.0.1:61877": {
+          "ok": 2,
+          "error": 0,
+          "statuses": {}
+        },
+        "js.arcgis.com": {
+          "ok": 162,
+          "error": 0,
+          "statuses": {}
+        },
+        "": {
+          "ok": 8,
+          "error": 0,
+          "statuses": {}
+        },
+        "cdn.arcgis.com": {
+          "ok": 3,
+          "error": 0,
+          "statuses": {}
+        },
+        "services.arcgisonline.com": {
+          "ok": 30,
+          "error": 0,
+          "statuses": {}
+        },
+        "basemaps.arcgis.com": {
+          "ok": 18,
+          "error": 0,
+          "statuses": {}
+        },
+        "static.arcgis.com": {
+          "ok": 4,
+          "error": 0,
+          "statuses": {}
+        },
+        "server.arcgisonline.com": {
+          "ok": 24,
+          "error": 0,
+          "statuses": {}
+        },
+        "geoservices1.syadtech.com": {
+          "ok": 3,
+          "error": 0,
+          "statuses": {}
+        }
+      },
+      "token_in_any_url": false,
+      "key_endpoints_hit": [],
+      "imagery_tiles_ok": 48,
+      "reference_tiles_ok": 0,
+      "boundary_exports_ok": 1,
+      "failed_requests": [],
+      "console_errors": []
+    },
+    {
+      "metrics": {
+        "lang": "ar",
+        "errors": [],
+        "sdkLoaded": 345.60000002384186,
+        "basemapMode": "hybrid",
+        "uiPosition": "top-leading",
+        "pointsFetched": 384.5,
+        "basemapTitle": "صور ذات تسميات",
+        "viewReady": 726.4000000357628,
+        "boundariesLoaded": 825.1000000238419,
+        "layerViewCreated": 1471.9000000357628,
+        "clustersRendered": 3234.900000035763,
+        "featureCount": 10000
+      },
+      "ui": {
+        "zoom": {
+          "left": 1319,
+          "right": 15,
+          "side": "right"
+        },
+        "layerlist": {
+          "left": 1319,
+          "right": 15,
+          "side": "right"
+        },
+        "attribution": {
+          "left": 0,
+          "right": 0,
+          "side": "right"
+        },
+        "dir": "rtl"
+      },
+      "hosts": {
+        "127.0.0.1:61877": {
+          "ok": 2,
+          "error": 0,
+          "statuses": {}
+        },
+        "js.arcgis.com": {
+          "ok": 162,
+          "error": 0,
+          "statuses": {}
+        },
+        "": {
+          "ok": 8,
+          "error": 0,
+          "statuses": {}
+        },
+        "services.arcgisonline.com": {
+          "ok": 30,
+          "error": 0,
+          "statuses": {}
+        },
+        "cdn.arcgis.com": {
+          "ok": 3,
+          "error": 0,
+          "statuses": {}
+        },
+        "geoservices1.syadtech.com": {
+          "ok": 3,
+          "error": 0,
+          "statuses": {}
+        },
+        "static.arcgis.com": {
+          "ok": 4,
+          "error": 0,
+          "statuses": {}
+        },
+        "basemaps.arcgis.com": {
+          "ok": 18,
+          "error": 0,
+          "statuses": {}
+        },
+        "server.arcgisonline.com": {
+          "ok": 24,
+          "error": 0,
+          "statuses": {}
+        }
+      },
+      "token_in_any_url": false,
+      "key_endpoints_hit": [],
+      "imagery_tiles_ok": 48,
+      "reference_tiles_ok": 0,
+      "boundary_exports_ok": 1,
+      "failed_requests": [],
+      "console_errors": []
+    },
+    {
+      "metrics": {
+        "lang": "ar",
+        "errors": [],
+        "sdkLoaded": 253.29999995231628,
+        "basemapMode": "hybrid",
+        "uiPosition": "top-leading",
+        "pointsFetched": 292,
+        "basemapTitle": "صور ذات تسميات",
+        "viewReady": 634.0999999642372,
+        "boundariesLoaded": 693.0999999642372,
+        "layerViewCreated": 1595.5,
+        "clustersRendered": 3110.099999964237,
+        "featureCount": 10000
+      },
+      "ui": {
+        "zoom": {
+          "left": 1319,
+          "right": 15,
+          "side": "right"
+        },
+        "layerlist": {
+          "left": 1319,
+          "right": 15,
+          "side": "right"
+        },
+        "attribution": {
+          "left": 0,
+          "right": 0,
+          "side": "right"
+        },
+        "dir": "rtl"
+      },
+      "hosts": {
+        "127.0.0.1:61877": {
+          "ok": 2,
+          "error": 0,
+          "statuses": {}
+        },
+        "js.arcgis.com": {
+          "ok": 163,
+          "error": 0,
+          "statuses": {}
+        },
+        "": {
+          "ok": 8,
+          "error": 0,
+          "statuses": {}
+        },
+        "cdn.arcgis.com": {
+          "ok": 3,
+          "error": 0,
+          "statuses": {}
+        },
+        "services.arcgisonline.com": {
+          "ok": 30,
+          "error": 0,
+          "statuses": {}
+        },
+        "basemaps.arcgis.com": {
+          "ok": 14,
+          "error": 0,
+          "statuses": {}
+        },
+        "geoservices1.syadtech.com": {
+          "ok": 3,
+          "error": 0,
+          "statuses": {}
+        },
+        "static.arcgis.com": {
+          "ok": 4,
+          "error": 0,
+          "statuses": {}
+        },
+        "server.arcgisonline.com": {
+          "ok": 24,
+          "error": 0,
+          "statuses": {}
+        }
+      },
+      "token_in_any_url": false,
+      "key_endpoints_hit": [],
+      "imagery_tiles_ok": 48,
+      "reference_tiles_ok": 0,
+      "boundary_exports_ok": 1,
+      "failed_requests": [],
+      "console_errors": []
+    }
+  ],
+  "clusters_rendered_ms": {
+    "runs": [
+      5266,
+      3235,
+      3110
+    ],
+    "median": 3235
+  },
+  "en_desktop": {
+    "metrics": {
+      "lang": "en",
+      "errors": [],
+      "sdkLoaded": 253.60000002384186,
+      "basemapMode": "hybrid",
+      "uiPosition": "top-leading",
+      "pointsFetched": 292.19999998807907,
+      "basemapTitle": "Imagery with Labels",
+      "viewReady": 589,
+      "boundariesLoaded": 653.6999999880791,
+      "layerViewCreated": 1072,
+      "clustersRendered": 3206.699999988079,
+      "featureCount": 10000
+    },
+    "ui": {
+      "zoom": {
+        "left": 15,
+        "right": 1319,
+        "side": "left"
+      },
+      "layerlist": {
+        "left": 15,
+        "right": 1319,
+        "side": "left"
+      },
+      "attribution": {
+        "left": 0,
+        "right": 0,
+        "side": "right"
+      },
+      "dir": "ltr"
+    },
+    "hosts": {
+      "127.0.0.1:61877": {
+        "ok": 2,
+        "error": 0,
+        "statuses": {}
+      },
+      "js.arcgis.com": {
+        "ok": 160,
+        "error": 0,
+        "statuses": {}
+      },
+      "": {
+        "ok": 8,
+        "error": 0,
+        "statuses": {}
+      },
+      "cdn.arcgis.com": {
+        "ok": 3,
+        "error": 0,
+        "statuses": {}
+      },
+      "services.arcgisonline.com": {
+        "ok": 30,
+        "error": 0,
+        "statuses": {}
+      },
+      "basemaps.arcgis.com": {
+        "ok": 14,
+        "error": 0,
+        "statuses": {}
+      },
+      "geoservices1.syadtech.com": {
+        "ok": 3,
+        "error": 0,
+        "statuses": {}
+      },
+      "static.arcgis.com": {
+        "ok": 3,
+        "error": 0,
+        "statuses": {}
+      },
+      "server.arcgisonline.com": {
+        "ok": 24,
+        "error": 0,
+        "statuses": {}
+      }
+    },
+    "token_in_any_url": false,
+    "key_endpoints_hit": [],
+    "imagery_tiles_ok": 48,
+    "reference_tiles_ok": 0,
+    "boundary_exports_ok": 1,
+    "failed_requests": [],
+    "console_errors": []
+  },
+  "ar_phone": {
+    "metrics": {
+      "lang": "ar",
+      "errors": [],
+      "sdkLoaded": 264,
+      "basemapMode": "hybrid",
+      "uiPosition": "top-leading",
+      "pointsFetched": 317.69999998807907,
+      "basemapTitle": "صور ذات تسميات",
+      "viewReady": 647.5999999642372,
+      "boundariesLoaded": 704.0999999642372,
+      "layerViewCreated": 1310.3999999761581,
+      "clustersRendered": 1968.8999999761581,
+      "featureCount": 10000
+    },
+    "ui": {
+      "zoom": {
+        "left": 328,
+        "right": 15,
+        "side": "right"
+      },
+      "layerlist": {
+        "left": 328,
+        "right": 15,
+        "side": "right"
+      },
+      "attribution": {
+        "left": 0,
+        "right": 0,
+        "side": "right"
+      },
+      "dir": "rtl"
+    },
+    "hosts": {
+      "127.0.0.1:61877": {
+        "ok": 2,
+        "error": 0,
+        "statuses": {}
+      },
+      "js.arcgis.com": {
+        "ok": 157,
+        "error": 0,
+        "statuses": {}
+      },
+      "": {
+        "ok": 8,
+        "error": 0,
+        "statuses": {}
+      },
+      "cdn.arcgis.com": {
+        "ok": 3,
+        "error": 0,
+        "statuses": {}
+      },
+      "services.arcgisonline.com": {
+        "ok": 18,
+        "error": 0,
+        "statuses": {}
+      },
+      "basemaps.arcgis.com": {
+        "ok": 8,
+        "error": 0,
+        "statuses": {}
+      },
+      "geoservices1.syadtech.com": {
+        "ok": 3,
+        "error": 0,
+        "statuses": {}
+      },
+      "static.arcgis.com": {
+        "ok": 4,
+        "error": 0,
+        "statuses": {}
+      },
+      "server.arcgisonline.com": {
+        "ok": 12,
+        "error": 0,
+        "statuses": {}
+      }
+    },
+    "token_in_any_url": false,
+    "key_endpoints_hit": [],
+    "imagery_tiles_ok": 24,
+    "reference_tiles_ok": 0,
+    "boundary_exports_ok": 1,
+    "failed_requests": [],
+    "console_errors": []
+  },
+  "ar_default_ui": {
+    "metrics": {
+      "lang": "ar",
+      "errors": [],
+      "sdkLoaded": 240.5999999642372,
+      "basemapMode": "hybrid",
+      "uiPosition": "top-left",
+      "pointsFetched": 281.5999999642372,
+      "basemapTitle": "صور ذات تسميات",
+      "viewReady": 651.3999999761581,
+      "boundariesLoaded": 777.5999999642372,
+      "layerViewCreated": 1053.3999999761581,
+      "clustersRendered": 3000.399999976158,
+      "featureCount": 10000
+    },
+    "ui": {
+      "zoom": {
+        "left": 15,
+        "right": 1319,
+        "side": "left"
+      },
+      "layerlist": {
+        "left": 15,
+        "right": 1319,
+        "side": "left"
+      },
+      "attribution": {
+        "left": 0,
+        "right": 0,
+        "side": "right"
+      },
+      "dir": "rtl"
+    },
+    "hosts": {
+      "127.0.0.1:61877": {
+        "ok": 2,
+        "error": 0,
+        "statuses": {}
+      },
+      "js.arcgis.com": {
+        "ok": 162,
+        "error": 0,
+        "statuses": {}
+      },
+      "": {
+        "ok": 8,
+        "error": 0,
+        "statuses": {}
+      },
+      "cdn.arcgis.com": {
+        "ok": 3,
+        "error": 0,
+        "statuses": {}
+      },
+      "basemaps.arcgis.com": {
+        "ok": 14,
+        "error": 0,
+        "statuses": {}
+      },
+      "services.arcgisonline.com": {
+        "ok": 30,
+        "error": 0,
+        "statuses": {}
+      },
+      "geoservices1.syadtech.com": {
+        "ok": 3,
+        "error": 0,
+        "statuses": {}
+      },
+      "static.arcgis.com": {
+        "ok": 4,
+        "error": 0,
+        "statuses": {}
+      },
+      "server.arcgisonline.com": {
+        "ok": 24,
+        "error": 0,
+        "statuses": {}
+      }
+    },
+    "token_in_any_url": false,
+    "key_endpoints_hit": [],
+    "imagery_tiles_ok": 48,
+    "reference_tiles_ok": 0,
+    "boundary_exports_ok": 1,
+    "failed_requests": [],
+    "console_errors": []
+  },
+  "ar_zoom_dammam": {
+    "metrics": {
+      "lang": "ar",
+      "errors": [],
+      "sdkLoaded": 250.89999997615814,
+      "basemapMode": "hybrid",
+      "uiPosition": "top-leading",
+      "pointsFetched": 291.89999997615814,
+      "basemapTitle": "صور ذات تسميات",
+      "viewReady": 600.5,
+      "boundariesLoaded": 678.6000000238419,
+      "layerViewCreated": 1404,
+      "clustersRendered": 3327.899999976158,
+      "featureCount": 10000
+    },
+    "ui": {
+      "zoom": {
+        "left": 1319,
+        "right": 15,
+        "side": "right"
+      },
+      "layerlist": {
+        "left": 1319,
+        "right": 15,
+        "side": "right"
+      },
+      "attribution": {
+        "left": 0,
+        "right": 0,
+        "side": "right"
+      },
+      "dir": "rtl"
+    },
+    "hosts": {
+      "127.0.0.1:61877": {
+        "ok": 2,
+        "error": 0,
+        "statuses": {}
+      },
+      "js.arcgis.com": {
+        "ok": 161,
+        "error": 0,
+        "statuses": {}
+      },
+      "": {
+        "ok": 8,
+        "error": 0,
+        "statuses": {}
+      },
+      "cdn.arcgis.com": {
+        "ok": 3,
+        "error": 0,
+        "statuses": {}
+      },
+      "services.arcgisonline.com": {
+        "ok": 59,
+        "error": 0,
+        "statuses": {}
+      },
+      "basemaps.arcgis.com": {
+        "ok": 32,
+        "error": 0,
+        "statuses": {}
+      },
+      "geoservices1.syadtech.com": {
+        "ok": 4,
+        "error": 0,
+        "statuses": {}
+      },
+      "static.arcgis.com": {
+        "ok": 4,
+        "error": 0,
+        "statuses": {}
+      },
+      "server.arcgisonline.com": {
+        "ok": 40,
+        "error": 0,
+        "statuses": {}
+      }
+    },
+    "token_in_any_url": false,
+    "key_endpoints_hit": [],
+    "imagery_tiles_ok": 88,
+    "reference_tiles_ok": 0,
+    "boundary_exports_ok": 2,
+    "failed_requests": [],
+    "console_errors": []
+  },
+  "ar_tiles_fallback": {
+    "metrics": {
+      "lang": "ar",
+      "errors": [],
+      "sdkLoaded": 244.4000000357628,
+      "basemapMode": "tiles",
+      "uiPosition": "top-leading",
+      "basemapTitle": "Basemap",
+      "pointsFetched": 281.9000000357628,
+      "viewReady": 583.6000000238419,
+      "boundariesLoaded": 788.1000000238419,
+      "layerViewCreated": 1180,
+      "clustersRendered": 3130.900000035763,
+      "featureCount": 10000
+    },
+    "ui": {
+      "zoom": {
+        "left": 1319,
+        "right": 15,
+        "side": "right"
+      },
+      "layerlist": {
+        "left": 1319,
+        "right": 15,
+        "side": "right"
+      },
+      "attribution": {
+        "left": 0,
+        "right": 0,
+        "side": "right"
+      },
+      "dir": "rtl"
+    },
+    "hosts": {
+      "127.0.0.1:61877": {
+        "ok": 2,
+        "error": 0,
+        "statuses": {}
+      },
+      "js.arcgis.com": {
+        "ok": 147,
+        "error": 0,
+        "statuses": {}
+      },
+      "": {
+        "ok": 8,
+        "error": 0,
+        "statuses": {}
+      },
+      "services.arcgisonline.com": {
+        "ok": 82,
+        "error": 0,
+        "statuses": {}
+      },
+      "static.arcgis.com": {
+        "ok": 5,
+        "error": 0,
+        "statuses": {}
+      },
+      "geoservices1.syadtech.com": {
+        "ok": 3,
+        "error": 0,
+        "statuses": {}
+      },
+      "server.arcgisonline.com": {
+        "ok": 72,
+        "error": 0,
+        "statuses": {}
+      }
+    },
+    "token_in_any_url": false,
+    "key_endpoints_hit": [],
+    "imagery_tiles_ok": 48,
+    "reference_tiles_ok": 96,
+    "boundary_exports_ok": 1,
+    "failed_requests": [],
+    "console_errors": []
+  }
+}

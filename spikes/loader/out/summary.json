@@ -1,0 +1,217 @@
+{
+  "layers": {
+    "province": {
+      "layer_id": 14,
+      "features": 12,
+      "service_count": 12,
+      "data_seconds": 2.39,
+      "meta_seconds": 0.51,
+      "count_seconds": 0.46,
+      "bytes": 2558402,
+      "pages": 1,
+      "null_geometry": 0,
+      "invalid_geometry": 5,
+      "invalid_reasons": {
+        "Ring Self-intersection": 5
+      },
+      "vertices": 64010,
+      "missing_arabic_name": 0,
+      "english_fallback_to_arabic": 11,
+      "null_code": 0,
+      "duplicate_codes": [],
+      "bbox_4326": [
+        34.5695,
+        16.3813,
+        55.6674,
+        32.1555
+      ],
+      "layer_seconds": 4.16
+    },
+    "municipality": {
+      "layer_id": 0,
+      "features": 23,
+      "service_count": 23,
+      "data_seconds": 2.45,
+      "meta_seconds": 0.52,
+      "count_seconds": 0.64,
+      "bytes": 2222562,
+      "pages": 1,
+      "null_geometry": 0,
+      "invalid_geometry": 1,
+      "invalid_reasons": {
+        "Too few points in geometry component": 1
+      },
+      "vertices": 55475,
+      "missing_arabic_name": 0,
+      "english_fallback_to_arabic": 21,
+      "null_code": 0,
+      "duplicate_codes": [],
+      "bbox_4326": [
+        46.0286,
+        25.7469,
+        50.2407,
+        28.705
+      ],
+      "layer_seconds": 3.7
+    },
+    "sub_municipality": {
+      "layer_id": 1,
+      "features": 13,
+      "service_count": 13,
+      "data_seconds": 2.58,
+      "meta_seconds": 0.54,
+      "count_seconds": 0.45,
+      "bytes": 1879783,
+      "pages": 1,
+      "null_geometry": 0,
+      "invalid_geometry": 0,
+      "invalid_reasons": {},
+      "vertices": 47172,
+      "missing_arabic_name": 0,
+      "english_fallback_to_arabic": 13,
+      "null_code": 0,
+      "duplicate_codes": [],
+      "bbox_4326": [
+        46.198,
+        25.9555,
+        50.2407,
+        27.2152
+      ],
+      "layer_seconds": 3.65
+    },
+    "district": {
+      "layer_id": 2,
+      "features": 439,
+      "service_count": 439,
+      "data_seconds": 2.85,
+      "meta_seconds": 0.71,
+      "count_seconds": 0.49,
+      "bytes": 2890465,
+      "pages": 1,
+      "null_geometry": 0,
+      "invalid_geometry": 0,
+      "invalid_reasons": {},
+      "vertices": 68873,
+      "missing_arabic_name": 4,
+      "english_fallback_to_arabic": 182,
+      "null_code": 4,
+      "duplicate_codes": [
+        37,
+        83,
+        94,
+        258,
+        413,
+        446
+      ],
+      "bbox_4326": [
+        47.0051,
+        25.9057,
+        50.2407,
+        28.5012
+      ],
+      "layer_seconds": 4.18
+    }
+  },
+  "eastern_province": {
+    "code": 105,
+    "name_ar": "أمانة المنطقة الشرقية",
+    "name_en": "Eastren Province",
+    "is_valid": true,
+    "parts": 72,
+    "bbox_4326": [
+      44.9822,
+      18.8607,
+      55.6674,
+      29.1347
+    ]
+  },
+  "point_checks": [
+    {
+      "point": "Dammam (King Fahd Park area)",
+      "lng": 50.0888,
+      "lat": 26.4207,
+      "expected_inside": true,
+      "inside_eastern_province": true,
+      "pass": true,
+      "province_hit": "Eastren Province",
+      "district": [
+        "الأتصالات",
+        "Al Etsalat"
+      ]
+    },
+    {
+      "point": "Al Khobar (corniche)",
+      "lng": 50.2083,
+      "lat": 26.2794,
+      "expected_inside": true,
+      "inside_eastern_province": true,
+      "pass": true,
+      "province_hit": "Eastren Province",
+      "district": [
+        "الخبر الجنوبية",
+        "Al Khobar Al Jnubyah"
+      ]
+    },
+    {
+      "point": "Dhahran (KFUPM)",
+      "lng": 50.145,
+      "lat": 26.307,
+      "expected_inside": true,
+      "inside_eastern_province": true,
+      "pass": true,
+      "province_hit": "Eastren Province",
+      "district": [
+        "جامعة الملك فهد للبترول والمعادن",
+        "KFUPM"
+      ]
+    },
+    {
+      "point": "Riyadh",
+      "lng": 46.6753,
+      "lat": 24.7136,
+      "expected_inside": false,
+      "inside_eastern_province": false,
+      "pass": true,
+      "province_hit": "أمانة منطقة الرياض",
+      "district": null
+    },
+    {
+      "point": "Jeddah",
+      "lng": 39.1925,
+      "lat": 21.4858,
+      "expected_inside": false,
+      "inside_eastern_province": false,
+      "pass": true,
+      "province_hit": "أمانة منطقة مكة المكرمة",
+      "district": null
+    },
+    {
+      "point": "Manama (Bahrain)",
+      "lng": 50.586,
+      "lat": 26.2285,
+      "expected_inside": false,
+      "inside_eastern_province": false,
+      "pass": true,
+      "province_hit": null,
+      "district": null
+    },
+    {
+      "point": "Arabian Gulf (between Dammam and Bahrain)",
+      "lng": 50.4,
+      "lat": 26.45,
+      "expected_inside": false,
+      "inside_eastern_province": false,
+      "pass": true,
+      "province_hit": null,
+      "district": null
+    }
+  ],
+  "random_points": {
+    "count": 10000,
+    "tries": 24775,
+    "seed": 20261210
+  },
+  "requests_made": 12,
+  "offline": false,
+  "total_seconds": 15.98
+}

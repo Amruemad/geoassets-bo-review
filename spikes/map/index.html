@@ -1,0 +1,144 @@
+<!doctype html>
+<!-- SPIKE CODE (TASK-005), not the product. Esri hybrid base map (no API key), live boundary layers
+     from the BO's map service, 10,000 client-side clustered points, Arabic RTL by default.
+     Query string: ?lang=en for English LTR; ?basemap=tiles to force the public tile-layer fallback;
+     ?ui=default to keep the SDK's default control positions (for the RTL comparison). -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoAssets map spike</title>
+  <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css">
+  <style>
+    html, body, #view { block-size: 100%; inline-size: 100%; margin: 0; padding: 0; }
+    #bar { position: absolute; inset-block-start: 0; inset-inline: 0; z-index: 2; padding: 6px 12px;
+           background: #fff; font: 14px system-ui, sans-serif; display: flex; gap: 12px; align-items: center; }
+    #view { position: absolute; inset-block-start: 36px; inset-block-end: 0; inset-inline: 0; block-size: auto; }
+  </style>
+  <script>
+    window.__t0 = performance.now();
+    const params = new URLSearchParams(location.search);
+    const LANG = params.get('lang') === 'en' ? 'en' : 'ar';
+    document.documentElement.lang = LANG;
+    document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+    const I18N = {
+      ar: { title: 'خريطة الأصول (تجربة تقنية)', assets: 'الأصول', boundaries: 'الحدود الإدارية',
+            good: 'بحالة جيدة', needs_maintenance: 'يحتاج إلى صيانة', out_of_service: 'خارج الخدمة',
+            status: 'الحالة', count: 'عدد الأصول' },
+      en: { title: 'Asset map (technical spike)', assets: 'Assets', boundaries: 'Administrative boundaries',
+            good: 'Good condition', needs_maintenance: 'Needs maintenance', out_of_service: 'Out of service',
+            status: 'Status', count: 'Assets' }
+    }[LANG];
+    window.__metrics = { lang: LANG, errors: [] };
+    // ArcGIS SDK locale must be set before the loader runs.
+    window.esriConfig = { locale: LANG };
+  </script>
+  <script src="https://js.arcgis.com/4.34/"></script>
+</head>
+<body>
+  <div id="bar"><strong id="title"></strong><span id="status"></span></div>
+  <div id="view"></div>
+  <script>
+    document.getElementById('title').textContent = I18N.title;
+    require([
+      'esri/Map', 'esri/Basemap', 'esri/views/MapView', 'esri/layers/TileLayer', 'esri/layers/MapImageLayer',
+      'esri/layers/FeatureLayer', 'esri/Graphic', 'esri/core/reactiveUtils', 'esri/widgets/LayerList',
+      'esri/widgets/Legend', 'esri/widgets/Expand'
+    ], (Map, Basemap, MapView, TileLayer, MapImageLayer, FeatureLayer, Graphic, reactiveUtils, LayerList,
+        Legend, Expand) => {
+      const M = window.__metrics;
+      M.sdkLoaded = performance.now() - __t0;
+
+      // D-059: keyless hybrid. 'hybrid' = legacy ArcGIS Online basemap (World Imagery + reference layers).
+      // ?basemap=tiles: same content built from the public tile services directly (fallback in D-059).
+      const AGO = 'https://services.arcgisonline.com/arcgis/rest/services/';
+      const basemap = params.get('basemap') === 'tiles'
+        ? new Basemap({
+            baseLayers: [new TileLayer({ url: AGO + 'World_Imagery/MapServer' })],
+            referenceLayers: [
+              new TileLayer({ url: AGO + 'Reference/World_Boundaries_and_Places/MapServer' }),
+              new TileLayer({ url: AGO + 'Reference/World_Transportation/MapServer' })]
+          })
+        : 'hybrid';
+      M.basemapMode = typeof basemap === 'string' ? basemap : 'tiles';
+
+      // D-061: boundary layers live from the BO's map service (server-drawn, toggleable).
+      const boundaries = new MapImageLayer({
+        url: 'https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer',
+        title: I18N.boundaries,
+        sublayers: [{ id: 2 }, { id: 1 }, { id: 0 }, { id: 14 }]   // drawn bottom→top: district … province
+      });
+
+      const map = new Map({ basemap, layers: [boundaries] });
+      const view = new MapView({
+        container: 'view', map, center: [49.6, 26.2], zoom: 6,
+        ui: { components: ['attribution'] }
+      });
+      // RTL: controls go to the start side (right in Arabic). 'top-leading' follows the page direction.
+      const pos = params.get('ui') === 'default' ? 'top-left' : 'top-leading';
+      M.uiPosition = pos;
+      window.__view = view;
+      view.ui.add('zoom', pos);
+      view.ui.add(new Expand({ view, content: new LayerList({ view }), expandTooltip: I18N.boundaries }), pos);
+      view.ui.add(new Expand({ view, content: new Legend({ view }) }), 'bottom-leading');
+
+      view.when(() => { M.viewReady = performance.now() - __t0; },
+                (e) => M.errors.push('view: ' + e.message));
+
+      const symbol = (style, color) => ({ type: 'simple-marker', style, color, size: 9,
+                                          outline: { color: 'white', width: 1 } });
+      fetch('points.json').then(r => r.json()).then(points => {
+        M.pointsFetched = performance.now() - __t0;
+        const graphics = points.map(([lng, lat, status], i) => new Graphic({
+          geometry: { type: 'point', longitude: lng, latitude: lat },
+          attributes: { ObjectID: i + 1, status }
+        }));
+        const assets = new FeatureLayer({
+          source: graphics, objectIdField: 'ObjectID', title: I18N.assets, geometryType: 'point',
+          spatialReference: { wkid: 4326 },
+          fields: [{ name: 'ObjectID', type: 'oid' }, { name: 'status', type: 'string' }],
+          // Colour AND shape per status (Designer rule: colour alone is not enough).
+          renderer: { type: 'unique-value', field: 'status', legendOptions: { title: I18N.status },
+            uniqueValueInfos: [
+              { value: 'good', label: I18N.good, symbol: symbol('circle', '#1a7f37') },
+              { value: 'needs_maintenance', label: I18N.needs_maintenance, symbol: symbol('triangle', '#b58100') },
+              { value: 'out_of_service', label: I18N.out_of_service, symbol: symbol('x', '#c62828') }] },
+          featureReduction: {
+            type: 'cluster', clusterRadius: '80px', clusterMinSize: '24px', clusterMaxSize: '56px',
+            popupTemplate: { title: I18N.count, content: '{cluster_count}' },
+            labelingInfo: [{
+              deconflictionStrategy: 'none', labelPlacement: 'center-center',
+              // Arabic-Indic digits in Arabic (D-025): Arcade has no locale digit option, so map them.
+              labelExpressionInfo: { expression: LANG === 'ar'
+                ? `var s = Text($feature.cluster_count, '#,###'); var a = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+                   var o = ''; for (var i = 0; i < Count(s); i++) { var c = Mid(s, i, 1);
+                   if (c == ',') { o += '٬' } else { o += a[Number(c)] } } return o;`
+                : `Text($feature.cluster_count, '#,###')` },
+              symbol: { type: 'text', color: 'white', haloColor: '#333', haloSize: 1,
+                        font: { size: 11, weight: 'bold', family: 'Noto Sans' } }
+            }]
+          }
+        });
+        map.add(assets);
+        view.whenLayerView(assets).then(lv => {
+          M.layerViewCreated = performance.now() - __t0;
+          // clustersDrawn: asset layer finished (clusters computed and drawn);
+          // clustersRendered: whole view idle (also base map tiles and boundary image done).
+          reactiveUtils.whenOnce(() => !lv.updating).then(() => { M.clustersDrawn = performance.now() - __t0; });
+          return reactiveUtils.whenOnce(() => !lv.updating && !view.updating);
+        }).then(() => {
+          M.clustersRendered = performance.now() - __t0;
+          M.featureCount = graphics.length;
+          document.getElementById('status').textContent = '';
+          window.__ready = true;
+        }).catch(e => { M.errors.push('layer: ' + e.message); window.__ready = true; });
+      }).catch(e => { M.errors.push('points: ' + e.message); window.__ready = true; });
+
+      boundaries.when(() => { M.boundariesLoaded = performance.now() - __t0; },
+                      e => M.errors.push('boundaries: ' + e.message));
+      map.basemap.load().then(() => { M.basemapTitle = map.basemap.title; },
+                              e => M.errors.push('basemap: ' + e.message));
+    });
+  </script>
+</body>
+</html>
