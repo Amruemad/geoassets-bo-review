@@ -6,76 +6,103 @@
 <title>GeoAssets wireframe: 01 Login</title>
 <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
 <style>
-/* identity tokens (D-068): brand/brand-board.html, design-system.md sections 1-4 */
-:root{--tide:#0D5C7A;--deep:#0A4760;--tide-l:#E4F0F4;--ink:#1D2B33;--slate:#3D4C55;--haze:#EDF2F3;--pearl:#FAFCFC;--dune:#C29A5B;--line:#CCD6DB;--edge:#7B8C95;--good:#00805E;--maint:#F0B323;--out:#B3261E;--e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--s-bg:#E3F3EE;--s-ink:#0B5641;--r:8px;--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+/* IBM Plex Sans Arabic, self-hosted (D-017, D-071). Files go in brand/fonts/ (see README there); until then the system fallback is used. */
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:local("IBM Plex Sans Arabic"),local("IBMPlexSansArabic-Regular"),url("../brand/fonts/IBMPlexSansArabic-Regular.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:local("IBM Plex Sans Arabic SemiBold"),local("IBMPlexSansArabic-SemiBold"),url("../brand/fonts/IBMPlexSansArabic-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:local("IBM Plex Sans Arabic Bold"),local("IBMPlexSansArabic-Bold"),url("../brand/fonts/IBMPlexSansArabic-Bold.woff2") format("woff2")}
+/* Jade pebble morning (D-071). Tokens: brand/brand-board.html, design-system.md sections 2-4 */
+:root{--sage:#7B9669;--mist:#E6E6E6;--forest:#404E3B;--slate:#6C8480;--jade:#BAC8B1;--paper:#F5F5F5;--ink:#262F23;--ink2:#465653;--forest-h:#4F6046;--forest-p:#303B2C;--forest-l:#5E7252;--line:#D0D7CC;--good:#1A62B5;--maint:#F0B323;--out:#B3261E;--e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--s-bg:#DAE1D6;--i-bg:#DFE3E2;--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;--ring-in:var(--paper);--ring-out:var(--forest);--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:#D5DDE1;color:var(--ink)}
-.wf{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:#26343B;color:#fff;font:13px/1.4 system-ui,sans-serif}
-.wf button,.wf select{font:inherit;min-height:30px;padding-inline:10px;border-radius:6px;border:1px solid #6F8089;background:#34444C;color:#fff;cursor:pointer}
-.wf button[aria-pressed=true]{background:#fff;color:#26343B}.wf label{display:inline-flex;gap:6px;align-items:center}
+body{margin:0;background:#CFD3D0;color:var(--ink)}
+.wf{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:var(--ink);color:#fff;font:13px/1.4 system-ui,sans-serif}
+.wf button,.wf select{font:inherit;min-height:30px;padding-inline:10px;border-radius:6px;border:1px solid var(--slate);background:var(--forest);color:#fff;cursor:pointer}
+.wf button[aria-pressed=true]{background:#fff;color:var(--ink)}.wf label{display:inline-flex;gap:6px;align-items:center}
 .stage{padding:20px;overflow:auto}
-.device{position:relative;margin-inline:auto;width:var(--w,375px);height:var(--h,720px);background:var(--haze);overflow:hidden;outline:1px solid #93A1A8;container-type:inline-size;font-family:var(--f)}
+.device{position:relative;margin-inline:auto;width:var(--w,375px);height:var(--h,720px);background:var(--mist);overflow:hidden;outline:1px solid #93A19A;container-type:inline-size;font-family:var(--f)}
 html[lang=ar] .device{font-size:17px;line-height:1.7}html[lang=en] .device{font-size:16px;line-height:1.5}
-.note{max-width:980px;margin:0 auto 40px;padding:16px 24px;background:#fff;font:14px/1.6 system-ui,sans-serif;color:#26343B;text-align:start}
+.note{max-width:980px;margin:0 auto 40px;padding:16px 24px;background:#fff;font:14px/1.6 system-ui,sans-serif;color:var(--ink);text-align:start}
 .note h2{font-size:16px;margin:12px 0 4px}.note ul{margin:4px 0;padding-inline-start:20px}
-.keys [data-k]{outline:1px dashed var(--tide)}.keys [data-k]::after{content:" [" attr(data-k) "]";font:11px/1 monospace;color:var(--tide)}.keys .prop::after{content:" [+" attr(data-k) "]";color:var(--out)}
+.keys [data-k]{outline:1px dashed var(--forest)}.keys [data-k]::after{content:" [" attr(data-k) "]";font:11px/1 monospace;color:var(--forest)}.keys .prop::after{content:" [+" attr(data-k) "]";color:var(--out)}
 .app{height:100%;display:flex;flex-direction:column;overflow:auto;position:relative}
 h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
 .i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:44px;padding:0 16px;border-radius:12px;border:1px solid var(--edge);background:var(--pearl);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
-.btn.pri{background:var(--tide);border-color:var(--tide);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 2px 8px rgba(13,92,122,.28)}
-.btn.pri:hover{background:var(--deep)}
-.btn.gh{border-color:transparent;background:none;min-height:44px}.btn.ic{padding:0}.btn.bk{width:100%}
-.btn[disabled]{opacity:.55;cursor:not-allowed;box-shadow:none}
-:focus-visible{outline:3px solid var(--tide);outline-offset:2px}
+[dir=rtl] .flip{transform:scaleX(-1)}
+/* ===== Button kit (D-071). Same block in every screen; states and rules: design-system.md section 7 ===== */
+.btn{--bg:transparent;--bg-h:rgba(64,78,59,.1);--bg-a:rgba(64,78,59,.18);--sh:0 0 0 0 transparent;--sh-h:0 0 0 0 transparent;--sh-a:0 0 0 0 transparent;--fx:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;min-width:44px;padding:0 20px;border:1px solid transparent;border-radius:999px;background-color:var(--bg);color:var(--forest);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--sh),var(--fx);outline:2px solid transparent;outline-offset:3px;transition:background-color .18s var(--ease),box-shadow .18s var(--ease),transform .18s var(--ease);-webkit-tap-highlight-color:transparent}
+.btn.pri{min-height:48px;padding-inline:26px;color:#fff;--bg:var(--forest);--bg-h:var(--forest-h);--bg-a:var(--forest-p);background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 55%);--sh:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.18),0 1px 2px rgba(38,47,35,.3),0 8px 16px -6px rgba(64,78,59,.55);--sh-h:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(0,0,0,.18),0 2px 4px rgba(38,47,35,.28),0 12px 20px -6px rgba(64,78,59,.6);--sh-a:inset 0 2px 4px rgba(0,0,0,.35),0 1px 1px rgba(38,47,35,.2)}
+.btn.sec{--bg:rgba(186,200,177,.72);--bg-h:rgba(186,200,177,.92);--bg-a:#BAC8B1;border-color:rgba(255,255,255,.6);--sh:inset 0 1px 0 rgba(255,255,255,.65),0 1px 2px rgba(38,47,35,.14);--sh-h:inset 0 1px 0 rgba(255,255,255,.7),0 3px 8px rgba(38,47,35,.18);--sh-a:inset 0 2px 4px rgba(38,47,35,.22)}
+.btn.ic{width:44px;height:44px;padding:0}
+.btn.ic.g{--bg:rgba(245,245,245,.78);--bg-h:rgba(245,245,245,.94);--bg-a:rgba(230,230,230,.96);border-color:rgba(255,255,255,.65);--sh:0 2px 8px rgba(38,47,35,.22),inset 0 1px 0 rgba(255,255,255,.8);--sh-h:0 4px 12px rgba(38,47,35,.26),inset 0 1px 0 rgba(255,255,255,.9);--sh-a:inset 0 2px 4px rgba(38,47,35,.2)}
+.btn.bk{width:100%}
+.btn.pri.bk:has(.go){justify-content:space-between;min-height:52px;padding-inline:26px 10px}
+.btn .go{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--paper);color:var(--forest);box-shadow:0 1px 2px rgba(38,47,35,.3)}
+.btn .go .i{width:20px;height:20px}
+.btn.is-hover{background-color:var(--bg-h);--sh:var(--sh-h);transform:translateY(-1px)}
+.btn.is-active{background-color:var(--bg-a);--sh:var(--sh-a);transform:scale(.97)}
+.btn.is-focus,.btn:focus-visible{--fx:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+@media (hover:hover){.btn:hover{background-color:var(--bg-h);--sh:var(--sh-h);transform:translateY(-1px)}.btn:active{background-color:var(--bg-a);--sh:var(--sh-a);transform:scale(.97)}}
+.btn.btn[disabled],.btn.btn[aria-disabled=true]{--bg:rgba(64,78,59,.12);--bg-h:rgba(64,78,59,.12);--bg-a:rgba(64,78,59,.12);--sh:0 0 0 0 transparent;--sh-h:0 0 0 0 transparent;--sh-a:0 0 0 0 transparent;background-image:none;color:rgba(64,78,59,.58);border-color:transparent;cursor:not-allowed;transform:none}
+.btn[aria-busy=true]{pointer-events:none}
+.btn[aria-busy=true]::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;border:2.5px solid currentColor;border-inline-end-color:transparent;animation:spin .8s linear infinite}
+.btn[aria-busy=true] .go{display:none}.btn.pri.bk[aria-busy=true]:has(.go){justify-content:center;padding-inline:26px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seg{display:inline-flex;border-radius:999px;background:rgba(186,200,177,.85);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 2px rgba(38,47,35,.14);isolation:isolate}
+.seg button{position:relative;z-index:0;min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--forest);font:inherit;font-weight:600;font-size:.94em;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:color .2s}
+.seg button::before{content:"";position:absolute;inset:3px;z-index:-1;border-radius:999px;transition:background-color .2s var(--ease),box-shadow .2s}
+.seg button[aria-pressed=true]{color:#fff}
+.seg button[aria-pressed=true]::before{background:var(--forest);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 3px rgba(38,47,35,.35)}
+@media (hover:hover){.seg button[aria-pressed=false]:hover::before{background:rgba(255,255,255,.5)}}
+.seg button:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.on-dark{--ring-in:var(--forest-p);--ring-out:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.btn[aria-busy=true]::before{border-inline-end-color:currentColor;opacity:.6}.btn.is-hover,.btn:hover,.btn.is-active,.btn:active{transform:none}}
+/* fields */
 .fld{display:block;margin-block-end:18px}.lb{display:block;font-weight:600;margin-block-end:6px}
-.in{display:block;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--edge);border-radius:12px;background:#fff;color:inherit;font:inherit}
-.in:focus{border-color:var(--tide);outline:3px solid rgba(13,92,122,.25);outline-offset:0}
-.hint{color:var(--slate);font-size:.86em;margin:14px 0 0}
-.ban{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;margin-block:0 16px;border-inline-start:4px solid}
-.ban.e{background:var(--e-bg);color:var(--e-ink)}.ban.i{background:var(--tide-l);color:var(--deep)}.ban p{margin:0}
+.in{display:block;width:100%;min-height:48px;padding:10px 16px;border:1px solid var(--slate);border-radius:14px;background:#fff;color:inherit;font:inherit;outline:2px solid transparent;transition:box-shadow .18s var(--ease),border-color .18s}
+.in:focus{border-color:var(--forest);box-shadow:0 0 0 2px var(--paper),0 0 0 5px var(--forest)}
+.hint{color:var(--ink2);font-size:.86em;margin:16px 0 0}
+.ban{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;margin-block:0 16px;border-inline-start:4px solid}
+.ban.e{background:var(--e-bg);color:var(--e-ink)}.ban.i{background:var(--i-bg);color:var(--ink);border-inline-start-color:var(--slate)}.ban p{margin:0}
 /* screen */
 .lgn{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:20px 16px}
 .bd{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.card{position:relative;z-index:1;width:100%;max-width:420px;padding:12px 22px 24px;border-radius:24px}
-.top{display:flex;justify-content:flex-end;margin-inline-end:-10px}
-.brand{display:flex;align-items:center;gap:14px;margin-block:4px 28px}
+.card{position:relative;z-index:1;width:100%;max-width:420px;padding:10px 22px 26px;border-radius:28px}
+.top{display:flex;justify-content:flex-end;margin-inline-end:-6px}
+.brand{display:flex;align-items:center;gap:14px;margin-block:2px 26px}
 .brand .mk{width:56px;height:56px;flex:none}
-.brand b{display:block;font-size:1.45em;font-weight:700;color:var(--deep);line-height:1.2}
-.brand span{display:block;color:var(--slate);font-weight:600;font-size:.95em}
+.brand b{display:block;font-size:1.45em;font-weight:700;color:var(--forest);line-height:1.2}
+.brand span{display:block;color:var(--ink2);font-weight:600;font-size:.95em}
 .card h1{font-size:1.25em;margin-block-end:18px}
-.pw{position:relative;display:block}.pw .in{padding-inline-end:52px}.pw .btn{position:absolute;inset-block-start:2px;inset-inline-end:2px}
-@container (min-width:1024px){.lgn{justify-content:flex-start;padding-inline:112px}.card{max-width:440px;padding:20px 40px 40px}.brand .mk{width:64px;height:64px}}
-/* ===== Glass layer (D-067). Same block in every screen; tokens and recipes: design-system.md section 4 ===== */
-:root{--g-l1:rgba(250,252,252,.78);--g-l2:rgba(250,252,252,.9);--g-chip:rgba(250,252,252,.94);--g-tint:rgba(10,71,96,.84);--g-blur:blur(20px) saturate(160%);--g-edge:rgba(255,255,255,.7);--g-edge-t:rgba(255,255,255,.22);--g-sheen:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%);--g-shadow:0 8px 24px rgba(10,40,55,.14),0 1px 3px rgba(10,40,55,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.8);--g-solid:#F4F8F8;--g-solid-t:#0A4760;--scrim:rgba(13,30,38,.55)}
+.pw{position:relative;display:block}.pw .in{padding-inline-end:56px}.pw .btn{position:absolute;inset-block-start:2px;inset-inline-end:2px}
+@container (min-width:1024px){.lgn{justify-content:flex-start;padding-inline:112px}.card{max-width:440px;padding:16px 40px 40px}.brand .mk{width:64px;height:64px}}
+/* ===== Glass layer (D-067, D-071). Same block in every screen; tokens and recipes: design-system.md section 4 ===== */
+:root{--g-l1:rgba(245,245,245,.62);--g-l2:rgba(245,245,245,.76);--g-chip:rgba(245,245,245,.8);--g-tint:rgba(64,78,59,.8);--g-blur:blur(18px) saturate(170%);--g-edge:rgba(255,255,255,.6);--g-edge-t:rgba(255,255,255,.22);--g-sheen:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 55%);--g-shadow:0 10px 28px rgba(38,47,35,.16),0 1px 3px rgba(38,47,35,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.75);--g-solid:#F5F5F5;--g-solid-t:#404E3B;--scrim:rgba(38,47,35,.5)}
 .hdr,.bnav,.gl{background:var(--g-sheen),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi)}
 .gl{border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
 .sheet,.gl2{background:var(--g-sheen),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
 .tnav,.glt{background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-block-end:1px solid var(--g-edge-t);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-.gchip{background:var(--g-chip);border:1px solid var(--g-edge);box-shadow:0 1px 4px rgba(10,40,55,.3)}
-.bnav a[aria-current]{color:var(--deep)}
 .scrim{background:var(--scrim)}
 @container (max-width:1023px){.app:has(>.scrim:not([hidden])) :is(.hdr,.bnav,.gl,.tnav){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--g-solid)}}
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.hdr,.bnav,.gl,.sheet,.gl2{background:var(--g-solid)}.tnav,.glt{background:var(--g-solid-t)}}
-@media (prefers-reduced-transparency:reduce){.hdr,.bnav,.gl,.sheet,.gl2,.gchip{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}.gl,.sheet,.gl2,.gchip{border-color:var(--line)}.tnav,.glt{background:var(--g-solid-t);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-transparency:reduce){.hdr,.bnav,.gl,.sheet,.gl2{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}.gl,.sheet,.gl2{border-color:var(--line)}.tnav,.glt{background:var(--g-solid-t);-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<!-- brand mark (same geometry as brand/logo-mark.svg) -->
-<symbol id="mark" viewBox="0 0 64 64"><defs><linearGradient id="ga-t1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13708C"/><stop offset="1" stop-color="#0A4760"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ga-t1)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z" fill="#FAFCFC"/><g fill="#0D5C7A"><rect x="23" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="33.5" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="23" y="28" width="7.5" height="7.5" rx="2"/></g><rect x="33.5" y="28" width="7.5" height="7.5" rx="2" fill="#C29A5B"/></symbol>
-<!-- brand backdrop: Eastern Province coastline contours (static, decorative; never mirrored) -->
+<!-- brand mark (same geometry and colours as brand/logo-mark.svg) -->
+<symbol id="mark" viewBox="0 0 64 64"><defs><linearGradient id="ga-t1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E7252"/><stop offset="1" stop-color="#404E3B"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ga-t1)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z" fill="#F5F5F5"/><g fill="#404E3B"><rect x="23" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="33.5" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="23" y="28" width="7.5" height="7.5" rx="2"/></g><rect x="33.5" y="28" width="7.5" height="7.5" rx="2" fill="#7B9669"/></symbol>
+<!-- brand backdrop: Eastern Province coastline contours in Mist, Pale jade, Slate green and Sage (static, decorative; never mirrored). Darkest drawn colour is lighter than Slate green. -->
 <symbol id="coast" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
- <rect width="400" height="800" fill="#EDF2F3"/>
- <ellipse cx="90" cy="610" rx="230" ry="170" fill="#E9E1CF" opacity=".7"/>
- <path d="M262 0C248 90 292 150 276 230C262 300 318 352 300 430C286 500 336 560 322 640C312 700 346 750 340 800L400 800L400 0Z" fill="#D3E5EA"/>
- <g fill="none" stroke="#0D5C7A" stroke-opacity=".16" stroke-width="1.5"><path id="cl" d="M262 0C248 90 292 150 276 230C262 300 318 352 300 430C286 500 336 560 322 640C312 700 346 750 340 800"/><use href="#cl" transform="translate(-26 0)"/><use href="#cl" transform="translate(-54 0)"/><use href="#cl" transform="translate(-86 0)"/><use href="#cl" transform="translate(-124 0)"/><use href="#cl" transform="translate(-170 0)"/><use href="#cl" transform="translate(-224 0)"/></g>
- <g fill="none" stroke="#0D5C7A" stroke-opacity=".14" stroke-width="1.2" stroke-dasharray="3 7"><use href="#cl" transform="translate(30 0)"/><use href="#cl" transform="translate(66 0)"/></g>
- <g fill="#0D5C7A" fill-opacity=".22"><path d="M120 150c0 0-8-7.5-8-14.3a8 8 0 0 1 16 0c0 6.8-8 14.3-8 14.3z"/><path d="M196 330c0 0-8-7.5-8-14.3a8 8 0 0 1 16 0c0 6.8-8 14.3-8 14.3z"/><path d="M70 460c0 0-8-7.5-8-14.3a8 8 0 0 1 16 0c0 6.8-8 14.3-8 14.3z"/><path d="M230 700c0 0-8-7.5-8-14.3a8 8 0 0 1 16 0c0 6.8-8 14.3-8 14.3z"/></g>
+ <rect width="400" height="800" fill="#E6E6E6"/>
+ <ellipse cx="90" cy="610" rx="230" ry="170" fill="#F5F5F5" opacity=".85"/>
+ <path d="M262 0C248 90 292 150 276 230C262 300 318 352 300 430C286 500 336 560 322 640C312 700 346 750 340 800L400 800L400 0Z" fill="#BAC8B1"/>
+ <g fill="none" stroke="#6C8480" stroke-opacity=".34" stroke-width="1.5"><path id="cl" d="M262 0C248 90 292 150 276 230C262 300 318 352 300 430C286 500 336 560 322 640C312 700 346 750 340 800"/><use href="#cl" transform="translate(-26 0)"/><use href="#cl" transform="translate(-54 0)"/><use href="#cl" transform="translate(-86 0)"/><use href="#cl" transform="translate(-124 0)"/><use href="#cl" transform="translate(-170 0)"/><use href="#cl" transform="translate(-224 0)"/></g>
+ <g fill="none" stroke="#7B9669" stroke-opacity=".6" stroke-width="1.3" stroke-dasharray="3 7"><use href="#cl" transform="translate(30 0)"/><use href="#cl" transform="translate(66 0)"/></g>
+ <g fill="#404E3B" fill-opacity=".3"><path d="M120 150c0 0-8-7.5-8-14.3a8 8 0 0 1 16 0c0 6.8-8 14.3-8 14.3z"/><path d="M196 330c0 0-8-7.5-8-14.3a8 8 0 0 1 16 0c0 6.8-8 14.3-8 14.3z"/><path d="M70 460c0 0-8-7.5-8-14.3a8 8 0 0 1 16 0c0 6.8-8 14.3-8 14.3z"/><path d="M230 700c0 0-8-7.5-8-14.3a8 8 0 0 1 16 0c0 6.8-8 14.3-8 14.3z"/></g>
 </symbol>
 <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></symbol>
 <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 
 <div class="wf" dir="ltr"><b>01 Login</b>
@@ -88,7 +115,7 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
 <div class="lgn">
  <svg class="bd" aria-hidden="true"><use href="#coast"/></svg>
  <div class="card gl2">
-  <div class="top"><button class="btn gh" data-s="lang:toggle" data-k="lang.switch"></button></div>
+  <div class="top"><div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div></div>
   <div class="brand"><svg class="mk" aria-hidden="true"><use href="#mark"/></svg><div><b data-k="app.name"></b><span data-k="app.name_other"></span></div></div>
   <h1 data-k="action.login"></h1>
   <div class="ban i" role="status" data-st="session"><svg class="i" aria-hidden="true"><use href="#lock"/></svg><p data-k="msg.session_ended"></p></div>
@@ -96,9 +123,9 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
   <div class="ban e" role="alert" data-st="locked"><svg class="i" aria-hidden="true"><use href="#lock"/></svg><p data-k="msg.account_locked"></p></div>
   <form onsubmit="return false">
    <label class="fld"><span class="lb" data-k="user.username"></span><input class="in" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" value="de1"></label>
-   <label class="fld"><span class="lb" data-k="user.password"></span><span class="pw"><input class="in" type="password" dir="ltr" autocomplete="current-password" value="Field2026"><button type="button" class="btn gh ic" data-al="login.show_password"><svg class="i" aria-hidden="true"><use href="#eye"/></svg></button></span></label>
-   <button class="btn pri bk" data-st="!busy" data-go="failed"><span data-k="action.login"></span></button>
-   <button class="btn pri bk" data-st="busy" disabled aria-busy="true"><span data-k="login.busy"></span></button>
+   <label class="fld"><span class="lb" data-k="user.password"></span><span class="pw"><input class="in" type="password" dir="ltr" autocomplete="current-password" value="Field2026"><button type="button" class="btn ic" data-al="login.show_password"><svg class="i" aria-hidden="true"><use href="#eye"/></svg></button></span></label>
+   <button class="btn pri bk" data-st="!busy" data-go="failed"><span data-k="action.login"></span><span class="go" aria-hidden="true"><svg class="i flip"><use href="#arrow"/></svg></span></button>
+   <button class="btn pri bk" data-st="busy" aria-busy="true"><span data-k="login.busy"></span></button>
    <p class="hint" data-k="login.help"></p>
   </form>
  </div>
@@ -106,24 +133,24 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
 </div></div></div>
 
 <section class="note" dir="ltr">
-<h2>Screen note: 01 Login (Step A hero screen, identity D-068)</h2>
+<h2>Screen note: 01 Login (Step A hero screen, revision 2: Jade pebble morning, D-071)</h2>
 <ul>
 <li><b>Stories:</b> US-001 (log in, AC2–AC5, AC7), US-008 (locked message, AC2, AC5), US-046 (Arabic by default, switch visible before login, AC1), US-006 (no self-service reset: the help line points to the System Administrator).</li>
 <li><b>Roles:</b> everyone, logged out. A deactivated account gets the same <code>msg.login_failed</code> (US-001 AC4), so there is no extra state for it.</li>
-<li><b>Identity:</b> the brand mark (56 px phone, 64 px desktop) with the product name in the UI language in Deep tide and the other language's name under it, so both names are on the first screen everyone sees. In the app the mark sits at the start of the reading direction and the names are live text (translatable, crisp at any zoom); the mark itself is never mirrored. The favicon is <code>brand/favicon.svg</code>.</li>
-<li><b>Backdrop:</b> the brand backdrop: contour lines that follow the Eastern Province coast, a soft sea on the east and a sand tint on land, with a few faint pins. It is static, decorative and hidden from screen readers. It is calmer than satellite imagery, so the login reads as the product's front door, not as the map.</li>
-<li><b>Glass (D-067):</b> one level-2 glass card (Pearl at 0.90, blur 20 px) because it holds form fields; the fields and buttons inside are solid. Worst case under the card is the darkest backdrop colour (sea <code>#D3E5EA</code>), so real contrast is higher than the black-backdrop figures: Ink 11.6:1, Slate 7.1:1, Deep tide 8.0:1 even over black. Fallback (reduced transparency or no <code>backdrop-filter</code>): opaque <code>#F4F8F8</code>. One glass layer on screen.</li>
+<li><b>Identity:</b> the Forest mark (56 px phone, 64 px desktop) with the product name in the UI language in Forest and the other language's name under it in Slate ink, so both names are on the first screen everyone sees. The mark is never mirrored. Favicon: <code>brand/favicon.svg</code>.</li>
+<li><b>Backdrop:</b> coastline contours of the Eastern Province in Mist, Pale jade and Slate green, with a Sage dashed line and a few faint pins. Static, decorative, hidden from screen readers, never mirrored. The darkest thing drawn is lighter than Slate green <code>#6C8480</code>, and the contrast figures below use solid Slate green as the worst case.</li>
+<li><b>Glass (D-067, D-071):</b> one level-2 card (Paper at 0.76, blur 18 px, saturate 170%). It holds fields, so the inputs and buttons inside are solid. Worst-case backdrop is solid Slate green: the card then blends to about <code>#D4DAD9</code> and Ink is 9.8:1, Forest 6.3:1, Slate ink 5.5:1 (all pass AA, so no text plate is needed on this screen). Fallback (reduced transparency or no <code>backdrop-filter</code>): opaque <code>#F5F5F5</code>. One glass layer on screen.</li>
+<li><b>Buttons:</b> the main action is a pill in solid Forest with a soft inner highlight and an end bubble holding the arrow (the arrow mirrors in Arabic). Hover lifts 1 px and lightens to Forest hover; pressed sinks and darkens; focus-visible is a double ring (Paper then Forest); busy shows a spinner and the label "Logging in…" and ignores taps, so a double tap sends one request. The language switch is a segmented control (two options, 44 px targets). The show-password button is a 44 px round icon button. Motion stops under <code>prefers-reduced-motion</code>.</li>
 <li><b>Session ended:</b> shown when the 8-hour session or the 60-minute idle timeout ends (D-056), or when a logged-out user opens a link such as <code>/assets/GA-000001</code>. After login the user lands on the page they asked for (US-001 AC5). Unsaved form input is kept (D-056).</li>
-<li><b>Fields:</b> username is LTR and never auto-capitalised. The password has a show/hide button (44 px). The error never says which field was wrong. Fields are 48 px high with 12 px corners; focus shows a Tide border plus a soft ring.</li>
-<li><b>Busy:</b> the button shows "Logging in…" and is disabled, so a double tap sends one request.</li>
+<li><b>Fields:</b> username is LTR and never auto-capitalised. The password has a show/hide button. The error never says which field was wrong. Fields are 48 px high with 14 px corners and a Slate green border (3.7:1 on Paper, 4.0:1 on white); focus shows a double ring.</li>
 <li><b>Layout:</b> phone: the card is centred with the backdrop around it. Desktop: the card sits on the start side (right in Arabic, left in English); the coast stays on the east because it is a map and is never mirrored.</li>
-<li>Text keys marked <b>+</b> (toggle "Show text keys") are proposed new keys; see <code>design-system.md</code> section 9.</li>
+<li>Text keys marked <b>+</b> (toggle "Show text keys") are proposed new keys; see <code>design-system.md</code> section 9. Fonts: the wireframe names IBM Plex Sans Arabic via <code>@font-face</code> to <code>brand/fonts/</code>; until the WOFF2 files are added it falls back to Noto Sans Arabic or Segoe UI.</li>
 </ul>
 </section>
 
 <script>
 const K={
-'+lang.switch':['English','العربية'],
+'+lang.switch':['اللغة','Language'],
 '+app.name':['الأصول الجغرافية','GeoAssets'],
 '+app.name_other':['GeoAssets','الأصول الجغرافية'],
 'action.login':['تسجيل الدخول','Log in'],
@@ -147,10 +174,10 @@ $$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(
 $$('[data-k="app.name_other"]').forEach(e=>e.lang=L()?'en':'ar');
 $$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al)));
 $$('[data-st],[data-ro]').forEach(e=>e.hidden=!((!e.dataset.st||ok(e.dataset.st,S.state))&&(!e.dataset.ro||ok(e.dataset.ro,S.role))));
-$$('.wf [data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
+$$('[data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
 $$('.wf [data-sel]').forEach(s=>S[s.dataset.sel]=s.value);
 {const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state']){const v=q.get(k);if(v==null)continue;if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');if(v=='toggle')v=L()?'en':'ar';S[k]=k=='w'?+v:v;R();return}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');S[k]=k=='w'?+v:v;R();return}
 const g=e.target.closest('[data-go]');if(g){e.preventDefault();S.state=g.dataset.go;R();return}
 const a=e.target.closest('a[href*=".html"]');if(a){const[f,hs]=a.getAttribute('href').split('#');const p=new URLSearchParams(hs||'');p.set('lang',S.lang);p.set('w',S.w);if(S.role&&!p.has('role'))p.set('role',S.role);a.href=f+'#'+p;return}});
 document.addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(s){S[s.dataset.sel]=s.value;R()}if(e.target.id=='keys')document.body.classList.toggle('keys',e.target.checked)});

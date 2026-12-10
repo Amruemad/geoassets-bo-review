@@ -3,127 +3,183 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GeoAssets brand board (Step A, D-068)</title>
+<title>GeoAssets brand board (Step A revision 2, D-071)</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
+/* IBM Plex Sans Arabic, self-hosted (D-017, D-071). Put the WOFF2 files in brand/fonts/ (see README there); until then the system fallback is used. */
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:local("IBM Plex Sans Arabic"),local("IBMPlexSansArabic-Regular"),url("fonts/IBMPlexSansArabic-Regular.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:local("IBM Plex Sans Arabic SemiBold"),local("IBMPlexSansArabic-SemiBold"),url("fonts/IBMPlexSansArabic-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:local("IBM Plex Sans Arabic Bold"),local("IBMPlexSansArabic-Bold"),url("fonts/IBMPlexSansArabic-Bold.woff2") format("woff2")}
 :root{
- --tide:#0D5C7A;--deep:#0A4760;--tide-l:#E4F0F4;--ink:#1D2B33;--slate:#3D4C55;--haze:#EDF2F3;--pearl:#FAFCFC;--dune:#C29A5B;--night:#10262E;
- --line:#CCD6DB;--edge:#7B8C95;--good:#00805E;--maint:#F0B323;--out:#B3261E;
+ --sage:#7B9669;--mist:#E6E6E6;--forest:#404E3B;--slate:#6C8480;--jade:#BAC8B1;
+ --paper:#F5F5F5;--ink:#262F23;--ink2:#465653;--forest-h:#4F6046;--forest-p:#303B2C;--forest-l:#5E7252;--line:#D0D7CC;
+ --good:#1A62B5;--maint:#F0B323;--out:#B3261E;
  --f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
- --g-l1:rgba(250,252,252,.78);--g-l2:rgba(250,252,252,.9);--g-chip:rgba(250,252,252,.94);--g-tint:rgba(10,71,96,.84);
- --g-blur:blur(20px) saturate(160%);--g-edge:rgba(255,255,255,.7);--g-edge-t:rgba(255,255,255,.22);
- --g-sheen:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%);
- --g-shadow:0 8px 24px rgba(10,40,55,.14),0 1px 3px rgba(10,40,55,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.8);--g-solid:#F4F8F8;--g-solid-t:#0A4760}
+ --ring-in:var(--paper);--ring-out:var(--forest);--ease:cubic-bezier(.2,.8,.2,1);
+ --g-l1:rgba(245,245,245,.62);--g-l2:rgba(245,245,245,.76);--g-chip:rgba(245,245,245,.8);--g-tint:rgba(64,78,59,.8);
+ --g-blur:blur(18px) saturate(170%);--g-edge:rgba(255,255,255,.6);--g-edge-t:rgba(255,255,255,.22);
+ --g-sheen:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 55%);
+ --g-shadow:0 10px 28px rgba(38,47,35,.16),0 1px 3px rgba(38,47,35,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.75);--g-solid:#F5F5F5;--g-solid-t:#404E3B}
 *{box-sizing:border-box}
-body{margin:0;background:var(--haze);color:var(--ink);font:16px/1.55 var(--f)}
-:focus-visible{outline:3px solid var(--tide);outline-offset:2px}
+body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.55 var(--f)}
 main{max-width:1120px;margin-inline:auto;padding:32px 24px 64px}
 header.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding-block:8px 32px;border-block-end:1px solid var(--line);margin-block-end:40px}
-header.top p{margin:0;max-width:52ch;color:var(--slate)}
-h1{font-size:2rem;line-height:1.2;margin:0 0 8px;color:var(--deep)}
-h2{font-size:1.5rem;line-height:1.25;margin:56px 0 8px;color:var(--deep)}
-h3{font-size:1.1rem;margin:24px 0 8px}
-p.lead{max-width:68ch;color:var(--slate);margin:0 0 20px}
+header.top p{margin:0;max-width:56ch;color:var(--ink2)}
+h1{font-size:2rem;line-height:1.2;margin:0 0 8px;color:var(--forest)}
+h2{font-size:1.5rem;line-height:1.25;margin:56px 0 8px;color:var(--forest)}
+h3{font-size:1.1rem;margin:28px 0 8px}
+p.lead{max-width:70ch;color:var(--ink2);margin:0 0 20px}
 section{scroll-margin-top:24px}
 .grid{display:grid;gap:16px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.tile{background:var(--pearl);border:1px solid var(--line);border-radius:16px;padding:20px}
-.tile.dark{background:var(--deep);border-color:var(--deep);color:#F2F6F7}
-.tile.night{background:var(--night);border-color:var(--night);color:#F2F6F7}
-.tile .cap{display:block;margin-block-start:12px;font-size:.9rem;color:var(--slate)}
-.tile.dark .cap,.tile.night .cap{color:#C3D5DB}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px}
+.tile.dark{background:var(--forest);border-color:var(--forest);color:var(--paper)}
+.tile.ink{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tile .cap{display:block;margin-block-start:12px;font-size:.9rem;color:var(--ink2)}
+.tile.dark .cap,.tile.ink .cap{color:var(--jade)}
 .tile img{display:block;max-width:100%;height:auto}
 .sizes{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.sizes figure{margin:0;text-align:center;font-size:.85rem;color:var(--slate)}
+.sizes figure{margin:0;text-align:center;font-size:.85rem;color:var(--ink2)}
 .sizes img{margin-inline:auto;margin-block-end:6px}
-.clear{position:relative;display:inline-block;padding:16px;background:repeating-linear-gradient(45deg,rgba(194,154,91,.18) 0 6px,transparent 6px 12px);border-radius:8px}
-.clear img{background:var(--pearl);display:block}
-/* palette */
-.sw{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--pearl)}
-.sw .c{height:96px;display:flex;align-items:flex-end;padding:10px 12px;font-weight:600}
-.sw .m{padding:10px 12px 14px;font-size:.9rem;color:var(--slate)}
+.clear{position:relative;display:inline-block;padding:16px;background:repeating-linear-gradient(45deg,rgba(123,150,105,.22) 0 6px,transparent 6px 12px);border-radius:8px}
+.clear img{background:var(--paper);display:block}
+.sw{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.sw .c{height:104px;display:flex;align-items:flex-end;padding:10px 14px;font-weight:700;font-size:1.05rem}
+.sw .m{padding:10px 14px 14px;font-size:.9rem;color:var(--ink2)}
 .sw .m b{display:block;color:var(--ink);font-size:1rem}
+.sw .m em{display:block;font-style:normal;margin-block-start:6px;font-size:.85rem}
 code,pre{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86rem}
-pre{background:var(--night);color:#E3EEF1;padding:14px 16px;border-radius:12px;overflow:auto;line-height:1.5;margin:8px 0 0;direction:ltr;text-align:start}
-table{border-collapse:collapse;width:100%;background:var(--pearl);border-radius:12px;overflow:hidden;font-size:.95rem}
+pre{background:var(--ink);color:#E6E6E6;padding:14px 16px;border-radius:14px;overflow:auto;line-height:1.5;margin:8px 0 0;direction:ltr;text-align:start}
+table{border-collapse:collapse;width:100%;background:var(--paper);border-radius:14px;overflow:hidden;font-size:.93rem}
 th,td{text-align:start;padding:8px 12px;border-block-end:1px solid var(--line);vertical-align:middle}
-th{background:var(--tide-l);color:var(--deep);font-weight:600}
-td .chip{display:inline-block;inline-size:18px;block-size:18px;border-radius:5px;vertical-align:-4px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.12)}
-.pass{color:#0B5641;font-weight:600}.note-s{color:var(--slate);font-size:.9rem}
-/* type */
+th{background:var(--jade);color:var(--ink);font-weight:600}
+td .chip{display:inline-block;inline-size:18px;block-size:18px;border-radius:5px;vertical-align:-4px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.14)}
+.pass{color:var(--ink);font-weight:600}.pass::before{content:"\2713\00a0"}.fail{color:#8A1C15;font-weight:600}.fail::before{content:"\2715\00a0"}
+.note-s{color:var(--ink2);font-size:.9rem}
+.tw{overflow:auto;border-radius:14px}
 .spec{display:grid;gap:4px}
 .spec .row{display:grid;grid-template-columns:140px 1fr 1fr;gap:16px;align-items:baseline;padding-block:10px;border-block-end:1px solid var(--line)}
-.spec .row small{color:var(--slate)}
+.spec .row small{color:var(--ink2)}
 .ar{font-family:var(--f);direction:rtl;text-align:right}
-/* status */
 .status{display:flex;flex-wrap:wrap;gap:12px}
-.status span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;background:var(--pearl);border:1px solid var(--line);border-radius:999px;font-weight:600}
+.status span{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:999px;font-weight:600}
 .status svg{width:24px;height:24px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;min-height:44px;padding-inline:18px;border-radius:999px;background:rgba(186,200,177,.7);border:1px solid rgba(255,255,255,.6);color:var(--forest);text-decoration:none;font-weight:600}
+.toc a:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 2px var(--paper),0 0 0 5px var(--forest)}
+/* ===== Button kit (D-071). Same block in every screen ===== */
+.btn{--bg:transparent;--bg-h:rgba(64,78,59,.1);--bg-a:rgba(64,78,59,.18);--sh:0 0 0 0 transparent;--sh-h:0 0 0 0 transparent;--sh-a:0 0 0 0 transparent;--fx:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;min-width:44px;padding:0 20px;border:1px solid transparent;border-radius:999px;background-color:var(--bg);color:var(--forest);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--sh),var(--fx);outline:2px solid transparent;outline-offset:3px;transition:background-color .18s var(--ease),box-shadow .18s var(--ease),transform .18s var(--ease);-webkit-tap-highlight-color:transparent}
+.btn.pri{min-height:48px;padding-inline:26px;color:#fff;--bg:var(--forest);--bg-h:var(--forest-h);--bg-a:var(--forest-p);background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 55%);--sh:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.18),0 1px 2px rgba(38,47,35,.3),0 8px 16px -6px rgba(64,78,59,.55);--sh-h:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(0,0,0,.18),0 2px 4px rgba(38,47,35,.28),0 12px 20px -6px rgba(64,78,59,.6);--sh-a:inset 0 2px 4px rgba(0,0,0,.35),0 1px 1px rgba(38,47,35,.2)}
+.btn.sec{--bg:rgba(186,200,177,.72);--bg-h:rgba(186,200,177,.92);--bg-a:#BAC8B1;border-color:rgba(255,255,255,.6);--sh:inset 0 1px 0 rgba(255,255,255,.65),0 1px 2px rgba(38,47,35,.14);--sh-h:inset 0 1px 0 rgba(255,255,255,.7),0 3px 8px rgba(38,47,35,.18);--sh-a:inset 0 2px 4px rgba(38,47,35,.22)}
+.btn.inv{color:var(--forest);--bg:var(--paper);--bg-h:#fff;--bg-a:var(--mist);background-image:none;--sh:inset 0 1px 0 #fff,0 1px 3px rgba(0,0,0,.28);--sh-h:inset 0 1px 0 #fff,0 3px 8px rgba(0,0,0,.3);--sh-a:inset 0 2px 4px rgba(38,47,35,.3)}
+.btn.ic{width:44px;height:44px;padding:0}
+.btn.ic.g{--bg:rgba(245,245,245,.78);--bg-h:rgba(245,245,245,.94);--bg-a:rgba(230,230,230,.96);border-color:rgba(255,255,255,.65);--sh:0 2px 8px rgba(38,47,35,.22),inset 0 1px 0 rgba(255,255,255,.8);--sh-h:0 4px 12px rgba(38,47,35,.26),inset 0 1px 0 rgba(255,255,255,.9);--sh-a:inset 0 2px 4px rgba(38,47,35,.2)}
+.btn.bk{width:100%}
+.btn.pri.bk:has(.go){justify-content:space-between;min-height:52px;padding-inline:26px 10px}
+.btn .go{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--paper);color:var(--forest);box-shadow:0 1px 2px rgba(38,47,35,.3)}
+.btn .go .i{width:20px;height:20px}
+.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.btn.is-hover{background-color:var(--bg-h);--sh:var(--sh-h);transform:translateY(-1px)}
+.btn.is-active{background-color:var(--bg-a);--sh:var(--sh-a);transform:scale(.97)}
+.btn.is-focus,.btn:focus-visible{--fx:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+@media (hover:hover){.btn:hover{background-color:var(--bg-h);--sh:var(--sh-h);transform:translateY(-1px)}.btn:active{background-color:var(--bg-a);--sh:var(--sh-a);transform:scale(.97)}}
+.btn.btn[disabled],.btn.btn[aria-disabled=true]{--bg:rgba(64,78,59,.12);--bg-h:rgba(64,78,59,.12);--bg-a:rgba(64,78,59,.12);--sh:0 0 0 0 transparent;--sh-h:0 0 0 0 transparent;--sh-a:0 0 0 0 transparent;background-image:none;color:rgba(64,78,59,.58);border-color:transparent;cursor:not-allowed;transform:none}
+.btn[aria-busy=true]{pointer-events:none}
+.btn[aria-busy=true]::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;border:2.5px solid currentColor;border-inline-end-color:transparent;animation:spin .8s linear infinite}
+.btn[aria-busy=true] .go{display:none}.btn.pri.bk[aria-busy=true]:has(.go){justify-content:center;padding-inline:26px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seg{display:inline-flex;border-radius:999px;background:rgba(186,200,177,.85);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 2px rgba(38,47,35,.14);isolation:isolate}
+.seg button{position:relative;z-index:0;min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--forest);font:inherit;font-weight:600;font-size:.94em;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:color .2s}
+.seg button::before{content:"";position:absolute;inset:3px;z-index:-1;border-radius:999px;transition:background-color .2s var(--ease),box-shadow .2s}
+.seg button[aria-pressed=true]{color:#fff}
+.seg button[aria-pressed=true]::before{background:var(--forest);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 3px rgba(38,47,35,.35)}
+@media (hover:hover){.seg button[aria-pressed=false]:hover::before{background:rgba(255,255,255,.5)}}
+.seg button.is-hover[aria-pressed=false]::before{background:rgba(255,255,255,.5)}
+.seg button:focus-visible,.seg button.is-focus{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.seg button[disabled]{color:rgba(64,78,59,.55);cursor:not-allowed}
+.on-dark{--ring-in:var(--forest-p);--ring-out:#fff}
+.on-dark .seg{background:rgba(38,47,35,.4);border-color:rgba(255,255,255,.2);box-shadow:none}
+.on-dark .seg button{color:#fff}.on-dark .seg button[aria-pressed=true]{color:var(--forest)}
+.on-dark .seg button[aria-pressed=true]::before{background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.btn[aria-busy=true]::before{border-inline-end-color:currentColor;opacity:.6}.btn.is-hover,.btn:hover,.btn.is-active,.btn:active{transform:none}}
+/* button matrix */
+.bm{width:100%;min-width:760px}
+.bm th,.bm td{padding:14px 12px;text-align:center}.bm th:first-child,.bm td:first-child{text-align:start;font-weight:600;white-space:nowrap}
+.bm td.dk{background:var(--forest);color:#fff}
+.bm td.dk2{background:rgba(64,78,59,.8)}
+.demo{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:20px;border-radius:20px;background:var(--paper);border:1px solid var(--line)}
+.demo.dark{background:var(--forest);border-color:var(--forest)}
 /* glass demo */
-.stagebd{position:relative;border-radius:20px;overflow:hidden;min-height:380px;padding:24px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-content:start}
+.stagebd{position:relative;border-radius:24px;overflow:hidden;min-height:400px;padding:24px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-content:start}
 .stagebd .bd{position:absolute;inset:0;width:100%;height:100%}
-.gl{position:relative;border-radius:16px;padding:16px;background:var(--g-sheen),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
-.gl2{position:relative;border-radius:16px;padding:16px;background:var(--g-sheen),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
-.glt{position:relative;border-radius:16px;padding:16px;background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge-t);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-.gchip{position:relative;border-radius:12px;padding:10px 14px;background:var(--g-chip);border:1px solid var(--g-edge);box-shadow:0 1px 4px rgba(10,40,55,.3);justify-self:start;align-self:start;font-weight:600}
+.stagebd.sat{background:radial-gradient(ellipse 60% 22% at 20% 0,#151D18 0 62%,transparent 70%),radial-gradient(ellipse 34% 90% at 100% 50%,#3F6E7C 0 68%,transparent 71%),radial-gradient(ellipse 30% 22% at 22% 40%,#7E8C6A 0 60%,transparent 63%),linear-gradient(160deg,#A99E80,#9C9479 45%,#B0A68A)}
+.gl,.gl2,.glt,.gchip{position:relative;border-radius:20px;padding:16px}
+.gl{background:var(--g-sheen),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
+.gl2{background:var(--g-sheen),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
+.glt{background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge-t);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.gchip{border-radius:999px;padding:8px 16px;background:var(--g-chip);border:1px solid var(--g-edge);box-shadow:0 2px 8px rgba(38,47,35,.25);justify-self:start;align-self:start;font-weight:700;color:var(--forest)}
 .gl b,.gl2 b,.glt b{display:block;margin-block-end:4px}
-.gl small,.gl2 small{color:var(--slate)}.glt small{color:#D7E7EE}
+.gl,.gl2{color:var(--ink)}.gl2 small{color:var(--forest)}.gl small{color:var(--ink)}.glt small{color:#fff}
+.plate{display:inline-block;margin-block-start:8px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink2);font-size:.9rem}
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.gl,.gl2{background:var(--g-solid)}.glt{background:var(--g-solid-t)}}
 @media (prefers-reduced-transparency:reduce){.gl,.gl2,.gchip{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:var(--line)}.glt{background:var(--g-solid-t);-webkit-backdrop-filter:none;backdrop-filter:none}}
 /* do / don't */
 .dd{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.dd figure{margin:0;background:var(--pearl);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.dd figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .dd .ex{position:relative;height:150px;display:grid;place-items:center;overflow:hidden}
 .dd figcaption{padding:10px 14px 14px;font-size:.92rem}
 .dd figcaption b{display:inline-flex;align-items:center;gap:6px}
-.dd .yes b{color:#0B5641}.dd .no b{color:#8A1C15}
+.dd .no b{color:#8A1C15}
 .dd svg.ic{width:18px;height:18px}
 .sat{background:radial-gradient(ellipse 34% 90% at 100% 50%,#3F6E7C 0 68%,transparent 71%),radial-gradient(ellipse 30% 22% at 22% 30%,#7E8C6A 0 60%,transparent 63%),linear-gradient(160deg,#A99E80,#9C9479 45%,#B0A68A)}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.toc a{display:inline-flex;align-items:center;min-height:44px;padding-inline:14px;border-radius:10px;background:var(--pearl);border:1px solid var(--line);color:var(--deep);text-decoration:none;font-weight:600}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="s-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#00805E" stroke="#fff" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="s-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1A62B5" stroke="#fff" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="s-good-old" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#00805E" stroke="#fff" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="s-maint" viewBox="0 0 24 24"><path d="M12 2.5 22.5 21h-21z" fill="#F0B323" stroke="#5C4200" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5M12 17.6v.2" stroke="#3D2C00" stroke-width="2.4" stroke-linecap="round"/></symbol>
  <symbol id="s-out" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="#B3261E" stroke="#fff" stroke-width="2"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
- <symbol id="yes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#0B5641"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="yes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#404E3B"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="no" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#8A1C15"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
- <!-- the brand backdrop: Eastern Province coastline contours (decorative, static) -->
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="layers" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5"/></symbol>
+ <!-- the brand backdrop: Eastern Province coastline contours in the five colours (decorative, static) -->
  <symbol id="coast" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
-  <rect width="400" height="800" fill="#EDF2F3"/>
-  <ellipse cx="90" cy="610" rx="230" ry="170" fill="#E9E1CF" opacity=".7"/>
-  <path d="M262 0C248 90 292 150 276 230C262 300 318 352 300 430C286 500 336 560 322 640C312 700 346 750 340 800L400 800L400 0Z" fill="#D3E5EA"/>
-  <g fill="none" stroke="#0D5C7A" stroke-opacity=".16" stroke-width="1.5">
+  <rect width="400" height="800" fill="#E6E6E6"/>
+  <ellipse cx="90" cy="610" rx="230" ry="170" fill="#F5F5F5" opacity=".85"/>
+  <path d="M262 0C248 90 292 150 276 230C262 300 318 352 300 430C286 500 336 560 322 640C312 700 346 750 340 800L400 800L400 0Z" fill="#BAC8B1"/>
+  <g fill="none" stroke="#6C8480" stroke-opacity=".34" stroke-width="1.5">
    <path id="cl" d="M262 0C248 90 292 150 276 230C262 300 318 352 300 430C286 500 336 560 322 640C312 700 346 750 340 800"/>
    <use href="#cl" transform="translate(-26 0)"/><use href="#cl" transform="translate(-54 0)"/><use href="#cl" transform="translate(-86 0)"/><use href="#cl" transform="translate(-124 0)"/><use href="#cl" transform="translate(-170 0)"/><use href="#cl" transform="translate(-224 0)"/>
   </g>
-  <g fill="none" stroke="#0D5C7A" stroke-opacity=".14" stroke-width="1.2" stroke-dasharray="3 7"><use href="#cl" transform="translate(30 0)"/><use href="#cl" transform="translate(66 0)"/></g>
+  <g fill="none" stroke="#7B9669" stroke-opacity=".6" stroke-width="1.3" stroke-dasharray="3 7"><use href="#cl" transform="translate(30 0)"/><use href="#cl" transform="translate(66 0)"/></g>
  </symbol>
  <symbol id="pinmono" viewBox="0 0 64 64"><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z M23 17.5v7.5h7.5v-7.5z M33.5 17.5v7.5h7.5v-7.5z M23 28v7.5h7.5V28z M33.5 28v7.5h7.5V28z" fill-rule="evenodd"/></symbol>
 </svg>
 
 <main>
 <header class="top">
- <div><h1>GeoAssets identity</h1><p>Step A of TASK-004 (D-067 glass style, D-068 identity). A calm, Gulf-coast identity for a public body's asset map: one mark, two colours that carry the brand, and glass used only for chrome.</p></div>
+ <div><h1>GeoAssets identity, revision 2</h1><p>Step A of TASK-004 (D-067 glass style, D-071 "Jade pebble morning"). Five colours chosen by the BO, one mark, glass for chrome only, pill buttons. Contrast figures on this page are recomputed in your browser from the hex values with the WCAG 2.2 formula (rounded down, never up); if a figure here differs from <code>design-system.md</code>, this page is right.</p></div>
  <img src="logo.svg" width="340" height="72" alt="الأصول الجغرافية — GeoAssets">
 </header>
 
 <nav aria-label="Sections"><ul class="toc">
- <li><a href="#logo">Logo</a></li><li><a href="#palette">Palette</a></li><li><a href="#type">Typography</a></li><li><a href="#status">Status</a></li><li><a href="#glass">Glass</a></li><li><a href="#dodont">Do and don't</a></li>
+ <li><a href="#logo">Logo</a></li><li><a href="#palette">Palette</a></li><li><a href="#type">Typography</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#status">Status</a></li><li><a href="#glass">Glass</a></li><li><a href="#dodont">Do and don't</a></li>
 </ul></nav>
 
 <section id="logo">
 <h2>Logo</h2>
-<p class="lead">The mark is a map pin that holds a register: a grid of four assets. Three squares are the assets already on the map; the sand square is the one being placed now. That is the product in one shape: put assets on the map, keep them in order. The tile behind it is the app icon. The logo is never mirrored in Arabic; in the bilingual lockup the mark sits on the right, where Arabic reading begins.</p>
+<p class="lead">The shape is unchanged: a map pin that holds a register, a grid of four assets. Three squares are assets already on the map (Forest); the fourth, in Sage, is the one being placed now. The tile is the app icon. The logo is never mirrored in Arabic; in the bilingual lockup the mark sits on the right, where Arabic reading begins. The dark version is the same shape in an inverse colourway, because a Forest tile would disappear on a Forest bar.</p>
 <div class="grid g2">
  <div class="tile"><img src="logo.svg" width="340" height="72" alt="Primary bilingual logo"><span class="cap"><b>logo.svg</b>: primary, bilingual. Login, user guide, release notes.</span></div>
- <div class="tile dark"><img src="logo-dark.svg" width="340" height="72" alt="Bilingual logo for dark backgrounds"><span class="cap"><b>logo-dark.svg</b>: on Deep tide or Night.</span></div>
+ <div class="tile dark"><img src="logo-dark.svg" width="340" height="72" alt="Bilingual logo for dark backgrounds"><span class="cap"><b>logo-dark.svg</b>: on Forest, Ink or the Forest glass bar.</span></div>
  <div class="tile"><img src="logo-ar.svg" width="330" height="64" alt="Arabic logo"><span class="cap"><b>logo-ar.svg</b>: Arabic screens where space is short.</span></div>
  <div class="tile"><img src="logo-en.svg" width="250" height="64" alt="English logo"><span class="cap"><b>logo-en.svg</b>: English screens and documents.</span></div>
- <div class="tile"><img src="logo-mono.svg" width="340" height="72" alt="One-colour logo"><span class="cap"><b>logo-mono.svg</b>: one colour (stamps, single-colour print). The grid becomes holes in the pin.</span></div>
+ <div class="tile"><img src="logo-mono.svg" width="340" height="72" alt="One-colour logo"><span class="cap"><b>logo-mono.svg</b>: one colour, Forest (stamps, single-colour print). The grid becomes holes in the pin. Use Paper on dark.</span></div>
  <div class="tile"><div class="sizes">
   <figure><img src="logo-mark.svg" width="64" height="64" alt="Mark 64 px">64</figure>
   <figure><img src="logo-mark.svg" width="40" height="40" alt="Mark 40 px">40</figure>
@@ -136,107 +192,255 @@ td .chip{display:inline-block;inline-size:18px;block-size:18px;border-radius:5px
 <h3>Clear space and minimum sizes</h3>
 <div class="grid g2">
  <div class="tile"><span class="clear"><img src="logo-en.svg" width="200" height="51" alt="Clear space example"></span><span class="cap">Keep free space around the logo equal to one quarter of the mark's height on every side (the striped area). Nothing else enters it.</span></div>
- <div class="tile"><table><thead><tr><th>Version</th><th>Smallest on screen</th><th>Smallest in print</th></tr></thead><tbody>
+ <div class="tile"><div class="tw"><table><thead><tr><th>Version</th><th>Smallest on screen</th><th>Smallest in print</th></tr></thead><tbody>
   <tr><td>Bilingual lockup</td><td>160 px wide</td><td>40 mm wide</td></tr>
   <tr><td>Arabic or English lockup</td><td>120 px wide</td><td>30 mm wide</td></tr>
   <tr><td>Mark (tile, grid of four)</td><td>40 px</td><td>10 mm</td></tr>
   <tr><td>Small mark (favicon.svg)</td><td>16 px</td><td>5 mm</td></tr>
-  <tr><td>In the app header</td><td colspan="2">mark 28 px (phone), 32 px (desktop), next to the name set in live text</td></tr>
- </tbody></table></div>
+  <tr><td>In the app header</td><td colspan="2">mark 32 px, next to the name set in live text</td></tr>
+ </tbody></table></div></div>
 </div>
+<h3>Logo colours and contrast</h3>
+<div class="tw"><table>
+ <thead><tr><th>Part</th><th>Colour</th><th>Against</th><th>Ratio</th><th>Result</th></tr></thead>
+ <tbody>
+ <tr data-fg="#F5F5F5" data-bg="#404E3B" data-min="3"><td>Pin on tile (end of gradient)</td><td><span class="chip" style="background:#F5F5F5"></span>Paper</td><td><span class="chip" style="background:#404E3B"></span>Forest</td><td class="r">8.13:1</td><td class="v"></td></tr>
+ <tr data-fg="#F5F5F5" data-bg="#5E7252" data-min="3"><td>Pin on tile (start of gradient)</td><td><span class="chip" style="background:#F5F5F5"></span>Paper</td><td><span class="chip" style="background:#5E7252"></span>Forest light</td><td class="r">4.81:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#F5F5F5" data-min="3"><td>Registered squares on pin</td><td><span class="chip" style="background:#404E3B"></span>Forest</td><td><span class="chip" style="background:#F5F5F5"></span>Paper</td><td class="r">8.13:1</td><td class="v"></td></tr>
+ <tr data-fg="#7B9669" data-bg="#F5F5F5" data-min="3"><td>Placed square on pin (accent)</td><td><span class="chip" style="background:#7B9669"></span>Sage</td><td><span class="chip" style="background:#F5F5F5"></span>Paper</td><td class="r">3.00:1</td><td class="v"></td></tr>
+ <tr data-fg="#7B9669" data-bg="#262F23" data-min="3"><td>Placed square on the dark logo's Ink pin</td><td><span class="chip" style="background:#7B9669"></span>Sage</td><td><span class="chip" style="background:#262F23"></span>Ink</td><td class="r">4.23:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#E6E6E6" data-min="3"><td>Light tile on the Mist canvas</td><td><span class="chip" style="background:#404E3B"></span>Forest</td><td><span class="chip" style="background:#E6E6E6"></span>Mist</td><td class="r">7.09:1</td><td class="v"></td></tr>
+ <tr data-fg="#F5F5F5" data-bg="#404E3B" data-min="3"><td>Dark logo: Paper tile on a Forest bar</td><td><span class="chip" style="background:#F5F5F5"></span>Paper</td><td><span class="chip" style="background:#404E3B"></span>Forest</td><td class="r">8.13:1</td><td class="v"></td></tr>
+ <tr data-fg="#BAC8B1" data-bg="#404E3B" data-min="4.5"><td>Dark logo: English name</td><td><span class="chip" style="background:#BAC8B1"></span>Pale jade</td><td><span class="chip" style="background:#404E3B"></span>Forest</td><td class="r">5.05:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#F5F5F5" data-min="4.5"><td>Lockup name (Arabic and English)</td><td><span class="chip" style="background:#404E3B"></span>Forest</td><td><span class="chip" style="background:#F5F5F5"></span>Paper</td><td class="r">8.13:1</td><td class="v"></td></tr>
+ </tbody></table></div>
+<p class="note-s">The Sage accent is the only part below 4.5:1 and it is decorative: the mark is complete without it (see the one-colour version).</p>
 </section>
 
 <section id="palette">
-<h2>Palette</h2>
-<p class="lead">Easy on the eye for long sessions and for the sun outdoors: the page is a soft cool haze, not pure white, and text is a deep blue-grey, not black. Body text still reaches 12.9:1, well above AA, so it stays readable in daylight on a phone, but without the glare and halo of black on pure white. Colour is saved for meaning: Tide marks the brand and the main action; the status colours appear only for status.</p>
+<h2>Palette: Jade pebble morning</h2>
+<p class="lead">The BO's five colours, unchanged. They are soft and low in contrast with each other, which is what makes them easy on the eye, and it also sets the rule for using them: only Forest is dark enough to carry text and buttons. The others are for surfaces, icons, borders and large graphics. The revision 1 colours are gone.</p>
 <div class="grid g3">
- <div class="sw"><div class="c" style="background:#0D5C7A;color:#fff">Tide</div><div class="m"><b>#0D5C7A</b>Brand, primary buttons, links on solid surfaces, focus ring.</div></div>
- <div class="sw"><div class="c" style="background:#0A4760;color:#fff">Deep tide</div><div class="m"><b>#0A4760</b>Desktop top bar (as glass tint), headings, accent text on glass.</div></div>
- <div class="sw"><div class="c" style="background:#EDF2F3;color:#1D2B33">Haze</div><div class="m"><b>#EDF2F3</b>Page canvas. Replaces pure white to cut glare.</div></div>
- <div class="sw"><div class="c" style="background:#FAFCFC;color:#1D2B33;border-block-end:1px solid #CCD6DB">Pearl</div><div class="m"><b>#FAFCFC</b>Cards, tables, forms (solid surfaces) and the glass tint.</div></div>
- <div class="sw"><div class="c" style="background:#1D2B33;color:#fff">Ink</div><div class="m"><b>#1D2B33</b>Body text. Secondary text: Slate <b style="display:inline">#3D4C55</b>.</div></div>
- <div class="sw"><div class="c" style="background:#C29A5B;color:#1D2B33">Dune</div><div class="m"><b>#C29A5B</b>Brand accent only: the placed square in the mark and the backdrop. Never text, never status.</div></div>
+ <div class="sw"><div class="c" style="background:#7B9669;color:#262F23">Sage</div><div class="m"><b>#7B9669</b>Accent and graphics: the placed square in the mark, the dashed line on the backdrop, large icons.<em>Not for text or buttons: white on Sage is 3.28:1.</em></div></div>
+ <div class="sw"><div class="c" style="background:#E6E6E6;color:#262F23;border-block-end:1px solid #D0D7CC">Mist</div><div class="m"><b>#E6E6E6</b>Page canvas. Soft grey instead of pure white, to cut glare.<em>Forest on Mist is 7.1:1.</em></div></div>
+ <div class="sw"><div class="c" style="background:#404E3B;color:#fff">Forest</div><div class="m"><b>#404E3B</b>The text colour of the brand: primary buttons, selected states, links, headings, focus ring, the dark bar.<em>White on Forest is 8.86:1.</em></div></div>
+ <div class="sw"><div class="c" style="background:#6C8480;color:#262F23">Slate green</div><div class="m"><b>#6C8480</b>Input borders, dividers that must be seen, secondary icons, the info message edge.<em>Not for text or buttons: white on Slate green is 4.0:1.</em></div></div>
+ <div class="sw"><div class="c" style="background:#BAC8B1;color:#262F23">Pale jade</div><div class="m"><b>#BAC8B1</b>Tinted surfaces: secondary buttons, segmented control track, table header, selected rows, the sea on the backdrop.<em>Forest on Pale jade is 5.05:1.</em></div></div>
 </div>
-<h3>Supporting colours</h3>
-<ul class="note-s"><li>Tide light <code>#E4F0F4</code>: info banners, selected rows.</li><li>Line <code>#CCD6DB</code>: dividers.</li><li>Edge <code>#7B8C95</code>: input borders (3.4:1).</li><li>Night <code>#10262E</code>: dark background for the logo only; the app has no dark mode in v1.</li><li>Message tints: error <code>#FBEAE8</code> / <code>#8A1C15</code>, warning <code>#FDF3D8</code> / <code>#5C4200</code>, success <code>#E3F3EE</code> / <code>#0B5641</code>.</li></ul>
-<h3>Contrast (WCAG 2.2, computed)</h3>
-<table>
+
+<h3>Shades derived from the five (the only extras)</h3>
+<p class="lead">Each shade is a mix of the five, made only for text, hover and pressed states, or surfaces. Nothing else is added.</p>
+<div class="tw"><table>
+ <thead><tr><th>Name</th><th>Hex</th><th>Derived as</th><th>Used for</th><th>Contrast</th><th>Result</th></tr></thead>
+ <tbody>
+ <tr data-fg="#262F23" data-bg="#F5F5F5"><td><span class="chip" style="background:#262F23"></span>Ink</td><td><code>#262F23</code></td><td>Forest + 40% black</td><td>Body text; the only text colour on level-1 glass over imagery</td><td class="r">12.73:1</td><td class="v"></td></tr>
+ <tr data-fg="#465653" data-bg="#F5F5F5"><td><span class="chip" style="background:#465653"></span>Slate ink</td><td><code>#465653</code></td><td>Slate green + 35% black</td><td>Secondary text, placeholders, hints (on Paper, Mist, white and plates only)</td><td class="r">7.09:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#F5F5F5"><td><span class="chip" style="background:#F5F5F5"></span>Paper</td><td><code>#F5F5F5</code></td><td>Mist + 60% white</td><td>Cards, tables, forms (solid surfaces); the glass fill. Forest on Paper shown</td><td class="r">8.13:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#FFFFFF"><td><span class="chip" style="background:#FFFFFF"></span>White</td><td><code>#FFFFFF</code></td><td>Mist + 100% white</td><td>Input fields, search plate. Forest on white shown</td><td class="r">8.86:1</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#4F6046"><td><span class="chip" style="background:#4F6046"></span>Forest hover</td><td><code>#4F6046</code></td><td>Forest 75% + Sage 25%</td><td>Primary button on hover. White text shown</td><td class="r">6.79:1</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#303B2C"><td><span class="chip" style="background:#303B2C"></span>Forest pressed</td><td><code>#303B2C</code></td><td>Forest + 25% black</td><td>Primary button pressed. White text shown</td><td class="r">11.75:1</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#5B6756"><td><span class="chip" style="background:#5B6756"></span>Highlight peak</td><td><code>#5B6756</code></td><td>Forest + 14% white</td><td>Lightest point of the primary button's top highlight. White text shown</td><td class="r">5.97:1</td><td class="v"></td></tr>
+ <tr data-fg="#F5F5F5" data-bg="#5E7252" data-min="3"><td><span class="chip" style="background:#5E7252"></span>Forest light</td><td><code>#5E7252</code></td><td>Sage 50% + Forest 50%</td><td>Start of the logo tile gradient (graphic only). Paper pin on it shown</td><td class="r">4.81:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#D0D7CC" data-min="4.5"><td><span class="chip" style="background:#D0D7CC"></span>Line</td><td><code>#D0D7CC</code></td><td>Mist 50% + Pale jade 50%</td><td>Decorative dividers (carry no meaning). Forest on Line shown</td><td class="r">6.0:1</td><td class="v"></td></tr>
+ <tr data-fg="#262F23" data-bg="#DAE1D6"><td><span class="chip" style="background:#DAE1D6"></span>Success tint</td><td><code>#DAE1D6</code></td><td>Pale jade 45% over Paper</td><td>Saved and success banners (check icon + Ink text)</td><td class="r">10.39:1</td><td class="v"></td></tr>
+ <tr data-fg="#262F23" data-bg="#DFE3E2"><td><span class="chip" style="background:#DFE3E2"></span>Info tint</td><td><code>#DFE3E2</code></td><td>Slate green 16% over Paper</td><td>Info banners (info icon + Ink text, Slate green edge)</td><td class="r">10.72:1</td><td class="v"></td></tr>
+ <tr data-fg="#8A1C15" data-bg="#FBEAE8"><td><span class="chip" style="background:#FBEAE8"></span>Error tint</td><td><code>#FBEAE8</code> / <code>#8A1C15</code></td><td>From the Out-of-service red</td><td>Error banners, field errors. Ink shown</td><td class="r">8.0:1</td><td class="v"></td></tr>
+ <tr data-fg="#5C4200" data-bg="#FDF3D8"><td><span class="chip" style="background:#FDF3D8"></span>Warning tint</td><td><code>#FDF3D8</code> / <code>#5C4200</code></td><td>From the Needs-maintenance amber</td><td>Nearby-asset warning. Ink shown</td><td class="r">8.5:1</td><td class="v"></td></tr>
+ </tbody></table></div>
+<p class="note-s">Slate ink on Pale jade is 4.4:1, below AA, so Slate ink is never set on Pale jade; use Ink or Forest there.</p>
+
+<h3>Contrast of the five and their uses (WCAG 2.2)</h3>
+<div class="tw"><table>
  <thead><tr><th>Foreground</th><th>Background</th><th>Ratio</th><th>Use</th><th>Result</th></tr></thead>
  <tbody>
- <tr><td><span class="chip" style="background:#1D2B33"></span>Ink</td><td><span class="chip" style="background:#FAFCFC"></span>Pearl</td><td>14.1:1</td><td>body text on cards</td><td class="pass">AAA</td></tr>
- <tr><td><span class="chip" style="background:#1D2B33"></span>Ink</td><td><span class="chip" style="background:#EDF2F3"></span>Haze</td><td>12.9:1</td><td>body text on canvas</td><td class="pass">AAA</td></tr>
- <tr><td><span class="chip" style="background:#3D4C55"></span>Slate</td><td><span class="chip" style="background:#FAFCFC"></span>Pearl</td><td>8.6:1</td><td>secondary text</td><td class="pass">AAA</td></tr>
- <tr><td><span class="chip" style="background:#3D4C55"></span>Slate</td><td><span class="chip" style="background:#EDF2F3"></span>Haze</td><td>7.9:1</td><td>secondary text</td><td class="pass">AAA</td></tr>
- <tr><td><span class="chip" style="background:#0D5C7A"></span>Tide</td><td><span class="chip" style="background:#FAFCFC"></span>Pearl</td><td>7.2:1</td><td>links, outline buttons</td><td class="pass">AAA</td></tr>
- <tr><td><span class="chip" style="background:#FFFFFF"></span>White</td><td><span class="chip" style="background:#0D5C7A"></span>Tide</td><td>7.4:1</td><td>primary button text</td><td class="pass">AAA</td></tr>
- <tr><td><span class="chip" style="background:#FFFFFF"></span>White</td><td><span class="chip" style="background:#0A4760"></span>Deep tide</td><td>10.1:1</td><td>top bar (opaque fallback)</td><td class="pass">AAA</td></tr>
- <tr><td><span class="chip" style="background:#0A4760"></span>Deep tide</td><td><span class="chip" style="background:#E4F0F4"></span>Tide light</td><td>8.7:1</td><td>info banner</td><td class="pass">AAA</td></tr>
- <tr><td><span class="chip" style="background:#8A1C15"></span>Error ink</td><td><span class="chip" style="background:#FBEAE8"></span>Error tint</td><td>8.0:1</td><td>error banner</td><td class="pass">AAA</td></tr>
- <tr><td><span class="chip" style="background:#5C4200"></span>Warning ink</td><td><span class="chip" style="background:#FDF3D8"></span>Warning tint</td><td>8.5:1</td><td>nearby warning</td><td class="pass">AAA</td></tr>
- <tr><td><span class="chip" style="background:#0B5641"></span>Success ink</td><td><span class="chip" style="background:#E3F3EE"></span>Success tint</td><td>7.6:1</td><td>saved message</td><td class="pass">AAA</td></tr>
- <tr><td><span class="chip" style="background:#7B8C95"></span>Edge</td><td><span class="chip" style="background:#FAFCFC"></span>Pearl</td><td>3.4:1</td><td>input borders (non-text)</td><td class="pass">AA (3:1)</td></tr>
- <tr><td><span class="chip" style="background:#C29A5B"></span>Dune</td><td><span class="chip" style="background:#0A4760"></span>Deep tide</td><td>3.9:1</td><td>logo accent on dark (graphic)</td><td class="pass">AA (3:1)</td></tr>
- </tbody>
-</table>
-<p class="note-s">Dune on Pearl is 3.0:1, so Dune is used only as a decorative accent; the mark is still complete without it (see the one-colour version).</p>
+ <tr data-fg="#FFFFFF" data-bg="#404E3B"><td><span class="chip" style="background:#fff"></span>White</td><td><span class="chip" style="background:#404E3B"></span>Forest</td><td class="r">8.86:1</td><td>Primary button, selected segment</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#E6E6E6"><td><span class="chip" style="background:#404E3B"></span>Forest</td><td><span class="chip" style="background:#E6E6E6"></span>Mist</td><td class="r">7.1:1</td><td>Headings and links on the canvas</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#BAC8B1"><td><span class="chip" style="background:#404E3B"></span>Forest</td><td><span class="chip" style="background:#BAC8B1"></span>Pale jade</td><td class="r">5.05:1</td><td>Secondary button, segmented track, table header</td><td class="v"></td></tr>
+ <tr data-fg="#262F23" data-bg="#E6E6E6"><td><span class="chip" style="background:#262F23"></span>Ink</td><td><span class="chip" style="background:#E6E6E6"></span>Mist</td><td class="r">11.11:1</td><td>Body text on the canvas</td><td class="v"></td></tr>
+ <tr data-fg="#262F23" data-bg="#BAC8B1"><td><span class="chip" style="background:#262F23"></span>Ink</td><td><span class="chip" style="background:#BAC8B1"></span>Pale jade</td><td class="r">7.92:1</td><td>Text on tinted surfaces</td><td class="v"></td></tr>
+ <tr data-fg="#465653" data-bg="#E6E6E6"><td><span class="chip" style="background:#465653"></span>Slate ink</td><td><span class="chip" style="background:#E6E6E6"></span>Mist</td><td class="r">6.19:1</td><td>Secondary text on the canvas</td><td class="v"></td></tr>
+ <tr data-fg="#6C8480" data-bg="#F5F5F5" data-min="3"><td><span class="chip" style="background:#6C8480"></span>Slate green</td><td><span class="chip" style="background:#F5F5F5"></span>Paper</td><td class="r">3.67:1</td><td>Input border (non-text, 3:1)</td><td class="v"></td></tr>
+ <tr data-fg="#6C8480" data-bg="#FFFFFF" data-min="3"><td><span class="chip" style="background:#6C8480"></span>Slate green</td><td><span class="chip" style="background:#fff"></span>White</td><td class="r">4.0:1</td><td>Input border on a white field</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#E6E6E6" data-min="3"><td><span class="chip" style="background:#404E3B"></span>Forest ring</td><td><span class="chip" style="background:#E6E6E6"></span>Mist</td><td class="r">7.1:1</td><td>Focus ring, outer (inner ring is Paper)</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#7B9669" data-min="4.5" data-expect="fail"><td><span class="chip" style="background:#fff"></span>White</td><td><span class="chip" style="background:#7B9669"></span>Sage</td><td class="r">3.28:1</td><td>Not allowed: no text or button on Sage</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#6C8480" data-min="4.5" data-expect="fail"><td><span class="chip" style="background:#fff"></span>White</td><td><span class="chip" style="background:#6C8480"></span>Slate green</td><td class="r">4.0:1</td><td>Not allowed: no text or button on Slate green</td><td class="v"></td></tr>
+ <tr data-fg="#262F23" data-bg="#7B9669" data-min="4.5" data-expect="fail"><td><span class="chip" style="background:#262F23"></span>Ink</td><td><span class="chip" style="background:#7B9669"></span>Sage</td><td class="r">4.23:1</td><td>Not allowed: small text on Sage</td><td class="v"></td></tr>
+ <tr data-fg="#7B9669" data-bg="#E6E6E6" data-min="3" data-expect="fail"><td><span class="chip" style="background:#7B9669"></span>Sage</td><td><span class="chip" style="background:#E6E6E6"></span>Mist</td><td class="r">2.62:1</td><td>Not allowed: Sage carries no meaning on Mist</td><td class="v"></td></tr>
+ </tbody></table></div>
+<p class="note-s">"Not allowed" rows are shown on purpose: they are the reason text and buttons use Forest.</p>
 </section>
 
 <section id="type">
 <h2>Typography</h2>
-<p class="lead">One family for both scripts: <b>IBM Plex Sans Arabic</b> (SIL Open Font License), self-hosted from the app, because the app runs on the BO's own server (D-017). Its Arabic is a clear naskh-based sans with open counters that stays readable at small sizes, and its Latin is the matching Plex Sans, so mixed lines such as an English asset name in an Arabic row look like one voice. Weights: 400 text, 600 labels and headings, 700 the brand name and large numbers. Arabic is set one step larger with more line height than Latin, and Arabic is never letter-spaced.</p>
+<p class="lead">One family for both scripts: <b>IBM Plex Sans Arabic</b> (SIL Open Font License), self-hosted from the app because it runs on the BO's own server (D-017). Its Latin is the matching Plex Sans, so an English asset name inside an Arabic row looks like one voice. Weights: 400 text, 600 labels and headings, 700 the brand name and large numbers. Arabic is set one step larger with more line height and is never letter-spaced. Headings use Forest; body uses Ink; secondary text uses Slate ink.</p>
 <div class="spec">
- <div class="row"><small>Display 32 / 40<br>Arabic 34 / 52</small><span style="font-size:32px;line-height:40px;font-weight:700;color:var(--deep)">GeoAssets</span><span class="ar" style="font-size:34px;line-height:52px;font-weight:700;color:var(--deep)">الأصول الجغرافية</span></div>
- <div class="row"><small>Title 24 / 32<br>Arabic 25 / 40</small><span style="font-size:24px;line-height:32px;font-weight:600">Deleted assets</span><span class="ar" style="font-size:25px;line-height:40px;font-weight:600">الأصول المحذوفة</span></div>
- <div class="row"><small>Heading 20 / 28<br>Arabic 21 / 34</small><span style="font-size:20px;line-height:28px;font-weight:600">Assets by status</span><span class="ar" style="font-size:21px;line-height:34px;font-weight:600">عدد الأصول حسب الحالة</span></div>
- <div class="row"><small>Body 16 / 24<br>Arabic 17 / 29</small><span>There are assets of the same category within 10 m of this location. Save anyway?</span><span class="ar" style="font-size:17px;line-height:29px">توجد أصول من التصنيف نفسه ضمن ١٠ م من هذا الموقع. هل تريد الحفظ على أي حال؟</span></div>
- <div class="row"><small>Small 14 / 20<br>Arabic 15 / 24</small><span style="font-size:14px;line-height:20px;color:var(--slate)">Registration date</span><span class="ar" style="font-size:15px;line-height:24px;color:var(--slate)">تاريخ التسجيل</span></div>
- <div class="row"><small>Caption 13 / 18<br>Arabic 14 / 22</small><span style="font-size:13px;line-height:18px;color:var(--slate)">1 Rajab 1448 AH — 10 December 2026</span><span class="ar" style="font-size:14px;line-height:22px;color:var(--slate)">١ رجب ١٤٤٨ هـ — ١٠ ديسمبر ٢٠٢٦</span></div>
+ <div class="row"><small>Display 32 / 40<br>Arabic 34 / 52</small><span style="font-size:32px;line-height:40px;font-weight:700;color:var(--forest)">GeoAssets</span><span class="ar" lang="ar" style="font-size:34px;line-height:52px;font-weight:700;color:var(--forest)">الأصول الجغرافية</span></div>
+ <div class="row"><small>Title 24 / 32<br>Arabic 25 / 40</small><span style="font-size:24px;line-height:32px;font-weight:600;color:var(--forest)">Deleted assets</span><span class="ar" lang="ar" style="font-size:25px;line-height:40px;font-weight:600;color:var(--forest)">الأصول المحذوفة</span></div>
+ <div class="row"><small>Heading 20 / 28<br>Arabic 21 / 34</small><span style="font-size:20px;line-height:28px;font-weight:600;color:var(--forest)">Assets by status</span><span class="ar" lang="ar" style="font-size:21px;line-height:34px;font-weight:600;color:var(--forest)">عدد الأصول حسب الحالة</span></div>
+ <div class="row"><small>Body 16 / 24<br>Arabic 17 / 29</small><span>There are assets of the same category within 10 m of this location. Save anyway?</span><span class="ar" lang="ar" style="font-size:17px;line-height:29px">توجد أصول من التصنيف نفسه ضمن ١٠ م من هذا الموقع. هل تريد الحفظ على أي حال؟</span></div>
+ <div class="row"><small>Small 14 / 20<br>Arabic 15 / 24</small><span style="font-size:14px;line-height:20px;color:var(--ink2)">Registration date</span><span class="ar" lang="ar" style="font-size:15px;line-height:24px;color:var(--ink2)">تاريخ التسجيل</span></div>
+ <div class="row"><small>Caption 13 / 18<br>Arabic 14 / 22</small><span style="font-size:13px;line-height:18px;color:var(--ink2)">1 Rajab 1448 AH — 10 December 2026</span><span class="ar" lang="ar" style="font-size:14px;line-height:22px;color:var(--ink2)">١ رجب ١٤٤٨ هـ — ١٠ ديسمبر ٢٠٢٦</span></div>
 </div>
-<p class="note-s">Captions are the smallest size; nothing in the app is set below 13 px (Latin) or 14 px (Arabic). Numbers in tables use tabular figures.</p>
+<p class="note-s">Captions are the smallest size; nothing in the app is set below 13 px (Latin) or 14 px (Arabic). Numbers in tables use tabular figures. If the font files are not yet in <code>brand/fonts/</code> this page falls back to Noto Sans Arabic, Segoe UI or Tahoma, so letter shapes differ slightly.</p>
+</section>
+
+<section id="buttons">
+<h2>Buttons</h2>
+<p class="lead">Modern pill buttons: a solid Forest primary with a soft inner highlight, a secondary in tinted Pale jade glass, a text-only tertiary, round 44 px glass icon buttons and a segmented control (the language switch). Every target is at least 44 px. The focus-visible ring is double: a 2 px Paper ring inside a 3 px Forest ring, so it shows on any surface (on dark bars it swaps to Forest-pressed inside and white outside). Motion is short (under 0.2 s) and stops under <code>prefers-reduced-motion</code>; the loading spinner becomes a static ring, and the label still says what is happening. States shown below are forced with classes so they can be seen at once; the real ones are <code>:hover</code> (pointer devices only), <code>:active</code>, <code>:focus-visible</code>, <code>[disabled]</code> and <code>[aria-busy=true]</code>.</p>
+<div class="tw"><table class="bm">
+ <thead><tr><th>Type</th><th>Default</th><th>Hover</th><th>Pressed</th><th>Focus-visible</th><th>Disabled</th><th>Loading</th></tr></thead>
+ <tbody>
+ <tr><td>Primary</td>
+  <td><button class="btn pri">Save</button></td>
+  <td><button class="btn pri is-hover">Save</button></td>
+  <td><button class="btn pri is-active">Save</button></td>
+  <td><button class="btn pri is-focus">Save</button></td>
+  <td><button class="btn pri" disabled>Save</button></td>
+  <td><button class="btn pri" aria-busy="true">Saving…</button></td></tr>
+ <tr><td>Secondary (tinted glass)</td>
+  <td><button class="btn sec">Clear filters</button></td>
+  <td><button class="btn sec is-hover">Clear filters</button></td>
+  <td><button class="btn sec is-active">Clear filters</button></td>
+  <td><button class="btn sec is-focus">Clear filters</button></td>
+  <td><button class="btn sec" disabled>Clear filters</button></td>
+  <td><button class="btn sec" aria-busy="true">Clearing…</button></td></tr>
+ <tr><td>Tertiary (text)</td>
+  <td><button class="btn">Cancel</button></td>
+  <td><button class="btn is-hover">Cancel</button></td>
+  <td><button class="btn is-active">Cancel</button></td>
+  <td><button class="btn is-focus">Cancel</button></td>
+  <td><button class="btn" disabled>Cancel</button></td>
+  <td><button class="btn" aria-busy="true">Cancelling…</button></td></tr>
+ <tr><td>Icon, glass (round 44 px)</td>
+  <td><button class="btn ic g" aria-label="Layers"><svg class="i" aria-hidden="true"><use href="#layers"/></svg></button></td>
+  <td><button class="btn ic g is-hover" aria-label="Layers"><svg class="i" aria-hidden="true"><use href="#layers"/></svg></button></td>
+  <td><button class="btn ic g is-active" aria-label="Layers"><svg class="i" aria-hidden="true"><use href="#layers"/></svg></button></td>
+  <td><button class="btn ic g is-focus" aria-label="Layers"><svg class="i" aria-hidden="true"><use href="#layers"/></svg></button></td>
+  <td><button class="btn ic g" disabled aria-label="Layers"><svg class="i" aria-hidden="true"><use href="#layers"/></svg></button></td>
+  <td><button class="btn ic g" aria-busy="true" aria-label="Loading"></button></td></tr>
+ <tr><td>Primary with end bubble</td>
+  <td><button class="btn pri">Log in <span class="go" aria-hidden="true"><svg class="i"><use href="#arrow"/></svg></span></button></td>
+  <td><button class="btn pri is-hover">Log in <span class="go" aria-hidden="true"><svg class="i"><use href="#arrow"/></svg></span></button></td>
+  <td><button class="btn pri is-active">Log in <span class="go" aria-hidden="true"><svg class="i"><use href="#arrow"/></svg></span></button></td>
+  <td><button class="btn pri is-focus">Log in <span class="go" aria-hidden="true"><svg class="i"><use href="#arrow"/></svg></span></button></td>
+  <td><button class="btn pri" disabled>Log in <span class="go" aria-hidden="true"><svg class="i"><use href="#arrow"/></svg></span></button></td>
+  <td><button class="btn pri" aria-busy="true">Logging in…</button></td></tr>
+ <tr><td>Primary on dark bar (inverse)</td>
+  <td class="dk"><span class="on-dark"><button class="btn pri inv"><svg class="i" aria-hidden="true"><use href="#plus"/></svg>Add asset</button></span></td>
+  <td class="dk"><span class="on-dark"><button class="btn pri inv is-hover"><svg class="i" aria-hidden="true"><use href="#plus"/></svg>Add asset</button></span></td>
+  <td class="dk"><span class="on-dark"><button class="btn pri inv is-active"><svg class="i" aria-hidden="true"><use href="#plus"/></svg>Add asset</button></span></td>
+  <td class="dk"><span class="on-dark"><button class="btn pri inv is-focus"><svg class="i" aria-hidden="true"><use href="#plus"/></svg>Add asset</button></span></td>
+  <td class="dk"><span class="on-dark"><button class="btn pri inv" disabled><svg class="i" aria-hidden="true"><use href="#plus"/></svg>Add asset</button></span></td>
+  <td class="dk"><span class="on-dark"><button class="btn pri inv" aria-busy="true">Adding…</button></span></td></tr>
+ <tr><td>Segmented control</td>
+  <td><div class="seg" role="group" aria-label="Language"><button type="button" lang="ar" aria-pressed="true">العربية</button><button type="button" lang="en" aria-pressed="false">English</button></div></td>
+  <td><div class="seg" role="group" aria-label="Language"><button type="button" lang="ar" aria-pressed="true">العربية</button><button type="button" lang="en" aria-pressed="false" class="is-hover">English</button></div></td>
+  <td><div class="seg" role="group" aria-label="Language"><button type="button" lang="ar" aria-pressed="false">العربية</button><button type="button" lang="en" aria-pressed="true">English</button></div></td>
+  <td><div class="seg" role="group" aria-label="Language"><button type="button" lang="ar" aria-pressed="true" class="is-focus">العربية</button><button type="button" lang="en" aria-pressed="false">English</button></div></td>
+  <td><div class="seg" role="group" aria-label="Language"><button type="button" lang="ar" aria-pressed="true" disabled>العربية</button><button type="button" lang="en" aria-pressed="false" disabled>English</button></div></td>
+  <td>n/a</td></tr>
+ <tr><td>Segmented on dark bar</td>
+  <td class="dk"><div class="on-dark"><div class="seg" role="group" aria-label="Language"><button type="button" lang="ar" aria-pressed="true">العربية</button><button type="button" lang="en" aria-pressed="false">English</button></div></div></td>
+  <td class="dk"><div class="on-dark"><div class="seg" role="group" aria-label="Language"><button type="button" lang="ar" aria-pressed="true">العربية</button><button type="button" lang="en" aria-pressed="false" class="is-hover">English</button></div></div></td>
+  <td class="dk"><div class="on-dark"><div class="seg" role="group" aria-label="Language"><button type="button" lang="ar" aria-pressed="false">العربية</button><button type="button" lang="en" aria-pressed="true">English</button></div></div></td>
+  <td class="dk"><div class="on-dark"><div class="seg" role="group" aria-label="Language"><button type="button" lang="ar" aria-pressed="true" class="is-focus">العربية</button><button type="button" lang="en" aria-pressed="false">English</button></div></div></td>
+  <td class="dk"><div class="on-dark"><div class="seg" role="group" aria-label="Language"><button type="button" lang="ar" aria-pressed="true" disabled>العربية</button><button type="button" lang="en" aria-pressed="false" disabled>English</button></div></div></td>
+  <td class="dk">n/a</td></tr>
+ </tbody></table></div>
+<h3>Try them</h3>
+<div class="demo">
+ <button class="btn pri" id="try">Save (click: shows loading for 1.5 s)</button>
+ <div class="seg" role="group" aria-label="Language demo"><button type="button" lang="ar" aria-pressed="true">العربية</button><button type="button" lang="en" aria-pressed="false">English</button></div>
+ <button class="btn sec">Secondary</button><button class="btn">Tertiary</button>
+</div>
+<h3>Arabic, right to left</h3>
+<div class="demo" dir="rtl" lang="ar">
+ <button class="btn pri">تسجيل الدخول <span class="go" aria-hidden="true"><svg class="i flip"><use href="#arrow"/></svg></span></button>
+ <button class="btn sec">مسح عوامل التصفية</button><button class="btn">إلغاء</button>
+ <div class="seg" role="group" aria-label="اللغة"><button type="button" lang="ar" aria-pressed="true">العربية</button><button type="button" lang="en" aria-pressed="false">English</button></div>
+ <button class="btn ic g" aria-label="الطبقات"><svg class="i" aria-hidden="true"><use href="#layers"/></svg></button>
+</div>
+<h3>Contrast of the buttons</h3>
+<div class="tw"><table>
+ <thead><tr><th>Part</th><th>Foreground</th><th>Background</th><th>Ratio</th><th>Result</th></tr></thead>
+ <tbody>
+ <tr data-fg="#FFFFFF" data-bg="#404E3B"><td>Primary, default</td><td>White</td><td>Forest</td><td class="r">8.86:1</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#5B6756"><td>Primary, top of the inner highlight (lightest)</td><td>White</td><td>#5B6756</td><td class="r">5.97:1</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#4F6046"><td>Primary, hover</td><td>White</td><td>Forest hover</td><td class="r">6.79:1</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#303B2C"><td>Primary, pressed</td><td>White</td><td>Forest pressed</td><td class="r">11.75:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#BAC8B1" data-a=".72" data-fill="#BAC8B1" data-under="#BABABA"><td>Secondary, worst case: tint over level-2 glass over black imagery</td><td>Forest</td><td>Pale jade 0.72 over #BABABA</td><td class="r">4.91:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#BAC8B1"><td>Secondary, pressed (solid Pale jade)</td><td>Forest</td><td>Pale jade</td><td class="r">5.05:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#BAC8B1" data-a=".85" data-fill="#BAC8B1" data-under="#989898"><td>Segmented track (0.85) over level-1 glass over black imagery</td><td>Forest</td><td>Pale jade 0.85 over #989898</td><td class="r">4.72:1</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#404E3B"><td>Segmented, selected option</td><td>White</td><td>Forest</td><td class="r">8.86:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#F5F5F5" data-a=".78" data-fill="#F5F5F5" data-under="#000000" data-min="3"><td>Round glass icon button (0.78) over black imagery: icon (non-text)</td><td>Forest</td><td>Paper 0.78 over black</td><td class="r">4.81:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#F5F5F5"><td>Inverse primary on the dark bar</td><td>Forest</td><td>Paper</td><td class="r">8.13:1</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#404E3B" data-a=".8" data-fill="#404E3B" data-under="#FFFFFF"><td>Dark segmented / bar text over a white backdrop</td><td>White</td><td>Forest 0.80 over white</td><td class="r">5.11:1</td><td class="v"></td></tr>
+ </tbody></table></div>
+<p class="note-s">Disabled buttons are exempt from contrast rules (WCAG 1.4.3), so they are tinted and flat; the reason is always shown next to them. Tertiary buttons are Forest text; they sit on solid surfaces and level-2 glass, not directly on level-1 glass over imagery (3.1:1 there).</p>
 </section>
 
 <section id="status">
 <h2>Status colours and shapes</h2>
-<p class="lead">Status is never colour alone: each one has its own filled shape, an inner sign and its label (D-066). On satellite imagery each shape has an outline. The three colours differ in lightness as well as hue, and the shapes carry the difference for colour-blind users (green and red look alike under deuteranopia, a circle and a square do not).</p>
+<p class="lead">Status is never colour alone: each one has its own filled shape, an inner sign and its label (D-066). The brand is now green, so Good condition could no longer be green: it is now blue. Amber and red stay. Blue, amber and red also stay apart for people with red-green colour blindness, and the shapes (circle, triangle, square) carry the difference anyway.</p>
 <div class="status">
  <span><svg aria-hidden="true"><use href="#s-good"/></svg><bdi lang="ar">بحالة جيدة</bdi> / Good condition</span>
  <span><svg aria-hidden="true"><use href="#s-maint"/></svg><bdi lang="ar">يحتاج إلى صيانة</bdi> / Needs maintenance</span>
  <span><svg aria-hidden="true"><use href="#s-out"/></svg><bdi lang="ar">خارج الخدمة</bdi> / Out of service</span>
 </div>
-<table style="margin-block-start:16px">
- <thead><tr><th>Status</th><th>Fill</th><th>Shape and sign</th><th>Contrast of the shape</th></tr></thead>
+<div class="tw" style="margin-block-start:16px"><table>
+ <thead><tr><th>Status</th><th>Fill</th><th>Shape and sign</th><th>Against Paper</th><th>Result</th></tr></thead>
  <tbody>
- <tr><td>Good condition</td><td><span class="chip" style="background:#00805E"></span>#00805E</td><td>filled circle, white check</td><td>4.8:1 on Pearl</td></tr>
- <tr><td>Needs maintenance</td><td><span class="chip" style="background:#F0B323"></span>#F0B323</td><td>filled triangle, dark "!", outline #5C4200</td><td>outline 9.1:1 on Pearl (fill alone 1.9:1)</td></tr>
- <tr><td>Out of service</td><td><span class="chip" style="background:#B3261E"></span>#B3261E</td><td>filled square, white ✕</td><td>6.3:1 on Pearl</td></tr>
- </tbody>
-</table>
+ <tr data-fg="#1A62B5" data-bg="#F5F5F5" data-min="3"><td>Good condition</td><td><span class="chip" style="background:#1A62B5"></span>#1A62B5</td><td>filled circle, white check</td><td class="r">5.57:1</td><td class="v"></td></tr>
+ <tr data-fg="#5C4200" data-bg="#F5F5F5" data-min="3"><td>Needs maintenance</td><td><span class="chip" style="background:#F0B323"></span>#F0B323</td><td>filled triangle, dark "!", outline #5C4200 (the fill alone is 1.7:1, the outline carries it)</td><td class="r">8.62:1</td><td class="v"></td></tr>
+ <tr data-fg="#B3261E" data-bg="#F5F5F5" data-min="3"><td>Out of service</td><td><span class="chip" style="background:#B3261E"></span>#B3261E</td><td>filled square, white ✕</td><td class="r">5.99:1</td><td class="v"></td></tr>
+ </tbody></table></div>
+<h3>Why Good changed: comparison with the brand greens</h3>
+<div class="tw"><table>
+ <thead><tr><th>Colour</th><th>Hue</th><th>Saturation</th><th>Distance to the nearest brand hue</th><th>Verdict</th></tr></thead>
+ <tbody>
+ <tr><td><span class="chip" style="background:#7B9669"></span>Sage #7B9669</td><td>96°</td><td>18%</td><td>brand</td><td>brand</td></tr>
+ <tr><td><span class="chip" style="background:#404E3B"></span>Forest #404E3B</td><td>104°</td><td>14%</td><td>brand</td><td>brand</td></tr>
+ <tr><td><span class="chip" style="background:#6C8480"></span>Slate green #6C8480</td><td>170°</td><td>10%</td><td>brand</td><td>brand</td></tr>
+ <tr><td><span class="chip" style="background:#BAC8B1"></span>Pale jade #BAC8B1</td><td>96°</td><td>17%</td><td>brand</td><td>brand</td></tr>
+ <tr><td><svg width="18" height="18" aria-hidden="true" style="vertical-align:-4px;margin-inline-end:6px"><use href="#s-good-old"/></svg>Good in revision 1, #00805E</td><td>164°</td><td>100%</td><td>6° from Slate green (170°): the same green-teal family; on a map next to Slate green icons and Sage clusters it reads as "brand", not "status"</td><td class="fail">Too close: replaced</td></tr>
+ <tr><td><svg width="18" height="18" aria-hidden="true" style="vertical-align:-4px;margin-inline-end:6px"><use href="#s-good"/></svg>Good now, #1A62B5</td><td>212°</td><td>75%</td><td>42° from Slate green, and a different family (blue)</td><td class="pass">Distinct</td></tr>
+ <tr><td><span class="chip" style="background:#F0B323"></span>Needs maintenance #F0B323</td><td>42°</td><td>87%</td><td>54° from Sage; far brighter</td><td class="pass">Distinct</td></tr>
+ <tr><td><span class="chip" style="background:#B3261E"></span>Out of service #B3261E</td><td>3°</td><td>71%</td><td>far from every brand hue</td><td class="pass">Distinct</td></tr>
+ </tbody></table></div>
+<p class="note-s">If the BO prefers a green for Good, the nearest acceptable option is a strong green such as #00843D (hue 148°), but it is still within 60° of Sage and Forest and gives up the colour-blind advantage of blue. Open question Q-059.</p>
 </section>
 
 <section id="glass">
-<h2>Glass surfaces (D-067)</h2>
-<p class="lead">Glass is for chrome only: bars, side panels, sheets and dialogs, panels floating over the map, and dashboard cards over a backdrop. Tables, form fields and long text sit on solid Pearl. Two depth levels at most, never glass on glass, blur 20 px at most, and an opaque fallback when the browser can't blur or the user asks for less transparency. Below: the four levels over the brand backdrop.</p>
+<h2>Glass surfaces (D-067, D-071)</h2>
+<p class="lead">Glass is for chrome only: bars, side panels, sheets and dialogs, panels floating over the map, and dashboard cards over a backdrop. Tables, form fields and long text sit on solid Paper or white. Two depth levels at most, never glass on glass, blur 18 px (20 px is the limit), and an opaque fallback when the browser can't blur or the user asks for less transparency. Revision 2 is a little more transparent than revision 1 (level 1 from 0.78 to 0.62, level 2 from 0.90 to 0.76, chips from 0.94 to 0.80, the dark bar from 0.84 to 0.80) with a stronger saturate (170%). Below: the levels over the brand backdrop.</p>
 <div class="stagebd">
  <svg class="bd" aria-hidden="true"><use href="#coast"/></svg>
- <div class="gl"><b>Level 1, light glass</b><small>Header, tab bar, map search, legend, side panel, dashboard cards.</small></div>
- <div class="gl2"><b>Level 2, near-solid glass</b><small>Sheets, dialogs, map popup, layer panel: anything with controls.</small></div>
- <div class="glt"><b>Tinted glass</b><small>Desktop top bar, white text.</small></div>
+ <div class="gl"><b>Level 1, light glass (0.62)</b><small>Header, tab bar, legend, side panel, dashboard cards. Ink text only over imagery.</small></div>
+ <div class="gl2"><b>Level 2, near-solid glass (0.76)</b><small>Sheets, dialogs, map popup, layer panel: anything with controls.</small></div>
+ <div class="glt"><b>Tinted glass (Forest 0.80)</b><small>Desktop top bar, white text.</small></div>
  <div class="gchip">Chip: 10,000 assets</div>
 </div>
+<h3>The same levels over dark satellite imagery (worst case)</h3>
+<div class="stagebd sat" style="min-height:300px">
+ <div class="gl"><b>Level 1 (0.62)</b><small>Ink text: 4.8:1 even over black.</small><br><span class="plate">Secondary text sits on a plate</span></div>
+ <div class="gl2"><b>Level 2 (0.76)</b><small>Forest secondary line: 4.6:1 over black.</small></div>
+ <div class="glt"><b>Tinted (0.80)</b><small>White text.</small></div>
+ <div class="gchip">10,000</div>
+</div>
 <div class="grid g2" style="margin-block-start:16px">
-<div><h3>Tokens</h3><pre>--g-l1:    rgba(250,252,252,.78);  /* level 1 fill */
---g-l2:    rgba(250,252,252,.90);  /* level 2 fill */
---g-chip:  rgba(250,252,252,.94);  /* chips: no blur */
---g-tint:  rgba(10,71,96,.84);     /* Deep tide bar */
---g-blur:  blur(20px) saturate(160%);
---g-edge:  rgba(255,255,255,.70);  /* 1px rim */
+<div><h3>Tokens</h3><pre>--g-l1:    rgba(245,245,245,.62);  /* level 1 fill */
+--g-l2:    rgba(245,245,245,.76);  /* level 2 fill */
+--g-chip:  rgba(245,245,245,.80);  /* chips: no blur */
+--g-tint:  rgba(64,78,59,.80);     /* Forest bar */
+--g-blur:  blur(18px) saturate(170%);
+--g-edge:  rgba(255,255,255,.60);  /* 1px rim */
 --g-sheen: linear-gradient(180deg,
-           rgba(255,255,255,.45), transparent 60%);
---g-hi:    inset 0 1px 0 rgba(255,255,255,.8);
---g-shadow:0 8px 24px rgba(10,40,55,.14),
-           0 1px 3px rgba(10,40,55,.10);
---g-solid: #F4F8F8;  /* opaque fallback */
---g-solid-t: #0A4760;</pre></div>
+           rgba(255,255,255,.34), transparent 55%);
+--g-hi:    inset 0 1px 0 rgba(255,255,255,.75);
+--g-shadow:0 10px 28px rgba(38,47,35,.16),
+           0 1px 3px rgba(38,47,35,.10);
+--g-solid: #F5F5F5;  /* opaque fallback */
+--g-solid-t: #404E3B;</pre></div>
 <div><h3>Recipe</h3><pre>.gl{
   background: var(--g-sheen), var(--g-l1);
   -webkit-backdrop-filter: var(--g-blur);
@@ -254,33 +458,66 @@ td .chip{display:inline-block;inline-size:18px;block-size:18px;border-radius:5px
        -webkit-backdrop-filter: none; }
 }</pre></div>
 </div>
-<h3>Text on glass, worst case (pure black behind the glass)</h3>
-<table>
- <thead><tr><th>Text</th><th>Level 1 (0.78)</th><th>Level 2 (0.90)</th><th>Rule</th></tr></thead>
+<h3>Text on glass, worst case</h3>
+<p class="lead">Each fill is composited over the darkest backdrop the screen can show, then the text colour is measured. Map screens can show near-black imagery, so pure black is used. The login backdrop is light, and its worst case is solid Slate green, which is darker than anything drawn on it.</p>
+<div class="tw"><table>
+ <thead><tr><th>Surface</th><th>Backdrop</th><th>Composited</th><th>Text</th><th>Ratio</th><th>Result</th></tr></thead>
  <tbody>
- <tr><td>Ink #1D2B33</td><td>8.6:1</td><td>11.6:1</td><td>body text on glass</td></tr>
- <tr><td>Slate #3D4C55</td><td>5.3:1</td><td>7.1:1</td><td>secondary text on glass</td></tr>
- <tr><td>Deep tide #0A4760</td><td>6.0:1</td><td>8.0:1</td><td>accent text and active tab on glass</td></tr>
- <tr><td>Tide #0D5C7A</td><td>4.4:1</td><td>5.9:1</td><td>not used as text on level 1</td></tr>
- <tr><td>White on tinted glass</td><td colspan="2">at least 6.1:1 even over a white backdrop</td><td>desktop top bar</td></tr>
- </tbody>
-</table>
-<p class="note-s">Rules for the build: no <code>transform</code>, <code>filter</code> or <code>opacity</code> below 1 on any parent of a glass element (it would stop the blur in Safari); no SVG refraction filters; no moving backdrop on working screens; while a phone sheet is open, the bars under its scrim turn solid so glass never sits on glass.</p>
+ <tr data-fg="#262F23" data-bg="#F5F5F5" data-a=".62" data-fill="#F5F5F5" data-under="#000000"><td>Level 1 (0.62)</td><td>black imagery</td><td>#989898</td><td>Ink</td><td class="r">4.81:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#F5F5F5" data-a=".62" data-fill="#F5F5F5" data-under="#000000" data-expect="fail"><td>Level 1 (0.62)</td><td>black imagery</td><td>#989898</td><td>Forest</td><td class="r">3.07:1</td><td class="v"></td></tr>
+ <tr data-fg="#465653" data-bg="#F5F5F5" data-a=".62" data-fill="#F5F5F5" data-under="#000000" data-expect="fail"><td>Level 1 (0.62)</td><td>black imagery</td><td>#989898</td><td>Slate ink</td><td class="r">2.68:1</td><td class="v"></td></tr>
+ <tr data-fg="#262F23" data-bg="#F5F5F5" data-a=".76" data-fill="#F5F5F5" data-under="#000000"><td>Level 2 (0.76)</td><td>black imagery</td><td>#BABABA</td><td>Ink</td><td class="r">7.14:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#F5F5F5" data-a=".76" data-fill="#F5F5F5" data-under="#000000"><td>Level 2 (0.76)</td><td>black imagery</td><td>#BABABA</td><td>Forest</td><td class="r">4.56:1</td><td class="v"></td></tr>
+ <tr data-fg="#465653" data-bg="#F5F5F5" data-a=".76" data-fill="#F5F5F5" data-under="#000000" data-expect="fail"><td>Level 2 (0.76)</td><td>black imagery</td><td>#BABABA</td><td>Slate ink</td><td class="r">3.98:1</td><td class="v"></td></tr>
+ <tr data-fg="#262F23" data-bg="#F5F5F5" data-a=".8" data-fill="#F5F5F5" data-under="#000000"><td>Chip (0.80)</td><td>black imagery</td><td>#C4C4C4</td><td>Ink</td><td class="r">7.95:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#F5F5F5" data-a=".8" data-fill="#F5F5F5" data-under="#000000"><td>Chip (0.80)</td><td>black imagery</td><td>#C4C4C4</td><td>Forest</td><td class="r">5.07:1</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#404E3B" data-a=".8" data-fill="#404E3B" data-under="#FFFFFF"><td>Tinted bar (Forest 0.80)</td><td>white backdrop</td><td>#667162</td><td>White</td><td class="r">5.11:1</td><td class="v"></td></tr>
+ <tr data-fg="#262F23" data-bg="#F5F5F5" data-a=".76" data-fill="#F5F5F5" data-under="#6C8480"><td>Level 2 (0.76), login card</td><td>solid Slate green</td><td>#D4DAD9</td><td>Ink</td><td class="r">9.8:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#F5F5F5" data-a=".76" data-fill="#F5F5F5" data-under="#6C8480"><td>Level 2 (0.76), login card</td><td>solid Slate green</td><td>#D4DAD9</td><td>Forest</td><td class="r">6.25:1</td><td class="v"></td></tr>
+ <tr data-fg="#465653" data-bg="#F5F5F5" data-a=".76" data-fill="#F5F5F5" data-under="#6C8480"><td>Level 2 (0.76), login card</td><td>solid Slate green</td><td>#D4DAD9</td><td>Slate ink</td><td class="r">5.46:1</td><td class="v"></td></tr>
+ <tr data-fg="#465653" data-bg="#FFFFFF" data-a=".94" data-fill="#FFFFFF" data-under="#000000"><td>Text plate (white 0.94): search field</td><td>black imagery</td><td>#F0F0F0</td><td>Slate ink (placeholder)</td><td class="r">6.78:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#F5F5F5" data-a=".92" data-fill="#F5F5F5" data-under="#000000"><td>Text plate (Paper 0.92): district labels</td><td>black imagery</td><td>#E1E1E1</td><td>Forest</td><td class="r">6.77:1</td><td class="v"></td></tr>
+ </tbody></table></div>
+<p class="note-s"><b>Rules that follow:</b> over map imagery, text on level 1 is Ink only; text on level 2 and chips is Ink or Forest; Slate ink and anything smaller or paler goes on a plate (white 0.92–0.94, no blur) or on a solid surface. Icons need 3:1, so Forest icons pass on level 1 (3.07:1), level 2 and chips. For the build: no <code>transform</code>, <code>filter</code> or <code>opacity</code> below 1 on any parent of a glass element (Safari would stop the blur); no SVG refraction; no moving backdrop on working screens; buttons and segmented controls inside glass are flat or tinted with no blur of their own, so they never count as a second glass layer; while a phone sheet is open, the bars under its scrim turn solid so glass never sits on glass.</p>
 </section>
 
 <section id="dodont">
 <h2>Do and don't</h2>
 <div class="dd">
- <figure class="yes"><div class="ex" style="background:var(--haze)"><img src="logo.svg" width="240" height="51" alt=""></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#yes"/></svg>Do</b> place the logo on Haze, Pearl, Deep tide or Night.</figcaption></figure>
- <figure class="no"><div class="ex sat"><img src="logo.svg" width="240" height="51" alt=""></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> place it straight on satellite imagery; put it on a glass bar or a Pearl plate.</figcaption></figure>
- <figure class="no"><div class="ex" style="background:var(--haze)"><img src="logo.svg" width="240" height="51" alt="" style="transform:scaleX(-1)"></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> mirror the logo for Arabic, stretch it or redraw the pin.</figcaption></figure>
- <figure class="no"><div class="ex" style="background:var(--haze)"><svg width="72" height="72" aria-hidden="true" style="color:#B3261E;fill:currentColor"><use href="#pinmono"/></svg></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> colour the mark with a status colour; it would read as a status.</figcaption></figure>
+ <figure class="yes"><div class="ex" style="background:var(--mist)"><img src="logo.svg" width="240" height="51" alt=""></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#yes"/></svg>Do</b> place the logo on Mist or Paper, and the dark version on Forest or Ink.</figcaption></figure>
+ <figure class="no"><div class="ex sat"><img src="logo.svg" width="240" height="51" alt=""></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> place it straight on satellite imagery; put it on a glass bar or a Paper plate.</figcaption></figure>
+ <figure class="no"><div class="ex" style="background:var(--mist)"><img src="logo.svg" width="240" height="51" alt="" style="transform:scaleX(-1)"></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> mirror the logo for Arabic, stretch it or redraw the pin.</figcaption></figure>
+ <figure class="no"><div class="ex" style="background:var(--mist)"><svg width="72" height="72" aria-hidden="true" style="color:#1A62B5;fill:currentColor"><use href="#pinmono"/></svg></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> colour the mark with a status colour; it would read as a status.</figcaption></figure>
  <figure class="yes"><div class="ex sat"><div class="gl" style="padding:10px 14px"><span style="display:inline-flex;gap:8px;align-items:center;font-weight:600"><svg width="22" height="22" aria-hidden="true"><use href="#s-maint"/></svg>يحتاج إلى صيانة</span></div></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#yes"/></svg>Do</b> show status as shape plus label; Ink text on glass over the map.</figcaption></figure>
- <figure class="no"><div class="ex sat"><div class="gl" style="inline-size:200px;block-size:96px;padding:12px"><div class="gl" style="padding:8px 12px;color:#0D5C7A">Glass on glass</div></div></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> stack glass on glass or set Tide text on light glass (4.4:1).</figcaption></figure>
- <figure class="no"><div class="ex" style="background:var(--haze)"><span style="display:inline-flex;gap:10px;align-items:center;font-weight:600"><span style="inline-size:14px;block-size:14px;border-radius:50%;background:#F0B323"></span>GA-000123</span></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> show status with a colour dot alone.</figcaption></figure>
- <figure class="yes"><div class="ex" style="background:var(--pearl)"><span style="display:grid;gap:6px;inline-size:220px"><span style="font-weight:600">اسم الأصل</span><span style="display:block;border:1px solid #7B8C95;border-radius:8px;padding:8px 12px;background:#fff;text-align:right">عمود ١٢ - شارع العليا</span></span></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#yes"/></svg>Do</b> keep form fields and tables on solid Pearl.</figcaption></figure>
+ <figure class="no"><div class="ex sat"><div class="gl" style="inline-size:200px;block-size:96px;padding:12px"><div class="gl" style="padding:8px 12px;color:#404E3B">Glass on glass</div></div></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> stack glass on glass or set Forest text on level-1 glass over imagery (3.1:1).</figcaption></figure>
+ <figure class="no"><div class="ex" style="background:var(--mist)"><span style="display:inline-flex;gap:10px;align-items:center;font-weight:600"><span style="inline-size:14px;block-size:14px;border-radius:50%;background:#F0B323"></span>GA-000123</span></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> show status with a colour dot alone.</figcaption></figure>
+ <figure class="no"><div class="ex" style="background:var(--mist)"><span style="display:inline-flex;align-items:center;min-height:48px;padding-inline:26px;border-radius:999px;background:#7B9669;color:#fff;font-weight:600">Save</span></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> put white text on Sage or Slate green (3.28:1 and 4.0:1); buttons are Forest.</figcaption></figure>
+ <figure class="yes"><div class="ex" style="background:var(--paper)"><span style="display:grid;gap:6px;inline-size:220px"><span style="font-weight:600">اسم الأصل</span><span style="display:block;border:1px solid #6C8480;border-radius:14px;padding:8px 14px;background:#fff;text-align:right">عمود ١٢ - شارع العليا</span></span></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#yes"/></svg>Do</b> keep form fields and tables on solid Paper or white.</figcaption></figure>
 </div>
 </section>
 </main>
+
+<script>
+/* WCAG 2.2 contrast, computed here from the hex values; results are rounded DOWN, never up. */
+const H=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lin=c=>{c/=255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)};
+const LM=a=>.2126*lin(a[0])+.7152*lin(a[1])+.0722*lin(a[2]);
+const over=(f,a,u)=>f.map((v,i)=>Math.round(v*a+u[i]*(1-a)));
+document.querySelectorAll('tr[data-fg]').forEach(r=>{
+ let bg=H(r.dataset.bg);
+ if(r.dataset.a)bg=over(H(r.dataset.fill||r.dataset.bg),+r.dataset.a,H(r.dataset.under||'#000000'));
+ const fg=H(r.dataset.fg),a=LM(fg),b=LM(bg),c=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+ const min=+(r.dataset.min||4.5),shown=(Math.floor(c*100)/100).toFixed(2)+':1';
+ const rc=r.querySelector('.r'),vc=r.querySelector('.v');
+ if(rc)rc.textContent=shown;
+ if(vc){const pass=c>=min,exp=r.dataset.expect=='fail';
+  vc.className='v '+(pass?'pass':'fail');
+  vc.textContent=pass?(c>=7&&min>=4.5?'AAA':min==3?'Pass (3:1)':'AA'):(exp?'Fails: not used here':'Fails')}
+});
+/* demos */
+document.querySelectorAll('.demo .seg button').forEach(b=>b.addEventListener('click',()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+const t=document.getElementById('try');
+t.addEventListener('click',()=>{const o=t.textContent;t.setAttribute('aria-busy','true');t.textContent='Saving…';setTimeout(()=>{t.removeAttribute('aria-busy');t.textContent=o},1500)});
+</script>
 </body>
 </html>
