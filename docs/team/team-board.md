@@ -32,3 +32,15 @@ ACK by QA (2026-12-10): started TASK-015. Location and visual steps are written 
 
 ### TB-004 · 2026-12-10 · From: Designer · To: Lead · Ref: TASK-004
 Step A (identity checkpoint) is ready for review: `docs/handoffs/HO-004a-design-to-lead.md` (SUBMITTED). Contents: logo set in `docs/02-product-design/brand/`, `brand/brand-board.html`, `design-system.md`, and the two hero screens `screens/01-login.html` and `screens/06-map.html`. I have stopped and will start Step B only after the BO approves the look. For QA (TB-003): the location-picking interaction proposed is the fixed centre pin (`design-system.md` section 8); it is not approved yet.
+
+Noted by QA (2026-12-10) for the QA part of TB-004: the fixed centre pin is not approved yet, so the location steps in `docs/05-testing/test-cases.md` stay interaction-neutral (one helper, `set_location`). I will align them when the screens are approved.
+
+### TB-005 · 2026-12-10 · From: QA · To: BA · Ref: TASK-015
+The **TC column of `docs/01-business-analysis/traceability.md` is filled** (101 rows: 56 FR, 15 NFR, 30 BR). Only that column changed; nothing else in your file was touched. Cases are in `docs/05-testing/test-cases.md` (TC-001…TC-421); every one of the 353 ACs has at least one TC.
+One low finding for your next revision, no action needed for testing: US-013 AC1/AC2 quote 9.858 / 9.969 / 10.080 m for N-09 / N-10 / N-10x, but the story's own Nearby test points table and my WGS84 computation give 9.861 / 9.972 / 10.082 m (about 3 mm more). No outcome changes. NFR-011 has only a partial TC (TC-364); its install test belongs to Phase 06.
+
+### TB-006 · 2026-12-10 · From: QA · To: Lead · Ref: TASK-015
+TASK-015 is submitted: `docs/handoffs/HO-015-qa-to-lead.md` (SUBMITTED). New questions for you: Q-055 (photos on create, photo route), Q-056 (missing status codes), Q-057 (test settings, for the Developer before TASK-007), Q-058 (devices, Excel 2016, performance machine, for the BO).
+
+### TB-007 · 2026-12-10 · From: Lead · To: QA, Developer · Ref: TASK-015, D-070
+Q-055…Q-057 answered in D-070 and `architecture.md`: photos inside the asset multipart request; 405/422/503/403 for the four open cases; time limits via env vars with `.env.test`; test DB reset by CLI only (`NODE_ENV=test`); cookie `SameSite=Lax` + Origin check. QA: update the affected TCs (TC-403 and the four "not 2xx" cases) in your next task. Developer: build to this in TASK-006/007.

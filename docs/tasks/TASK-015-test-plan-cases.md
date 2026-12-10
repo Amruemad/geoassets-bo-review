@@ -6,8 +6,8 @@
 | Assignee | qa-engineer |
 | Depends on | Phase 01 approved (yes). Steps that depend on screen details stay interaction-neutral until Phase 02 is approved |
 | Can run in parallel with | TASK-004 (Designer) |
-| Status | IN PROGRESS |
-| Time spent | Started 2026-12-10 |
+| Status | APPROVED |
+| Time spent | ≈ 12 min agent time; Lead review ≈ 10 min |
 
 ## Goal
 Have every approved acceptance criterion covered by a written test case before the build starts, so that each Phase 04 task can be checked as soon as it lands and Phase 05 is only execution.

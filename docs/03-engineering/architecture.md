@@ -28,7 +28,7 @@
 | Pages | **React 18 + Vite + react-router**, plain CSS with **logical properties** and design tokens from Phase 02 | The project has 13+ screens with forms and states, which is easy in React. Plain CSS keeps RTL under our control (`bilingual-rtl`). |
 | i18n | **i18next** with `ar.json` / `en.json`, plus `Intl` for digits and Hijri/Gregorian dates | D-025, D-026, D-032. Verified in Chromium. |
 | Map | **`@arcgis/core` 4.34** from npm, served by the app (D-066) | Hybrid base map without a key (D-059), built-in clustering (D-051), live service layers (D-061). |
-| Auth | Username/password, **argon2id** hashes, server-side **session in PostgreSQL**, `HttpOnly` + `SameSite=Strict` + `Secure` cookie | D-047, D-056, NFR-007. No JWT, because there's nothing to scale out. |
+| Auth | Username/password, **argon2id** hashes, server-side **session in PostgreSQL**, `HttpOnly` + `SameSite=Lax` + `Secure` cookie (Lax, as NFR-007, so a link opened from another app keeps the session; all writes are POST/PUT/DELETE with JSON or multipart, so Lax plus an `Origin` check blocks cross-site writes) | D-047, D-056, NFR-007. No JWT, because there's nothing to scale out. |
 | Photos | `@fastify/multipart` + **sharp**: resize to ≤ 1600 px, JPEG quality 80, EXIF orientation applied; stored on disk under `data/photos/` | D-037. Keeps 10 MB phone photos small on disk and fast on the map popup. |
 | CSV / ZIP / Excel | **csv-parse**, **iconv-lite** (Windows-1256 fallback, D-048), **yauzl** (ZIP, D-055), **exceljs** (template, Excel 2016-safe, D-018) | Mainstream and streaming-capable. |
 | HTTPS | **Caddy** with `tls internal` on the office network (D-039, spike check 4) | Phones need HTTPS for GPS and the camera. Caddy issues and renews the certificate itself. |
@@ -100,12 +100,12 @@ All JSON, under `/api`. Errors are `{ code, message }`, with the message in the 
 | Users (admin) | `GET/POST /users`, `PUT /users/:id` (role, active, geofence, districts), `POST /users/:id/password` |
 | Categories | `GET/POST /categories`, `PUT/DELETE /categories/:id` |
 | Assets | `GET /assets?q&category&status&district&municipality&from&to&page` (list), `GET /assets/map` (all matching, minimal fields), `GET /assets/:id`, `POST /assets`, `PUT /assets/:id` (with `version` and optional `confirmNearby`), `DELETE /assets/:id`, `POST /assets/:id/restore`, `GET /assets/deleted`, `GET /assets/:id/history` |
-| Photos | `POST /assets/:id/photos` (multipart), `DELETE /assets/:id/photos/:photoId`, `GET /photos/:file` |
+| Photos | Sent **inside** the `POST /assets` and `PUT /assets/:id` multipart request (asset fields + 1–3 images in one request; on edit, the photos to keep are listed by id), so the 1-photo minimum is checked in one transaction. `GET /photos/:file` serves them. No separate photo routes (D-070). |
 | Import | `GET /imports/template.xlsx`, `POST /imports` (CSV + images/ZIP), `GET /imports/:id`, `GET /imports/:id/report.csv` |
 | Boundaries | `GET /boundaries?layer=district` (names for pickers and filters), `POST /boundaries/refresh` (admin) |
 | Dashboard | `GET /dashboard` (admin) |
 
-**Status codes:** 200/201 success · 400 malformed request · **401** not logged in · **403** role or geofence denied · 404 not found or soft-deleted for non-admins · **409** nearby warning (returns the list; nothing saved) or a version conflict · 413 file too large · **422** validation failed (field errors, outside the province). This closes QA finding TR-04.
+**Status codes:** 200/201 success · 400 malformed request · **401** not logged in · **403** role or geofence denied · 404 not found or soft-deleted for non-admins · **409** nearby warning (returns the list; nothing saved) or a version conflict · 413 file too large · **422** validation failed (field errors, outside the province). Also: **405** for unsupported methods (e.g. `PATCH /assets/:id`); **422** when the request sets geofencing on an admin or Viewer account; **503** `msg.boundaries_unavailable` when a geofenced user saves and no district boundaries are loaded (nothing saved); **403** when a user opens another user's import report (admins excepted). This closes QA finding TR-04 and Q-056.
 
 ## 7. Cross-cutting rules (how the requirements are enforced)
 
@@ -121,6 +121,7 @@ All JSON, under `/api`. Errors are `{ code, message }`, with the message in the 
 | Audit | Every write inserts into `asset_history` in the same transaction. |
 | Photos access | `GET /photos/:file` checks the session and that the asset is visible to the user. |
 | Secrets | Only `.env` (DB password, session secret). It's never committed; `.env.example` is committed. |
+| Test configuration (Q-057) | Time limits come from environment variables with production defaults: `SESSION_MAX_HOURS=8`, `SESSION_IDLE_MINUTES=60`, `LOCKOUT_MINUTES=15`, `LOCKOUT_ATTEMPTS=5`, `BACKUP_SCHEDULE`. The test environment (`.env.test`) shortens them. The test database is reset by a CLI script (`npm run db:reset:test`) that refuses to run unless `NODE_ENV=test`; there is **no** reset endpoint over HTTP. |
 
 ## 8. Map design (D-051, D-059, D-061, D-066)
 
