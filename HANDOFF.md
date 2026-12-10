@@ -32,11 +32,11 @@ The user is doing an assignment: build **GeoAssets**, a bilingual (Arabic/Englis
 | `.gitignore` | Done |
 | `.mcp.json` (GitHub MCP) | Done — needs a Claude Code restart to load |
 | Local Git repo + first commit | Done — **local only, never push** (D-021) |
-| Skills for each agent (`.claude/skills/` + copy in `ai-team/skills/`) | **BO is preparing them** — Lead reviews, then wires them into agent frontmatter |
+| Skills for each agent (`.claude/skills/` + copy in `ai-team/skills/`) | Done (D-024) — 9 skills wired in through agent frontmatter; see `ai-team/skills/README.md`. Needs a session restart to load. Playwright (for `webapp-testing`) is **not installed** yet: set it up in Phase 03/04 |
 | Private GitHub repo `asyadko/mapassets-a-elmahdi` + labels, milestones, board (#35) | Done (D-023) — **no push, no remote** |
 | GitHub CLI | Installed; use `GH_TOKEN` = user env `GITHUB_PAT` |
 | Issues for Epics/Stories | Not started — created after Phase 01 approval |
-| Phase 01 work | **On hold** until the BO's skills are reviewed and in place |
+| Phase 01 work | **Ready to start** after the restart (skills in place) |
 
 ## 3. Key decisions (summary — full list in the decision log)
 
@@ -82,5 +82,5 @@ Answered this session: several districts per user (D-019); assets live in Postgr
 
 - Keep it simple; avoid over-engineering (the grade rewards it). Scale: 50 users, 10,000 assets.
 - Likely technical direction to evaluate in Phase 03 (not decided): one web app + PostgreSQL/PostGIS, map with clustering, server-side permission checks, i18n with RTL.
-- Log time per task — needed for the final report. Time so far: ~2 h of setup and analysis on 2026-12-10.
+- Log time per task — needed for the final report. Time so far: ~3 h of setup, analysis and skill review on 2026-12-10.
 - Commit messages: `<phase>: <what> (TASK-NNN)`.
