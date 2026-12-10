@@ -6,11 +6,11 @@
 <title>GeoAssets wireframe: 06 Map</title>
 <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
 <style>
-/* IBM Plex Sans Arabic, self-hosted (D-017, D-071). Files go in brand/fonts/ (see README there); until then the system fallback is used. */
+/* IBM Plex Sans Arabic, self-hosted (D-017, D-071). Files go in brand/fonts/ (see README there); until then the system fallback is used. No network calls. */
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:local("IBM Plex Sans Arabic"),local("IBMPlexSansArabic-Regular"),url("../brand/fonts/IBMPlexSansArabic-Regular.woff2") format("woff2")}
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:local("IBM Plex Sans Arabic SemiBold"),local("IBMPlexSansArabic-SemiBold"),url("../brand/fonts/IBMPlexSansArabic-SemiBold.woff2") format("woff2")}
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:local("IBM Plex Sans Arabic Bold"),local("IBMPlexSansArabic-Bold"),url("../brand/fonts/IBMPlexSansArabic-Bold.woff2") format("woff2")}
-/* Jade pebble morning (D-071). Tokens: brand/brand-board.html, design-system.md sections 2-4 */
+/* Jade pebble morning (D-071), minimalist pass (D-072). Tokens: brand/brand-board.html, design-system.md */
 :root{--sage:#7B9669;--mist:#E6E6E6;--forest:#404E3B;--slate:#6C8480;--jade:#BAC8B1;--paper:#F5F5F5;--ink:#262F23;--ink2:#465653;--forest-h:#4F6046;--forest-p:#303B2C;--forest-l:#5E7252;--line:#D0D7CC;--good:#1A62B5;--maint:#F0B323;--out:#B3261E;--e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--s-bg:#DAE1D6;--i-bg:#DFE3E2;--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;--ring-in:var(--paper);--ring-out:var(--forest);--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:#CFD3D0;color:var(--ink)}
@@ -23,161 +23,197 @@ html[lang=ar] .device{font-size:17px;line-height:1.7}html[lang=en] .device{font-
 .note{max-width:980px;margin:0 auto 40px;padding:16px 24px;background:#fff;font:14px/1.6 system-ui,sans-serif;color:var(--ink);text-align:start}
 .note h2{font-size:16px;margin:12px 0 4px}.note ul{margin:4px 0;padding-inline-start:20px}
 .keys [data-k]{outline:1px dashed var(--forest)}.keys [data-k]::after{content:" [" attr(data-k) "]";font:11px/1 monospace;color:var(--forest)}.keys .prop::after{content:" [+" attr(data-k) "]";color:var(--out)}
-@container (max-width:1023px){.dk{display:none!important}}@container (min-width:1024px){.ph{display:none!important}}
-.app{height:100%;display:flex;flex-direction:column;overflow:hidden;position:relative}
-h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
-.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* viewport helpers. NOTE: .ph is the ICON class only; the phone and desktop helpers are .on-phone and .on-desk (a shared name once collapsed the phone layout and hid every icon on desktop) */
+@container (max-width:1023px){.on-desk{display:none!important}}@container (min-width:1024px){.on-phone{display:none!important}}
+/* three type sizes on this screen: 1.1em (page title), 1em (body), .85em (small) */
+h1,h2,h3{margin:0;font-weight:600;line-height:1.3;font-size:1em}
+.sm{font-size:.85em}
+/* icons: Phosphor Regular (placeholder paths, same ids; see the sprite below) */
+.ph{width:24px;height:24px;flex:none;fill:currentColor}
 .sy{width:20px;height:20px;flex:none}
-[dir=rtl] .flip{transform:scaleX(-1)}
-/* ===== Button kit (D-071). Same block in every screen; states and rules: design-system.md section 7 ===== */
-.btn{--bg:transparent;--bg-h:rgba(64,78,59,.1);--bg-a:rgba(64,78,59,.18);--sh:0 0 0 0 transparent;--sh-h:0 0 0 0 transparent;--sh-a:0 0 0 0 transparent;--fx:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;min-width:44px;padding:0 20px;border:1px solid transparent;border-radius:999px;background-color:var(--bg);color:var(--forest);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--sh),var(--fx);outline:2px solid transparent;outline-offset:3px;transition:background-color .18s var(--ease),box-shadow .18s var(--ease),transform .18s var(--ease);-webkit-tap-highlight-color:transparent}
-.btn.pri{min-height:48px;padding-inline:26px;color:#fff;--bg:var(--forest);--bg-h:var(--forest-h);--bg-a:var(--forest-p);background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 55%);--sh:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.18),0 1px 2px rgba(38,47,35,.3),0 8px 16px -6px rgba(64,78,59,.55);--sh-h:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(0,0,0,.18),0 2px 4px rgba(38,47,35,.28),0 12px 20px -6px rgba(64,78,59,.6);--sh-a:inset 0 2px 4px rgba(0,0,0,.35),0 1px 1px rgba(38,47,35,.2)}
-.btn.sec{--bg:rgba(186,200,177,.72);--bg-h:rgba(186,200,177,.92);--bg-a:#BAC8B1;border-color:rgba(255,255,255,.6);--sh:inset 0 1px 0 rgba(255,255,255,.65),0 1px 2px rgba(38,47,35,.14);--sh-h:inset 0 1px 0 rgba(255,255,255,.7),0 3px 8px rgba(38,47,35,.18);--sh-a:inset 0 2px 4px rgba(38,47,35,.22)}
-.btn.inv{color:var(--forest);--bg:var(--paper);--bg-h:#fff;--bg-a:var(--mist);background-image:none;--sh:inset 0 1px 0 #fff,0 1px 3px rgba(0,0,0,.28);--sh-h:inset 0 1px 0 #fff,0 3px 8px rgba(0,0,0,.3);--sh-a:inset 0 2px 4px rgba(38,47,35,.3)}
+/* ===== Button kit, minimalist (D-072). Same block in every screen ===== */
+.btn{--bg:transparent;--bg-h:rgba(64,78,59,.08);--bg-a:rgba(64,78,59,.16);--fx:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 24px;border:0;border-radius:999px;background-color:var(--bg);color:var(--forest);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--fx);outline:2px solid transparent;outline-offset:3px;transition:background-color .15s var(--ease),box-shadow .15s var(--ease);-webkit-tap-highlight-color:transparent}
+.btn.pri{min-height:48px;color:#fff;--bg:var(--forest);--bg-h:var(--forest-p);--bg-a:var(--ink)}
+.btn.sec{--bg:rgba(186,200,177,.72);--bg-h:rgba(186,200,177,.92);--bg-a:#BAC8B1}
+.btn.inv{color:var(--forest);--bg:var(--paper);--bg-h:#fff;--bg-a:var(--mist)}
 .btn.ic{width:44px;height:44px;padding:0}
-.btn.ic.g{--bg:rgba(245,245,245,.78);--bg-h:rgba(245,245,245,.94);--bg-a:rgba(230,230,230,.96);border-color:rgba(255,255,255,.65);--sh:0 2px 8px rgba(38,47,35,.22),inset 0 1px 0 rgba(255,255,255,.8);--sh-h:0 4px 12px rgba(38,47,35,.26),inset 0 1px 0 rgba(255,255,255,.9);--sh-a:inset 0 2px 4px rgba(38,47,35,.2)}
 .btn.bk{width:100%}
-.btn.pri.bk:has(.go){justify-content:space-between;min-height:52px;padding-inline:26px 10px}
-.btn .go{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--paper);color:var(--forest);box-shadow:0 1px 2px rgba(38,47,35,.3)}
-.btn .go .i{width:20px;height:20px}
-.btn.is-hover{background-color:var(--bg-h);--sh:var(--sh-h);transform:translateY(-1px)}
-.btn.is-active{background-color:var(--bg-a);--sh:var(--sh-a);transform:scale(.97)}
 .btn.is-focus,.btn:focus-visible{--fx:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
-@media (hover:hover){.btn:hover{background-color:var(--bg-h);--sh:var(--sh-h);transform:translateY(-1px)}.btn:active{background-color:var(--bg-a);--sh:var(--sh-a);transform:scale(.97)}}
-.btn.btn[disabled],.btn.btn[aria-disabled=true]{--bg:rgba(64,78,59,.12);--bg-h:rgba(64,78,59,.12);--bg-a:rgba(64,78,59,.12);--sh:0 0 0 0 transparent;--sh-h:0 0 0 0 transparent;--sh-a:0 0 0 0 transparent;background-image:none;color:rgba(64,78,59,.58);border-color:transparent;cursor:not-allowed;transform:none}
+@media (hover:hover){.btn:hover{background-color:var(--bg-h)}.btn:active{background-color:var(--bg-a)}}
+.btn.btn[disabled],.btn.btn[aria-disabled=true]{--bg:rgba(64,78,59,.1);--bg-h:rgba(64,78,59,.1);--bg-a:rgba(64,78,59,.1);color:rgba(64,78,59,.58);cursor:not-allowed}
 .btn[aria-busy=true]{pointer-events:none}
-.btn[aria-busy=true]::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;border:2.5px solid currentColor;border-inline-end-color:transparent;animation:spin .8s linear infinite}
-.btn[aria-busy=true] .go{display:none}.btn.pri.bk[aria-busy=true]:has(.go){justify-content:center;padding-inline:26px}
+.btn[aria-busy=true]::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:2px solid currentColor;border-inline-end-color:transparent;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.seg{display:inline-flex;border-radius:999px;background:rgba(186,200,177,.85);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 2px rgba(38,47,35,.14);isolation:isolate}
-.seg button{position:relative;z-index:0;min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--forest);font:inherit;font-weight:600;font-size:.94em;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:color .2s}
-.seg button::before{content:"";position:absolute;inset:3px;z-index:-1;border-radius:999px;transition:background-color .2s var(--ease),box-shadow .2s}
+.seg{display:inline-flex;border-radius:999px;background:rgba(186,200,177,.85);isolation:isolate}
+.seg button{position:relative;z-index:0;min-height:32px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--forest);font:inherit;font-size:.85em;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:color .15s}
+.seg button::before{content:"";position:absolute;inset:3px;z-index:-1;border-radius:999px;transition:background-color .15s var(--ease)}
+.seg button::after{content:"";position:absolute;inset-block:-6px;inset-inline:0}
 .seg button[aria-pressed=true]{color:#fff}
-.seg button[aria-pressed=true]::before{background:var(--forest);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 3px rgba(38,47,35,.35)}
+.seg button[aria-pressed=true]::before{background:var(--forest)}
 @media (hover:hover){.seg button[aria-pressed=false]:hover::before{background:rgba(255,255,255,.5)}}
 .seg button:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
 .on-dark{--ring-in:var(--forest-p);--ring-out:#fff}
-.on-dark .seg{background:rgba(38,47,35,.4);border-color:rgba(255,255,255,.2);box-shadow:none}
+.on-dark .seg{background:rgba(38,47,35,.4)}
 .on-dark .seg button{color:#fff}.on-dark .seg button[aria-pressed=true]{color:var(--forest)}
-.on-dark .seg button[aria-pressed=true]::before{background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.on-dark .seg button[aria-pressed=true]::before{background:var(--paper)}
 @media (hover:hover){.on-dark .seg button[aria-pressed=false]:hover::before{background:rgba(255,255,255,.16)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.btn[aria-busy=true]::before{border-inline-end-color:currentColor;opacity:.6}.btn.is-hover,.btn:hover,.btn.is-active,.btn:active{transform:none}}
-/* bars */
-.hdr{display:flex;align-items:center;gap:6px;min-height:60px;padding-inline:12px 8px;border-block-end:1px solid rgba(255,255,255,.5);z-index:6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.btn[aria-busy=true]::before{border-inline-end-color:currentColor;opacity:.6}}
+/* ===== Glass layer (D-067, D-071, D-072): no sheen, no inner highlight, one shadow level ===== */
+:root{--g-l1:rgba(245,245,245,.62);--g-l2:rgba(245,245,245,.76);--g-chip:rgba(245,245,245,.8);--g-tint:rgba(64,78,59,.8);--g-blur:blur(18px) saturate(170%);--g-edge:rgba(255,255,255,.6);--g-edge-t:rgba(255,255,255,.22);--shadow:0 4px 16px rgba(38,47,35,.16);--g-solid:#F5F5F5;--g-solid-t:#404E3B;--scrim:rgba(38,47,35,.5)}
+.hdr,.bnav,.gl{background:var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+.gl{border:1px solid var(--g-edge);box-shadow:var(--shadow)}
+.sheet,.gl2{background:var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow)}
+.tnav,.glt{background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-block-end:1px solid var(--g-edge-t)}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.hdr,.bnav,.gl,.sheet,.gl2{background:var(--g-solid)}.tnav,.glt{background:var(--g-solid-t)}}
+@media (prefers-reduced-transparency:reduce){.hdr,.bnav,.gl,.sheet,.gl2{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}.gl,.sheet,.gl2{border-color:var(--line)}.tnav,.glt{background:var(--g-solid-t);-webkit-backdrop-filter:none;backdrop-filter:none}.mctl,.lgd{background:var(--g-solid)}}
+/* ===== layout ===== */
+.app{--t:56px;--b:64px;--sh:88px;height:100%;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.mapw{position:absolute;inset:0}
+.hdr,.tnav,.bnav{position:relative;z-index:6}.bnav{margin-block-start:auto}
+@container (min-width:1024px){.app{--t:64px;--b:0px;--sh:0px}.mapw{inset-inline-start:360px}}
+.hdr{display:flex;align-items:center;gap:8px;min-height:var(--t);padding-inline:16px 8px;border-block-end:1px solid var(--g-edge)}
 .hdr .bm{width:32px;height:32px;flex:none}
-.hdr h1{flex:1;min-width:0;font-size:1.1em;color:var(--ink);padding-inline:4px}
-.hdr .seg button{padding:0 12px}
-.tnav{display:flex;align-items:center;gap:4px;min-height:64px;padding-inline:20px;color:#fff;z-index:6}
-.tnav .brand{display:flex;align-items:center;gap:10px;font-weight:700;margin-inline-end:16px}
-.tnav .brand .bm{width:34px;height:34px}
-.tnav a.n{color:#fff;text-decoration:none;padding-inline:14px;min-height:44px;display:flex;align-items:center;border-radius:999px;white-space:nowrap;font-size:.94em;font-weight:600}
-.tnav a.n[aria-current]{background:rgba(38,47,35,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.hdr h1{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.1em;color:var(--ink);padding-inline:8px}
+.hdr .seg,.hdr .btn{flex:none}
+.tnav{display:flex;align-items:center;gap:8px;min-height:var(--t);padding-inline:24px;color:#fff}
+.tnav .brand{display:flex;align-items:center;gap:8px;font-weight:700;margin-inline-end:16px}
+.tnav .brand .bm{width:32px;height:32px}
+.tnav a.n{color:#fff;text-decoration:none;padding-inline:16px;min-height:44px;display:flex;align-items:center;border-radius:999px;white-space:nowrap;font-weight:600}
+.tnav a.n[aria-current]{background:rgba(38,47,35,.34)}
 .tnav a.n:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
 .tnav .sp{flex:1}.tnav .btn.ic{color:#fff}
-.tnav .btn.ic:hover{--bg-h:rgba(255,255,255,.16)}
-.bnav{display:flex;border-block-start:1px solid rgba(255,255,255,.5);z-index:6}
-.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;color:var(--ink);text-decoration:none;font-size:.78em;font-weight:600}
-.bnav a .i{transition:background-color .2s var(--ease)}
-.bnav a[aria-current]{font-weight:700}
-.bnav a[aria-current] .i{background:var(--forest);color:#fff;border-radius:999px;width:56px;height:32px;padding:4px 16px;stroke-width:2.2}
-.bnav .add .i{background:var(--forest);color:#fff;border-radius:50%;padding:5px;width:36px;height:36px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 6px rgba(38,47,35,.35)}
+@media (hover:hover){.tnav .btn.ic:hover{--bg-h:rgba(255,255,255,.16)}}
+.bnav{display:flex;border-block-start:1px solid var(--g-edge)}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--b);color:var(--ink);text-decoration:none;font-size:.85em;font-weight:600}
+.bnav a .ph{box-sizing:content-box;width:24px;height:24px;padding:4px 16px;border-radius:999px}
+.bnav a[aria-current] .ph{background:rgba(186,200,177,.85);color:var(--forest)}
 .bnav a:focus-visible{outline:2px solid transparent;box-shadow:inset 0 0 0 2px var(--ring-in),inset 0 0 0 4px var(--ring-out)}
-.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
-/* map */
-.mapw{position:relative;flex:1;overflow:hidden}
-.map{position:absolute;inset:0;direction:ltr;background:radial-gradient(ellipse 46% 15% at 24% 0,#151D18 0 62%,transparent 70%),radial-gradient(ellipse 34% 90% at 100% 50%,#3F6E7C 0 68%,transparent 71%),radial-gradient(ellipse 30% 22% at 22% 30%,#7E8C6A 0 60%,transparent 63%),radial-gradient(ellipse 26% 18% at 62% 74%,#8D9572 0 55%,transparent 58%),linear-gradient(160deg,#A99E80,#9C9479 45%,#B0A68A)}
-.map svg.full{position:absolute;inset:0;width:100%;height:100%}
-.mk{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
-.mk.sel{width:40px;height:40px}
-.cl{position:absolute;transform:translate(-50%,-50%);min-width:48px;height:48px;padding-inline:8px;border-radius:24px;background:var(--paper);border:3px solid var(--forest);color:var(--ink);font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(245,245,245,.45),0 1px 4px rgba(0,0,0,.45);font-size:.9em}
-.dlabel{position:absolute;transform:translate(-50%,-50%);padding:0 10px;border-radius:8px;background:rgba(245,245,245,.92);color:var(--forest);font-weight:700;font-size:.82em;white-space:nowrap}
-[dir=rtl] .map .pop .card{direction:rtl}
-.mbar{position:absolute;inset-block-start:12px;inset-inline:12px;z-index:3;display:flex;gap:8px;align-items:center}
-.sbox{flex:1;display:flex;align-items:center;gap:8px;min-height:48px;padding-inline:16px 6px;background:rgba(255,255,255,.94);color:var(--forest);border:1px solid var(--g-edge);border-radius:999px;box-shadow:0 4px 14px rgba(38,47,35,.25)}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+/* ===== imagery and map objects (the map never mirrors) ===== */
+.map{position:absolute;inset:0;direction:ltr;background:#9C9479}
+.map svg.full{position:absolute;inset:0;width:100%;height:100%;display:block}
+.img text{font-family:var(--f);font-size:22px;fill:rgba(255,255,255,.82);stroke:rgba(18,26,20,.5);stroke-width:3;paint-order:stroke}
+.dlabel{position:absolute;transform:translate(-50%,-50%);padding:0 8px;border-radius:8px;background:rgba(245,245,245,.92);color:var(--forest);font-weight:700;font-size:.85em;white-space:nowrap}
+.mk{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--forest);display:grid;place-items:center;box-shadow:0 0 0 1.5px rgba(38,47,35,.55);cursor:pointer}
+.mk .ph{width:16px;height:16px}.mk .sb{position:absolute;inset-block-end:-5px;inset-inline-end:-5px;width:16px;height:16px}
+.mk::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.mk.sel,.mk.hl{box-shadow:0 0 0 3px var(--forest),0 0 0 5px #fff}
+.mk.sel{width:36px;height:36px;z-index:2}.mk.sel .ph{width:20px;height:20px}
+.mk:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 3px var(--forest),0 0 0 5px #fff}
+.cl{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;border:0;border-radius:50%;color:var(--ink);font:inherit;font-size:.85em;font-weight:700;box-shadow:0 0 0 2px #fff;cursor:pointer}
+.cl::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}.cl span{position:relative}
+.cl.s1{width:44px;height:44px}.cl.s2{width:52px;height:52px}.cl.s3{width:60px;height:60px}
+.cl:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 2px #fff,0 0 0 5px var(--forest)}
+.pop{position:absolute;width:320px;z-index:4}
+html[dir=rtl] .pop .card{direction:rtl}
+/* phone: search pill + status chips */
+.topph{position:absolute;inset-inline:0;inset-block-start:calc(var(--t) + 8px);z-index:3}
+.sbox{display:flex;align-items:center;gap:8px;min-height:48px;margin-inline:16px;padding-inline:16px 2px;background:rgba(255,255,255,.94);color:var(--forest);border-radius:999px;box-shadow:var(--shadow)}
 .sbox input{flex:1;min-width:0;border:0;font:inherit;background:none;color:var(--ink);min-height:44px;outline:none}.sbox input::placeholder{color:var(--ink2);opacity:1}
-.sbox:focus-within{box-shadow:0 4px 14px rgba(38,47,35,.25),0 0 0 2px var(--paper),0 0 0 5px var(--forest)}
-.fb{position:relative}
-.badge{position:absolute;inset-block-start:-4px;inset-inline-end:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--forest);color:#fff;font-size:.72em;display:grid;place-items:center;padding-inline:5px;border:2px solid var(--paper)}
-.cnt{position:absolute;inset-inline-end:12px;z-index:3;margin:0;background:var(--g-chip);border:1px solid var(--g-edge);border-radius:999px;padding:4px 14px;color:var(--forest);font-weight:700;font-size:.86em;box-shadow:0 2px 8px rgba(38,47,35,.25)}
-.mctl{position:absolute;inset-inline-start:12px;display:flex;flex-direction:column;gap:10px;z-index:3}
-.mctl .btn.ic.g[aria-expanded=true]{--bg:var(--forest);--bg-h:var(--forest-h);--bg-a:var(--forest-p);color:#fff;border-color:var(--forest)}
-.legend{position:absolute;inset-inline-start:12px;z-index:3;border-radius:18px;padding:10px 16px;font-size:.84em;color:var(--ink)}
-.legend h2{font-size:1em;margin-block-end:4px;color:var(--ink)}.legend ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.panel{position:absolute;inset-inline-start:68px;z-index:4;border-radius:20px;padding:12px 16px;width:min(268px,calc(100% - 80px))}
-.panel h2{font-size:1em;margin-block-end:4px;color:var(--ink)}
-.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;color:var(--ink)}
+.sbox:focus-within{box-shadow:var(--shadow),0 0 0 2px var(--paper),0 0 0 5px var(--forest)}
+.sbox.f{margin:0;background:#fff;box-shadow:none;border:1px solid var(--slate)}.sbox.f:focus-within{box-shadow:0 0 0 2px var(--paper),0 0 0 5px var(--forest)}
+.badge{position:absolute;inset-block-start:2px;inset-inline-end:2px;min-width:20px;height:20px;border-radius:10px;background:var(--forest);color:#fff;font-size:.85em;line-height:1;display:grid;place-items:center;padding-inline:4px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 16px}
+.chip{position:relative;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--mist);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:background-color .15s}
+.chip::after{content:"";position:absolute;inset-block:-2px;inset-inline:0}
+.chip[aria-pressed=true]{background:var(--forest);color:#fff}
+.chip:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+@media (hover:hover){.chip[aria-pressed=false]:hover{background:var(--jade)}}
+.on-map .chip[aria-pressed=false]{background:rgba(255,255,255,.94);box-shadow:var(--shadow)}.on-map .chip[aria-pressed=true]{box-shadow:var(--shadow)}
+@media (hover:hover){.on-map .chip[aria-pressed=false]:hover{background:#fff}}
+/* map controls: one glass stack on the start side (right in Arabic, left in English; D-066) */
+.mctl{position:absolute;inset-inline-start:16px;inset-block-start:calc(var(--t) + 120px);z-index:3;display:flex;flex-direction:column;align-items:center;padding:4px;border-radius:26px;background:var(--g-chip);border:1px solid var(--g-edge);box-shadow:var(--shadow)}
+.mctl hr{width:24px;height:1px;border:0;margin:4px 0;background:var(--slate)}
+.mctl .btn.ic[aria-expanded=true]{--bg:var(--forest);--bg-h:var(--forest-p);--bg-a:var(--ink);color:#fff}
+@container (min-width:1024px){.mctl{inset-block-start:calc(var(--t) + 16px)}}
+.mapfoot{position:absolute;inset-inline-start:16px;inset-block-end:calc(var(--b) + var(--sh) + 16px);z-index:3;display:grid;justify-items:start;gap:8px}
+.lgd{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--g-chip);color:var(--forest);font:inherit;font-weight:600;box-shadow:var(--shadow);cursor:pointer;outline:2px solid transparent;outline-offset:3px}
+.lgd::after{content:"";position:absolute;inset-block:-2px;inset-inline:0}
+.lgd .sy{width:16px;height:16px;margin-inline-end:-4px}.lgd .sy+.sy{margin-inline-start:0}
+.lgd:focus-visible{box-shadow:var(--shadow),0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.mapinfo{display:flex;align-items:center;gap:8px;padding:0 8px;border-radius:8px;background:rgba(245,245,245,.92);color:var(--ink);font-size:.85em}
+.scale{display:inline-block;width:48px;height:8px;border:2px solid var(--ink);border-block-start:0}
+/* phone: while a tall sheet is open, keep the start side clear of the stack */
+@container (max-width:1023px){.app.lyr-open .mctl,.app.hide-foot .mapfoot{display:none}.app.hide-lgd .lgd{display:none}}
+/* phone bottom sheet and layers sheet */
+.sheet{position:absolute;inset-inline:0;inset-block-end:var(--b);z-index:5;border-radius:24px 24px 0 0;border-block-end:0;padding:0 16px 16px}
+.grab{position:relative;display:flex;justify-content:center;align-items:center;width:100%;height:24px;padding:0;border:0;background:none;cursor:pointer;outline:2px solid transparent}
+.grab::before{content:"";width:40px;height:4px;border-radius:2px;background:var(--ink2)}
+.grab::after{content:"";position:absolute;inset-block:-10px;inset-inline:0}
+.grab:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out);border-radius:12px}
+.peek{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:48px}
+.peek p{margin:0;font-weight:600;color:var(--ink)}
+.sk{height:16px;border-radius:8px;background:linear-gradient(90deg,var(--mist),#F7F7F7,var(--mist));background-size:200% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.thumb{width:72px;height:72px;border-radius:16px;flex:none;background:linear-gradient(135deg,#9BAA8C,#5E7252)}
+.thumb.none{background:var(--paper);border:1px dashed var(--slate);color:var(--ink2);font-size:.85em;line-height:1.3;display:grid;place-items:center;text-align:center;padding:4px}
+.acard .top{display:flex;gap:16px;align-items:flex-start;margin-block-end:16px}
+.acard .grow{flex:1;min-width:0}.acard b{display:block;overflow-wrap:anywhere;color:var(--ink)}.acard small{display:block;color:var(--forest);font-size:.85em;font-weight:600}
+.card{border-radius:24px;padding:16px;color:var(--ink)}
+.lyr{position:absolute;inset-inline:0;inset-block-end:var(--b);z-index:5;border-radius:24px 24px 0 0;border-block-end:0;padding:0 16px 16px;color:var(--ink)}
+.lyr .lh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-inline-end:-8px}
+.lyr h2{color:var(--ink)}.lyr h3{margin-block:8px 0;color:var(--ink)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;color:var(--ink)}
 .sw input{width:44px;height:24px;accent-color:var(--forest)}
-.hint{color:var(--forest);font-size:.84em;margin:4px 0 0}
-.ban{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:14px;border-inline-start:4px solid;font-size:.9em}
+.lg{list-style:none;margin:0;padding:0}.lg li{min-height:40px}.lg .st{min-height:40px}
+.ban{display:flex;gap:8px;align-items:flex-start;padding:8px 16px;border-radius:16px;margin-block:8px}
 .ban.w{background:var(--w-bg);color:var(--w-ink)}.ban.e{background:var(--e-bg);color:var(--e-ink)}.ban p{margin:0}
-.card{position:absolute;inset-inline:12px;z-index:5;border-radius:24px;padding:14px;color:var(--ink)}
-.card .top{display:flex;gap:12px;align-items:flex-start;margin-block-end:12px}
-.card .thumb{width:72px;height:72px;border-radius:14px;flex:none;background:linear-gradient(135deg,#9BAA8C,#5E7252)}
-.card .thumb.none{background:var(--paper);border:1px dashed var(--slate);color:var(--ink2);font-size:.82em;line-height:1.3;display:grid;place-items:center;text-align:center;padding:4px}
-.card .grow{flex:1;min-width:0}.card b{display:block;overflow-wrap:anywhere;color:var(--ink)}.card small{color:var(--forest);display:block;font-size:.88em;font-weight:600}
-.pop{position:absolute;width:320px}
-.pop .card{position:static}
-.center{position:absolute;inset-inline:12px;inset-block-start:45%;z-index:5;display:grid;justify-items:center}
-.center .box{border-radius:24px;padding:20px;text-align:center;display:grid;gap:12px;justify-items:center;max-width:320px;color:var(--ink)}
-.pill{position:absolute;inset-inline:0;margin:0;margin-inline:auto;width:max-content;z-index:5;background:var(--forest);color:#fff;border-radius:999px;padding:6px 18px;font-size:.88em;font-weight:600;box-shadow:0 4px 12px rgba(38,47,35,.35)}
-@container (min-width:1024px){.mbar{inset-inline-end:auto;width:460px}.card.ph-card{display:none}}
-/* full-bleed map under the glass bars: --t = top chrome height, --b = bottom chrome height */
-.app{--t:60px;--b:62px}
-.mapw{position:absolute;inset:0}
-.hdr,.tnav,.bnav{position:relative}.bnav{margin-block-start:auto}
-.mbar{inset-block-start:calc(var(--t) + 12px)}
-.cnt,.mctl,.panel,.pill{inset-block-start:calc(var(--t) + 74px)}
-.legend,.card{inset-block-end:calc(var(--b) + 12px)}
-.pop .card{inset-block-end:auto}
-@container (min-width:1024px){.app{--t:64px;--b:0px}}
-/* ===== Glass layer (D-067, D-071). Same block in every screen; tokens and recipes: design-system.md section 4 ===== */
-:root{--g-l1:rgba(245,245,245,.62);--g-l2:rgba(245,245,245,.76);--g-chip:rgba(245,245,245,.8);--g-tint:rgba(64,78,59,.8);--g-blur:blur(18px) saturate(170%);--g-edge:rgba(255,255,255,.6);--g-edge-t:rgba(255,255,255,.22);--g-sheen:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 55%);--g-shadow:0 10px 28px rgba(38,47,35,.16),0 1px 3px rgba(38,47,35,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.75);--g-solid:#F5F5F5;--g-solid-t:#404E3B;--scrim:rgba(38,47,35,.5)}
-.hdr,.bnav,.gl{background:var(--g-sheen),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi)}
-.gl{border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
-.sheet,.gl2{background:var(--g-sheen),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
-.tnav,.glt{background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-block-end:1px solid var(--g-edge-t);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-.scrim{background:var(--scrim)}
-@container (max-width:1023px){.app:has(>.scrim:not([hidden])) :is(.hdr,.bnav,.gl,.tnav){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--g-solid)}}
-@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.hdr,.bnav,.gl,.sheet,.gl2{background:var(--g-solid)}.tnav,.glt{background:var(--g-solid-t)}}
-@media (prefers-reduced-transparency:reduce){.hdr,.bnav,.gl,.sheet,.gl2{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}.gl,.sheet,.gl2{border-color:var(--line)}.tnav,.glt{background:var(--g-solid-t);-webkit-backdrop-filter:none;backdrop-filter:none}.btn.ic.g,.cnt{--bg:var(--g-solid);background-color:var(--g-solid)}}
+@container (min-width:1024px){.lyr{inset-inline:80px auto;inset-block:calc(var(--t) + 16px) auto;width:304px;border-radius:24px;border-block-end:1px solid var(--g-edge)}.lyr .grab{display:none}}
+/* desktop: results panel (solid) */
+.panel{position:absolute;inset-block:var(--t) 0;inset-inline-start:0;width:360px;z-index:4;display:flex;flex-direction:column;background:var(--paper);border-inline-end:1px solid var(--line)}
+.panel .pt{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 16px 0}
+.panel .chips{flex-wrap:wrap;overflow:visible;padding:0}.panel .count{margin:0;padding:8px 16px;font-weight:600}
+.rows{list-style:none;margin:0;padding:0 8px 16px;overflow:auto;flex:1}
+.row{display:flex;align-items:center;gap:16px;width:100%;min-height:64px;padding:8px;border:0;border-radius:16px;background:none;text-align:start;font:inherit;color:var(--ink);cursor:pointer;outline:2px solid transparent}
+.row:hover,.row.hl{background:rgba(186,200,177,.5)}.row[aria-current=true]{background:var(--jade)}
+.row:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.row .cb{width:40px;height:40px;border-radius:50%;background:var(--mist);display:grid;place-items:center;color:var(--forest);flex:none}
+.row .rt{flex:1;min-width:0}.row b{display:block;overflow-wrap:anywhere}.row .no{color:var(--ink2);font-size:.85em}.row[aria-current=true] .no{color:var(--ink)}
+.row small{display:flex;align-items:center;gap:8px;font-size:.85em;color:var(--ink)}
+.sheet .rows{max-height:216px;margin-inline:-8px;padding-inline:0}
+.skrow{height:64px;margin:0 8px 8px;border-radius:16px}
+.pmsg{padding:16px;display:grid;gap:16px;justify-items:start}.pmsg p{margin:0}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<!-- brand mark (brand/logo-mark.svg) and its dark-bar variant (brand/logo-dark.svg: Paper tile, Ink pin) -->
+<!-- Icon sprite: Phosphor Icons, Regular weight (MIT), the official SVGs from brand/icons/sprite.svg. Filled paths: fill is currentColor, no stroke. Only the icons this screen uses. -->
+<symbol id="ph-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
+<symbol id="ph-minus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"/></symbol>
+<symbol id="ph-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+<symbol id="ph-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
+<symbol id="ph-magnifying-glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
+<symbol id="ph-funnel" viewBox="0 0 256 256"><path d="M230.6,49.53A15.81,15.81,0,0,0,216,40H40A16,16,0,0,0,28.19,66.76l.08.09L96,139.17V216a16,16,0,0,0,24.87,13.32l32-21.34A16,16,0,0,0,160,194.66V139.17l67.74-72.32.08-.09A15.8,15.8,0,0,0,230.6,49.53ZM40,56h0Zm106.18,74.58A8,8,0,0,0,144,136v58.66L112,216V136a8,8,0,0,0-2.16-5.47L40,56H216Z"/></symbol>
+<symbol id="ph-map-pin" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol>
+<symbol id="ph-map-trifold" viewBox="0 0 256 256"><path d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM104,52.94l48,24V203.06l-48-24ZM40,62.25l48-12v127.5l-48,12Zm176,131.5-48,12V78.25l48-12Z"/></symbol>
+<symbol id="ph-stack" viewBox="0 0 256 256"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></symbol>
+<symbol id="ph-crosshair" viewBox="0 0 256 256"><path d="M232,120h-8.34A96.14,96.14,0,0,0,136,32.34V24a8,8,0,0,0-16,0v8.34A96.14,96.14,0,0,0,32.34,120H24a8,8,0,0,0,0,16h8.34A96.14,96.14,0,0,0,120,223.66V232a8,8,0,0,0,16,0v-8.34A96.14,96.14,0,0,0,223.66,136H232a8,8,0,0,0,0-16Zm-96,87.6V200a8,8,0,0,0-16,0v7.6A80.15,80.15,0,0,1,48.4,136H56a8,8,0,0,0,0-16H48.4A80.15,80.15,0,0,1,120,48.4V56a8,8,0,0,0,16,0V48.4A80.15,80.15,0,0,1,207.6,120H200a8,8,0,0,0,0,16h7.6A80.15,80.15,0,0,1,136,207.6ZM128,88a40,40,0,1,0,40,40A40,40,0,0,0,128,88Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,152Z"/></symbol>
+<symbol id="ph-user" viewBox="0 0 256 256"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></symbol>
+<symbol id="ph-warning" viewBox="0 0 256 256"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></symbol>
+<symbol id="ph-trash" viewBox="0 0 256 256"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></symbol>
+<symbol id="ph-lightbulb" viewBox="0 0 256 256"><path d="M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-16,0a72,72,0,0,0-73.74-72c-39,.92-70.47,33.39-70.26,72.39a71.65,71.65,0,0,0,27.64,56.3A32,32,0,0,1,96,186v6h64v-6a32.15,32.15,0,0,1,12.47-25.35A71.65,71.65,0,0,0,200,104Zm-16.11-9.34a57.6,57.6,0,0,0-46.56-46.55,8,8,0,0,0-2.66,15.78c16.57,2.79,30.63,16.85,33.44,33.45A8,8,0,0,0,176,104a9,9,0,0,0,1.35-.11A8,8,0,0,0,183.89,94.66Z"/></symbol>
+<symbol id="ph-signpost" viewBox="0 0 256 256"><path d="M246,106.65,212.33,69.3A16,16,0,0,0,200.44,64H136V32a8,8,0,0,0-16,0V64H40A16,16,0,0,0,24,80v64a16,16,0,0,0,16,16h80v64a8,8,0,0,0,16,0V160h64.44a16,16,0,0,0,11.89-5.3L246,117.35A8,8,0,0,0,246,106.65ZM200.44,144H40V80H200.44l28.8,32Z"/></symbol>
+<symbol id="ph-armchair" viewBox="0 0 256 256"><path d="M216,88.8V72a40,40,0,0,0-40-40H80A40,40,0,0,0,40,72V88.8a40,40,0,0,0,0,78.4V200a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V167.2a40,40,0,0,0,0-78.4ZM80,48h96a24,24,0,0,1,24,24V88.8A40.07,40.07,0,0,0,168,128H88A40.07,40.07,0,0,0,56,88.8V72A24,24,0,0,1,80,48ZM208.39,152H208a8,8,0,0,0-8,8v40H56V160a8,8,0,0,0-8-8h-.39A24,24,0,1,1,72,128v40a8,8,0,0,0,16,0V144h80v24a8,8,0,0,0,16,0V128a24,24,0,1,1,24.39,24Z"/></symbol>
+<!-- brand mark and its dark-bar variant -->
 <symbol id="mark" viewBox="0 0 64 64"><defs><linearGradient id="ga-t6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E7252"/><stop offset="1" stop-color="#404E3B"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ga-t6)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z" fill="#F5F5F5"/><g fill="#404E3B"><rect x="23" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="33.5" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="23" y="28" width="7.5" height="7.5" rx="2"/></g><rect x="33.5" y="28" width="7.5" height="7.5" rx="2" fill="#7B9669"/></symbol>
 <symbol id="mark-d" viewBox="0 0 64 64"><defs><linearGradient id="ga-t6d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5F5F5"/><stop offset="1" stop-color="#E6E6E6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ga-t6d)"/><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z" fill="#262F23"/><g fill="#F5F5F5"><rect x="23" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="33.5" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="23" y="28" width="7.5" height="7.5" rx="2"/></g><rect x="33.5" y="28" width="7.5" height="7.5" rx="2" fill="#7B9669"/></symbol>
-<symbol id="map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
-<symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
-<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></symbol>
-<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
-<symbol id="filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
-<symbol id="layers" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5"/></symbol>
-<symbol id="zin" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
-<symbol id="zout" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
-<symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></symbol>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 <!-- status shapes: Good = blue circle + check; Needs maintenance = amber triangle + "!"; Out of service = red square + X (D-066, D-071) -->
 <symbol id="s-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1A62B5" stroke="#fff" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="s-maint" viewBox="0 0 24 24"><path d="M12 2.5 22.5 21h-21z" fill="#F0B323" stroke="#5C4200" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5M12 17.6v.2" stroke="#3D2C00" stroke-width="2.4" stroke-linecap="round"/></symbol>
 <symbol id="s-out" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="#B3261E" stroke="#fff" stroke-width="2"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
-<symbol id="streets" viewBox="0 0 100 100"><g fill="none" stroke="#E8E1CF"><path vector-effect="non-scaling-stroke" stroke-width="6" d="M0 34h70M0 68h66M30 0v100M58 0v100M0 92 66 6"/><path vector-effect="non-scaling-stroke" stroke-width="2" d="M0 18h68M0 50h68M0 82h64M14 0v100M44 0v100"/></g></symbol>
 </svg>
 
 <div class="wf" dir="ltr"><b>06 Map</b>
 <button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
 <button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
 <label>Role <select data-sel="role"><option value="viewer">Viewer</option><option value="de">Data Entry</option><option value="admin">System Administrator</option></select></label>
-<label>State <select data-sel="state"><option value="default">Province view: clusters</option><option value="zoomed">Street level: markers</option><option value="popup">Marker selected: popup</option><option value="nophoto">Popup: imported, no photo</option><option value="layers">Boundary layers: Districts on</option><option value="nobound">Boundary layers unavailable</option><option value="filtered">Filtered: Out of service (12)</option><option value="search">Search GA-000010</option><option value="empty">No match</option><option value="loading">Loading assets</option><option value="error">Assets failed to load</option></select></label>
+<label>State <select data-sel="state"><option value="default">Province view: clusters</option><option value="zoomed">Street level: markers</option><option value="popup">Marker selected</option><option value="nophoto">Selected: imported, no photo</option><option value="list">Phone: sheet expanded to results</option><option value="layers">Layers and legend open</option><option value="nobound">Boundary layers unavailable</option><option value="filtered">Filtered by status chip</option><option value="search">Search GA-000010</option><option value="empty">No match</option><option value="loading">Loading assets</option><option value="error">Assets failed to load</option></select></label>
 <label><input type="checkbox" id="keys"> Show text keys</label></div>
 
-<div class="stage"><div class="device"><div class="app">
+<div class="stage"><div class="device"><div class="app" id="app">
 
-<nav class="tnav dk on-dark" data-al="nav.main">
- <span class="brand"><svg class="bm" aria-hidden="true"><use href="#mark-d"/></svg><span data-k="app.name"></span></span>
+<nav class="tnav on-desk on-dark" data-al="nav.main">
+ <span class="brand"><svg class="bm" style="width:32px;height:32px" aria-hidden="true"><use href="#mark-d"/></svg><span data-k="app.name"></span></span>
  <a class="n" href="06-map.html" aria-current="page" data-k="nav.map"></a>
  <a class="n" href="03-asset-list.html" data-k="nav.assets"></a>
  <a class="n" href="09-import.html" data-ro="admin de" data-k="action.import"></a>
@@ -186,111 +222,162 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
  <a class="n" href="10-users.html" data-ro="admin" data-k="users"></a>
  <a class="n" href="11-deleted-assets.html" data-ro="admin" data-k="deleted_assets"></a>
  <span class="sp"></span>
- <a class="btn pri inv" href="05-asset-form.html" data-ro="admin de"><svg class="i" aria-hidden="true"><use href="#plus"/></svg><span data-k="action.add_asset"></span></a>
+ <a class="btn pri inv" href="05-asset-form.html" data-ro="admin de"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
  <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
- <a class="btn ic" href="02-home-navigation.html#state=account" data-al="nav.account"><svg class="i" aria-hidden="true"><use href="#user"/></svg></a>
+ <a class="btn ic" href="02-home-navigation.html#state=account" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></a>
 </nav>
-<header class="hdr ph">
+<header class="hdr on-phone">
  <svg class="bm" role="img" data-al="app.name"><use href="#mark"/></svg>
  <h1 data-k="nav.map"></h1>
  <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
- <a class="btn ic" href="02-home-navigation.html#state=account" data-al="nav.account"><svg class="i" aria-hidden="true"><use href="#user"/></svg></a>
+ <a class="btn ic" href="02-home-navigation.html#state=account" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></a>
 </header>
+
+<!-- desktop: results panel, solid, synced with the map -->
+<aside class="panel on-desk" data-al="list.results">
+ <div class="pt">
+  <label class="sbox f" data-test="search"><svg class="ph" aria-hidden="true"><use href="#ph-magnifying-glass"/></svg><input type="search" data-ph="search.placeholder" data-al="search"><a class="btn ic fb" href="03-asset-list.html#state=filters" data-al="filter"><svg class="ph" aria-hidden="true"><use href="#ph-funnel"/></svg><span class="badge" data-st="filtered" data-n="1"></span></a></label>
+  <div class="chips" data-chips data-test="chips"></div>
+ </div>
+ <p class="count" data-st="default zoomed popup nophoto layers nobound filtered search list" data-count></p>
+ <ul class="rows" data-rows data-st="default zoomed popup nophoto layers nobound filtered search list"></ul>
+ <div data-st="loading"><p class="count" role="status" data-k="map.loading"></p><div class="sk skrow"></div><div class="sk skrow"></div><div class="sk skrow"></div></div>
+ <div class="pmsg" data-st="empty" role="status"><p style="font-weight:600" data-k="msg.no_assets"></p><button class="btn sec" data-go="default"><span data-k="action.clear_filters"></span></button></div>
+ <div class="pmsg" data-st="error" role="alert"><div class="ban e"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><p data-k="msg.load_failed"></p></div><button class="btn sec" data-go="default"><span data-k="action.retry"></span></button></div>
+</aside>
 
 <div class="mapw">
  <div class="map" role="application" data-al="interactive_map">
-  <svg class="full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#streets"/></svg>
+  <!-- mock hybrid satellite imagery of a coastal city block: sea, shore, blocks, parks, roads, soft labels, a near-black patch (contrast worst case) -->
+  <svg class="full img" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs>
+    <linearGradient id="im-land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C876B"/><stop offset=".5" stop-color="#A39A7C"/><stop offset="1" stop-color="#B3A98C"/></linearGradient>
+    <linearGradient id="im-sea" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4C8791"/><stop offset=".35" stop-color="#2F6677"/><stop offset="1" stop-color="#1F4655"/></linearGradient>
+    <radialGradient id="im-park"><stop offset="0" stop-color="#5F7A48"/><stop offset=".65" stop-color="#6E8453"/><stop offset="1" stop-color="#6E8453" stop-opacity="0"/></radialGradient>
+    <radialGradient id="im-dark"><stop offset="0" stop-color="#0B100D"/><stop offset=".7" stop-color="#0B100D"/><stop offset="1" stop-color="#0B100D" stop-opacity="0"/></radialGradient>
+    <pattern id="im-blocks" width="64" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><rect width="64" height="48" fill="#8E866B"/><rect x="4" y="4" width="26" height="18" fill="#BDB398"/><rect x="34" y="4" width="26" height="18" fill="#A99F83"/><rect x="4" y="26" width="18" height="18" fill="#C6BCA1"/><rect x="26" y="26" width="34" height="18" fill="#948B70"/><rect x="8" y="8" width="8" height="6" fill="#D5CCB3" opacity=".7"/><rect x="40" y="30" width="12" height="8" fill="#7E775F" opacity=".7"/></pattern>
+    <filter id="im-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/></filter>
+    <filter id="im-soft"><feGaussianBlur stdDeviation="5"/></filter>
+    <clipPath id="im-landclip"><path d="M0 0H655C615 120 705 200 665 320C625 440 725 540 695 660C675 730 705 780 695 800H0Z"/></clipPath>
+   </defs>
+   <rect width="1000" height="800" fill="url(#im-land)"/>
+   <g clip-path="url(#im-landclip)">
+    <rect width="1000" height="800" fill="url(#im-blocks)" opacity=".62"/>
+    <ellipse cx="220" cy="190" rx="120" ry="80" fill="url(#im-park)"/><ellipse cx="430" cy="610" rx="150" ry="95" fill="url(#im-park)"/><ellipse cx="540" cy="300" rx="70" ry="50" fill="url(#im-park)"/><ellipse cx="90" cy="520" rx="80" ry="60" fill="url(#im-park)" opacity=".8"/>
+    <g fill="none" stroke="#E4DDC9" stroke-linecap="round" opacity=".88"><g transform="rotate(-14 330 400)" stroke-width="9"><path d="M-200 150H1200M-200 330H1200M-200 520H1200M-200 700H1200"/><path d="M120 -200V1000M340 -200V1000M560 -200V1000" /></g><path d="M0 720 590 90" stroke-width="10"/><path d="M0 460 640 360" stroke-width="5" opacity=".7"/></g>
+   </g>
+   <path d="M655 0C615 120 705 200 665 320C625 440 725 540 695 660C675 730 705 780 695 800H1000V0Z" fill="url(#im-sea)"/>
+   <path d="M655 0C615 120 705 200 665 320C625 440 725 540 695 660C675 730 705 780 695 800" fill="none" stroke="#A9C3B3" stroke-width="14" opacity=".55" filter="url(#im-soft)"/>
+   <path d="M610 0C570 120 660 200 620 320C580 440 680 540 650 660C630 730 660 780 650 800" fill="none" stroke="#EDE6D2" stroke-width="10" opacity=".85"/>
+   <path d="M760 40C820 120 800 260 860 330M770 520C840 580 820 700 900 760" fill="none" stroke="#6FA2AA" stroke-width="2" opacity=".35"/>
+   <rect width="1000" height="800" filter="url(#im-grain)" opacity=".16" style="mix-blend-mode:multiply"/>
+   <ellipse cx="260" cy="0" rx="360" ry="110" fill="url(#im-dark)"/>
+   <text x="170" y="280" transform="rotate(-14 170 280)" lang="ar">طريق الملك فهد</text>
+   <text x="300" y="640" lang="ar" opacity=".85">حديقة الواحة</text>
+   <text x="790" y="440" lang="ar" opacity=".6" style="font-size:26px">الخليج العربي</text>
+  </svg>
   <!-- live district layer from the map service -->
-  <svg class="full" viewBox="0 0 100 100" preserveAspectRatio="none" data-st="layers" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke"><path vector-effect="non-scaling-stroke" d="M4 22 40 18 44 52 6 58z"/><path vector-effect="non-scaling-stroke" d="M40 18 70 14 72 50 44 52z"/><path vector-effect="non-scaling-stroke" d="M6 58 44 52 48 90 8 94z"/></g></svg>
+  <svg class="full" viewBox="0 0 100 100" preserveAspectRatio="none" data-st="layers" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.5"><path vector-effect="non-scaling-stroke" d="M4 22 40 18 44 52 6 58z"/><path vector-effect="non-scaling-stroke" d="M40 18 62 14 62 50 44 52z"/><path vector-effect="non-scaling-stroke" d="M6 58 44 52 48 90 8 94z"/></g></svg>
   <span class="dlabel" data-st="layers" style="inset-inline-start:24%;inset-block-start:38%" data-k="data:d.olaya"></span>
-  <span class="dlabel" data-st="layers" style="inset-inline-start:56%;inset-block-start:34%" data-k="data:d.rawdah"></span>
+  <span class="dlabel" data-st="layers" style="inset-inline-start:52%;inset-block-start:34%" data-k="data:d.rawdah"></span>
   <span class="dlabel" data-st="layers" style="inset-inline-start:27%;inset-block-start:74%" data-k="data:d.malaz"></span>
-  <!-- clusters -->
-  <span class="cl" data-st="default layers nobound" style="inset-inline-start:26%;inset-block-start:40%" data-n="2140"></span>
-  <span class="cl" data-st="default layers nobound" style="inset-inline-start:52%;inset-block-start:60%" data-n="6315"></span>
-  <span class="cl" data-st="default layers nobound" style="inset-inline-start:22%;inset-block-start:80%" data-n="1545"></span>
-  <span class="cl" data-st="filtered" style="inset-inline-start:30%;inset-block-start:46%" data-n="9"></span>
-  <svg class="mk" data-st="filtered" style="inset-inline-start:54%;inset-block-start:62%"><use href="#s-out"/></svg><svg class="mk" data-st="filtered" style="inset-inline-start:20%;inset-block-start:76%"><use href="#s-out"/></svg><svg class="mk" data-st="filtered" style="inset-inline-start:44%;inset-block-start:30%"><use href="#s-out"/></svg>
-  <!-- single markers at street level -->
-  <svg class="mk" data-st="zoomed popup nophoto" style="inset-inline-start:30%;inset-block-start:36%"><use href="#s-good"/></svg>
-  <svg class="mk" data-st="zoomed popup nophoto" style="inset-inline-start:24%;inset-block-start:62%"><use href="#s-maint"/></svg>
-  <svg class="mk" data-st="zoomed popup nophoto" style="inset-inline-start:48%;inset-block-start:76%"><use href="#s-out"/></svg>
-  <svg class="mk" data-st="zoomed" style="inset-inline-start:50%;inset-block-start:52%"><use href="#s-good"/></svg>
-  <svg class="mk sel" data-st="popup nophoto search" style="inset-inline-start:50%;inset-block-start:52%"><use href="#s-good"/></svg>
-  <!-- desktop popover anchored to the marker -->
-  <div class="pop dk" data-st="popup nophoto search" style="inset-inline-start:calc(50% - 160px);inset-block-end:calc(48% + 30px)">
-   <div class="card gl2" role="dialog" aria-labelledby="pp">
-    <div class="top"><span class="thumb" data-st="!nophoto"></span><span class="thumb none" data-st="nophoto" data-k="import.no_photo"></span>
-     <span class="grow"><b id="pp"><bdi>Street light A</bdi></b><small><bdi dir="ltr" data-d="GA-000010"></bdi></small><small data-k="data:cat.lights"></small><span class="st"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></span></span>
-     <button class="btn ic" data-go="zoomed" data-al="action.close"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
-    <a class="btn pri bk" href="04-asset-details.html"><span data-k="action.view_details"></span><span class="go" aria-hidden="true"><svg class="i flip"><use href="#arrow"/></svg></span></a>
+  <!-- clusters: white disc with the count, outer donut split by status mix -->
+  <button class="cl" data-st="default layers nobound" data-g="1700" data-m="436" data-o="4" style="inset-inline-start:26%;inset-block-start:40%"></button>
+  <button class="cl" data-st="default layers nobound" data-g="4900" data-m="1410" data-o="5" style="inset-inline-start:52%;inset-block-start:60%"></button>
+  <button class="cl" data-st="default layers nobound" data-g="1200" data-m="342" data-o="3" style="inset-inline-start:22%;inset-block-start:80%"></button>
+  <button class="cl" id="cf" data-st="filtered" style="inset-inline-start:30%;inset-block-start:46%"></button>
+  <div id="mk"></div>
+  <!-- desktop popover anchored to the selected marker -->
+  <div class="pop on-desk" id="pop" data-st="popup nophoto search">
+   <div class="card gl2 acard" role="dialog" aria-labelledby="pp">
+    <div class="top"><span class="thumb" aria-hidden="true" data-st="!nophoto"></span><span class="thumb none" data-st="nophoto" data-k="import.no_photo"></span>
+     <span class="grow"><b id="pp" data-f="nm"></b><small data-f="no"></small><small data-f="cat"></small><span class="st" data-f="st"></span></span>
+     <button class="btn ic" data-go="zoomed" data-al="action.close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
+    <a class="btn sec bk" href="04-asset-details.html"><span data-k="action.view_details"></span></a>
    </div>
   </div>
  </div>
 
- <div class="mbar">
-  <label class="sbox"><svg class="i" aria-hidden="true"><use href="#search"/></svg><input type="search" data-ph="search.placeholder" data-al="search" data-st="!search !empty"><input type="search" value="GA-000010" dir="ltr" data-st="search"><input type="search" value="zzz" dir="ltr" data-st="empty"></label>
-  <a class="btn ic g fb" href="03-asset-list.html#state=filters" data-al="filter"><svg class="i" aria-hidden="true"><use href="#filter"/></svg><span class="badge" data-st="filtered" data-n="1"></span></a>
- </div>
- <p class="cnt" data-st="default zoomed popup nophoto" data-k="list.count" data-a='{"n":10000}'></p>
- <p class="cnt" data-st="filtered" data-k="list.count" data-a='{"n":12}'></p>
- <p class="cnt" data-st="search" data-k="list.count" data-a='{"n":1}'></p>
- <p class="pill" role="status" data-st="loading" data-k="map.loading"></p>
-
- <div class="mctl">
-  <button class="btn ic g" data-al="map.zoom_in"><svg class="i" aria-hidden="true"><use href="#zin"/></svg></button>
-  <button class="btn ic g" data-al="map.zoom_out"><svg class="i" aria-hidden="true"><use href="#zout"/></svg></button>
-  <button class="btn ic g" data-go="layers" data-al="boundary_layers" aria-expanded="false" data-st="!layers !nobound"><svg class="i" aria-hidden="true"><use href="#layers"/></svg></button>
-  <button class="btn ic g" data-go="default" data-al="boundary_layers" aria-expanded="true" data-st="layers nobound"><svg class="i" aria-hidden="true"><use href="#layers"/></svg></button>
+ <!-- phone: search pill with the filter button inside, then status chips -->
+ <div class="topph on-phone on-map">
+  <label class="sbox" data-test="search"><svg class="ph" aria-hidden="true"><use href="#ph-magnifying-glass"/></svg><input type="search" data-ph="search.placeholder" data-al="search"><a class="btn ic fb" href="03-asset-list.html#state=filters" data-al="filter"><svg class="ph" aria-hidden="true"><use href="#ph-funnel"/></svg><span class="badge" data-st="filtered" data-n="1"></span></a></label>
+  <div class="chips" data-chips data-test="chips"></div>
  </div>
 
- <div class="panel gl2" data-st="layers nobound" role="group" aria-labelledby="lyh">
-  <h2 id="lyh" data-k="boundary_layers"></h2>
+ <!-- controls: one glass stack on the start side (D-066, bilingual-rtl) -->
+ <div class="mctl" role="group" data-al="map.controls" data-test="ctrl-stack">
+  <button class="btn ic" data-al="map.zoom_in"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg></button>
+  <button class="btn ic" data-al="map.zoom_out"><svg class="ph" aria-hidden="true"><use href="#ph-minus"/></svg></button>
+  <hr aria-hidden="true">
+  <button class="btn ic" data-al="map.locate"><svg class="ph" aria-hidden="true"><use href="#ph-crosshair"/></svg></button>
+  <button class="btn ic" data-go="layers" data-al="boundary_layers" aria-expanded="false" data-st="!layers !nobound"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button>
+  <button class="btn ic" data-go="default" data-al="boundary_layers" aria-expanded="true" data-st="layers nobound"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button>
+ </div>
+
+ <!-- small legend chip (opens the layers panel) and the Esri attribution with a scale bar -->
+ <div class="mapfoot">
+  <button class="lgd" data-go="layers"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><svg class="sy" aria-hidden="true"><use href="#s-out"/></svg><span data-k="map.legend"></span></button>
+  <div class="mapinfo"><span class="scale" aria-hidden="true"></span><span data-k="map.scale"></span><bdi dir="ltr">Esri, Maxar</bdi></div>
+ </div>
+
+ <!-- layers and legend: bottom sheet on a phone, popover on desktop -->
+ <section class="lyr gl2" data-st="layers nobound" role="dialog" aria-labelledby="lyh">
+  <button class="grab on-phone" data-go="default" data-al="sheet.toggle"></button>
+  <div class="lh"><h2 id="lyh" data-k="boundary_layers"></h2><button class="btn ic" data-go="default" data-al="action.close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
   <div data-st="layers"><label class="sw"><span data-k="layer.districts"></span><input type="checkbox" role="switch" checked></label><label class="sw"><span data-k="layer.municipalities"></span><input type="checkbox" role="switch"></label></div>
-  <div data-st="nobound"><div class="ban w"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><p data-k="msg.boundaries_unavailable"></p></div><label class="sw"><span data-k="layer.districts"></span><input type="checkbox" role="switch" disabled></label><label class="sw"><span data-k="layer.municipalities"></span><input type="checkbox" role="switch" disabled></label></div>
-  <p class="hint" data-k="layer.source"></p>
- </div>
+  <div data-st="nobound"><div class="ban w" role="status"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><p data-k="msg.boundaries_unavailable"></p></div><label class="sw"><span data-k="layer.districts"></span><input type="checkbox" role="switch" disabled></label><label class="sw"><span data-k="layer.municipalities"></span><input type="checkbox" role="switch" disabled></label></div>
+  <h3 data-k="map.legend"></h3>
+  <ul class="lg"><li class="st"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></li><li class="st"><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><span data-k="status.needs_maintenance"></span></li><li class="st"><svg class="sy" aria-hidden="true"><use href="#s-out"/></svg><span data-k="status.out_of_service"></span></li></ul>
+ </section>
 
- <div class="legend gl" data-st="!popup !nophoto !search">
-  <h2 data-k="map.legend"></h2>
-  <ul><li class="st"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></li><li class="st"><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><span data-k="status.needs_maintenance"></span></li><li class="st"><svg class="sy" aria-hidden="true"><use href="#s-out"/></svg><span data-k="status.out_of_service"></span></li></ul>
+ <!-- phone bottom sheet: peek (count + Add asset) -->
+ <div class="sheet gl2 on-phone" data-test="sheet" data-st="!popup !nophoto !search !layers !nobound">
+  <button class="grab" type="button" data-go="list" data-st="!list" data-al="sheet.toggle" aria-expanded="false"></button>
+  <button class="grab" type="button" data-go="default" data-st="list" data-al="sheet.toggle" aria-expanded="true"></button>
+  <div class="peek" data-st="default zoomed filtered list">
+   <p data-count></p>
+   <a class="btn pri" href="05-asset-form.html" data-ro="admin de"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
+  </div>
+  <ul class="rows" data-rows data-st="list"></ul>
+  <div class="peek" data-st="loading"><p role="status" data-k="map.loading"></p><div class="sk" style="flex:1;min-width:96px"></div></div>
+  <div class="peek" data-st="empty" role="status"><p data-k="msg.no_assets"></p><button class="btn sec" data-go="default"><span data-k="action.clear_filters"></span></button></div>
+  <div class="peek" data-st="error" role="alert"><p data-k="msg.load_failed"></p><button class="btn sec" data-go="default"><span data-k="action.retry"></span></button></div>
  </div>
-
- <!-- phone popup: bottom card -->
- <div class="card ph-card gl2" data-st="popup nophoto search" role="dialog" aria-labelledby="pc">
-  <div class="top"><span class="thumb" data-st="!nophoto"></span><span class="thumb none" data-st="nophoto" data-k="import.no_photo"></span>
-   <span class="grow"><b id="pc"><bdi>Street light A</bdi></b><small><bdi dir="ltr" data-d="GA-000010"></bdi></small><small data-k="data:cat.lights"></small><span class="st"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></span></span>
-   <button class="btn ic" data-go="zoomed" data-al="action.close"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
-  <a class="btn pri bk" href="04-asset-details.html"><span data-k="action.view_details"></span><span class="go" aria-hidden="true"><svg class="i flip"><use href="#arrow"/></svg></span></a>
+ <!-- phone bottom sheet: marker selected, asset card -->
+ <div class="sheet gl2 on-phone acard" data-test="sheet" data-st="popup nophoto search" role="dialog" aria-labelledby="pc">
+  <button class="grab" data-go="zoomed" data-al="sheet.toggle"></button>
+  <div class="top"><span class="thumb" aria-hidden="true" data-st="!nophoto"></span><span class="thumb none" data-st="nophoto" data-k="import.no_photo"></span>
+   <span class="grow"><b id="pc" data-f="nm"></b><small data-f="no"></small><small data-f="cat"></small><span class="st" data-f="st"></span></span>
+   <button class="btn ic" data-go="zoomed" data-al="action.close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
+  <a class="btn pri bk" href="04-asset-details.html"><span data-k="action.view_details"></span></a>
  </div>
-
- <div class="center" data-st="empty"><div class="box gl2" role="status"><svg class="i" aria-hidden="true"><use href="#search"/></svg><p style="margin:0;font-weight:600" data-k="msg.no_assets"></p><button class="btn sec" data-go="default"><span data-k="action.clear_filters"></span></button></div></div>
- <div class="center" data-st="error"><div class="box gl2" role="alert"><svg class="i" aria-hidden="true" style="color:var(--out)"><use href="#alert"/></svg><p style="margin:0" data-k="msg.load_failed"></p><button class="btn sec" data-go="default"><span data-k="action.retry"></span></button></div></div>
 </div>
 
-<nav class="bnav ph" data-al="nav.main">
- <a href="06-map.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#map"/></svg><span data-k="nav.map"></span></a>
- <a href="03-asset-list.html"><svg class="i" aria-hidden="true"><use href="#list"/></svg><span data-k="nav.assets"></span></a>
- <a class="add" href="05-asset-form.html" data-ro="admin de"><svg class="i" aria-hidden="true"><use href="#plus"/></svg><span data-k="action.add_asset"></span></a>
- <a href="02-home-navigation.html#state=more" data-ro="admin de"><svg class="i" aria-hidden="true"><use href="#menu"/></svg><span data-k="nav.more"></span></a>
+<nav class="bnav on-phone" data-al="nav.main">
+ <a href="06-map.html" aria-current="page"><svg class="ph" aria-hidden="true"><use href="#ph-map-trifold"/></svg><span data-k="nav.map"></span></a>
+ <a href="03-asset-list.html"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg><span data-k="nav.assets"></span></a>
+ <a href="02-home-navigation.html#state=more" data-ro="admin de"><svg class="ph" aria-hidden="true"><use href="#ph-list"/></svg><span data-k="nav.more"></span></a>
 </nav>
 
 </div></div></div>
 
 <section class="note" dir="ltr">
-<h2>Screen note: 06 Map (Step A hero screen, revision 2: Jade pebble morning, D-071)</h2>
+<h2>Screen note: 06 Map (Step A hero screen, revision 3: minimalist and modern map UI, D-072)</h2>
 <ul>
-<li><b>Identity:</b> the Forest mark opens the phone header (32 px) and the desktop top bar (34 px, the inverse "dark" mark: Paper tile, Ink pin, so it stands out on the Forest-tinted bar). The map is the product, so the brand stays in the chrome: Forest for selected and active things, Paper clusters with a Forest ring, 44 px round glass buttons, pill search. Status markers keep their own colours and shapes and are never tinted by the brand. Favicon: <code>brand/favicon.svg</code>.</li>
-<li><b>Stories:</b> US-024 (all assets in clusters on the Esri hybrid base map; marker colour <b>and</b> shape per status; legend in the UI language), US-025 (tap a marker: popup with number, name, category, status, first photo or <code>import.no_photo</code>, View details), US-026 (search and filters drive the map; result count; centre on a single result; <code>msg.no_assets</code>), US-027 (Districts and Municipalities layers, both off at start, names in the UI language, disabled with <code>msg.boundaries_unavailable</code>, no editing), US-020 AC4 (filters shared with the list), US-046 (language switch always visible).</li>
-<li><b>Base map and clustering</b> are the ArcGIS Maps SDK's own (D-033, D-051, D-059). The wireframe draws clusters as Paper discs with a Forest ring and an Ink count, so clusters never look like a status. At street level clusters split into the status markers.</li>
-<li><b>Status markers (changed in revision 2):</b> blue circle + check (Good condition), amber triangle + "!" (Needs maintenance), red square + ✕ (Out of service), each with a white or dark outline so it stands out on imagery. Good is now blue (<code>#1A62B5</code>) because the old green (<code>#00805E</code>, hue 164°) sat in the same hue family as Slate green (170°) and the brand greens; see the comparison on the brand board. A selected marker is drawn larger.</li>
-<li><b>Boundary layers</b> are the BO's map-service layers shown live (D-061). Outlines are white for contrast on imagery; labels sit on a Paper plate (0.92) with Forest text. In English a district without an English name shows its Arabic name (D-064), here the fixture district B-NE "حي الاختبار". Test fixture names (Al Olaya, Al Malaz) are sample data; the real names come from the map service.</li>
-<li><b>Layout:</b> the map is never mirrored. Zoom and the layer button sit on the start side (right in Arabic); the result count is on the end side; the legend sits at the bottom start. On a phone the popup is a card above the tab bar, and it hides the legend while open. On desktop the popup is a popover anchored to the marker.</li>
-<li><b>Search on the map</b> uses the same box as the list (number or name). It is a form field, so it is a solid plate (white 0.94), not glass. One result: the map centres on it and opens its popup. Several results: the map fits them all.</li>
-<li><b>Buttons:</b> language is a segmented control in the header (phone) and the top bar (desktop), two 44 px options. Zoom, layers and filter are 44 px round glass icon buttons (Paper 0.78, no blur, so few blurred areas on phones; the open layers button turns solid Forest). "View details" is the primary pill with an end bubble (arrow mirrors in Arabic). "Clear filters" and "Try again" are secondary pills (Pale jade tint, Forest text). On the dark desktop bar the primary "Add asset" is the inverse pill (Paper fill, Forest text) and the focus ring swaps to a white outer ring. Every button has hover, pressed, focus-visible (double ring), disabled and busy states; see the brand board.</li>
-<li><b>States:</b> loading keeps the base map usable and shows "Loading assets…" (no full-page spinner); error and no-match show a card with one action. Filters open the shared filter panel (see 03).</li>
-<li><b>Glass (D-067, D-071), the main showcase:</b> the map runs full-bleed under the header and the tab bar (phone) or the Forest-tinted top bar (desktop). Fills are a little more transparent than in revision 1. <b>Level 1</b> (Paper 0.62, blur 18 px, saturate 170%): header, tab bar, legend. <b>Level 2</b> (Paper 0.76): the layer panel, the popup card or popover, the no-match and error cards. <b>Tinted</b> (Forest 0.80): desktop top bar. <b>Chip</b> (Paper 0.80, no blur): icon buttons and the result count. Panels never overlap: the popup hides the legend, the layer panel hides the count. The mock imagery includes a near-black patch under the header so the worst case is visible.</li>
-<li><b>Worst-case contrast over pure black imagery</b> (the darkest imagery can be): level 1 composites to <code>#989898</code>, so only <b>Ink</b> is used for text on it (4.8:1; Forest would be 3.1:1, Slate ink 2.7:1). Level 2 composites to <code>#BABABA</code>: Ink 7.2:1, Forest 4.6:1 (used for secondary lines such as category and number), Slate ink 4.0:1 (not used on level 2 over imagery). Chip <code>#C4C4C4</code>: Ink 8.0:1, Forest 5.1:1 (result count). Tinted bar over a white backdrop (<code>#667162</code>): white 5.1:1. Active top-bar item sits on a darker plate (Ink 0.34), so it passes too. <b>Text plates</b> are needed (and used) for: the search field (white 0.94: Ink 12.2:1, placeholder Slate ink 6.8:1), the district labels (Paper 0.92 with Forest text, 6.8:1) and the "no photo" thumbnail (solid Paper). Fallback: opaque <code>#F5F5F5</code> panels and a Forest top bar. Status markers sit on the map itself (filled shapes with outlines), never on glass. No backdrop moves except when the user pans. No ancestor of a glass element has <code>transform</code> or <code>filter</code>.</li>
+<li><b>Stories:</b> US-024 (all assets in clusters on the Esri hybrid base map; status by shape and label; legend in the UI language), US-025 (tap a marker: asset card with photo or <code>import.no_photo</code>, number, name, category, status, View details), US-026 (search and filters drive the map; result count; centre on a single result; <code>msg.no_assets</code>), US-027 (Districts and Municipalities layers, both off at start, names in the UI language, disabled with <code>msg.boundaries_unavailable</code>, no editing), US-020 AC4 (the filter button opens the same filters as the list), US-046 (language switch always visible).</li>
+<li><b>One primary action:</b> Add asset (Forest pill, Data Entry and Admin only). On a phone it sits in the bottom sheet's peek; when a marker is selected the sheet becomes the asset card and its View details is the primary instead. On desktop Add asset is the inverse pill in the top bar and View details in the popover is secondary. Viewers see neither.</li>
+<li><b>Phone (375 px):</b> slim glass header (mark, title, language switch, account), then one white search pill with the filter button inside it (a badge shows 1 when a status filter is on), then one scrollable row of status chips: All, Good condition, Needs maintenance, Out of service (shape and label, never colour alone; selected = Forest). Bottom: a level-2 sheet with a grab handle. Peek = result count and Add asset. Tapping or dragging the handle expands the sheet to a half-height results list (the same rows as the desktop panel; tap a row to select its marker); the handle collapses it again (state "Phone: sheet expanded to results"). The full list stays on the Assets tab. Tapping a marker turns the sheet into the asset card; close or the handle goes back to the peek. Tab bar below: Map, Assets, More (More only for Data Entry and Admin).</li>
+<li><b>Desktop (1366 px):</b> a solid start-side results panel (search, status chips, result count, rows). Rows show the category icon, name, status shape and label, and the number. Hovering or focusing a row rings its marker; clicking selects it, opens the popover on the map and marks the row current. The panel is solid because it is a list. The map fills the rest, with the popover on the selected marker.</li>
+<li><b>Map controls:</b> one glass stack on the <b>start</b> side at both widths (right in Arabic, left in English, as the <code>bilingual-rtl</code> skill says and as the spike verified with <code>top-leading</code>, D-066): zoom in, zoom out, a divider, my location (crosshair), layers. 44 px each, no other floating buttons. On a phone it sits below the chips; on desktop it sits at the top of the map, just past the results panel. The layers button opens the layers panel (bottom sheet on a phone, popover next to the stack on desktop) with the boundary switches and the legend. A small Legend chip shows the three status shapes and opens the same panel; with the scale bar and the Esri attribution it sits at the bottom start, and on a phone it is hidden while a tall sheet (asset card, results list, layers) is open. The map itself never mirrors.</li>
+<li><b>Test hooks</b> (for scripted checks): <code>data-test</code> = <code>search</code> (the search pill or field, one per layout), <code>chips</code> (the status chip row), <code>sheet</code> (the phone bottom sheet, peek and asset card), <code>ctrl-stack</code>, <code>result-row</code>, <code>cluster</code>, <code>marker</code>. The helper classes for the two layouts are <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> means "icon" only.</li>
+<li><b>Markers:</b> a white 28 px badge holding the category icon in Forest (street light = lightbulb, sign = signpost, bench = armchair, bin = trash), with a small filled status badge on the corner: blue circle and check, amber triangle and "!", red square and X (Q-059: Good is blue). Selected: 36 px with a Forest ring and a white outer ring. The hit area is 44 px.</li>
+<li><b>Clusters:</b> a white disc with the count and an outer donut split by status mix (blue, amber, red, with white gaps; a minimum visible slice of 8% so a tiny share still shows). Size steps by count: under 100 = 44 px, under 1,000 = 52 px, 1,000 or more = 60 px. The colours are only a quick read: each cluster has an accessible name with the numbers per status label, and the status shapes and labels are in the chips, legend and list.</li>
+<li><b>Imagery mock:</b> SVG with a sea gradient and shore, urban block texture, parks, arterial roads, grain and soft Arabic labels, with a near-black patch under the header so the worst case is visible. The real base map is the ArcGIS Maps SDK's (D-033, D-051, D-059).</li>
+<li><b>Boundary layers</b> are the BO's map-service layers shown live (D-061): white outlines, labels on a Paper plate (0.92) in Forest. In English a district without an English name shows its Arabic name (D-064), here "حي الاختبار". Fixture names (Al Olaya, Al Malaz) are sample data.</li>
+<li><b>States:</b> loading = skeleton in the sheet or panel, the map stays usable; error and no match = a message with one action in the sheet or panel (no floating cards); boundaries unavailable = warning in the layers panel with disabled switches. Wording uses the glossary keys.</li>
+<li><b>Icons:</b> one family, Phosphor Regular (MIT), as an inline <code>&lt;symbol id="ph-…"&gt;</code> sprite. The paths are the official Phosphor SVGs from <code>brand/icons/sprite.svg</code> (filled, <code>fill: currentColor</code>, no stroke), pasted into the hidden sprite. The full list and mapping is in HO-004a. No emoji. Decorative icons are hidden from screen readers; icon buttons have an accessible name.</li>
+<li><b>Glass (D-067, D-071, D-072):</b> level 1 (0.62): header, tab bar. Level 2 (0.76): the sheet, the layers panel, the popover. Chip (0.80, no blur): the control stack and the Legend chip. One shadow level for everything floating, no sheen or inner highlight. Worst-case contrast over black imagery: level 1 Ink 4.8:1; level 2 Ink 7.1, Forest 4.6; chip Forest 5.1. Plates (no blur): search pill (white 0.94), status chips (white 0.94 or Forest), district labels, scale plate. Fallback: opaque Paper and a Forest bar. No ancestor of a glass element has <code>transform</code> or <code>filter</code> (the markers and clusters use <code>transform</code> but are not glass and have no glass children).</li>
+<li><b>Type:</b> three sizes only: 1.1em (title), 1em, 0.85em. Spacing is on an 8 px grid.</li>
 </ul>
 </section>
 
@@ -300,35 +387,77 @@ const K={
 '+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.more':['المزيد','More'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],
 'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],
 'interactive_map':['الخريطة التفاعلية','Interactive map'],'search':['البحث','Search'],'filter':['التصفية','Filter'],'+search.placeholder':['ابحث برقم الأصل أو اسمه','Search by asset number or name'],
-'+list.count':['{n} أصل','{n} assets'],'+map.loading':['جارٍ تحميل الأصول…','Loading assets…'],
-'+map.zoom_in':['تكبير','Zoom in'],'+map.zoom_out':['تصغير','Zoom out'],
+'+filter.all':['الكل','All'],'+list.count':['{n} أصل','{n} assets'],'+list.results':['نتائج الخريطة','Map results'],'+map.loading':['جارٍ تحميل الأصول…','Loading assets…'],
+'+map.zoom_in':['تكبير','Zoom in'],'+map.zoom_out':['تصغير','Zoom out'],'+map.locate':['موقعي','My location'],'+map.controls':['أدوات الخريطة','Map controls'],'+map.scale':['٢٠٠ م','200 m'],'+sheet.toggle':['توسيع اللوحة أو طيّها','Expand or collapse the panel'],
 'boundary_layers':['طبقات الحدود','Boundary layers'],'layer.districts':['الأحياء','Districts'],'layer.municipalities':['البلديات','Municipalities'],
-'+layer.source':['من خدمة الخرائط في الجهة.','From the organisation’s map service.'],
 'map.legend':['دليل الرموز','Legend'],
 'status.good':['بحالة جيدة','Good condition'],'status.needs_maintenance':['يحتاج إلى صيانة','Needs maintenance'],'status.out_of_service':['خارج الخدمة','Out of service'],
-'data:cat.lights':['أعمدة الإنارة','Street lights'],'data:d.olaya':['العليا','Al Olaya'],'data:d.malaz':['الملز','Al Malaz'],'data:d.rawdah':['حي الاختبار','حي الاختبار'],
+'data:cat.lights':['أعمدة الإنارة','Street lights'],'data:cat.sign':['اللوحات الإرشادية','Guide signs'],'data:cat.bench':['المقاعد','Benches'],'data:cat.bin':['الحاويات','Bins'],
+'data:d.olaya':['العليا','Al Olaya'],'data:d.malaz':['الملز','Al Malaz'],'data:d.rawdah':['حي الاختبار','حي الاختبار'],
 'import.no_photo':['لا توجد صورة','No photo'],'action.view_details':['عرض التفاصيل','View details'],'+action.close':['إغلاق','Close'],
 'action.clear_filters':['مسح عوامل التصفية','Clear filters'],'+action.retry':['إعادة المحاولة','Try again'],
 'msg.no_assets':['لا توجد أصول.','No assets found.'],'msg.boundaries_unavailable':['حدود الأحياء والبلديات غير متاحة حاليًا.','District and municipality boundaries are not available.'],
 '+msg.load_failed':['تعذّر تحميل البيانات. تحقق من الاتصال ثم حاول مرة أخرى.','The data couldn’t load. Check your connection and try again.']
 };
 const P=new Set();for(const k of Object.keys(K))if(k[0]=='+'){K[k.slice(1)]=K[k];P.add(k.slice(1));delete K[k]}
-const S={lang:'ar',w:375,state:'',role:''},L=()=>S.lang=='ar',$$=q=>document.querySelectorAll(q);
+const S={lang:'ar',w:375,state:'',role:'',chip:'all',sel:1},L=()=>S.lang=='ar',$$=q=>document.querySelectorAll(q),$=q=>document.querySelector(q);
 const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
 const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
 function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x in a){let r=a[x];r=Array.isArray(r)?r[L()?0:1]:typeof r=='number'?nf(r):'⁦'+dg(r)+'⁩';s=s.split('{'+x+'}').join(r)}return s}
 const ok=(l,v)=>{const a=l.split(' ');return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
-function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';const dv=document.querySelector('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
-$$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(e.dataset.a));e.classList.toggle('prop',P.has(e.dataset.k))});
-$$('[data-ph]').forEach(e=>e.placeholder=tx(e.dataset.ph));$$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al)));
-$$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));$$('[data-n]').forEach(e=>e.textContent=nf(+e.dataset.n));
-$$('[data-st],[data-ro]').forEach(e=>e.hidden=!((!e.dataset.st||ok(e.dataset.st,S.state))&&(!e.dataset.ro||ok(e.dataset.ro,S.role))));
-$$('[data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
+/* sample data: asset names are stored as entered (D-015) */
+const A=[
+{id:1,no:'GA-000010',nm:'Street light A',c:'lights',s:'good',x:50,y:52},
+{id:2,no:'GA-000011',nm:'عمود إنارة ب',c:'lights',s:'maint',x:24,y:62},
+{id:3,no:'GA-000012',nm:'Guide sign 4',c:'sign',s:'out',x:48,y:76},
+{id:4,no:'GA-000013',nm:'Bench 7',c:'bench',s:'good',x:30,y:36},
+{id:5,no:'GA-000014',nm:'Bin 12',c:'bin',s:'good',x:62,y:42},
+{id:6,no:'GA-000015',nm:'Street light C',c:'lights',s:'good',x:58,y:68},
+{id:7,no:'GA-000016',nm:'لوحة إرشادية 9',c:'sign',s:'maint',x:38,y:48},
+{id:8,no:'GA-000017',nm:'Bin 3',c:'bin',s:'out',x:20,y:80},
+{id:9,no:'GA-000018',nm:'Bench 2',c:'bench',s:'out',x:44,y:28}];
+const ICON={lights:'lightbulb',sign:'signpost',bench:'armchair',bin:'trash'};
+const SS={good:['s-good','status.good'],maint:['s-maint','status.needs_maintenance'],out:['s-out','status.out_of_service']};
+const CNT={all:10000,good:7800,maint:2188,out:12};
+const CH=[['all'],['good'],['maint'],['out']];
+/* donut ring from the status mix (min visible slice 8%, white gaps) */
+function ring(g,m,o){const seg=[[g,'#1A62B5'],[m,'#F0B323'],[o,'#B3261E']].filter(s=>s[0]>0);if(seg.length==1)return seg[0][1];const t=g+m+o;let w=seg.map(s=>Math.max(s[0]/t*100,8));const sum=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/sum*100);let p=0,out=[];seg.forEach((s,i)=>{out.push(s[1]+' '+p+'% '+(p+w[i]-2)+'%','#fff '+(p+w[i]-2)+'% '+(p+w[i])+'%');p+=w[i]});return 'conic-gradient('+out.join(',')+')'}
+(function(){const box=$('#mk');A.forEach(a=>{const b=document.createElement('button');b.type='button';b.className='mk';b.id='m-'+a.id;b.dataset.id=a.id;b.dataset.test='marker';b.dataset.go='popup';b.dataset.status=a.s;b.style.insetInlineStart=a.x+'%';b.style.insetBlockStart=a.y+'%';b.innerHTML='<svg class="ph" aria-hidden="true"><use href="#ph-'+ICON[a.c]+'"/></svg><svg class="sb" aria-hidden="true"><use href="#'+SS[a.s][0]+'"/></svg>';box.appendChild(b)})})();
+function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';const dv=$('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
+ const st=S.state;if(st!='filtered')S.chip='all';else if(S.chip=='all')S.chip='out';
+ if(st=='search'||st=='nophoto')S.sel=1;
+ const sel=['popup','nophoto','search'].includes(st),showAll=['zoomed','popup','nophoto','list'].includes(st);
+ const cnt=st=='search'?1:st=='filtered'?CNT[S.chip]:st=='empty'?0:CNT.all;
+ const app=$('#app');app.classList.toggle('lyr-open',st=='layers'||st=='nobound');app.classList.toggle('hide-foot',st=='layers'||st=='nobound'||st=='list');app.classList.toggle('hide-lgd',sel);app.style.setProperty('--sh',st=='list'?'336px':sel?'208px':(st=='empty'||st=='error')?'136px':'88px');
+ /* markers */
+ A.forEach(a=>{const e=$('#m-'+a.id);let v=showAll||(st=='filtered'&&a.s==S.chip)||(st=='search'&&a.id==1);e.hidden=!v;e.classList.toggle('sel',v&&sel&&a.id==S.sel);e.setAttribute('aria-label',a.nm+', '+dg(a.no)+', '+tx('data:cat.'+a.c)+', '+tx(SS[a.s][1]))});
+ /* clusters */
+ const cf=$('#cf');const left=CNT[S.chip]-A.filter(a=>a.s==S.chip).length;cf.dataset.g=S.chip=='good'?left:0;cf.dataset.m=S.chip=='maint'?left:0;cf.dataset.o=S.chip=='out'?left:0;
+ $$('.cl').forEach(e=>{const g=+e.dataset.g,m=+e.dataset.m,o=+e.dataset.o,n=g+m+o;e.style.background=ring(g,m,o);e.className='cl '+(n<100?'s1':n<1000?'s2':'s3');e.dataset.test='cluster';e.innerHTML='<span>'+nf(n)+'</span>';e.setAttribute('aria-label',nf(n)+': '+(g?nf(g)+' '+tx('status.good')+', ':'')+(m?nf(m)+' '+tx('status.needs_maintenance')+', ':'')+(o?nf(o)+' '+tx('status.out_of_service'):''))});
+ /* chips */
+ $$('[data-chips]').forEach(c=>{c.innerHTML='';CH.forEach(([k])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.chip=k;b.setAttribute('aria-pressed',String(S.chip==k));b.innerHTML=(k=='all'?'':'<svg class="sy" aria-hidden="true"><use href="#'+SS[k][0]+'"/></svg>')+'<span>'+tx(k=='all'?'filter.all':SS[k][1])+'</span>';c.appendChild(b)})});
+ /* desktop rows */
+ const vis=st=='filtered'?A.filter(a=>a.s==S.chip):st=='search'?[A[0]]:A;
+ $$('[data-rows]').forEach(u=>{u.innerHTML='';vis.forEach(a=>{const li=document.createElement('li');li.innerHTML='<button class="row" type="button" data-test="result-row" data-go="popup" data-id="'+a.id+'"'+(sel&&a.id==S.sel?' aria-current="true"':'')+'><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-'+ICON[a.c]+'"/></svg></span><span class="rt"><b><bdi>'+a.nm+'</bdi></b><small><svg class="sy" aria-hidden="true"><use href="#'+SS[a.s][0]+'"/></svg>'+tx(SS[a.s][1])+'</small></span><span class="no"><bdi dir="ltr">'+dg(a.no)+'</bdi></span>';u.appendChild(li)})});
+ /* selected asset: card, popover */
+ const a=A.find(x=>x.id==S.sel)||A[0];
+ $$('[data-f]').forEach(e=>{const f=e.dataset.f;if(f=='nm')e.innerHTML='<bdi>'+a.nm+'</bdi>';else if(f=='no')e.innerHTML='<bdi dir="ltr">'+dg(a.no)+'</bdi>';else if(f=='cat')e.textContent=tx('data:cat.'+a.c);else e.innerHTML='<svg class="sy" aria-hidden="true"><use href="#'+SS[a.s][0]+'"/></svg><span>'+tx(SS[a.s][1])+'</span>'});
+ const pop=$('#pop');pop.style.insetInlineStart='calc('+a.x+'% - 160px)';pop.style.insetBlockEnd='calc('+(100-a.y)+'% + 32px)';
+ $$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(e.dataset.a));e.classList.toggle('prop',P.has(e.dataset.k))});
+ $$('[data-ph]').forEach(e=>e.placeholder=tx(e.dataset.ph));$$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al)));
+ $$('input[type=search]').forEach(i=>{i.value=st=='search'?'GA-000010':st=='empty'?'zzz':'';i.dir=i.value?'ltr':'auto'});
+ $$('[data-count]').forEach(e=>e.textContent=tx('list.count',{n:cnt}));$$('[data-n]').forEach(e=>e.textContent=nf(+e.dataset.n));$$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));
+ $$('[data-st],[data-ro]').forEach(e=>{if(e.classList.contains('mk'))return;e.hidden=!((!e.dataset.st||ok(e.dataset.st,S.state))&&(!e.dataset.ro||ok(e.dataset.ro,S.role)))});
+ $$('[data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
 $$('.wf [data-sel]').forEach(s=>S[s.dataset.sel]=s.value);
 {const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state']){let v=q.get(k);if(v==null)continue;if(k=='role'&&v=='de2')v='de';if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');S[k]=k=='w'?+v:v;R();return}
-const g=e.target.closest('[data-go]');if(g){e.preventDefault();S.state=g.dataset.go;R();return}
+const c=e.target.closest('[data-chip]');if(c){S.chip=c.dataset.chip;S.state=S.chip=='all'?'default':'filtered';R();return}
+const g=e.target.closest('[data-go]');if(g){e.preventDefault();if(g.dataset.id)S.sel=+g.dataset.id;S.state=g.dataset.go;R();return}
 const a=e.target.closest('a[href*=".html"]');if(a){const[f,hs]=a.getAttribute('href').split('#');const p=new URLSearchParams(hs||'');p.set('lang',S.lang);p.set('w',S.w);if(S.role&&!p.has('role'))p.set('role',S.role);a.href=f+'#'+p;return}});
+/* hovering or focusing a result row rings its marker */
+function hl(e){$$('.mk.hl').forEach(m=>m.classList.remove('hl'));const r=e.target.closest&&e.target.closest('.row');if(r){const m=document.getElementById('m-'+r.dataset.id);if(m&&!m.hidden)m.classList.add('hl')}}
+document.addEventListener('mouseover',hl);document.addEventListener('focusin',hl);document.addEventListener('mouseout',()=>$$('.mk.hl').forEach(m=>m.classList.remove('hl')));
 document.addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(s){S[s.dataset.sel]=s.value;R()}if(e.target.id=='keys')document.body.classList.toggle('keys',e.target.checked)});
 R();
 </script>

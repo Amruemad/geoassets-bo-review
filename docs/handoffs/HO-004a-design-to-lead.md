@@ -1,124 +1,174 @@
-# HO-004a · Designer → Lead · TASK-004 Step A, revision 2 (Jade pebble morning)
+# HO-004a · Designer → Lead · TASK-004 Step A, revision 3 (minimalist, modern map)
 
 ```
-From: Product Designer   To: Lead (then BO checkpoint)   Ref: TASK-004 (Amendment, D-067, D-068, D-071)
+From: Product Designer   To: Lead (then BO checkpoint)   Ref: TASK-004 (D-067, D-068, D-071, D-072)
 Type: Handoff
 Status: SUBMITTED
-Revision: 2 (replaces revision 1, "Gulf coast", which the BO rejected)
+Revision: 3 (replaces revision 2; revisions 1 and 2 were rejected or superseded by the BO)
 ```
 
-## What changed from revision 1
+## Change round after the Lead's render review (map only; login and brand board approved)
 
-| Item | Revision 1 | Revision 2 |
+Root cause of defects 1, 2 and 3: **a class-name clash in `06-map.html`.** `.ph` was both the icon class (`width:24px;height:24px`) and the "phone-only" helper. So every phone-only block (header, search and chips, sheet, tab bar, handle) was forced to 24 px, which collapsed the chips, the pill, the sheet (34×24 at x=394) and clipped the header title; and on desktop `.ph{display:none!important}` hid every icon. Fixed by renaming the helpers to `.on-phone` and `.on-desk`; `.ph` now means "icon" only. Every icon `svg` has an explicit 24 px size (16–20 px inside markers and chips) and `fill:currentColor`.
+
+| # | Defect | Fix |
 |---|---|---|
-| Palette | Tide, Deep tide, Haze, Pearl, Ink, Dune | BO's five: Sage `#7B9669`, Mist `#E6E6E6`, Forest `#404E3B`, Slate green `#6C8480`, Pale jade `#BAC8B1`, plus derived shades only (design-system.md section 2). Every Tide/Deep tide/Haze/Pearl/Dune value is gone. |
-| Logo | Teal tile, Dune accent | Same shape. Forest tile (Forest light to Forest), Paper pin, Forest squares, Sage placed square. All variants recoloured; dark version is an inverse colourway (Paper tile, Ink pin). |
-| Glass | white .78 / .90 / chip .94, blur 20 | Paper .62 / .76 / chip .80, Forest bar .80, blur 18 px, saturate 170%. A text-plate rule added. |
-| Buttons | 12 px corners, Tide fill | Pills: primary (Forest, soft inner highlight, optional end bubble), secondary (Pale jade tint), tertiary (text), round 44 px glass icon buttons, segmented control (language switch), inverse primary for the dark bar. Hover, pressed, focus-visible (double ring), disabled and loading states. |
-| Font | IBM Plex Sans Arabic, named only | Same family, now with `@font-face` to `brand/fonts/` and a system fallback (the font files are not in the repo yet: Q-060). |
-| Good status | green `#00805E` | **blue `#1A62B5`** (see rationale). Amber and red unchanged; shapes and labels unchanged. |
+| 1 | Phone layout collapsed | The clash above. Sheet, search pill, chips and tab bar now size normally. |
+| 2 | Header title clipped | Title is `flex:1 1 0` with ellipsis; the switch and account button are `flex:none`; the clash no longer shrinks the header. |
+| 3 | Icons not rendered | The clash above. |
+| 4 | Desktop chips overflow | The chips wrap onto two lines in the panel (the grid column is `minmax(0,1fr)`). The phone row still scrolls horizontally. |
+| Q1 | Controls side | Start side at both widths (right in Arabic, left in English). Phone: below the chips. Desktop: top of the map, just past the results panel; the layers popover opens beside it. The Legend chip hides on a phone while a tall sheet is open. |
+| Q2 | Grab handle | Expands the phone sheet to a half-height results list (new state "Phone: sheet expanded to results"); the handle collapses it. The Assets tab keeps the full list. |
+| Q3 | Donut colours | Accepted as supplementary. |
+| — | `data-test` hooks | `search`, `chips`, `sheet`, `ctrl-stack`, `result-row`, `cluster`, `marker` (listed in the screen note). `search` and `chips` appear once per layout (phone and desktop), `sheet` on the peek and on the asset card. |
 
-## What is delivered
+I still cannot render: these fixes are by code reading, so please run the same Playwright probe again.
+
+## Delivered
 
 | Output | Path |
 |---|---|
-| Logo, bilingual (primary) | `docs/02-product-design/brand/logo.svg` |
-| Logo, Arabic / English | `brand/logo-ar.svg`, `brand/logo-en.svg` |
-| Logo for dark backgrounds | `brand/logo-dark.svg` |
-| Logo, one colour | `brand/logo-mono.svg` |
-| Mark (app icon), small mark (favicon), one-colour mark | `brand/logo-mark.svg`, `brand/favicon.svg`, `brand/logo-mark-mono.svg` |
-| Brand board (logo, palette, derived shades, contrast, type, all button types and states, status, glass, do/don't) | `brand/brand-board.html` |
-| Font folder note | `brand/fonts/README.md` |
-| Design system with the tokens | `docs/02-product-design/design-system.md` |
-| Hero screens | `screens/01-login.html`, `screens/06-map.html` |
-| Team board | TB-008 acknowledged; TB-009 posted |
-| Questions | Q-059 (Good = blue), Q-060 (font files); Q-053 and Q-054 still open |
+| Brand board (trimmed, with icons, markers and clusters) | `docs/02-product-design/brand/brand-board.html` |
+| Design system (updated in place, section 7a Icons new) | `docs/02-product-design/design-system.md` |
+| Login (minimalist) | `docs/02-product-design/screens/01-login.html` |
+| Map (redesigned, modern map patterns) | `docs/02-product-design/screens/06-map.html` |
+| Logo files, fonts README, icons | unchanged (`brand/*.svg`; `brand/icons/` is the Lead's) |
+| Team board | TB-010 acknowledged; TB-011 posted |
 
-Screens 02–05 and 07–12 are untouched, as instructed. They still use revision 1 values; Step B moves them.
+Screens 02–05 and 07–12 are untouched (they still use revision 1 values; Step B moves them).
 
-## Design rationale (for the BO)
+## Kept from revision 2 (not changed)
 
-**The idea: "Jade pebble morning."** The BO's five colours are soft greens and greys, like wet pebbles in morning light. They are easy on the eye precisely because they are close to each other: low saturation (10–20%), no neon, no pure white and no pure black. The cost is that they are also close in lightness, so most pairs cannot carry text. The design therefore gives each colour one job:
-- **Forest** is the only dark colour and carries all text and buttons (white on Forest 8.86:1).
-- **Mist** is the page, **Paper** (Mist mixed toward white) is cards, tables and forms.
-- **Pale jade** is every tinted surface: secondary buttons, the language switch track, table headers.
-- **Slate green** draws borders and secondary icons.
-- **Sage** is the single accent: the one square being placed in the logo, and the dashed line on the login backdrop.
+Jade palette and token names; Forest-for-text rule and contrast results; logo; glass levels 0.62 / 0.76 / chip 0.80 with blur 18 px; IBM Plex Sans Arabic, self-hosted, no network links; status shapes (blue for Good, Q-059 pending); RTL and 375 px behaviour; text keys; the state switcher bar; screen notes (rewritten for the new designs).
 
-**Why the colours are easy on the eye** (unchanged principle): a soft grey canvas instead of white; a deep green-black text instead of black (11–13:1, not 21:1); one narrow family of hues; strong colour kept for the three statuses.
+## What I removed, and why
 
-**How the logo relates to assets and maps.** The shape is unchanged: a map pin that holds a register, a grid of four assets. Three squares are assets already on the map (Forest); the fourth (Sage) is the one being placed now. It reads at 16 px (the four squares merge into one), works in one colour (the grid becomes holes), and avoids status shapes. It is original: a pin plus grid drawn for GeoAssets, not Apple's or anyone else's mark.
+| Removed | Why |
+|---|---|
+| Primary button: arrow bubble, inner highlight gradient, drop shadows, lift on hover, scale on press | Decoration with no job. A pill in Forest is already clearly the main action. Hover and pressed now only darken the fill. |
+| Secondary: white rim, inner highlight, shadows | A flat Pale jade tint is enough. |
+| "Icon, glass" and "Inverse primary" as separate button kinds | Now four types: primary, secondary, tertiary, icon. The inverse is the primary on the dark bar; the glass is the control stack container, not a button. |
+| Glass sheen gradient, inner highlight, two-part shadow | One shadow level only (`--shadow`), no sheen. Also makes the stated contrast figures exact (the sheen had added opacity that the figures ignored). |
+| Language switch: 44 px tall pill with inner shadow | Small (32 px visible, 44 px tap area), flat. |
+| Login backdrop: dashed Sage lines, faint pins, extra contour lines, Paper patch | Noise. Now sea, land and three contours. |
+| Login: separate "Log in" heading, arrow bubble, coloured stripes on banners, extra shadows | The product name is the page title; the button says what happens. Banners are flat tints with an icon and text. |
+| Map (old): header + search + separate filter button + count chip + legend panel + zoom column + layer button + popup | Replaced by the new layout below; fewer floating objects. |
+| Brand board: Good-vs-green comparison table, clear-space and logo-contrast tables, Arabic and English lockup tiles, the interactive "try" demo, the dark-satellite and coast glass duplicates, 8 of 14 do/don't | Not needed by the Developer. The board is now: logo, palette with contrast, type, buttons with states, icons, markers and clusters, glass, status, do/don't. |
+| Layer panel source hint (`layer.source`) | Not required by a story. |
 
-**Why Good is now blue.** The brand is green, and the old Good green (`#00805E`, hue 164°) is only 6° from Slate green (170°) and in the same family as Sage and Forest. On the map, a Good marker next to Sage-ringed clusters and Slate icons would read as "brand". Blue `#1A62B5` (hue 212°) is clearly apart, and blue, amber and red are also the standard colour-blind-safe trio. The brand board shows the comparison (hue, saturation, distance). If the BO wants green back, the best option is `#00843D`, with the weaknesses noted in Q-059.
+## Map redesign (BO feedback, Lead's brief)
 
-**Buttons, modern style.** Pill shapes; a primary with a soft inner highlight and a small lift on hover; tinted-glass secondary; text tertiary; 44 px round glass icon buttons; an optional end bubble holding the arrow on the main action (mirrored in Arabic); a segmented control for the language switch. The double focus ring (Paper inside, Forest outside) shows on every surface; on the dark bar it swaps to a white outer ring. Motion is under 0.2 s and stops under `prefers-reduced-motion`.
+- **Phone:** slim glass header, one white search pill with the filter button inside, one scrollable row of status chips (All, Good, Needs maintenance, Out of service), then a bottom sheet with a grab handle. Peek = result count and **Add asset** (Data Entry and Admin only). Tapping a marker turns the sheet into the asset card (photo or "No photo", number, name, category, status, **View details**). The legend is a small Legend chip that opens the layers sheet. Tab bar: Map, Assets, More.
+- **Desktop:** a solid start-side results panel (search, status chips, count, rows) synced with the map: hovering or focusing a row rings its marker, clicking selects it and opens a popover on the marker.
+- **Controls:** one glass stack on the **end** side with zoom +, zoom −, divider, my location, layers. Scale bar and "Esri, Maxar" attribution in a small plate at the bottom start.
+- **Markers:** white 28 px badge with the category icon in Forest, status shape badge on the corner; selected = 36 px with Forest ring. **Clusters:** white disc with the count and a donut ring split by status mix, three size steps.
+- **Imagery mock:** SVG sea gradient and shore, block texture, parks, roads, grain, soft Arabic labels, near-black patch under the header (contrast worst case).
+- **States kept:** loading, error, no match, boundaries unavailable (now in the sheet, the panel or the layers panel, not floating cards), province clusters, street markers, marker selected, imported without photo, layers open, filtered, search; role switch; Arabic RTL (map never mirrored) and English LTR; 360 / 375 / 1366.
+- **One primary action:** Add asset. When a marker is selected on a phone, View details replaces it as the single primary. On desktop View details in the popover is secondary.
+- The old "result count chip" is replaced by the count in the sheet peek (phone) and the panel (desktop), as the Lead's brief specifies.
 
-## Contrast table (WCAG 2.2, computed by hand; the brand board recomputes every row in the browser)
+## Icons used, and their Phosphor names (official SVGs from `brand/icons/sprite.svg`, filled, `currentColor`)
 
-| Pair | Ratio | Result |
+| Icon in the design | Phosphor name | Where |
 |---|---|---|
-| White on Forest (primary button) | 8.86 | AAA |
-| White on Forest hover `#4F6046` / pressed `#303B2C` | 6.8 / 11.7 | AAA |
-| White on the lightest point of the primary highlight `#5B6756` | 5.9 | AA |
-| Forest on Mist / Paper / Pale jade | 7.1 / 8.1 / 5.05 | AAA / AAA / AA |
-| Ink `#262F23` on Paper / Mist / Pale jade | 12.7 / 11.1 / 7.9 | AAA |
-| Slate ink `#465653` on Paper / Mist / Pale jade | 7.1 / 6.2 / **4.4** | AAA / AA / below AA, so not used on Pale jade |
-| Slate green border on Paper / white | 3.67 / 4.0 | Pass 3:1 |
-| Forest focus ring on Mist | 7.1 | Pass 3:1 |
-| White on Sage / on Slate green | **3.28 / 4.0** | Fail: never used for text or buttons |
-| Ink on Sage | **4.23** | Fail for small text: never used |
-| Sage on Paper (logo accent, graphic) | 3.0 | Pass 3:1, decorative |
-| Status shapes on Paper: Good / Needs maintenance outline / Out of service | 5.6 / 8.6 / 6.0 | Pass |
+| Map (tab, desktop panel) | `map-trifold` | map bottom tab bar |
+| Assets (tab) | `map-pin` | map tab bar |
+| More (tab) | `list` | map tab bar |
+| Account | `user` | headers |
+| Search | `magnifying-glass` | search pill, panel |
+| Filter | `funnel` | inside the search pill |
+| Zoom in; Add asset | `plus` | control stack; Add asset buttons |
+| Zoom out | `minus` | control stack |
+| My location | `crosshair` | control stack |
+| Layers and legend | `stack` | control stack |
+| Close | `x` | cards, popover, layers panel |
+| Warning banner | `warning` | boundaries unavailable, load failed |
+| Error banner | `warning-circle` | login error |
+| Locked, session ended | `lock-key` | login |
+| Show / hide password | `eye`, `eye-slash` | login (`eye-slash` is the toggled state, in the sprite, not yet wired) |
+| Category icons | `lightbulb` (street light), `signpost` (sign), `armchair` (bench), `trash` (bin) | markers, list rows |
 
-## Derived shades (the only extras, each mixed from the five)
+Status shapes (blue circle + check, amber triangle + "!", red square + X) are not Phosphor icons: they are the D-066 status shapes, drawn once and kept. No icon was missing from the 52 provided, so none needs adding. No emoji anywhere.
 
-| Shade | Hex | From | For |
-|---|---|---|---|
-| Ink | `#262F23` | Forest + 40% black | Body text |
-| Slate ink | `#465653` | Slate green + 35% black | Secondary text |
-| Paper | `#F5F5F5` | Mist + 60% white | Surfaces, glass fill |
-| Forest hover | `#4F6046` | Forest 75% + Sage 25% | Primary hover |
-| Forest pressed | `#303B2C` | Forest + 25% black | Primary pressed |
-| Forest light | `#5E7252` | Sage 50% + Forest 50% | Logo tile gradient |
-| Line | `#D0D7CC` | Mist 50% + Pale jade 50% | Decorative dividers |
-| Success / Info tints | `#DAE1D6` / `#DFE3E2` | Pale jade 45% / Slate green 16% over Paper | Banners |
+## Pre-delivery checklist (`ui-ux-pro-max` `references/pro-rules.md`), run on screens 01 and 06
 
-Error and warning tints keep their revision 1 values (they derive from the status red and amber, not from the brand).
+I had no browser or screenshot tool in this run, so every "pass" below is by reading the code against the rule, not by seeing it rendered. Items that need a rendered check are marked **Open** and are listed under the limits.
 
-## Glass review (the two hero screens)
+| # | Item | 01 Login | 06 Map | Note |
+|---|---|---|---|---|
+| P1 | Only relevant searches run | Pass | Pass | Data files read directly (script not runnable): Minimalism, Accessible and Ethical, Liquid Glass, Data-Dense, products Government and Hyperlocal |
+| P2 | Quick Reference §1–§3 reviewed as a final pass | Pass | Pass | Contrast, focus, target size, reduced motion, loading buttons, font-display swap, CLS-free layout (fixed heights) |
+| P3 | Tested at 375 px and landscape | Open | Open | 360/375/1366 layouts are coded and the switcher bar sets them; no render done; landscape not tested |
+| P4 | Reduced motion and largest text size | Pass (motion) / Open (text) | Pass (motion) / Open (text) | `prefers-reduced-motion` stops all transitions and the spinner; sizes are in `em`, but not tried at the largest system text size |
+| P5 | Dark mode checked separately | N/A | N/A | The brief has no dark mode; only the Forest bar and the dark logo are dark |
+| P6 | Touch targets ≥ 44 px, nothing behind safe areas | Pass / Open | Pass / Open | Targets: 32 px switch, 40 px chips, 28 px markers and the grab handle have invisible 44 px extensions. Safe areas: wireframe only; the build must add `env(safe-area-inset-*)` to the header, tab bar and sheet |
+| V1 | No emoji as icons | Pass | Pass | Phosphor sprite only |
+| V2 | One icon family and style | Pass | Pass | Phosphor Regular; the status shapes are the only non-Phosphor symbols and are the D-066 shapes |
+| V3 | Official brand assets, correct proportions, clear space | Pass | Pass | Logo mark unchanged, never mirrored |
+| V4 | Pressed states do not shift layout | Pass | Pass | Only the fill changes; the scale and lift were removed |
+| V5 | Semantic tokens, no ad-hoc colours | Pass | Partial | Tokens everywhere except the mock imagery, the ring colours of the cluster donut (the three status hex values) and `#fff` plates, which are listed in the design system |
+| I1 | Pressed feedback on all tappables | Pass | Pass | Hover (pointer only), pressed fill, chip and row hover |
+| I2 | Target size | Pass | Pass | See P6 |
+| I3 | Micro-interaction timing from shared tokens | Pass | Pass | 0.15 s fills; spinner 0.8 s |
+| I4 | Disabled states clear and non-interactive | Pass | Pass | Disabled switches in the layers panel; button disabled style |
+| I5 | Screen reader order matches visual order; descriptive labels | Pass | Partial | Phone DOM order is: header, panel (hidden), map, search and chips, controls, legend, sheets, tab bar. The search is after the map in the DOM but above it visually; the build should move it before the map |
+| I6 | No nested or conflicting gestures | Pass | Pass | Sheet dragging has button alternatives (handle, close); map pan is the only drag |
+| L1 | Primary text ≥ 4.5:1 in light | Pass | Pass | Brand board recomputes in the browser |
+| L2 | Normal primary and secondary text ≥ 4.5:1 | Pass | Pass | Forest on level-1 glass over black fails (3.07), so only Ink is used there |
+| L3 | Dividers, borders, states visible | Pass | Pass | Input border 4.0:1; the control-stack divider is Slate green |
+| L4 | Scrim measured | N/A | N/A | No modal scrim in these two screens |
+| L5 | Both themes tested | N/A | N/A | One theme |
+| Y1 | Safe areas respected | Open | Open | See P6 |
+| Y2 | Scroll content not behind fixed bars | Pass | Pass | Map is full-bleed by design; nothing scrolls under the bars except the result list, which is inside the panel |
+| Y3 | Small phone, large phone, tablet, landscape | Open | Open | Coded; not rendered |
+| Y4 | Gutters adapt by size | Pass | Pass | 16 px phone, 112 px login desktop, 360 px panel |
+| Y5 | 8 px spacing rhythm | Pass | Pass | 4 px only inside small controls |
+| Y6 | Readable text measure | Pass | Pass | No long text blocks |
+| A1 | Decorative icons `aria-hidden` | Pass | Pass | |
+| A2 | Meaningful images and icons have a text alternative | Pass | Pass | Markers and clusters have `aria-label`; the logo mark has a label |
+| A3 | Icon controls have a name and state | Pass | Pass | `aria-label`, `aria-pressed` on chips and switch, `aria-expanded` on layers |
+| A4 | Form fields have labels, hints and errors | Pass | Pass | Login has visible labels; errors are banners at the top (see A11) |
+| A5 | Colour is not the only indicator | Pass | Pass | Status = shape + label; the cluster donut colours are a quick read only and each cluster has a spoken breakdown |
+| A6 | Reduced motion and dynamic text without breakage | Pass / Open | Pass / Open | See P4 |
+| A7 | Sticky UI does not obscure keyboard focus | Open | Open | Sheet and bars are fixed; needs a rendered keyboard pass |
+| A8 | Drag and swipe have alternatives | Pass | Pass | Handle and close button; zoom buttons for pinch |
+| A9 | Authentication allows password managers and paste | Pass | N/A | `autocomplete` set, no paste blocking |
+| A10 | Auto-rotating content has controls | N/A | N/A | None |
+| A11 | Failed forms keep inline errors and focus an error summary | Partial | N/A | The login error is a single banner (`role="alert"`) at the top because it never says which field is wrong (US-001 AC2). There is no multi-field form on these screens |
 
-| Surface | Fill | Worst-case backdrop | Text on it | Result | Plate needed? |
-|---|---|---|---|---|---|
-| Level 1 (header, tab bar, legend) | Paper .62, blur 18, saturate 170% | Black imagery → `#989898` | Ink | 4.8:1 pass | No, because Ink is the only text colour used. Forest (3.1) and Slate ink (2.7) would fail, so they are not used on level 1. |
-| Level 2 (popup, layer panel, cards) | Paper .76 | Black → `#BABABA` | Ink / Forest | 7.1 / 4.6 pass | No for Ink and Forest. Slate ink (4.0) is not used on it over imagery. |
-| Chip (round icon buttons, count) | Paper .80, no blur | Black → `#C4C4C4` | Ink / Forest | 8.0 / 5.0 pass | No |
-| Tinted bar (desktop) | Forest .80 | White backdrop → `#667162` | White | 5.1 pass | No (active item on a darker plate) |
-| Login card (level 2) | Paper .76 | Solid Slate green → `#D4DAD9` (darker than the real backdrop) | Ink / Forest / Slate ink | 9.8 / 6.2 / 5.4 pass | No |
-| Map search field | White .94 plate, no blur | Black → `#F0F0F0` | Ink / placeholder Slate ink | 12.2 / 6.8 pass | **Yes**: it is a form field, so a plate |
-| District labels on the map | Paper .92 plate | Black → `#E1E1E1` | Forest | 6.8 pass | **Yes**: text on imagery |
-| "No photo" thumbnail | Solid Paper | n/a | Slate ink | 7.1 pass | Solid |
+**Totals (39 rows; a row marked "Pass / Open" counts as Open):** Login 27 Pass, 7 Open, 1 Partial, 4 N/A. Map 24 Pass, 7 Open, 2 Partial, 6 N/A.
+No row fails. The Open rows need a rendered or device check (375 px and landscape, largest text size, safe areas, keyboard focus under fixed bars). The Partial rows are build notes (the search's DOM order on the map, ad-hoc colours in the mock imagery and donut).
 
-Common to both screens: blur 18 px (D-067 limit 20); recipes 1–2 only; one glass plane plus at most one popup on the map, one card on login; buttons and the segmented control inside glass have no blur of their own, so no glass on glass; no ancestor of a glass element has `transform` or `filter`; fallback for `prefers-reduced-transparency` and no `backdrop-filter` is opaque Paper `#F5F5F5` (and Forest for the bar). The mock map imagery now includes a near-black patch under the header so the worst case is visible.
+## Conflicts between the skill and the project rules (project wins)
 
-## Checks done, and limits
+| Skill | Project rule | Decision |
+|---|---|---|
+| Liquid Glass style row: 10–30% glass opacity, heavier blur | D-067, D-071: levels 0.62 / 0.76 / chip 0.80, blur 18 px; glass for chrome only | Project rule kept; AA contrast against black imagery was measured for each level. |
+| Minimalism row: 0 px radius, no shadows or gradients at all | Pill buttons (D-071), glass chrome (D-067) | Took the spirit (white space, one primary, fewer borders, flat buttons, one shadow). Kept pills and glass. |
+| Government row: WCAG AAA mandatory | Brief and D-071: WCAG AA | AA is the target; most text pairs reach AAA anyway (Forest/Ink); Forest on glass over imagery is 4.6:1 and Ink-only on level 1. |
+| Fonts via Google Fonts links in the style rows | D-017: self-hosted, no CDN | Self-hosted IBM Plex Sans Arabic (`@font-face` to `brand/fonts/`). |
+| Hyperlocal row: Vibrant & Block-based accent | D-071 palette | Not used. |
+| Skill checklist is for native apps (pt, dp) | Web app | Applied in CSS px; 44 px used for every target. |
 
-- **RTL:** both screens use logical CSS properties only; Arabic 360/375 px, Arabic 1366 px and English 1366 px were checked in code; the coast backdrop, the map and the logo are never mirrored; the arrow in the primary button's end bubble mirrors; the language options keep their own script.
-- **Contrast:** hand-calculated from WCAG relative luminance. The brand board recomputes the table rows in the browser, so any hand error will show there.
-- **Limit: no rendered check.** This run had no browser or screenshot tool (and no shell), so nothing was seen rendered. The Lead should open `brand/brand-board.html`, `screens/01-login.html` and `screens/06-map.html` by double-click (Chrome or Edge, and Safari if possible) and check: the button matrix, the 375 px header (mark, title, language switch and account button must fit on one line at 360 px), and that the table verdicts on the board agree with the numbers above.
-- **Limit: fonts.** The IBM Plex Sans Arabic WOFF2 files are not in the repo; the Designer had no way to download them (Q-060). Until they are added, pages fall back to Noto Sans Arabic, Segoe UI or Tahoma, so the look differs slightly.
-- **Limit: wordmark** is live SVG text in the lockups; outline it to paths from the font files before release.
+## Limits
+
+- **No rendered check.** No browser or screenshot tool this run. Please open `brand/brand-board.html`, `screens/01-login.html` and `screens/06-map.html` (Chrome or Edge; Safari if possible) and look at: the three imagery states at 375 and 1366; the donut ring on clusters (conic gradient); the 16 px status badge on a 28 px marker; the control stack position in Arabic (left) and English (right); the sheet and the controls stacking at 375 px; the phone header on one line at 360 px.
+- **Fonts:** the IBM Plex Sans Arabic WOFF2 files are still not in `brand/fonts/` (Q-060). Pages fall back to Noto Sans Arabic, Segoe UI or Tahoma.
+- The Arabic road and sea labels in the imagery mock are decorative sample text, not product copy.
+- Marker and cluster positions use percentages of the mock; in the build the ArcGIS SDK places them.
 
 ## Questions
 
 | # | Question | To | Suggested default |
 |---|---|---|---|
-| Q-053 | Is "الأصول الجغرافية / GeoAssets" the official product name to put on the logo? | BO | Keep it. |
-| Q-054 | Should the public body's own emblem appear next to the GeoAssets logo? | BO | No co-branding in v1 unless the BO provides the emblem and its rules. |
-| Q-059 | Is blue `#1A62B5` acceptable for "Good condition", now that the brand is green? | BO | Yes, blue. |
-| Q-060 | Please add the IBM Plex Sans Arabic WOFF2 files to `brand/fonts/`. | Lead | Lead or Developer adds them before the BO reviews. |
-| — | Is "Jade pebble morning" with the changes above the look the BO wants before all screens are restyled? | BO (checkpoint, D-068 rule 4) | — |
+| Q-053 | Is "الأصول الجغرافية / GeoAssets" the official product name? | BO | Keep it. |
+| Q-054 | Should the public body's emblem appear next to the logo? | BO | No co-branding in v1. |
+| Q-059 | Is blue `#1A62B5` acceptable for "Good condition"? | BO | Yes. |
+| Q-060 | Please add the IBM Plex Sans Arabic WOFF2 files to `brand/fonts/`. | Lead | Add before the BO reviews. |
+| New | ANSWERED by the Lead: controls on the start side at both widths; handle expands to a results list; donut colours are acceptable as supplementary. Applied. | Lead | — |
+| — | Is this minimalist look with the new map the one the BO wants before all screens are restyled? | BO (checkpoint, D-068 rule 4) | — |
 
 ## Not in Step A (Step B, after the BO approves)
 
-- Restyle screens 02–05 and 07–12 to these tokens (kit and glass blocks are identical in every screen; copy from `01-login.html` / `06-map.html`).
-- Add `13-no-permission.html`, `screens/README.md`, the updated `personas-and-flows.md` and `sitemap.md`, and the full `HO-004`.
+- Restyle screens 02–05 and 07–12 (copy the button, glass, icon and chip blocks from `01-login.html` and `06-map.html`), add `13-no-permission.html`, `screens/README.md`, updated `personas-and-flows.md` and `sitemap.md`, and the full `HO-004`.
+- Screen 03's filter panel should reuse the status chips from the map (US-020 AC4).
