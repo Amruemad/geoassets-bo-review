@@ -8,3 +8,4 @@
 | 2026-12-10 | TASK-002 personas and flows (draft) | Product Designer | Lead | HELD (DRAFT) | Re-align with approved stories; location interaction decided in Phase 02 (D-032 point 6). |
 
 Result values: `APPROVED` · `CHANGES REQUESTED` · `BO APPROVED` (phase gate) · `BO REJECTED`
+| 2026-12-10 | **Phase 01 gate** (requirements spec, stories, glossary, traceability) | Lead | BO | BO APPROVED | With D-061…D-065: Eastern Province scope, live boundary layers, Al-Baha, English-name fallback, US-007/US-008 Must. BA applies these as revision 3 (no new scope). |

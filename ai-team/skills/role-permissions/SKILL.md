@@ -44,7 +44,7 @@ One role per user.
 - When it is on, the user can only **add** an asset, or **edit** an asset, if the location is inside **any** of their districts. On edit, both the current and the new location must be inside (D-036): an asset outside their districts can't be edited at all, and can't be moved in. Anything else is **blocked** with a clear message that names the allowed districts. This is a block, not a warning.
 - CSV import applies the same rule to each row. Rows outside the user's districts are rejected and listed in the import report.
 - Geofencing never limits what a user can **view**.
-- District boundaries come from files supplied by the BO (D-035), loaded into the `boundary` table. For how the boundary check works, see the `geo-postgis` skill.
+- District boundaries come from the BO's map service (D-060, D-061), copied into the `boundary` table by the loader. For how the boundary check works, see the `geo-postgis` skill.
 
 ## Enforcement rules (Developer)
 
@@ -62,6 +62,6 @@ For every action in the matrix, test each role **through the UI and through a di
 - [ ] Logged out → `401`.
 - [ ] Geofenced user: inside a district → succeeds. Outside → blocked. Exactly on a district border → succeeds (see `geo-postgis`). Has two districts → works in both.
 - [ ] Geofencing off → the same user can work anywhere.
-- [ ] An admin can add or edit anywhere in KSA, and no geofence option appears on admin or Viewer accounts.
+- [ ] An admin can add or edit anywhere in the Eastern Province (D-062), and no geofence option appears on admin or Viewer accounts.
 - [ ] Data Entry and Viewer get `403` on the history and deleted-assets endpoints, and those screens aren't shown to them.
 - [ ] Viewer can't reach any write screen by typing its URL.

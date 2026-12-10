@@ -1,11 +1,11 @@
 ---
 name: geo-postgis
-description: GeoAssets spatial rules on PostgreSQL + PostGIS. Covers storing asset points, the nearby-asset (possible duplicate) warning, the district geofence check, boundary layers from the enterprise map server, coordinate validation, and showing 10,000 assets on a map. Use when designing, building or testing anything about location, the map, duplicates, districts or CSV import coordinates.
+description: GeoAssets spatial rules on PostgreSQL + PostGIS. Covers storing asset points, the nearby-asset (possible duplicate) warning, the district geofence check, boundary layers from the BO's ArcGIS map service, coordinate validation, and showing 10,000 assets on a map. Use when designing, building or testing anything about location, the map, duplicates, districts or CSV import coordinates.
 ---
 
 # GeoAssets — Spatial rules (PostgreSQL + PostGIS)
 
-Decisions: D-002 (nearby check), D-012/D-019/D-030 (geofence), D-016/D-020 (data sources), D-008/D-031 (CSV import), D-025 (digits), D-027 (inside KSA only), D-032 (distance and check order), D-033/D-051 (Esri map), D-035 (BO boundary files), D-036 (geofenced edits), D-041 (in-file duplicates), D-055 (import with photos).
+Decisions: D-002 (nearby check), D-012/D-019/D-030 (geofence), D-016/D-020 (data sources), D-008/D-031 (CSV import), D-025 (digits), D-062 (inside the Eastern Province only; supersedes D-027), D-060/D-061 (map service), D-063 (Al-Baha), D-064 (name fallback), D-032 (distance and check order), D-033/D-051 (Esri map), D-035 (BO boundary files), D-036 (geofenced edits), D-041 (in-file duplicates), D-055 (import with photos).
 The decision log wins if this file and the log ever differ.
 
 ## Data sources (D-020)
@@ -13,22 +13,22 @@ The decision log wins if this file and the log ever differ.
 | Data | Where it lives | Access |
 |---|---|---|
 | Assets (points) | Our PostgreSQL + PostGIS database | Read and write |
-| District and municipality boundaries | **Files supplied by the BO, with geometries** (D-035) | **Read only.** Loaded into the `boundary` table. The live map server (Q-016) stays deferred. |
-| Base map | **Esri hybrid**: World Imagery + reference labels (D-033) | Tiles over the internet with the BO's ArcGIS API key. The key goes in local config and is never committed. |
+| Province, municipality, sub-municipality and district boundaries | **The BO's ArcGIS map service** (D-060): `https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer`, layers 14 Province, 0 Municipality, 1 Sub_Municipality, 2 District | **Read only.** Shown on the map **live from the service** (D-061). A copy for server-side checks is imported into the `boundary` table by the loader, **only from this service**. |
+| Base map | **Esri hybrid**: World Imagery + reference labels (D-033) | Tiles over the internet, **no API key** (D-059). |
 
-Load the BO's boundary files into the `boundary` table through **one small loading module**, reprojecting to EPSG:4326 if needed. Until the files arrive, use **sample** polygons (a test fixture with known corner points, D-032). Switching to the live map server later changes only that module. Do not build a generic GIS layer.
+The **loader module** queries the service (`/query?where=1=1&outFields=*&outSR=4326&f=geojson`, ≤ 2,000 features per request; districts are 439), translates the coded-value domains to Arabic/English names (English missing → Arabic name, D-064), and upserts into `boundary`. Run it at install and on demand by an admin command; checks keep working if the service is down. Al-Baha (missing from the service's 12 provinces) is added from Natural Earth admin-1 (public domain), for display completeness only (D-063). Tests use a fixture with known corner points (D-032), not the live service. Do not build a generic GIS layer.
 
 ## Storage
 
 - Asset location: `geometry(Point, 4326)`, which is WGS84 longitude/latitude. Add a GiST index on it.
-- Boundaries: `geometry(MultiPolygon, 4326)`, with a GiST index, a type (`district` or `municipality`), and an Arabic and an English name.
+- Boundaries: `geometry(MultiPolygon, 4326)`, with a GiST index, a type (`province`, `municipality`, `sub_municipality`, `district`), the service code, an Arabic and an English name, and the parent code.
 - Watch the axis order: GeoJSON and `ST_MakePoint` take **(lng, lat)**, while most people and many map click events give **lat, lng**. Name the variables `lng` and `lat`, never `x` and `y`.
 - Store 6 decimal places, which is about 0.1 m.
 
 ## Coordinate validation
 
 - A location is required, and it must be a valid number pair.
-- **The point must be inside Saudi Arabia (D-027), otherwise it is rejected**, in the form, the API and CSV. Check it on the server with `ST_Covers(ksa.geom, :p)` against a KSA national boundary polygon in the `boundary` table (`type = 'country'`). Don't use a rectangle: it lets in Bahrain, Qatar, the UAE, parts of Jordan and Iraq, and the Gulf. Use the BO's national boundary if one is supplied with the boundary files (D-035); otherwise a public-domain polygon detailed enough that the Jeddah, Al Khobar and Farasan Islands test points are accepted. The exact source and scale are chosen in Phase 03 (D-032).
+- **The point must be inside the Eastern Province (D-062), otherwise it is rejected**, in the form, the API and CSV. Check it on the server with `ST_Covers(p.geom, :p)` against the Eastern Province polygon (`type = 'province'`, code 105) in the `boundary` table. A point on the border counts as inside. Don't use a rectangle.
 - Normalize Arabic-Indic digits (٠–٩) and the Arabic decimal separator (٫) to Western digits before parsing any coordinate (D-025).
 - The CSV import runs exactly the same validation on every row.
 
@@ -51,7 +51,7 @@ LIMIT 5;
 
 - `ST_DWithin` is **inclusive**: an asset exactly at the radius counts as nearby. The BA confirms this in the acceptance criteria.
 - The result is a **warning, never a block**. The UI lists the nearby assets with their distances and offers **Save anyway** or **Cancel**. Save anyway sends a flag such as `confirm_nearby=true`, and the server records that the user confirmed in the audit log.
-- **Order of checks on save (D-032):** field validation → inside KSA → geofence → photos → nearby warning. `confirm_nearby=true` only skips the nearby warning; it never skips any other check.
+- **Order of checks on save (D-032):** field validation → inside the Eastern Province → geofence → photos → nearby warning. `confirm_nearby=true` only skips the nearby warning; it never skips any other check.
 - **CSV import (D-031):** a row that is an **exact duplicate** of an existing, non-deleted asset is **not saved** and is reported as a duplicate. Exact duplicate = same category **and** the same location rounded to 6 decimals **and** the same name after normalization (`bilingual-rtl` → Search). Status and notes are **not** compared (BO confirmed). Any other row is **saved**; if it falls within the nearby distance it is flagged "nearby" in the report, with the matching asset numbers. Rows are processed in file order, so a row identical to an earlier saved row of the same file is a duplicate too, and a row near one is flagged nearby (D-041).
 - **Import with photos (D-055):** optional CSV columns `photo_1`–`photo_3` name photo files uploaded together with the CSV (several images or one ZIP, ≤ 500 MB in total). A named photo that is missing, not JPG/PNG or over 10 MB rejects the row. Rows with no photo names are saved as "No photo".
 
@@ -96,11 +96,12 @@ Generated by the server from a database sequence, so it's unique even when two u
 | Category radius changed to 25 m | Uses 25 m |
 | Geofenced user: inside / on the border / outside / second district | Allow / allow / block / allow |
 | Geofenced user edits the status of an asset outside their districts | Blocked (D-036) |
-| `confirm_nearby=true` sent for a point outside KSA | Rejected: outside KSA (D-032) |
+| `confirm_nearby=true` sent for a point outside the Eastern Province | Rejected: outside the Eastern Province (D-032) |
 | CSV row names `photo_1` but the file isn't in the upload | Row rejected |
-| Point in Riyadh / Jeddah / Dammam | Accepted |
-| Point in Bahrain, Qatar or the Gulf (inside a rectangle around KSA) | Rejected: outside KSA |
-| Swapped lat/lng in CSV (lands outside KSA) | Row rejected with a message |
+| Point in Dammam / Al Khobar / Dhahran | Accepted |
+| Point in Riyadh or Jeddah (inside KSA, outside the Eastern Province) | Rejected: outside the Eastern Province |
+| Point in Bahrain or the Gulf | Rejected |
+| Swapped lat/lng in CSV | Row rejected with a message |
 | Coordinates typed with Arabic-Indic digits `٢٤٫٧١٣٦` | Parsed as 24.7136 |
 | CSV row with the same category, location and name as an existing asset | Not saved, reported as a duplicate |
 | CSV row 5 m from an existing asset of the same category, different name | Saved, flagged "nearby" |

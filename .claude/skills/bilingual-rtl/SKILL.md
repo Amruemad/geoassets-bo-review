@@ -58,7 +58,7 @@ Decisions: D-015 (interface and category names are bilingual; asset names are st
 | district | حي | District |
 | municipality | بلدية | Municipality |
 
-The status and role terms come from the brief. "District" and "municipality" are a first proposal. The BA confirms them, because the BO's map server may use different terms.
+District and municipality names come from the map service; when the English name is missing, show the Arabic name (D-064). The status and role terms come from the brief. "District" and "municipality" are a first proposal. The BA confirms them, because the BO's map server may use different terms.
 
 ## Search
 
