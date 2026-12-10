@@ -5,16 +5,18 @@
       "metrics": {
         "lang": "ar",
         "errors": [],
-        "sdkLoaded": 465.4000000357628,
+        "sdkLoaded": 255.80000001192093,
         "basemapMode": "hybrid",
         "uiPosition": "top-leading",
-        "pointsFetched": 598.4000000357628,
+        "pointsFetched": 297.19999998807907,
         "basemapTitle": "صور ذات تسميات",
-        "viewReady": 1513.5,
-        "layerViewCreated": 1904.300000011921,
-        "boundariesLoaded": 2437.100000023842,
-        "clustersRendered": 5266.400000035763,
-        "featureCount": 10000
+        "viewReady": 624.3000000119209,
+        "boundariesLoaded": 692.6000000238419,
+        "layerViewCreated": 1363.1000000238419,
+        "clustersDrawn": 2880.100000023842,
+        "clustersRendered": 3103.199999988079,
+        "featureCount": 10000,
+        "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
       },
       "ui": {
         "zoom": {
@@ -35,101 +37,13 @@
         "dir": "rtl"
       },
       "hosts": {
-        "127.0.0.1:61877": {
+        "127.0.0.1:51936": {
           "ok": 2,
           "error": 0,
           "statuses": {}
         },
         "js.arcgis.com": {
-          "ok": 162,
-          "error": 0,
-          "statuses": {}
-        },
-        "": {
-          "ok": 8,
-          "error": 0,
-          "statuses": {}
-        },
-        "cdn.arcgis.com": {
-          "ok": 3,
-          "error": 0,
-          "statuses": {}
-        },
-        "services.arcgisonline.com": {
-          "ok": 30,
-          "error": 0,
-          "statuses": {}
-        },
-        "basemaps.arcgis.com": {
-          "ok": 18,
-          "error": 0,
-          "statuses": {}
-        },
-        "static.arcgis.com": {
-          "ok": 4,
-          "error": 0,
-          "statuses": {}
-        },
-        "server.arcgisonline.com": {
-          "ok": 24,
-          "error": 0,
-          "statuses": {}
-        },
-        "geoservices1.syadtech.com": {
-          "ok": 3,
-          "error": 0,
-          "statuses": {}
-        }
-      },
-      "token_in_any_url": false,
-      "key_endpoints_hit": [],
-      "imagery_tiles_ok": 48,
-      "reference_tiles_ok": 0,
-      "boundary_exports_ok": 1,
-      "failed_requests": [],
-      "console_errors": []
-    },
-    {
-      "metrics": {
-        "lang": "ar",
-        "errors": [],
-        "sdkLoaded": 345.60000002384186,
-        "basemapMode": "hybrid",
-        "uiPosition": "top-leading",
-        "pointsFetched": 384.5,
-        "basemapTitle": "صور ذات تسميات",
-        "viewReady": 726.4000000357628,
-        "boundariesLoaded": 825.1000000238419,
-        "layerViewCreated": 1471.9000000357628,
-        "clustersRendered": 3234.900000035763,
-        "featureCount": 10000
-      },
-      "ui": {
-        "zoom": {
-          "left": 1319,
-          "right": 15,
-          "side": "right"
-        },
-        "layerlist": {
-          "left": 1319,
-          "right": 15,
-          "side": "right"
-        },
-        "attribution": {
-          "left": 0,
-          "right": 0,
-          "side": "right"
-        },
-        "dir": "rtl"
-      },
-      "hosts": {
-        "127.0.0.1:61877": {
-          "ok": 2,
-          "error": 0,
-          "statuses": {}
-        },
-        "js.arcgis.com": {
-          "ok": 162,
+          "ok": 161,
           "error": 0,
           "statuses": {}
         },
@@ -143,12 +57,12 @@
           "error": 0,
           "statuses": {}
         },
-        "cdn.arcgis.com": {
+        "geoservices1.syadtech.com": {
           "ok": 3,
           "error": 0,
           "statuses": {}
         },
-        "geoservices1.syadtech.com": {
+        "cdn.arcgis.com": {
           "ok": 3,
           "error": 0,
           "statuses": {}
@@ -181,16 +95,18 @@
       "metrics": {
         "lang": "ar",
         "errors": [],
-        "sdkLoaded": 253.29999995231628,
+        "sdkLoaded": 252.69999998807907,
         "basemapMode": "hybrid",
         "uiPosition": "top-leading",
-        "pointsFetched": 292,
+        "pointsFetched": 291.0999999642372,
         "basemapTitle": "صور ذات تسميات",
-        "viewReady": 634.0999999642372,
-        "boundariesLoaded": 693.0999999642372,
-        "layerViewCreated": 1595.5,
-        "clustersRendered": 3110.099999964237,
-        "featureCount": 10000
+        "boundariesLoaded": 858.1999999880791,
+        "viewReady": 1017.1999999880791,
+        "layerViewCreated": 1277.5,
+        "clustersDrawn": 2452,
+        "clustersRendered": 3352,
+        "featureCount": 10000,
+        "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
       },
       "ui": {
         "zoom": {
@@ -211,13 +127,13 @@
         "dir": "rtl"
       },
       "hosts": {
-        "127.0.0.1:61877": {
+        "127.0.0.1:51936": {
           "ok": 2,
           "error": 0,
           "statuses": {}
         },
         "js.arcgis.com": {
-          "ok": 163,
+          "ok": 155,
           "error": 0,
           "statuses": {}
         },
@@ -231,17 +147,102 @@
           "error": 0,
           "statuses": {}
         },
+        "basemaps.arcgis.com": {
+          "ok": 18,
+          "error": 0,
+          "statuses": {}
+        },
+        "geoservices1.syadtech.com": {
+          "ok": 3,
+          "error": 0,
+          "statuses": {}
+        },
         "services.arcgisonline.com": {
           "ok": 30,
           "error": 0,
           "statuses": {}
         },
-        "basemaps.arcgis.com": {
-          "ok": 14,
+        "static.arcgis.com": {
+          "ok": 4,
+          "error": 0,
+          "statuses": {}
+        },
+        "server.arcgisonline.com": {
+          "ok": 24,
+          "error": 0,
+          "statuses": {}
+        }
+      },
+      "token_in_any_url": false,
+      "key_endpoints_hit": [],
+      "imagery_tiles_ok": 48,
+      "reference_tiles_ok": 0,
+      "boundary_exports_ok": 1,
+      "failed_requests": [],
+      "console_errors": []
+    },
+    {
+      "metrics": {
+        "lang": "ar",
+        "errors": [],
+        "sdkLoaded": 258.30000001192093,
+        "basemapMode": "hybrid",
+        "uiPosition": "top-leading",
+        "pointsFetched": 300.69999998807907,
+        "basemapTitle": "صور ذات تسميات",
+        "viewReady": 516.5999999642372,
+        "boundariesLoaded": 698.8999999761581,
+        "layerViewCreated": 1306.8999999761581,
+        "clustersDrawn": 2587.099999964237,
+        "clustersRendered": 3198.699999988079,
+        "featureCount": 10000,
+        "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "ui": {
+        "zoom": {
+          "left": 1319,
+          "right": 15,
+          "side": "right"
+        },
+        "layerlist": {
+          "left": 1319,
+          "right": 15,
+          "side": "right"
+        },
+        "attribution": {
+          "left": 0,
+          "right": 0,
+          "side": "right"
+        },
+        "dir": "rtl"
+      },
+      "hosts": {
+        "127.0.0.1:51936": {
+          "ok": 2,
+          "error": 0,
+          "statuses": {}
+        },
+        "js.arcgis.com": {
+          "ok": 154,
+          "error": 0,
+          "statuses": {}
+        },
+        "": {
+          "ok": 8,
+          "error": 0,
+          "statuses": {}
+        },
+        "services.arcgisonline.com": {
+          "ok": 30,
           "error": 0,
           "statuses": {}
         },
         "geoservices1.syadtech.com": {
+          "ok": 3,
+          "error": 0,
+          "statuses": {}
+        },
+        "cdn.arcgis.com": {
           "ok": 3,
           "error": 0,
           "statuses": {}
@@ -253,6 +254,11 @@
         },
         "server.arcgisonline.com": {
           "ok": 24,
+          "error": 0,
+          "statuses": {}
+        },
+        "basemaps.arcgis.com": {
+          "ok": 18,
           "error": 0,
           "statuses": {}
         }
@@ -268,26 +274,37 @@
   ],
   "clusters_rendered_ms": {
     "runs": [
-      5266,
-      3235,
-      3110
+      3103,
+      3352,
+      3199
     ],
-    "median": 3235
+    "median": 3199
   },
+  "clusters_drawn_ms": {
+    "runs": [
+      2880,
+      2452,
+      2587
+    ],
+    "median": 2587
+  },
+  "webgl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
   "en_desktop": {
     "metrics": {
       "lang": "en",
       "errors": [],
-      "sdkLoaded": 253.60000002384186,
+      "sdkLoaded": 272,
       "basemapMode": "hybrid",
       "uiPosition": "top-leading",
-      "pointsFetched": 292.19999998807907,
+      "pointsFetched": 311.69999998807907,
       "basemapTitle": "Imagery with Labels",
-      "viewReady": 589,
-      "boundariesLoaded": 653.6999999880791,
-      "layerViewCreated": 1072,
-      "clustersRendered": 3206.699999988079,
-      "featureCount": 10000
+      "viewReady": 548.8999999761581,
+      "boundariesLoaded": 767.8000000119209,
+      "layerViewCreated": 1264.5999999642372,
+      "clustersDrawn": 2527.399999976158,
+      "clustersRendered": 3394.5,
+      "featureCount": 10000,
+      "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
     },
     "ui": {
       "zoom": {
@@ -308,13 +325,13 @@
       "dir": "ltr"
     },
     "hosts": {
-      "127.0.0.1:61877": {
+      "127.0.0.1:51936": {
         "ok": 2,
         "error": 0,
         "statuses": {}
       },
       "js.arcgis.com": {
-        "ok": 160,
+        "ok": 153,
         "error": 0,
         "statuses": {}
       },
@@ -323,27 +340,27 @@
         "error": 0,
         "statuses": {}
       },
-      "cdn.arcgis.com": {
-        "ok": 3,
-        "error": 0,
-        "statuses": {}
-      },
       "services.arcgisonline.com": {
         "ok": 30,
         "error": 0,
         "statuses": {}
       },
-      "basemaps.arcgis.com": {
-        "ok": 14,
-        "error": 0,
-        "statuses": {}
-      },
-      "geoservices1.syadtech.com": {
+      "cdn.arcgis.com": {
         "ok": 3,
         "error": 0,
         "statuses": {}
       },
       "static.arcgis.com": {
+        "ok": 3,
+        "error": 0,
+        "statuses": {}
+      },
+      "basemaps.arcgis.com": {
+        "ok": 18,
+        "error": 0,
+        "statuses": {}
+      },
+      "geoservices1.syadtech.com": {
         "ok": 3,
         "error": 0,
         "statuses": {}
@@ -366,16 +383,18 @@
     "metrics": {
       "lang": "ar",
       "errors": [],
-      "sdkLoaded": 264,
+      "sdkLoaded": 264.39999997615814,
       "basemapMode": "hybrid",
       "uiPosition": "top-leading",
-      "pointsFetched": 317.69999998807907,
+      "pointsFetched": 302.60000002384186,
       "basemapTitle": "صور ذات تسميات",
-      "viewReady": 647.5999999642372,
-      "boundariesLoaded": 704.0999999642372,
-      "layerViewCreated": 1310.3999999761581,
-      "clustersRendered": 1968.8999999761581,
-      "featureCount": 10000
+      "viewReady": 539.6000000238419,
+      "boundariesLoaded": 890.1000000238419,
+      "layerViewCreated": 1223.199999988079,
+      "clustersDrawn": 1830,
+      "clustersRendered": 1831.300000011921,
+      "featureCount": 10000,
+      "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
     },
     "ui": {
       "zoom": {
@@ -396,7 +415,7 @@
       "dir": "rtl"
     },
     "hosts": {
-      "127.0.0.1:61877": {
+      "127.0.0.1:51936": {
         "ok": 2,
         "error": 0,
         "statuses": {}
@@ -411,28 +430,28 @@
         "error": 0,
         "statuses": {}
       },
-      "cdn.arcgis.com": {
-        "ok": 3,
-        "error": 0,
-        "statuses": {}
-      },
       "services.arcgisonline.com": {
         "ok": 18,
         "error": 0,
         "statuses": {}
       },
-      "basemaps.arcgis.com": {
-        "ok": 8,
+      "cdn.arcgis.com": {
+        "ok": 3,
         "error": 0,
         "statuses": {}
       },
-      "geoservices1.syadtech.com": {
-        "ok": 3,
+      "basemaps.arcgis.com": {
+        "ok": 12,
         "error": 0,
         "statuses": {}
       },
       "static.arcgis.com": {
         "ok": 4,
+        "error": 0,
+        "statuses": {}
+      },
+      "geoservices1.syadtech.com": {
+        "ok": 3,
         "error": 0,
         "statuses": {}
       },
@@ -454,16 +473,18 @@
     "metrics": {
       "lang": "ar",
       "errors": [],
-      "sdkLoaded": 240.5999999642372,
+      "sdkLoaded": 312,
       "basemapMode": "hybrid",
       "uiPosition": "top-left",
-      "pointsFetched": 281.5999999642372,
+      "pointsFetched": 355.10000002384186,
       "basemapTitle": "صور ذات تسميات",
-      "viewReady": 651.3999999761581,
-      "boundariesLoaded": 777.5999999642372,
-      "layerViewCreated": 1053.3999999761581,
-      "clustersRendered": 3000.399999976158,
-      "featureCount": 10000
+      "viewReady": 636.3000000119209,
+      "boundariesLoaded": 823.4000000357628,
+      "layerViewCreated": 1250.6000000238419,
+      "clustersDrawn": 2175.400000035763,
+      "clustersRendered": 3207.699999988079,
+      "featureCount": 10000,
+      "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
     },
     "ui": {
       "zoom": {
@@ -484,13 +505,13 @@
       "dir": "rtl"
     },
     "hosts": {
-      "127.0.0.1:61877": {
+      "127.0.0.1:51936": {
         "ok": 2,
         "error": 0,
         "statuses": {}
       },
       "js.arcgis.com": {
-        "ok": 162,
+        "ok": 161,
         "error": 0,
         "statuses": {}
       },
@@ -504,23 +525,23 @@
         "error": 0,
         "statuses": {}
       },
-      "basemaps.arcgis.com": {
-        "ok": 14,
-        "error": 0,
-        "statuses": {}
-      },
       "services.arcgisonline.com": {
         "ok": 30,
         "error": 0,
         "statuses": {}
       },
-      "geoservices1.syadtech.com": {
-        "ok": 3,
+      "basemaps.arcgis.com": {
+        "ok": 18,
         "error": 0,
         "statuses": {}
       },
       "static.arcgis.com": {
         "ok": 4,
+        "error": 0,
+        "statuses": {}
+      },
+      "geoservices1.syadtech.com": {
+        "ok": 3,
         "error": 0,
         "statuses": {}
       },
@@ -542,16 +563,18 @@
     "metrics": {
       "lang": "ar",
       "errors": [],
-      "sdkLoaded": 250.89999997615814,
+      "sdkLoaded": 322.30000001192093,
       "basemapMode": "hybrid",
       "uiPosition": "top-leading",
-      "pointsFetched": 291.89999997615814,
+      "pointsFetched": 360.80000001192093,
       "basemapTitle": "صور ذات تسميات",
-      "viewReady": 600.5,
-      "boundariesLoaded": 678.6000000238419,
-      "layerViewCreated": 1404,
-      "clustersRendered": 3327.899999976158,
-      "featureCount": 10000
+      "viewReady": 706.6999999880791,
+      "boundariesLoaded": 758.3000000119209,
+      "layerViewCreated": 1516.3999999761581,
+      "clustersDrawn": 2409.099999964237,
+      "clustersRendered": 3409.599999964237,
+      "featureCount": 10000,
+      "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
     },
     "ui": {
       "zoom": {
@@ -572,7 +595,7 @@
       "dir": "rtl"
     },
     "hosts": {
-      "127.0.0.1:61877": {
+      "127.0.0.1:51936": {
         "ok": 2,
         "error": 0,
         "statuses": {}
@@ -630,16 +653,18 @@
     "metrics": {
       "lang": "ar",
       "errors": [],
-      "sdkLoaded": 244.4000000357628,
+      "sdkLoaded": 245.79999995231628,
       "basemapMode": "tiles",
       "uiPosition": "top-leading",
       "basemapTitle": "Basemap",
-      "pointsFetched": 281.9000000357628,
-      "viewReady": 583.6000000238419,
-      "boundariesLoaded": 788.1000000238419,
-      "layerViewCreated": 1180,
-      "clustersRendered": 3130.900000035763,
-      "featureCount": 10000
+      "pointsFetched": 283.5999999642372,
+      "viewReady": 501.2999999523163,
+      "boundariesLoaded": 850.0999999642372,
+      "layerViewCreated": 1118.199999988079,
+      "clustersDrawn": 2082.7999999523163,
+      "clustersRendered": 3029.2999999523163,
+      "featureCount": 10000,
+      "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
     },
     "ui": {
       "zoom": {
@@ -660,13 +685,13 @@
       "dir": "rtl"
     },
     "hosts": {
-      "127.0.0.1:61877": {
+      "127.0.0.1:51936": {
         "ok": 2,
         "error": 0,
         "statuses": {}
       },
       "js.arcgis.com": {
-        "ok": 147,
+        "ok": 146,
         "error": 0,
         "statuses": {}
       },
@@ -701,6 +726,370 @@
     "imagery_tiles_ok": 48,
     "reference_tiles_ok": 96,
     "boundary_exports_ok": 1,
+    "failed_requests": [],
+    "console_errors": []
+  },
+  "ar_feature_desktop": {
+    "metrics": {
+      "lang": "ar",
+      "errors": [],
+      "sdkLoaded": 262.60000002384186,
+      "basemapMode": "hybrid",
+      "boundaryMode": "feature",
+      "uiPosition": "top-leading",
+      "boundariesLoaded": 298.30000001192093,
+      "pointsFetched": 313.10000002384186,
+      "basemapTitle": "صور ذات تسميات",
+      "viewReady": 643.3000000119209,
+      "layerViewCreated": 1224.8999999761581,
+      "clustersDrawn": 1931.199999988079,
+      "clustersRendered": 2722.899999976158,
+      "featureCount": 10000,
+      "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "ui": {
+      "zoom": {
+        "left": 1319,
+        "right": 15,
+        "side": "right"
+      },
+      "layerlist": {
+        "left": 1319,
+        "right": 15,
+        "side": "right"
+      },
+      "attribution": {
+        "left": 0,
+        "right": 0,
+        "side": "right"
+      },
+      "dir": "rtl"
+    },
+    "hosts": {
+      "127.0.0.1:54353": {
+        "ok": 2,
+        "error": 0,
+        "statuses": {}
+      },
+      "js.arcgis.com": {
+        "ok": 255,
+        "error": 0,
+        "statuses": {}
+      },
+      "": {
+        "ok": 8,
+        "error": 0,
+        "statuses": {}
+      },
+      "services.arcgisonline.com": {
+        "ok": 30,
+        "error": 0,
+        "statuses": {}
+      },
+      "geoservices1.syadtech.com": {
+        "ok": 17,
+        "error": 0,
+        "statuses": {}
+      },
+      "static.arcgis.com": {
+        "ok": 6,
+        "error": 0,
+        "statuses": {}
+      },
+      "cdn.arcgis.com": {
+        "ok": 3,
+        "error": 0,
+        "statuses": {}
+      },
+      "basemaps.arcgis.com": {
+        "ok": 18,
+        "error": 0,
+        "statuses": {}
+      },
+      "server.arcgisonline.com": {
+        "ok": 24,
+        "error": 0,
+        "statuses": {}
+      }
+    },
+    "token_in_any_url": false,
+    "key_endpoints_hit": [],
+    "imagery_tiles_ok": 48,
+    "reference_tiles_ok": 0,
+    "boundary_exports_ok": 0,
+    "failed_requests": [],
+    "console_errors": []
+  },
+  "ar_feature_dammam": {
+    "metrics": {
+      "lang": "ar",
+      "errors": [],
+      "sdkLoaded": 297.80000001192093,
+      "basemapMode": "hybrid",
+      "boundaryMode": "feature",
+      "uiPosition": "top-leading",
+      "boundariesLoaded": 331.9000000357628,
+      "pointsFetched": 345.7000000476837,
+      "basemapTitle": "صور ذات تسميات",
+      "viewReady": 817.7000000476837,
+      "layerViewCreated": 1267.800000011921,
+      "clustersDrawn": 2118.600000023842,
+      "clustersRendered": 3107.900000035763,
+      "featureCount": 10000,
+      "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "ui": {
+      "zoom": {
+        "left": 1319,
+        "right": 15,
+        "side": "right"
+      },
+      "layerlist": {
+        "left": 1319,
+        "right": 15,
+        "side": "right"
+      },
+      "attribution": {
+        "left": 0,
+        "right": 0,
+        "side": "right"
+      },
+      "dir": "rtl"
+    },
+    "hosts": {
+      "127.0.0.1:54353": {
+        "ok": 2,
+        "error": 0,
+        "statuses": {}
+      },
+      "js.arcgis.com": {
+        "ok": 255,
+        "error": 0,
+        "statuses": {}
+      },
+      "": {
+        "ok": 8,
+        "error": 0,
+        "statuses": {}
+      },
+      "cdn.arcgis.com": {
+        "ok": 3,
+        "error": 0,
+        "statuses": {}
+      },
+      "geoservices1.syadtech.com": {
+        "ok": 29,
+        "error": 0,
+        "statuses": {}
+      },
+      "basemaps.arcgis.com": {
+        "ok": 36,
+        "error": 0,
+        "statuses": {}
+      },
+      "services.arcgisonline.com": {
+        "ok": 59,
+        "error": 0,
+        "statuses": {}
+      },
+      "static.arcgis.com": {
+        "ok": 6,
+        "error": 0,
+        "statuses": {}
+      },
+      "server.arcgisonline.com": {
+        "ok": 40,
+        "error": 0,
+        "statuses": {}
+      }
+    },
+    "token_in_any_url": false,
+    "key_endpoints_hit": [],
+    "imagery_tiles_ok": 88,
+    "reference_tiles_ok": 0,
+    "boundary_exports_ok": 0,
+    "failed_requests": [],
+    "console_errors": []
+  },
+  "en_feature_dammam": {
+    "metrics": {
+      "lang": "en",
+      "errors": [],
+      "sdkLoaded": 247.69999998807907,
+      "basemapMode": "hybrid",
+      "boundaryMode": "feature",
+      "uiPosition": "top-leading",
+      "boundariesLoaded": 281.19999998807907,
+      "pointsFetched": 294,
+      "basemapTitle": "Imagery with Labels",
+      "viewReady": 576.3999999761581,
+      "layerViewCreated": 1267.8999999761581,
+      "clustersDrawn": 2185.399999976158,
+      "clustersRendered": 2882.099999964237,
+      "featureCount": 10000,
+      "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "ui": {
+      "zoom": {
+        "left": 15,
+        "right": 1319,
+        "side": "left"
+      },
+      "layerlist": {
+        "left": 15,
+        "right": 1319,
+        "side": "left"
+      },
+      "attribution": {
+        "left": 0,
+        "right": 0,
+        "side": "right"
+      },
+      "dir": "ltr"
+    },
+    "hosts": {
+      "127.0.0.1:54353": {
+        "ok": 2,
+        "error": 0,
+        "statuses": {}
+      },
+      "js.arcgis.com": {
+        "ok": 262,
+        "error": 0,
+        "statuses": {}
+      },
+      "": {
+        "ok": 8,
+        "error": 0,
+        "statuses": {}
+      },
+      "cdn.arcgis.com": {
+        "ok": 3,
+        "error": 0,
+        "statuses": {}
+      },
+      "services.arcgisonline.com": {
+        "ok": 59,
+        "error": 0,
+        "statuses": {}
+      },
+      "basemaps.arcgis.com": {
+        "ok": 36,
+        "error": 0,
+        "statuses": {}
+      },
+      "static.arcgis.com": {
+        "ok": 6,
+        "error": 0,
+        "statuses": {}
+      },
+      "geoservices1.syadtech.com": {
+        "ok": 29,
+        "error": 0,
+        "statuses": {}
+      },
+      "server.arcgisonline.com": {
+        "ok": 40,
+        "error": 0,
+        "statuses": {}
+      }
+    },
+    "token_in_any_url": false,
+    "key_endpoints_hit": [],
+    "imagery_tiles_ok": 88,
+    "reference_tiles_ok": 0,
+    "boundary_exports_ok": 0,
+    "failed_requests": [],
+    "console_errors": []
+  },
+  "ar_feature_z9": {
+    "metrics": {
+      "lang": "ar",
+      "errors": [],
+      "sdkLoaded": 285.60000002384186,
+      "basemapMode": "hybrid",
+      "boundaryMode": "feature",
+      "uiPosition": "top-leading",
+      "boundariesLoaded": 322.4000000357628,
+      "pointsFetched": 336.80000001192093,
+      "basemapTitle": "صور ذات تسميات",
+      "viewReady": 672.2000000476837,
+      "layerViewCreated": 1415.800000011921,
+      "clustersDrawn": 2454.600000023842,
+      "clustersRendered": 2859.2000000476837,
+      "featureCount": 10000,
+      "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "ui": {
+      "zoom": {
+        "left": 1319,
+        "right": 15,
+        "side": "right"
+      },
+      "layerlist": {
+        "left": 1319,
+        "right": 15,
+        "side": "right"
+      },
+      "attribution": {
+        "left": 0,
+        "right": 0,
+        "side": "right"
+      },
+      "dir": "rtl"
+    },
+    "hosts": {
+      "127.0.0.1:54353": {
+        "ok": 2,
+        "error": 0,
+        "statuses": {}
+      },
+      "js.arcgis.com": {
+        "ok": 264,
+        "error": 0,
+        "statuses": {}
+      },
+      "": {
+        "ok": 8,
+        "error": 0,
+        "statuses": {}
+      },
+      "cdn.arcgis.com": {
+        "ok": 3,
+        "error": 0,
+        "statuses": {}
+      },
+      "services.arcgisonline.com": {
+        "ok": 57,
+        "error": 0,
+        "statuses": {}
+      },
+      "basemaps.arcgis.com": {
+        "ok": 24,
+        "error": 0,
+        "statuses": {}
+      },
+      "geoservices1.syadtech.com": {
+        "ok": 35,
+        "error": 0,
+        "statuses": {}
+      },
+      "static.arcgis.com": {
+        "ok": 6,
+        "error": 0,
+        "statuses": {}
+      },
+      "server.arcgisonline.com": {
+        "ok": 48,
+        "error": 0,
+        "statuses": {}
+      }
+    },
+    "token_in_any_url": false,
+    "key_endpoints_hit": [],
+    "imagery_tiles_ok": 96,
+    "reference_tiles_ok": 0,
+    "boundary_exports_ok": 0,
     "failed_requests": [],
     "console_errors": []
   }

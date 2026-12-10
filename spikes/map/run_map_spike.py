@@ -8,6 +8,7 @@ Run: .venv/Scripts/python spikes/map/run_map_spike.py   (needs spikes/map/points
 import functools
 import json
 import statistics
+import sys
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -85,6 +86,18 @@ def run(browser, url, viewport, shot=None, zoom_to=None):
             "failed_requests": failed[:10], "console_errors": console_errors[:10]}
 
 
+def feature_runs(browser, url, results):
+    """Variant B: boundaries as client-drawn FeatureLayers with domain-name labels."""
+    q = url + "?boundaries=feature"
+    results["ar_feature_desktop"] = run(browser, q, DESKTOP, shot="TASK-005-map-ar-feature-z6.png")
+    results["ar_feature_dammam"] = run(browser, q, DESKTOP, shot="TASK-005-map-ar-feature-dammam-z12.png",
+                                       zoom_to=[[50.10, 26.38], 12])
+    results["en_feature_dammam"] = run(browser, q + "&lang=en", DESKTOP,
+                                       shot="TASK-005-map-en-feature-dammam-z12.png", zoom_to=[[50.10, 26.38], 12])
+    results["ar_feature_z9"] = run(browser, q, DESKTOP, shot="TASK-005-map-ar-feature-z9.png",
+                                   zoom_to=[[50.0, 26.4], 9])
+
+
 def main():
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(exist_ok=True)
@@ -92,6 +105,13 @@ def main():
     results = {}
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
+        if "--feature-only" in sys.argv:  # boundary variant B only; merge into the existing metrics.json
+            results = json.loads((OUT / "metrics.json").read_text(encoding="utf-8"))
+            feature_runs(browser, url, results)
+            browser.close()
+            srv.shutdown()
+            (OUT / "metrics.json").write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
+            return
         results["chromium_version"] = browser.version
         cold = [run(browser, url, DESKTOP, shot="TASK-005-map-ar-desktop.png" if i == 0 else None)
                 for i in range(3)]
@@ -111,6 +131,7 @@ def main():
                                         zoom_to=[[50.10, 26.38], 12])
         results["ar_tiles_fallback"] = run(browser, url + "?basemap=tiles", DESKTOP,
                                            shot="TASK-005-map-ar-tiles-fallback.png")
+        feature_runs(browser, url, results)
         browser.close()
     srv.shutdown()
     (OUT / "metrics.json").write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")

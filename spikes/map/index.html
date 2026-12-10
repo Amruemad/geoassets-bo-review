@@ -43,9 +43,9 @@
     require([
       'esri/Map', 'esri/Basemap', 'esri/views/MapView', 'esri/layers/TileLayer', 'esri/layers/MapImageLayer',
       'esri/layers/FeatureLayer', 'esri/Graphic', 'esri/core/reactiveUtils', 'esri/widgets/LayerList',
-      'esri/widgets/Legend', 'esri/widgets/Expand'
+      'esri/widgets/Legend', 'esri/widgets/Expand', 'esri/layers/GroupLayer'
     ], (Map, Basemap, MapView, TileLayer, MapImageLayer, FeatureLayer, Graphic, reactiveUtils, LayerList,
-        Legend, Expand) => {
+        Legend, Expand, GroupLayer) => {
       const M = window.__metrics;
       M.sdkLoaded = performance.now() - __t0;
 
@@ -62,12 +62,34 @@
         : 'hybrid';
       M.basemapMode = typeof basemap === 'string' ? basemap : 'tiles';
 
-      // D-061: boundary layers live from the BO's map service (server-drawn, toggleable).
-      const boundaries = new MapImageLayer({
-        url: 'https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer',
-        title: I18N.boundaries,
-        sublayers: [{ id: 2 }, { id: 1 }, { id: 0 }, { id: 14 }]   // drawn bottom→top: district … province
-      });
+      // D-061: boundary layers live from the BO's map service, toggleable. Two variants:
+      //  default        MapImageLayer: server draws lines and labels (labels show raw domain codes).
+      //  ?boundaries=feature  FeatureLayer per layer: client draws; labels = domain names via Arcade
+      //                 DomainName (subtype-aware), English falls back to Arabic (D-064).
+      const SVC = 'https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer';
+      let boundaries;
+      if (params.get('boundaries') === 'feature') {
+        const name = (ar, en) => LANG === 'ar' || !en
+          ? `DomainName($feature, '${ar}')`
+          : `IIf(IsEmpty($feature.${en}), DomainName($feature, '${ar}'), DomainName($feature, '${en}'))`;
+        const fl = (id, ar, en, color, width) => new FeatureLayer({
+          url: `${SVC}/${id}`, outFields: ['*'],
+          renderer: { type: 'simple', symbol: { type: 'simple-fill', color: [0, 0, 0, 0],
+                      outline: { color, width } } },
+          labelingInfo: [{ labelExpressionInfo: { expression: name(ar, en) },
+            symbol: { type: 'text', color: 'white', haloColor: [0, 0, 0, 0.8], haloSize: 1.2,
+                      font: { size: 11, family: params.get('font') || 'Arial Unicode MS' } } }]
+        });
+        boundaries = new GroupLayer({ title: I18N.boundaries, layers: [
+          fl(2, 'DISTRICT_NAME', 'DISTRICT_ENGNAME', [255, 255, 255, 0.9], 1),
+          fl(1, 'SUB_MUNICIPALITY_NAME', 'SUB_MUNICIPALITY_ENGNAME', [120, 200, 255, 1], 1.5),
+          fl(0, 'MUNICIPALITY_NAME', 'MUNICIPALITY_ENGNAME', [255, 220, 0, 1], 2),
+          fl(14, 'PROVINCE_NAME', 'PROVINCE_ENGNAME', [255, 255, 255, 1], 1.5)] });
+      } else {
+        boundaries = new MapImageLayer({ url: SVC, title: I18N.boundaries,
+          sublayers: [{ id: 2 }, { id: 1 }, { id: 0 }, { id: 14 }] });  // drawn bottom→top
+      }
+      M.boundaryMode = params.get('boundaries') === 'feature' ? 'feature' : 'mapimage';
 
       const map = new Map({ basemap, layers: [boundaries] });
       const view = new MapView({
