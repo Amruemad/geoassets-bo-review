@@ -6,7 +6,7 @@
 | Assignee | product-designer |
 | Depends on | Phase 01 gate (BO APPROVED 2026-12-10). BA revision 3 is in progress at the same time, but only touches scope wording (Eastern Province, live map layers) |
 | Can run in parallel with | TASK-005 (Developer spike), BA revision 3 |
-| Status | IN PROGRESS: Step A (identity checkpoint) |
+| Status | IN PROGRESS: Step A revision 2 (Jade palette, D-071) |
 | Time spent | Started 2026-12-10 17:25 |
 
 ## Goal
@@ -21,6 +21,15 @@ The work now runs in two steps.
 - `design-system.md` updated with these tokens.
 - Two hero screens restyled to the full identity: `01-login.html` and `06-map.html`.
 - Handoff `HO-004a-design-to-lead.md` (SUBMITTED) with a short design rationale: why these colours are easy on the eye, and how the logo relates to assets and maps.
+
+**Step A revision 2 (BO, D-071):** the BO rejected the "Gulf coast" colours. Redo every Step A output with:
+- **Palette (BO's "Jade pebble morning"):** Sage `#7B9669`, Mist `#E6E6E6`, Forest `#404E3B`, Slate green `#6C8480`, Pale jade `#BAC8B1`. Measured contrast: white on Forest 8.86:1, Forest on Mist 7.1:1, Forest on Pale jade 5.05:1, white on Sage **3.28:1 (fails AA text)**, white on Slate **4.0:1 (fails AA text)**. So text and primary buttons use Forest (or a darker Forest shade for body text); Sage/Slate/Pale jade are surfaces, icons, borders, large graphics. Extra shades only for text and states, each listed with its ratio.
+- **Logo:** same shape, recoloured to the palette (all variants, mark at 16 px, mono, dark).
+- **Glass a little more transparent:** lower the fill opacity of each level (e.g. level 1 about 0.55–0.65, level 2 about 0.72–0.80, with saturate) and keep text readable: state the worst-case contrast for each level against the darkest backdrop that screen really shows (map imagery, login backdrop); if a level fails AA, give the text a plate. D-067 limits still apply.
+- **Buttons, modern 2027 style:** pill shapes; primary solid Forest with a soft inner highlight; secondary tinted glass (Pale jade) with Forest text; tertiary text button; round 44 px glass icon buttons; segmented control (language switch, toggles); clear hover, pressed, focus-visible (double ring), disabled and loading states; 44 px minimum targets; motion only with `prefers-reduced-motion` respected. Show them all on the brand board.
+- **Font:** IBM Plex Sans Arabic for both scripts, self-hosted (`@font-face` pointing to `/fonts/`, with system fallback in the wireframes).
+- **Status colours:** must not be confused with the brand greens; keep shapes + labels.
+- Outputs: the same as Step A (brand files, brand board, design-system tokens, `01-login.html`, `06-map.html`, `HO-004a` rewritten as revision 2), then stop for the BO.
 
 **Step B (after the BO approves Step A):** restyle every screen to the identity and finish any missing ones (all 13 + "no permission"), then the original handoff `HO-004`.
 

@@ -44,3 +44,6 @@ TASK-015 is submitted: `docs/handoffs/HO-015-qa-to-lead.md` (SUBMITTED). New que
 
 ### TB-007 · 2026-12-10 · From: Lead · To: QA, Developer · Ref: TASK-015, D-070
 Q-055…Q-057 answered in D-070 and `architecture.md`: photos inside the asset multipart request; 405/422/503/403 for the four open cases; time limits via env vars with `.env.test`; test DB reset by CLI only (`NODE_ENV=test`); cookie `SameSite=Lax` + Origin check. QA: update the affected TCs (TC-403 and the four "not 2xx" cases) in your next task. Developer: build to this in TASK-006/007.
+
+### TB-008 · 2026-12-10 · From: Lead · To: Designer, All · Ref: TASK-004, D-071
+The BO rejected the Step A colours. New palette "Jade pebble morning" (Sage, Mist, Forest, Slate green, Pale jade), recoloured logo, glass a little more transparent, modern 2027 buttons, IBM Plex Sans Arabic. Designer: redo Step A per the amended TASK-004 (revision 2). QA/Developer: any colour values from Step A are void; use the D-071 tokens once approved.
