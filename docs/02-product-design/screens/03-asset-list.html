@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoAssets wireframe: 03 Asset list, search and filters</title>
+<style>
+:root{--gulf:#0D5C7A;--gulf-d:#0A4760;--gulf-l:#E4F0F4;--ink:#1D2B33;--slate:#3D4C55;--mist:#F3F6F7;--line:#CCD6DB;--edge:#7B8C95;--paper:#fff;--good:#00805E;--maint:#F0B323;--out:#B3261E;--e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--s-bg:#E3F3EE;--s-ink:#0B5641;--r:8px;--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#D5DDE1;color:var(--ink)}
+.wf{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:#26343B;color:#fff;font:13px/1.4 system-ui,sans-serif}
+.wf button,.wf select{font:inherit;min-height:30px;padding-inline:10px;border-radius:6px;border:1px solid #6F8089;background:#34444C;color:#fff;cursor:pointer}
+.wf button[aria-pressed=true]{background:#fff;color:#26343B}.wf label{display:inline-flex;gap:6px;align-items:center}
+.stage{padding:20px;overflow:auto}
+.device{position:relative;margin-inline:auto;width:var(--w,375px);height:var(--h,720px);background:var(--paper);overflow:hidden;outline:1px solid #93A1A8;container-type:inline-size;font-family:var(--f)}
+html[lang=ar] .device{font-size:17px;line-height:1.7}html[lang=en] .device{font-size:16px;line-height:1.5}
+.note{max-width:980px;margin:0 auto 40px;padding:16px 24px;background:#fff;font:14px/1.6 system-ui,sans-serif;color:#26343B;text-align:start}
+.note h2{font-size:16px;margin:12px 0 4px}.note ul{margin:4px 0;padding-inline-start:20px}
+.keys [data-k]{outline:1px dashed var(--gulf)}.keys [data-k]::after{content:" [" attr(data-k) "]";font:11px/1 monospace;color:var(--gulf)}.keys .prop::after{content:" [+" attr(data-k) "]";color:var(--out)}
+@container (max-width:1023px){.dk{display:none!important}}@container (min-width:1024px){.ph{display:none!important}}
+.app{height:100%;display:flex;flex-direction:column;overflow:auto;position:relative}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
+.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sy{width:20px;height:20px;flex:none}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:var(--r);border:1px solid var(--edge);background:var(--paper);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--gulf);border-color:var(--gulf);color:#fff}.btn.gh{border-color:transparent;background:none}.btn.ic{padding:0}.btn.bk{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gulf);outline-offset:2px}
+.hdr{display:flex;align-items:center;gap:4px;min-height:56px;padding-inline:4px 8px;background:var(--paper);border-block-end:1px solid var(--line);position:sticky;top:0;z-index:6}
+.hdr h1{flex:1;font-size:1.1em;padding-inline:12px 4px}
+.tnav{display:flex;align-items:center;gap:2px;min-height:60px;padding-inline:20px;background:var(--gulf-d);color:#fff;position:sticky;top:0;z-index:6}
+.tnav .brand{display:flex;align-items:center;gap:8px;font-weight:700;margin-inline-end:16px}
+.tnav a.n{color:#D7E7EE;text-decoration:none;padding-inline:10px;min-height:44px;display:flex;align-items:center;border-radius:6px;white-space:nowrap;font-size:.94em}
+.tnav a.n[aria-current]{background:rgba(255,255,255,.16);color:#fff;font-weight:600}.tnav .sp{flex:1}.tnav .btn.gh{color:#fff}
+.bnav{display:flex;position:sticky;bottom:0;z-index:6;background:var(--paper);border-block-start:1px solid var(--line);margin-block-start:auto}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:var(--slate);text-decoration:none;font-size:.76em;font-weight:600}
+.bnav a[aria-current]{color:var(--gulf)}.bnav a[aria-current] .i{stroke-width:2.6}
+.bnav .add .i{background:var(--gulf);color:#fff;border-radius:50%;padding:5px;width:34px;height:34px}
+.fld{display:block;margin-block-end:16px}.lb{display:block;font-weight:600;margin-block-end:6px}
+.in{display:block;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--edge);border-radius:var(--r);background:#fff;color:inherit;font:inherit}
+.in.bad{border:2px solid var(--out)}.in:disabled{background:var(--mist);color:var(--slate)}
+.hint{color:var(--slate);font-size:.86em;margin-block-start:4px}
+.ferr{display:flex;gap:6px;align-items:flex-start;color:var(--e-ink);font-size:.9em;font-weight:600;margin-block-start:6px}
+.ban{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r);margin-block:0 16px;border-inline-start:4px solid}
+.ban.e{background:var(--e-bg);color:var(--e-ink)}.ban.w{background:var(--w-bg);color:var(--w-ink)}.ban.i{background:var(--gulf-l);color:var(--gulf-d)}.ban p{margin:0}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.scrim{position:absolute;inset:0;z-index:20;background:rgba(18,30,36,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-height:94%;display:flex;flex-direction:column;background:#fff;border-radius:16px 16px 0 0}
+.sheet .sh{padding:16px 16px 8px;display:flex;align-items:center;gap:8px}.sheet .sh h2{flex:1;font-size:1.15em}
+.sheet .sb{overflow:auto;padding:4px 16px 8px}
+.sheet .sf{padding:12px 16px 16px;border-block-start:1px solid var(--line);display:flex;gap:12px}.sheet .sf .btn{flex:1}
+.sk{display:block;height:12px;border-radius:6px;background:#E3E9EC;margin-block:8px}
+.thumb{width:48px;height:48px;border-radius:6px;flex:none;background:linear-gradient(135deg,#9AA58B,#6F7C66)}
+.thumb.none{background:var(--mist);border:1px dashed var(--edge);color:var(--slate);font-size:.6em;line-height:1.2;display:grid;place-items:center;text-align:center;padding:2px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{text-align:start;padding:8px 14px;border-block-end:1px solid var(--line);vertical-align:middle}
+.tbl th{background:var(--mist);color:var(--slate);font-size:.86em;font-weight:600}
+.tbl a{color:var(--gulf-d);font-weight:600}
+.dt{font:inherit;color:inherit;background:none;border:0;padding:0;border-block-end:1px dotted var(--edge);cursor:help;min-height:24px}
+.dt.open::after{content:attr(title);display:block;color:var(--slate);font-size:.86em}
+/* screen */
+.tools{display:flex;gap:8px;padding:12px 16px 8px;position:sticky;top:56px;z-index:5;background:#fff}
+.sbox{flex:1;display:flex;align-items:center;gap:8px;min-height:48px;padding-inline:12px 4px;border:1px solid var(--edge);border-radius:var(--r)}
+.sbox input{flex:1;min-width:0;border:0;font:inherit;background:none;color:inherit;min-height:44px}.sbox input:focus{outline:none}.sbox:focus-within{outline:3px solid var(--gulf);outline-offset:2px}
+.badge{min-width:22px;height:22px;border-radius:11px;background:var(--gulf);color:#fff;font-size:.76em;display:grid;place-items:center;padding-inline:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding-inline:12px 2px;border-radius:22px;background:var(--gulf-l);color:var(--gulf-d);font-weight:600;font-size:.9em}
+.chip .btn{min-height:40px;min-width:40px;color:var(--gulf-d)}
+.count{padding:4px 16px;color:var(--slate);font-size:.9em}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-block-end:1px solid var(--line);color:inherit;text-decoration:none}
+.row .grow{flex:1;min-width:0}.row b{display:block;font-weight:600;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:0 14px;color:var(--slate);font-size:.86em;margin-block-start:2px}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px}
+.empty{padding:48px 24px;text-align:center;display:grid;gap:12px;justify-items:center}
+.empty .i{width:40px;height:40px;color:var(--slate)}
+.opt{display:flex;align-items:center;gap:12px;min-height:48px;padding-inline:8px;border-radius:var(--r)}
+.opt input{width:22px;height:22px;accent-color:var(--gulf);flex:none}
+fieldset{border:0;margin:0 0 16px;padding:0}legend{font-weight:600;margin-block-end:4px;padding:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hij{color:var(--slate);font-size:.84em;margin-block-start:4px}
+.lay{display:flex;flex:1}
+.fpanel{display:none}
+.res{flex:1;min-width:0}
+@container (min-width:1024px){.lay{padding:24px 32px;gap:24px;align-items:flex-start}.fpanel{display:block;flex:0 0 300px;border:1px solid var(--line);border-radius:var(--r);padding:16px;position:sticky;top:84px}.tools{position:static;padding:0 0 12px}.chips,.count,.pager{padding-inline:0}}
+/* phone: the sticky search band joins the glass header; the list itself stays solid white */
+.rows,.tw{background:var(--paper)}
+@container (min-width:1024px){.app{background:linear-gradient(180deg,#E3EEF2,#F3F6F7 420px)}.tools{background:none}}
+@container (max-width:1023px){.tools{background:var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-block-end:1px solid var(--line)}.app:has(>.scrim:not([hidden])) .tools{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--g-solid)}}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.tools{background:var(--g-solid)!important}}
+@media (prefers-reduced-transparency:reduce){.tools{background:var(--g-solid)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+/* ===== Glass layer (D-067). Same block in every screen; tokens and recipes: design-system.md section 4 ===== */
+:root{--g-l1:rgba(255,255,255,.78);--g-l2:rgba(255,255,255,.9);--g-chip:rgba(255,255,255,.94);--g-tint:rgba(10,71,96,.84);--g-blur:blur(20px) saturate(160%);--g-edge:rgba(255,255,255,.7);--g-edge-t:rgba(255,255,255,.22);--g-sheen:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%);--g-shadow:0 8px 24px rgba(10,40,55,.14),0 1px 3px rgba(10,40,55,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.8);--g-solid:#F7F9FA;--g-solid-t:#0A4760;--scrim:rgba(13,30,38,.55)}
+.hdr,.bnav,.gl{background:var(--g-sheen),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi)}
+.gl{border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
+.sheet,.gl2{background:var(--g-sheen),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
+.tnav,.glt{background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-block-end:1px solid var(--g-edge-t);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.gchip{background:var(--g-chip);border:1px solid var(--g-edge);box-shadow:0 1px 4px rgba(10,40,55,.3)}
+.bnav a[aria-current]{color:var(--gulf-d)}
+.scrim{background:var(--scrim)}
+@container (max-width:1023px){.app:has(>.scrim:not([hidden])) :is(.hdr,.bnav,.gl,.tnav){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--g-solid)}}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.hdr,.bnav,.gl,.sheet,.gl2{background:var(--g-solid)}.tnav,.glt{background:var(--g-solid-t)}}
+@media (prefers-reduced-transparency:reduce){.hdr,.bnav,.gl,.sheet,.gl2,.gchip{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}.gl,.sheet,.gl2,.gchip{border-color:var(--line)}.tnav,.glt{background:var(--g-solid-t);-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="logo" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="5" fill="#0D5C7A" stroke="none"/><path d="M12 19s-5-5.2-5-8.6a5 5 0 0 1 10 0C17 13.8 12 19 12 19z" fill="#fff" stroke="none"/><circle cx="12" cy="10.4" r="1.8" fill="#0D5C7A" stroke="none"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+<symbol id="s-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#00805E" stroke="#fff" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-maint" viewBox="0 0 24 24"><path d="M12 2.5 22.5 21h-21z" fill="#F0B323" stroke="#5C4200" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5M12 17.6v.2" stroke="#3D2C00" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="s-out" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="#B3261E" stroke="#fff" stroke-width="2"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="wf" dir="ltr"><b>03 Asset list</b>
+<button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
+<button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
+<label>Role <select data-sel="role"><option value="viewer">Viewer</option><option value="de">Data Entry</option><option value="admin">System Administrator</option></select></label>
+<label>State <select data-sel="state"><option value="default">All assets (page 1)</option><option value="filtered">Filtered: Street lights + Needs maintenance</option><option value="filters">Filter panel open (phone)</option><option value="daterr">Filter: date range invalid</option><option value="nobound">Filter: boundaries unavailable</option><option value="loading">Loading</option><option value="empty">No match</option><option value="none">No assets yet</option><option value="error">Load failed</option></select></label>
+<label><input type="checkbox" id="keys"> Show text keys</label></div>
+
+<div class="stage"><div class="device"><div class="app">
+
+<nav class="tnav dk" data-al="nav.main">
+ <span class="brand"><svg class="i" aria-hidden="true"><use href="#logo"/></svg><span data-k="app.name"></span></span>
+ <a class="n" href="06-map.html" data-k="nav.map"></a>
+ <a class="n" href="03-asset-list.html" aria-current="page" data-k="nav.assets"></a>
+ <a class="n" href="09-import.html" data-ro="admin de" data-k="action.import"></a>
+ <a class="n" href="07-categories.html" data-ro="admin de" data-k="nav.categories"></a>
+ <a class="n" href="08-dashboard.html" data-ro="admin" data-k="dashboard"></a>
+ <a class="n" href="10-users.html" data-ro="admin" data-k="users"></a>
+ <a class="n" href="11-deleted-assets.html" data-ro="admin" data-k="deleted_assets"></a>
+ <span class="sp"></span>
+ <a class="btn pri" href="05-asset-form.html" data-ro="admin de"><svg class="i" aria-hidden="true"><use href="#plus"/></svg><span data-k="action.add_asset"></span></a>
+ <button class="btn gh" data-s="lang:toggle" data-k="lang.switch"></button>
+ <a class="btn gh ic" href="02-home-navigation.html#state=account" data-al="nav.account"><svg class="i" aria-hidden="true"><use href="#user"/></svg></a>
+</nav>
+<header class="hdr ph">
+ <h1 data-k="nav.assets"></h1>
+ <button class="btn gh" data-s="lang:toggle" data-k="lang.switch"></button>
+ <a class="btn gh ic" href="02-home-navigation.html#state=account" data-al="nav.account"><svg class="i" aria-hidden="true"><use href="#user"/></svg></a>
+</header>
+
+<div class="lay">
+ <!-- desktop filter panel (same fields as the phone sheet) -->
+ <aside class="fpanel gl" aria-labelledby="fp">
+  <h2 id="fp" style="font-size:1.05em;margin-block-end:12px" data-k="filter"></h2>
+  <fieldset><legend data-k="asset.category"></legend>
+   <label class="opt"><input type="checkbox" data-st="!filtered"><input type="checkbox" checked data-st="filtered"><span data-k="data:cat.lights"></span></label>
+   <label class="opt"><input type="checkbox"><span data-k="data:cat.trees"></span></label>
+   <label class="opt"><input type="checkbox"><span data-k="data:cat.signs"></span></label></fieldset>
+  <fieldset><legend data-k="asset.status"></legend>
+   <label class="opt"><input type="checkbox"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></label>
+   <label class="opt"><input type="checkbox" data-st="!filtered"><input type="checkbox" checked data-st="filtered"><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><span data-k="status.needs_maintenance"></span></label>
+   <label class="opt"><input type="checkbox"><svg class="sy" aria-hidden="true"><use href="#s-out"/></svg><span data-k="status.out_of_service"></span></label></fieldset>
+  <label class="fld"><span class="lb" data-k="district"></span><select class="in"><option data-k="filter.all"></option></select></label>
+  <label class="fld"><span class="lb" data-k="municipality"></span><select class="in"><option data-k="filter.all"></option></select></label>
+  <fieldset><legend data-k="asset.registered_at"></legend><div class="two">
+   <label><span class="hint" data-k="filter.from"></span><input class="in" type="date" value="2026-12-05"></label>
+   <label><span class="hint" data-k="filter.to"></span><input class="in" type="date" value="2026-12-10"></label></div></fieldset>
+  <button class="btn bk" data-go="default"><span data-k="action.clear_filters"></span></button>
+ </aside>
+
+ <div class="res">
+  <div class="tools">
+   <label class="sbox"><svg class="i" aria-hidden="true"><use href="#search"/></svg><input type="search" data-ph="search.placeholder" data-al="search" inputmode="search"></label>
+   <button class="btn ph" data-go="filters" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#filter"/></svg><span data-k="filter"></span><span class="badge" data-st="filtered" data-n="2"></span></button>
+  </div>
+  <div class="chips" data-st="filtered">
+   <span class="chip"><span data-k="data:cat.lights"></span><button class="btn gh ic" data-go="default" data-al="filter.remove"><svg class="i" aria-hidden="true" style="width:18px;height:18px"><use href="#close"/></svg></button></span>
+   <span class="chip"><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><span data-k="status.needs_maintenance"></span><button class="btn gh ic" data-go="default" data-al="filter.remove"><svg class="i" aria-hidden="true" style="width:18px;height:18px"><use href="#close"/></svg></button></span>
+   <button class="btn gh" data-go="default" style="color:var(--gulf-d)"><span data-k="action.clear_filters"></span></button>
+  </div>
+  <p class="count" data-st="default filters daterr nobound" data-k="list.count" data-a='{"n":10000}'></p>
+  <p class="count" data-st="filtered" data-k="list.count" data-a='{"n":2}'></p>
+
+  <div class="ban e" role="alert" data-st="error" style="margin:8px 16px"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><div><p data-k="msg.load_failed"></p><button class="btn" data-go="default" style="margin-block-start:8px"><span data-k="action.retry"></span></button></div></div>
+
+  <div class="empty" data-st="empty"><svg class="i" aria-hidden="true"><use href="#search"/></svg><p data-k="msg.no_assets"></p><button class="btn" data-go="default"><span data-k="action.clear_filters"></span></button></div>
+  <div class="empty" data-st="none"><svg class="i" aria-hidden="true"><use href="#map"/></svg><p data-k="msg.no_assets"></p>
+   <a class="btn pri" href="05-asset-form.html" data-ro="admin de"><svg class="i" aria-hidden="true"><use href="#plus"/></svg><span data-k="action.add_asset"></span></a>
+   <a class="btn" href="09-import.html" data-ro="admin de"><svg class="i" aria-hidden="true"><use href="#upload"/></svg><span data-k="import_csv"></span></a></div>
+
+  <!-- loading skeleton -->
+  <ul class="rows" data-st="loading" aria-busy="true" data-al="loading">
+   <li class="row"><span class="thumb" style="background:#E3E9EC"></span><span class="grow"><span class="sk" style="width:70%"></span><span class="sk" style="width:45%"></span></span></li>
+   <li class="row"><span class="thumb" style="background:#E3E9EC"></span><span class="grow"><span class="sk" style="width:60%"></span><span class="sk" style="width:50%"></span></span></li>
+   <li class="row"><span class="thumb" style="background:#E3E9EC"></span><span class="grow"><span class="sk" style="width:75%"></span><span class="sk" style="width:40%"></span></span></li>
+  </ul>
+
+  <!-- phone rows -->
+  <ul class="rows ph" data-st="default filters daterr nobound filtered">
+   <li data-st="!filtered"><a class="row" href="04-asset-details.html"><span class="thumb"></span><span class="grow"><b><bdi>عمود ١٢ - شارع العليا</bdi></b>
+    <span class="st"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></span>
+    <span class="meta"><bdi dir="ltr" data-d="GA-000124"></bdi><span data-k="data:cat.lights"></span><span data-t="2026-12-10T12:00:00+03:00" data-m="full"></span></span></span></a></li>
+   <li><a class="row" href="04-asset-details.html"><span class="thumb"></span><span class="grow"><b><bdi>Light Pole 12</bdi></b>
+    <span class="st"><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><span data-k="status.needs_maintenance"></span></span>
+    <span class="meta"><bdi dir="ltr" data-d="GA-000123"></bdi><span data-k="data:cat.lights"></span><span data-t="2026-12-09T09:10:00+03:00" data-m="full"></span></span></span></a></li>
+   <li data-st="!filtered"><a class="row" href="04-asset-details.html"><span class="thumb"></span><span class="grow"><b><bdi>سدرة حديقة الكورنيش</bdi></b>
+    <span class="st"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></span>
+    <span class="meta"><bdi dir="ltr" data-d="GA-000122"></bdi><span data-k="data:cat.trees"></span><span data-t="2026-12-08T10:00:00+03:00" data-m="full"></span></span></span></a></li>
+   <li data-st="!filtered"><a class="row" href="04-asset-details.html"><span class="thumb"></span><span class="grow"><b><bdi>لوحة إرشادية - طريق الملك فهد</bdi></b>
+    <span class="st"><svg class="sy" aria-hidden="true"><use href="#s-out"/></svg><span data-k="status.out_of_service"></span></span>
+    <span class="meta"><bdi dir="ltr" data-d="GA-000121"></bdi><span data-k="data:cat.signs"></span><span data-t="2026-12-07T08:00:00+03:00" data-m="full"></span></span></span></a></li>
+   <li><a class="row" href="04-asset-details.html"><span class="thumb none" data-k="import.no_photo"></span><span class="grow"><b><bdi>عمود إنارة 4</bdi></b>
+    <span class="st"><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><span data-k="status.needs_maintenance"></span></span>
+    <span class="meta"><bdi dir="ltr" data-d="GA-000120"></bdi><span data-k="data:cat.lights"></span><span data-t="2026-12-01T11:00:00+03:00" data-m="full"></span></span></span></a></li>
+  </ul>
+
+  <!-- desktop table -->
+  <div class="tw dk" data-st="default filters daterr nobound filtered"><table class="tbl">
+   <thead><tr><th><span class="sr" data-k="asset.photos"></span></th><th data-k="asset.number"></th><th data-k="asset.name"></th><th data-k="asset.category"></th><th data-k="asset.status"></th><th data-k="asset.registered_at"></th></tr></thead>
+   <tbody>
+   <tr data-st="!filtered"><td><span class="thumb" style="width:40px;height:40px"></span></td><td><a href="04-asset-details.html"><bdi dir="ltr" data-d="GA-000124"></bdi></a></td><td><bdi>عمود ١٢ - شارع العليا</bdi></td><td data-k="data:cat.lights"></td><td><span class="st"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></span></td><td><button class="dt" data-t="2026-12-10T12:00:00+03:00" data-m="short"></button></td></tr>
+   <tr><td><span class="thumb" style="width:40px;height:40px"></span></td><td><a href="04-asset-details.html"><bdi dir="ltr" data-d="GA-000123"></bdi></a></td><td><bdi>Light Pole 12</bdi></td><td data-k="data:cat.lights"></td><td><span class="st"><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><span data-k="status.needs_maintenance"></span></span></td><td><button class="dt" data-t="2026-12-09T09:10:00+03:00" data-m="short"></button></td></tr>
+   <tr data-st="!filtered"><td><span class="thumb" style="width:40px;height:40px"></span></td><td><a href="04-asset-details.html"><bdi dir="ltr" data-d="GA-000122"></bdi></a></td><td><bdi>سدرة حديقة الكورنيش</bdi></td><td data-k="data:cat.trees"></td><td><span class="st"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></span></td><td><button class="dt" data-t="2026-12-08T10:00:00+03:00" data-m="short"></button></td></tr>
+   <tr data-st="!filtered"><td><span class="thumb" style="width:40px;height:40px"></span></td><td><a href="04-asset-details.html"><bdi dir="ltr" data-d="GA-000121"></bdi></a></td><td><bdi>لوحة إرشادية - طريق الملك فهد</bdi></td><td data-k="data:cat.signs"></td><td><span class="st"><svg class="sy" aria-hidden="true"><use href="#s-out"/></svg><span data-k="status.out_of_service"></span></span></td><td><button class="dt" data-t="2026-12-07T08:00:00+03:00" data-m="short"></button></td></tr>
+   <tr><td><span class="thumb none" style="width:40px;height:40px" data-k="import.no_photo"></span></td><td><a href="04-asset-details.html"><bdi dir="ltr" data-d="GA-000120"></bdi></a></td><td><bdi>عمود إنارة 4</bdi></td><td data-k="data:cat.lights"></td><td><span class="st"><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><span data-k="status.needs_maintenance"></span></span></td><td><button class="dt" data-t="2026-12-01T11:00:00+03:00" data-m="short"></button></td></tr>
+   </tbody></table></div>
+
+  <nav class="pager" data-st="default filters daterr nobound" data-al="list.pages">
+   <button class="btn" disabled><svg class="i flip" aria-hidden="true"><use href="#back"/></svg><span data-k="action.prev"></span></button>
+   <span data-k="list.range" data-a='{"from":1,"to":25,"total":10000}'></span>
+   <button class="btn"><span data-k="action.next"></span><svg class="i flip" aria-hidden="true"><use href="#chev"/></svg></button>
+  </nav>
+ </div>
+</div>
+
+<nav class="bnav ph" data-al="nav.main">
+ <a href="06-map.html"><svg class="i" aria-hidden="true"><use href="#map"/></svg><span data-k="nav.map"></span></a>
+ <a href="03-asset-list.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#list"/></svg><span data-k="nav.assets"></span></a>
+ <a class="add" href="05-asset-form.html" data-ro="admin de"><svg class="i" aria-hidden="true"><use href="#plus"/></svg><span data-k="action.add_asset"></span></a>
+ <a href="02-home-navigation.html#state=more" data-ro="admin de"><svg class="i" aria-hidden="true"><use href="#menu"/></svg><span data-k="nav.more"></span></a>
+</nav>
+
+<!-- phone filter sheet -->
+<div class="scrim ph" data-st="filters daterr nobound"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="fh">
+ <div class="sh"><h2 id="fh" data-k="filter"></h2><button class="btn gh ic" data-go="default" data-al="action.close"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
+ <div class="sb">
+  <fieldset><legend data-k="asset.category"></legend>
+   <label class="opt"><input type="checkbox" checked><span data-k="data:cat.lights"></span></label>
+   <label class="opt"><input type="checkbox"><span data-k="data:cat.trees"></span></label>
+   <label class="opt"><input type="checkbox"><span data-k="data:cat.signs"></span></label></fieldset>
+  <fieldset><legend data-k="asset.status"></legend>
+   <label class="opt"><input type="checkbox"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></label>
+   <label class="opt"><input type="checkbox" checked><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><span data-k="status.needs_maintenance"></span></label>
+   <label class="opt"><input type="checkbox"><svg class="sy" aria-hidden="true"><use href="#s-out"/></svg><span data-k="status.out_of_service"></span></label></fieldset>
+  <div class="ban w" data-st="nobound"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><p data-k="msg.boundaries_unavailable"></p></div>
+  <label class="fld"><span class="lb" data-k="district"></span><select class="in" data-st="!nobound"><option data-k="filter.all"></option><option data-k="data:d.olaya"></option><option data-k="data:d.malaz"></option></select><select class="in" disabled data-st="nobound"><option data-k="filter.all"></option></select></label>
+  <label class="fld"><span class="lb" data-k="municipality"></span><select class="in" data-st="!nobound"><option data-k="filter.all"></option></select><select class="in" disabled data-st="nobound"><option data-k="filter.all"></option></select></label>
+  <fieldset><legend data-k="asset.registered_at"></legend><div class="two">
+   <label><span class="hint" data-k="filter.from"></span><input class="in" type="date" value="2026-12-05" data-st="!daterr"><input class="in bad" type="date" value="2026-12-10" data-st="daterr" aria-invalid="true"><span class="hij" data-st="!daterr" data-t="2026-12-05T12:00:00+03:00" data-m="full"></span><span class="hij" data-st="daterr" data-t="2026-12-10T12:00:00+03:00" data-m="full"></span></label>
+   <label><span class="hint" data-k="filter.to"></span><input class="in" type="date" value="2026-12-10" data-st="!daterr"><input class="in bad" type="date" value="2026-12-05" data-st="daterr" aria-invalid="true"><span class="hij" data-st="!daterr" data-t="2026-12-10T12:00:00+03:00" data-m="full"></span><span class="hij" data-st="daterr" data-t="2026-12-05T12:00:00+03:00" data-m="full"></span></label></div>
+   <p class="ferr" role="alert" data-st="daterr"><svg class="i" aria-hidden="true" style="width:18px;height:18px"><use href="#alert"/></svg><span data-k="msg.date_range_invalid"></span></p></fieldset>
+ </div>
+ <div class="sf"><button class="btn" data-go="default"><span data-k="action.clear_filters"></span></button><button class="btn pri" data-go="filtered" data-st="!daterr"><span data-k="filter.show" data-a='{"n":2}'></span></button><button class="btn pri" disabled data-st="daterr"><span data-k="filter.show_plain"></span></button></div>
+</div></div>
+
+</div></div></div>
+
+<section class="note" dir="ltr">
+<h2>Screen note: 03 Asset list, search and filters</h2>
+<ul>
+<li><b>Stories:</b> US-018 (list, total, paging, no-photo marker AC5), US-019 (search number or name; accepts Arabic-Indic digits), US-020 (category and status, OR within a filter and AND across filters, active-filter count on a phone AC6, Clear filters), US-021 (district / municipality, disabled with <code>msg.boundaries_unavailable</code> AC7), US-022 Should (registration date from–to, Gregorian picker with the Hijri date under each chosen value, <code>msg.date_range_invalid</code>), US-048 AC4 (short date cells).</li>
+<li><b>Roles:</b> all three see the same list; geofencing never limits viewing. Only the navigation changes by role.</li>
+<li><b>Glass (D-067):</b> phone: the header and the sticky search band are light glass, so rows blur as they scroll under them; the tab bar is light glass. The filter sheet is near-solid glass (0.90) and the bars under its scrim turn solid. Desktop: Gulf-tinted top bar; the filter side panel is light glass on a calm static canvas. Rows and the table are solid white. Text on glass is Ink, Slate <code>#3D4C55</code> or Gulf-dark (at least 5.3:1 over a black worst case). Fallback: opaque <code>#F7F9FA</code> / <code>#0A4760</code>.</li>
+<li><b>Paging:</b> 25 rows per page, newest first, with Previous / Next and "1–25 of 10,000". Numbered pages keep the browser Back button and QA counts predictable (FR-020 leaves page size to this design).</li>
+<li><b>Short date cells:</b> the desktop table's registration date shows the Gregorian date; the Hijri date is in the tooltip and opens under the date on tap (dotted underline). Phone rows are links (the whole row opens the details), so they show the full Hijri and Gregorian date on the wrapped meta line instead of a tap-to-reveal. Every other date in the product shows Hijri and Gregorian in full.</li>
+<li><b>Filters are shared with the map</b> (US-020 AC4, US-026 AC3): the same panel, and switching Map ⇄ Assets keeps them. Phone: a bottom sheet with "Show N results". Desktop: a side panel on the start side that applies at once.</li>
+<li><b>District picker:</b> 439 districts, so the Developer should use a type-to-filter combobox; names in the UI language, sorted alphabetically. In English, a district with no English name shows its Arabic name (D-064), isolated with <code>lang="ar"</code>, sorted after the Latin names.</li>
+<li><b>Row content:</b> photo thumbnail (or the <code>import.no_photo</code> placeholder), name exactly as entered in a <code>bdi</code>, status symbol and label, asset number (LTR isolate), category, date. Created by / Last edited are not shown (US-018 AC6).</li>
+<li><b>States:</b> loading = skeleton rows; no match = <code>msg.no_assets</code> + Clear filters; no assets at all = <code>msg.no_assets</code> + Add asset / Import for admin and Data Entry (nothing for a Viewer); error = message + Try again, keeping search and filters.</li>
+</ul>
+</section>
+
+<script>
+const K={
+'lang.switch':['English','العربية'],
+'+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.more':['المزيد','More'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],
+'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'import_csv':['استيراد من ملف CSV','Import from CSV'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],
+'+action.close':['إغلاق','Close'],'search':['البحث','Search'],'filter':['التصفية','Filter'],
+'+search.placeholder':['ابحث برقم الأصل أو اسمه','Search by asset number or name'],
+'asset.photos':['صور الأصل','Asset photos'],'asset.number':['رقم الأصل','Asset number'],'asset.name':['اسم الأصل','Asset name'],'asset.category':['التصنيف','Category'],'asset.status':['الحالة','Status'],'asset.registered_at':['تاريخ التسجيل','Registration date'],
+'status.good':['بحالة جيدة','Good condition'],'status.needs_maintenance':['يحتاج إلى صيانة','Needs maintenance'],'status.out_of_service':['خارج الخدمة','Out of service'],
+'district':['الحي','District'],'municipality':['البلدية','Municipality'],
+'data:cat.lights':['أعمدة الإنارة','Street lights'],'data:cat.trees':['الأشجار','Trees'],'data:cat.signs':['اللوحات الإرشادية','Guide signs'],
+'data:d.olaya':['العليا','Al Olaya'],'data:d.malaz':['الملز','Al Malaz'],
+'import.no_photo':['لا توجد صورة','No photo'],
+'action.clear_filters':['مسح عوامل التصفية','Clear filters'],
+'+filter.all':['الكل','All'],'+filter.from':['من','From'],'+filter.to':['إلى','To'],'+filter.remove':['إزالة عامل التصفية','Remove filter'],
+'+filter.show':['عرض {n} نتيجة','Show {n} results'],'+filter.show_plain':['عرض النتائج','Show results'],
+'+list.count':['{n} أصل','{n} assets'],'+list.range':['{from}–{to} من {total}','{from}–{to} of {total}'],'+list.pages':['الصفحات','Pages'],
+'+action.prev':['السابق','Previous'],'+action.next':['التالي','Next'],'+action.retry':['إعادة المحاولة','Try again'],'+loading':['جارٍ التحميل','Loading'],
+'msg.no_assets':['لا توجد أصول.','No assets found.'],'msg.boundaries_unavailable':['حدود الأحياء والبلديات غير متاحة حاليًا.','District and municipality boundaries are not available.'],
+'msg.date_range_invalid':['يجب أن يكون تاريخ البداية قبل تاريخ النهاية.','The start date must be before the end date.'],
+'+msg.load_failed':['تعذّر تحميل البيانات. تحقق من الاتصال ثم حاول مرة أخرى.','The data couldn’t load. Check your connection and try again.']
+};
+const P=new Set();for(const k of Object.keys(K))if(k[0]=='+'){K[k.slice(1)]=K[k];P.add(k.slice(1));delete K[k]}
+const S={lang:'ar',w:375,state:'',role:''},L=()=>S.lang=='ar',$$=q=>document.querySelectorAll(q);
+const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
+const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
+function df(iso,m){const d=new Date(iso),z={timeZone:'Asia/Riyadh',dateStyle:'long'},h=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-islamic-umalqura-nu-arab':'en-GB-u-ca-islamic-umalqura',z).format(d),g=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-gregory-nu-arab':'en-GB',z).format(d),t=new Intl.DateTimeFormat(L()?'ar-SA-u-nu-arab':'en-GB',{timeZone:'Asia/Riyadh',timeStyle:'short'}).format(d);return m=='short'?[g,h]:[h+' — '+g+(m=='time'?(L()?'، ':', ')+t:''),'']}
+function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x in a){let r=a[x];r=Array.isArray(r)?r[L()?0:1]:typeof r=='number'?nf(r):'⁦'+dg(r)+'⁩';s=s.split('{'+x+'}').join(r)}return s}
+const ok=(l,v)=>{const a=l.split(' ');return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
+function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';const dv=document.querySelector('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
+$$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(e.dataset.a));e.classList.toggle('prop',P.has(e.dataset.k))});
+$$('[data-ph]').forEach(e=>e.placeholder=tx(e.dataset.ph));$$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al)));
+$$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));$$('[data-dv]').forEach(e=>e.value=dg(e.dataset.dv));$$('[data-n]').forEach(e=>e.textContent=nf(+e.dataset.n));
+$$('[data-t]').forEach(e=>{const[a,b]=df(e.dataset.t,e.dataset.m);e.textContent=a;if(b)e.title=b});
+$$('[data-st],[data-ro]').forEach(e=>e.hidden=!((!e.dataset.st||ok(e.dataset.st,S.state))&&(!e.dataset.ro||ok(e.dataset.ro,S.role))));
+$$('.wf [data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
+$$('.wf [data-sel]').forEach(s=>S[s.dataset.sel]=s.value);
+{const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state']){let v=q.get(k);if(v==null)continue;if(k=='role'&&v=='de2')v='de';if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');if(v=='toggle')v=L()?'en':'ar';S[k]=k=='w'?+v:v;R();return}
+const g=e.target.closest('[data-go]');if(g){e.preventDefault();S.state=g.dataset.go;R();return}
+const a=e.target.closest('a[href*=".html"]');if(a){const[f,hs]=a.getAttribute('href').split('#');const p=new URLSearchParams(hs||'');p.set('lang',S.lang);p.set('w',S.w);if(S.role&&!p.has('role'))p.set('role',S.role);a.href=f+'#'+p;return}
+const d=e.target.closest('.dt');if(d)d.classList.toggle('open')});
+document.addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(s){S[s.dataset.sel]=s.value;R()}if(e.target.id=='keys')document.body.classList.toggle('keys',e.target.checked)});
+R();
+</script>
+</body>
+</html>

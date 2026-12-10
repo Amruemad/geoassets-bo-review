@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoAssets wireframe: 07 Categories</title>
+<style>
+:root{--gulf:#0D5C7A;--gulf-d:#0A4760;--gulf-l:#E4F0F4;--ink:#1D2B33;--slate:#3D4C55;--mist:#F3F6F7;--line:#CCD6DB;--edge:#7B8C95;--paper:#fff;--good:#00805E;--maint:#F0B323;--out:#B3261E;--e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--s-bg:#E3F3EE;--s-ink:#0B5641;--r:8px;--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#D5DDE1;color:var(--ink)}
+.wf{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:#26343B;color:#fff;font:13px/1.4 system-ui,sans-serif}
+.wf button,.wf select{font:inherit;min-height:30px;padding-inline:10px;border-radius:6px;border:1px solid #6F8089;background:#34444C;color:#fff;cursor:pointer}
+.wf button[aria-pressed=true]{background:#fff;color:#26343B}.wf label{display:inline-flex;gap:6px;align-items:center}
+.stage{padding:20px;overflow:auto}
+.device{position:relative;margin-inline:auto;width:var(--w,375px);height:var(--h,720px);background:var(--paper);overflow:hidden;outline:1px solid #93A1A8;container-type:inline-size;font-family:var(--f)}
+html[lang=ar] .device{font-size:17px;line-height:1.7}html[lang=en] .device{font-size:16px;line-height:1.5}
+.note{max-width:980px;margin:0 auto 40px;padding:16px 24px;background:#fff;font:14px/1.6 system-ui,sans-serif;color:#26343B;text-align:start}
+.note h2{font-size:16px;margin:12px 0 4px}.note ul{margin:4px 0;padding-inline-start:20px}
+.keys [data-k]{outline:1px dashed var(--gulf)}.keys [data-k]::after{content:" [" attr(data-k) "]";font:11px/1 monospace;color:var(--gulf)}.keys .prop::after{content:" [+" attr(data-k) "]";color:var(--out)}
+@container (max-width:1023px){.dk{display:none!important}}@container (min-width:1024px){.ph{display:none!important}}
+.app{height:100%;display:flex;flex-direction:column;overflow:auto;position:relative}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
+.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:var(--r);border:1px solid var(--edge);background:var(--paper);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--gulf);border-color:var(--gulf);color:#fff}.btn.dng{color:var(--out);border-color:var(--out)}.btn.dngs{background:var(--out);border-color:var(--out);color:#fff}.btn.gh{border-color:transparent;background:none}.btn.ic{padding:0}.btn.bk{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gulf);outline-offset:2px}
+.hdr{display:flex;align-items:center;gap:4px;min-height:56px;padding-inline:4px 8px;background:var(--paper);border-block-end:1px solid var(--line);position:sticky;top:0;z-index:6}
+.hdr h1{flex:1;font-size:1.1em;padding-inline:12px 4px}
+.tnav{display:flex;align-items:center;gap:2px;min-height:60px;padding-inline:20px;background:var(--gulf-d);color:#fff;position:sticky;top:0;z-index:6}
+.tnav .brand{display:flex;align-items:center;gap:8px;font-weight:700;margin-inline-end:16px}
+.tnav a.n{color:#D7E7EE;text-decoration:none;padding-inline:10px;min-height:44px;display:flex;align-items:center;border-radius:6px;white-space:nowrap;font-size:.94em}
+.tnav a.n[aria-current]{background:rgba(255,255,255,.16);color:#fff;font-weight:600}.tnav .sp{flex:1}.tnav .btn.gh{color:#fff}
+.bnav{display:flex;position:sticky;bottom:0;z-index:6;background:var(--paper);border-block-start:1px solid var(--line);margin-block-start:auto}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:var(--slate);text-decoration:none;font-size:.76em;font-weight:600}
+.bnav a[aria-current]{color:var(--gulf)}.bnav a[aria-current] .i{stroke-width:2.6}
+.bnav .add .i{background:var(--gulf);color:#fff;border-radius:50%;padding:5px;width:34px;height:34px}
+.fld{display:block;margin-block-end:18px}.lb{display:block;font-weight:600;margin-block-end:6px}.req::after{content:" *";color:var(--out)}
+.in{display:block;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--edge);border-radius:var(--r);background:#fff;color:inherit;font:inherit}
+.in.bad{border:2px solid var(--out)}
+.hint{color:var(--slate);font-size:.86em;margin-block-start:4px}
+.ferr{display:flex;gap:6px;align-items:flex-start;color:var(--e-ink);font-size:.9em;font-weight:600;margin-block-start:6px}.ferr .i{width:18px;height:18px;margin-block-start:2px}
+.ban{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r);margin-block:0 16px;border-inline-start:4px solid}
+.ban.e{background:var(--e-bg);color:var(--e-ink)}.ban.i{background:var(--gulf-l);color:var(--gulf-d)}.ban p{margin:0}
+.scrim{position:absolute;inset:0;z-index:20;background:rgba(18,30,36,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-height:94%;display:flex;flex-direction:column;background:#fff;border-radius:16px 16px 0 0}
+.sheet .sh{padding:16px 16px 8px;display:flex;align-items:center;gap:8px}.sheet .sh h2{flex:1;font-size:1.15em}
+.sheet .sb{overflow:auto;padding:4px 16px 8px}.sheet .sb>p{margin:0 0 12px}
+.sheet .sf{padding:12px 16px 16px;display:flex;gap:12px;flex-wrap:wrap;border-block-start:1px solid var(--line)}.sheet .sf .btn{flex:1}
+@container (min-width:1024px){.scrim{align-items:center}.sheet{width:520px;border-radius:12px}}
+.toast{position:absolute;inset-inline:16px;inset-block-end:76px;z-index:30;display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:var(--r);background:var(--ink);color:#fff}
+@container (min-width:1024px){.toast{inset-inline:auto 24px;inset-block-end:24px;max-width:420px}}
+.sk{display:block;height:12px;border-radius:6px;background:#E3E9EC;margin-block:8px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{text-align:start;padding:8px 14px;border-block-end:1px solid var(--line);vertical-align:middle}
+.tbl th{background:var(--mist);color:var(--slate);font-size:.86em;font-weight:600}
+/* screen */
+.main{padding:16px;flex:1}
+.ptitle{display:flex;align-items:center;gap:12px;margin-block-end:12px}.ptitle h1{flex:1;font-size:1.3em}
+.rows{list-style:none;margin:0;padding:0;border-block-start:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 4px;min-height:64px;border:0;border-block-end:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.row .grow{flex:1;min-width:0}.row b{display:block;font-weight:600}.row small{display:block;color:var(--slate)}
+.row .num{text-align:end;color:var(--slate);font-size:.88em;white-space:nowrap}
+.unit{position:relative}.unit .in{padding-inline-end:48px}.unit span{position:absolute;inset-inline-end:14px;inset-block-start:12px;color:var(--slate)}
+.empty{padding:48px 16px;text-align:center;display:grid;gap:12px;justify-items:center}
+@container (min-width:1024px){.main{padding:24px 32px;max-width:1000px;margin-inline:auto;width:100%}}
+/* desktop: solid content card on a calm static canvas */
+@container (min-width:1024px){.app{background:linear-gradient(180deg,#E3EEF2,#F3F6F7 420px)}.main{background:var(--paper);border-radius:16px;margin-block:24px;flex:none;box-shadow:0 1px 3px rgba(10,40,55,.08),0 8px 24px rgba(10,40,55,.06)}}
+/* ===== Glass layer (D-067). Same block in every screen; tokens and recipes: design-system.md section 4 ===== */
+:root{--g-l1:rgba(255,255,255,.78);--g-l2:rgba(255,255,255,.9);--g-chip:rgba(255,255,255,.94);--g-tint:rgba(10,71,96,.84);--g-blur:blur(20px) saturate(160%);--g-edge:rgba(255,255,255,.7);--g-edge-t:rgba(255,255,255,.22);--g-sheen:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%);--g-shadow:0 8px 24px rgba(10,40,55,.14),0 1px 3px rgba(10,40,55,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.8);--g-solid:#F7F9FA;--g-solid-t:#0A4760;--scrim:rgba(13,30,38,.55)}
+.hdr,.bnav,.gl{background:var(--g-sheen),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi)}
+.gl{border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
+.sheet,.gl2{background:var(--g-sheen),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
+.tnav,.glt{background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-block-end:1px solid var(--g-edge-t);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.gchip{background:var(--g-chip);border:1px solid var(--g-edge);box-shadow:0 1px 4px rgba(10,40,55,.3)}
+.bnav a[aria-current]{color:var(--gulf-d)}
+.scrim{background:var(--scrim)}
+@container (max-width:1023px){.app:has(>.scrim:not([hidden])) :is(.hdr,.bnav,.gl,.tnav){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--g-solid)}}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.hdr,.bnav,.gl,.sheet,.gl2{background:var(--g-solid)}.tnav,.glt{background:var(--g-solid-t)}}
+@media (prefers-reduced-transparency:reduce){.hdr,.bnav,.gl,.sheet,.gl2,.gchip{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}.gl,.sheet,.gl2,.gchip{border-color:var(--line)}.tnav,.glt{background:var(--g-solid-t);-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="logo" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="5" fill="#0D5C7A" stroke="none"/><path d="M12 19s-5-5.2-5-8.6a5 5 0 0 1 10 0C17 13.8 12 19 12 19z" fill="#fff" stroke="none"/><circle cx="12" cy="10.4" r="1.8" fill="#0D5C7A" stroke="none"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="tag" viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+</svg>
+
+<div class="wf" dir="ltr"><b>07 Categories</b>
+<button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
+<button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
+<label>Role <select data-sel="role"><option value="de">Data Entry</option><option value="admin">System Administrator</option></select></label>
+<label>State <select data-sel="state"><option value="default">List</option><option value="add">Add category</option><option value="adderr">Add: errors</option><option value="exists">Add: name exists</option><option value="edit">Edit Street lights</option><option value="inuse">Delete refused: in use</option><option value="editunused">Edit Waste bins (unused)</option><option value="delete">Delete confirm</option><option value="saved">Saved (toast)</option><option value="loading">Loading</option><option value="empty">No categories</option></select></label>
+<label><input type="checkbox" id="keys"> Show text keys</label></div>
+
+<div class="stage"><div class="device"><div class="app">
+
+<nav class="tnav dk" data-al="nav.main">
+ <span class="brand"><svg class="i" aria-hidden="true"><use href="#logo"/></svg><span data-k="app.name"></span></span>
+ <a class="n" href="06-map.html" data-k="nav.map"></a><a class="n" href="03-asset-list.html" data-k="nav.assets"></a>
+ <a class="n" href="09-import.html" data-k="action.import"></a><a class="n" href="07-categories.html" aria-current="page" data-k="nav.categories"></a>
+ <a class="n" href="08-dashboard.html" data-ro="admin" data-k="dashboard"></a><a class="n" href="10-users.html" data-ro="admin" data-k="users"></a><a class="n" href="11-deleted-assets.html" data-ro="admin" data-k="deleted_assets"></a>
+ <span class="sp"></span>
+ <a class="btn pri" href="05-asset-form.html"><svg class="i" aria-hidden="true"><use href="#plus"/></svg><span data-k="action.add_asset"></span></a>
+ <button class="btn gh" data-s="lang:toggle" data-k="lang.switch"></button>
+ <a class="btn gh ic" href="02-home-navigation.html#state=account" data-al="nav.account"><svg class="i" aria-hidden="true"><use href="#user"/></svg></a>
+</nav>
+<header class="hdr ph">
+ <h1 data-k="nav.categories"></h1>
+ <button class="btn gh" data-s="lang:toggle" data-k="lang.switch"></button>
+ <a class="btn gh ic" href="02-home-navigation.html#state=account" data-al="nav.account"><svg class="i" aria-hidden="true"><use href="#user"/></svg></a>
+</header>
+
+<main class="main">
+ <div class="ptitle"><h1 class="dk" data-k="nav.categories"></h1><span class="ph" style="flex:1"></span><button class="btn pri" data-go="add" data-st="!empty"><svg class="i" aria-hidden="true"><use href="#plus"/></svg><span data-k="category.add"></span></button></div>
+ <p class="hint" style="margin-block:0 12px" data-st="!empty !loading" data-k="category.list_hint"></p>
+
+ <div data-st="loading" aria-busy="true"><span class="sk" style="width:70%"></span><span class="sk" style="width:50%"></span><span class="sk" style="width:65%"></span><span class="sk" style="width:45%"></span></div>
+ <div class="empty" data-st="empty"><svg class="i" aria-hidden="true" style="width:40px;height:40px;color:var(--slate)"><use href="#tag"/></svg><p style="margin:0" data-k="category.empty"></p><button class="btn pri" data-go="add"><svg class="i" aria-hidden="true"><use href="#plus"/></svg><span data-k="category.add"></span></button></div>
+
+ <ul class="rows ph" data-st="!loading !empty">
+  <li><button class="row" data-go="edit"><span class="grow"><b data-k="data:cat.lights"></b><small data-k="data:cat.lights.other"></small></span><span class="num"><span data-k="nearby.m" data-a='{"d":10}'></span><br><span data-k="category.asset_count" data-a='{"n":5}'></span></span><svg class="i flip" aria-hidden="true"><use href="#chev"/></svg></button></li>
+  <li><button class="row" data-go="inuse"><span class="grow"><b data-k="data:cat.trees"></b><small data-k="data:cat.trees.other"></small></span><span class="num"><span data-k="nearby.m" data-a='{"d":10}'></span><br><span data-k="category.asset_count" data-a='{"n":4}'></span></span><svg class="i flip" aria-hidden="true"><use href="#chev"/></svg></button></li>
+  <li><button class="row" data-go="edit"><span class="grow"><b data-k="data:cat.signs"></b><small data-k="data:cat.signs.other"></small></span><span class="num"><span data-k="nearby.m" data-a='{"d":10}'></span><br><span data-k="category.asset_count" data-a='{"n":0}'></span></span><svg class="i flip" aria-hidden="true"><use href="#chev"/></svg></button></li>
+  <li><button class="row" data-go="editunused"><span class="grow"><b data-k="data:cat.bins"></b><small data-k="data:cat.bins.other"></small></span><span class="num"><span data-k="nearby.m" data-a='{"d":10}'></span><br><span data-k="category.asset_count" data-a='{"n":0}'></span></span><svg class="i flip" aria-hidden="true"><use href="#chev"/></svg></button></li>
+ </ul>
+
+ <div class="tw dk" data-st="!loading !empty"><table class="tbl">
+  <thead><tr><th data-k="category.name_ar"></th><th data-k="category.name_en"></th><th data-k="category.nearby_distance"></th><th data-k="category.assets"></th><th><span data-k="action.edit"></span></th></tr></thead>
+  <tbody>
+   <tr><td lang="ar" dir="rtl">أعمدة الإنارة</td><td lang="en" dir="ltr">Street lights</td><td data-k="nearby.m" data-a='{"d":10}'></td><td data-n="5"></td><td><button class="btn" data-go="edit"><span data-k="action.edit"></span></button></td></tr>
+   <tr><td lang="ar" dir="rtl">الأشجار</td><td lang="en" dir="ltr">Trees</td><td data-k="nearby.m" data-a='{"d":10}'></td><td data-n="4"></td><td><button class="btn" data-go="inuse"><span data-k="action.edit"></span></button></td></tr>
+   <tr><td lang="ar" dir="rtl">اللوحات الإرشادية</td><td lang="en" dir="ltr">Guide signs</td><td data-k="nearby.m" data-a='{"d":10}'></td><td data-n="0"></td><td><button class="btn" data-go="edit"><span data-k="action.edit"></span></button></td></tr>
+   <tr><td lang="ar" dir="rtl">حاويات النفايات</td><td lang="en" dir="ltr">Waste bins</td><td data-k="nearby.m" data-a='{"d":10}'></td><td data-n="0"></td><td><button class="btn" data-go="editunused"><span data-k="action.edit"></span></button></td></tr>
+  </tbody></table></div>
+</main>
+
+<nav class="bnav ph" data-al="nav.main">
+ <a href="06-map.html"><svg class="i" aria-hidden="true"><use href="#map"/></svg><span data-k="nav.map"></span></a>
+ <a href="03-asset-list.html"><svg class="i" aria-hidden="true"><use href="#list"/></svg><span data-k="nav.assets"></span></a>
+ <a class="add" href="05-asset-form.html"><svg class="i" aria-hidden="true"><use href="#plus"/></svg><span data-k="action.add_asset"></span></a>
+ <a href="02-home-navigation.html#state=more" aria-current="page"><svg class="i" aria-hidden="true"><use href="#menu"/></svg><span data-k="nav.more"></span></a>
+</nav>
+
+<!-- add / edit form: bottom sheet on a phone, dialog on desktop -->
+<div class="scrim" data-st="add adderr exists edit inuse editunused"><form class="sheet" role="dialog" aria-modal="true" aria-labelledby="ch" onsubmit="return false" novalidate>
+ <div class="sh"><h2 id="ch"><span data-st="add adderr exists" data-k="category.add"></span><span data-st="edit inuse editunused" data-k="category.edit"></span></h2><button type="button" class="btn gh ic" data-go="default" data-al="action.cancel"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
+ <div class="sb">
+  <div class="ban e" role="alert" data-st="inuse"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><p data-k="msg.category_in_use" data-a='{"count":4}'></p></div>
+  <label class="fld"><span class="lb req" data-k="category.name_ar"></span>
+   <input class="in" lang="ar" dir="rtl" maxlength="60" data-st="add"><input class="in" lang="ar" dir="rtl" value="حاويات النفايات" data-st="adderr"><input class="in bad" lang="ar" dir="rtl" value="الاشجار" aria-invalid="true" data-st="exists"><input class="in" lang="ar" dir="rtl" value="أعمدة الإنارة" data-st="edit"><input class="in" lang="ar" dir="rtl" value="الأشجار" data-st="inuse"><input class="in" lang="ar" dir="rtl" value="حاويات النفايات" data-st="editunused">
+   <span class="ferr" data-st="exists"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><span data-k="msg.category_exists"></span></span></label>
+  <label class="fld"><span class="lb req" data-k="category.name_en"></span>
+   <input class="in" lang="en" dir="ltr" maxlength="60" data-st="add"><input class="in bad" lang="en" dir="ltr" aria-invalid="true" data-st="adderr"><input class="in" lang="en" dir="ltr" value="Bins" data-st="exists"><input class="in" lang="en" dir="ltr" value="Street lights" data-st="edit"><input class="in" lang="en" dir="ltr" value="Trees" data-st="inuse"><input class="in" lang="en" dir="ltr" value="Waste bins" data-st="editunused">
+   <span class="ferr" data-st="adderr"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><span data-k="msg.required"></span></span></label>
+  <label class="fld"><span class="lb req" data-k="category.nearby_distance"></span>
+   <span class="unit" style="display:block"><input class="in" dir="ltr" inputmode="numeric" data-dv="10" data-st="add exists editunused inuse"><input class="in bad" dir="ltr" inputmode="numeric" aria-invalid="true" data-dv="2.5" data-st="adderr"><input class="in" dir="ltr" inputmode="numeric" data-dv="25" data-st="edit"><span data-k="unit.m"></span></span>
+   <span class="ferr" data-st="adderr"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><span data-k="msg.distance_range"></span></span>
+   <span class="hint" style="display:block" data-k="category.distance_hint"></span>
+   <span class="hint" style="display:block" data-st="edit inuse editunused" data-k="category.distance_edit_hint"></span></label>
+ </div>
+ <div class="sf">
+  <button type="button" class="btn dng" data-st="edit inuse editunused" data-go="delete"><svg class="i" aria-hidden="true"><use href="#trash"/></svg><span data-k="action.delete"></span></button>
+  <button type="button" class="btn pri" data-go="saved"><span data-k="action.save"></span></button>
+ </div>
+</form></div>
+
+<div class="scrim" data-st="delete"><div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="dh">
+ <div class="sh"><h2 id="dh" data-k="category.delete_title"></h2></div>
+ <div class="sb"><p><b lang="ar">حاويات النفايات</b> / <b lang="en">Waste bins</b></p></div>
+ <div class="sf"><button class="btn" data-go="editunused" autofocus><span data-k="action.cancel"></span></button><button class="btn dngs" data-go="default"><svg class="i" aria-hidden="true"><use href="#trash"/></svg><span data-k="action.delete"></span></button></div>
+</div></div>
+
+<div class="toast" role="status" data-st="saved"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span data-k="msg.category_saved"></span></div>
+
+</div></div></div>
+
+<section class="note" dir="ltr">
+<h2>Screen note: 07 Categories</h2>
+<ul>
+<li><b>Stories:</b> US-028 (list with both names, nearby distance and number of non-deleted assets), US-029 (add: both names required, at most 60 characters, distance prefilled with 10, whole metres 1–100, Arabic-Indic digits accepted, <code>msg.category_exists</code> after normalization), US-030 (edit names and distance; existing assets are not re-checked), US-031 Should (delete an unused category with a confirmation; <code>msg.category_in_use</code> with the count when used, deleted assets included).</li>
+<li><b>Roles:</b> admin and Data Entry. A Viewer has no menu item, and the URL shows the no-permission page (13). Data Entry users change the nearby distance for everyone (D-014); that is by decision.</li>
+<li><b>Both names are always visible,</b> because the people who maintain categories must keep both languages right. The UI-language name comes first. Each name field has its own direction (<code>dir="rtl"</code> Arabic, <code>dir="ltr"</code> English) whatever the UI language.</li>
+<li><b>Form:</b> a bottom sheet on a phone and a dialog on desktop, because it is a short task that returns to the list. Distance has a metre suffix and <code>inputmode="numeric"</code>.</li>
+<li><b>Delete:</b> in the edit form, apart from Save, in the destructive style. A category in use shows the refusal inside the form (the Trees example: 4 assets). An unused one asks for confirmation with Cancel focused.</li>
+<li><b>States:</b> loading skeleton; empty = message and Add category (this is also where <code>msg.no_categories</code> in the asset form sends the user); success toast "Category saved".</li>
+<li><b>Glass (D-067):</b> phone: light-glass header and tab bar; the category list stays solid white and blurs as it scrolls under the bars. The add, edit and delete sheet (desktop: dialog) is near-solid glass (white 0.90) over a 0.55 scrim; its name fields are solid white inputs. The bars under the scrim turn solid. Desktop: Gulf-tinted top bar and a solid white content card on a calm static canvas. The toast stays solid Ink. Fallback: opaque <code>#F7F9FA</code> / <code>#0A4760</code>.</li>
+</ul>
+</section>
+
+<script>
+const K={
+'lang.switch':['English','العربية'],
+'+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.more':['المزيد','More'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],
+'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],
+'action.edit':['تعديل','Edit'],'action.save':['حفظ','Save'],'action.cancel':['إلغاء','Cancel'],'action.delete':['حذف','Delete'],
+'category.name_ar':['الاسم بالعربية','Arabic name'],'category.name_en':['الاسم بالإنجليزية','English name'],'category.nearby_distance':['مسافة التحقق من الأصول القريبة (م)','Nearby-check distance (m)'],
+'+category.assets':['عدد الأصول','Assets'],'+category.asset_count':['{n} أصل','{n} assets'],'+category.add':['إضافة تصنيف','Add category'],'+category.edit':['تعديل التصنيف','Edit category'],
+'+category.list_hint':['عند تسجيل أصل قريب من أصل آخر من التصنيف نفسه ضمن هذه المسافة، يظهر تنبيه.','Saving an asset within this distance of another asset of the same category shows a warning.'],
+'+category.distance_hint':['عدد صحيح من ١ إلى ١٠٠ متر.','A whole number from 1 to 100 metres.'],
+'+category.distance_edit_hint':['يُطبَّق التغيير على عمليات الحفظ القادمة فقط، ولا يُعاد فحص الأصول المحفوظة.','The change applies to future saves only; saved assets are not re-checked.'],
+'+category.delete_title':['حذف هذا التصنيف؟','Delete this category?'],'+category.empty':['لا توجد تصنيفات بعد. أضف تصنيفًا لتتمكن من تسجيل الأصول.','No categories yet. Add one so that assets can be registered.'],
+'+nearby.m':['{d} م','{d} m'],'+unit.m':['م','m'],
+'data:cat.lights':['أعمدة الإنارة','Street lights'],'data:cat.trees':['الأشجار','Trees'],'data:cat.signs':['اللوحات الإرشادية','Guide signs'],'data:cat.bins':['حاويات النفايات','Waste bins'],
+'data:cat.lights.other':['Street lights','أعمدة الإنارة'],'data:cat.trees.other':['Trees','الأشجار'],'data:cat.signs.other':['Guide signs','اللوحات الإرشادية'],'data:cat.bins.other':['Waste bins','حاويات النفايات'],
+'msg.required':['هذا الحقل مطلوب.','This field is required.'],'msg.category_exists':['يوجد تصنيف بهذا الاسم.','A category with this name already exists.'],
+'msg.distance_range':['أدخل عددًا صحيحًا من ١ إلى ١٠٠.','Enter a whole number from 1 to 100.'],
+'msg.category_in_use':['لا يمكن حذف هذا التصنيف لأنه مستخدم في {count} أصل.','This category is used by {count} assets and can’t be deleted.'],
+'+msg.category_saved':['تم حفظ التصنيف.','Category saved.']
+};
+const P=new Set();for(const k of Object.keys(K))if(k[0]=='+'){K[k.slice(1)]=K[k];P.add(k.slice(1));delete K[k]}
+const S={lang:'ar',w:375,state:'',role:''},L=()=>S.lang=='ar',$$=q=>document.querySelectorAll(q);
+const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
+const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
+function df(iso,m){const d=new Date(iso),z={timeZone:'Asia/Riyadh',dateStyle:'long'},h=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-islamic-umalqura-nu-arab':'en-GB-u-ca-islamic-umalqura',z).format(d),g=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-gregory-nu-arab':'en-GB',z).format(d),t=new Intl.DateTimeFormat(L()?'ar-SA-u-nu-arab':'en-GB',{timeZone:'Asia/Riyadh',timeStyle:'short'}).format(d);return m=='short'?[g,h]:[h+' — '+g+(m=='time'?(L()?'، ':', ')+t:''),'']}
+function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x in a){let r=a[x];r=Array.isArray(r)?r[L()?0:1]:typeof r=='number'?nf(r):'⁦'+dg(r)+'⁩';s=s.split('{'+x+'}').join(r)}return s}
+const ok=(l,v)=>{const a=l.split(' ');return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
+function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';const dv=document.querySelector('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
+$$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(e.dataset.a));e.classList.toggle('prop',P.has(e.dataset.k))});
+$$('[data-ph]').forEach(e=>e.placeholder=tx(e.dataset.ph));$$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al)));
+$$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));$$('[data-dv]').forEach(e=>e.value=dg(e.dataset.dv));$$('[data-n]').forEach(e=>e.textContent=nf(+e.dataset.n));
+$$('[data-t]').forEach(e=>{const[a,b]=df(e.dataset.t,e.dataset.m);e.textContent=a;if(b)e.title=b});
+$$('[data-st],[data-ro]').forEach(e=>e.hidden=!((!e.dataset.st||ok(e.dataset.st,S.state))&&(!e.dataset.ro||ok(e.dataset.ro,S.role))));
+$$('.wf [data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
+$$('.wf [data-sel]').forEach(s=>S[s.dataset.sel]=s.value);
+{const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state']){let v=q.get(k);if(v==null)continue;if(k=='role'&&v=='de2')v='de';if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');if(v=='toggle')v=L()?'en':'ar';S[k]=k=='w'?+v:v;R();return}
+const g=e.target.closest('[data-go]');if(g){e.preventDefault();S.state=g.dataset.go;R();return}
+const a=e.target.closest('a[href*=".html"]');if(a){const[f,hs]=a.getAttribute('href').split('#');const p=new URLSearchParams(hs||'');p.set('lang',S.lang);p.set('w',S.w);if(S.role&&!p.has('role'))p.set('role',S.role);a.href=f+'#'+p;return}
+const d=e.target.closest('.dt');if(d)d.classList.toggle('open')});
+document.addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(s){S[s.dataset.sel]=s.value;R()}if(e.target.id=='keys')document.body.classList.toggle('keys',e.target.checked)});
+R();
+</script>
+</body>
+</html>

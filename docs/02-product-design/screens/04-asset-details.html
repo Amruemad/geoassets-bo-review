@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoAssets wireframe: 04 Asset details</title>
+<style>
+:root{--gulf:#0D5C7A;--gulf-d:#0A4760;--gulf-l:#E4F0F4;--ink:#1D2B33;--slate:#3D4C55;--mist:#F3F6F7;--line:#CCD6DB;--edge:#7B8C95;--paper:#fff;--good:#00805E;--maint:#F0B323;--out:#B3261E;--e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--s-bg:#E3F3EE;--s-ink:#0B5641;--r:8px;--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#D5DDE1;color:var(--ink)}
+.wf{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:#26343B;color:#fff;font:13px/1.4 system-ui,sans-serif}
+.wf button,.wf select{font:inherit;min-height:30px;padding-inline:10px;border-radius:6px;border:1px solid #6F8089;background:#34444C;color:#fff;cursor:pointer}
+.wf button[aria-pressed=true]{background:#fff;color:#26343B}.wf label{display:inline-flex;gap:6px;align-items:center}
+.stage{padding:20px;overflow:auto}
+.device{position:relative;margin-inline:auto;width:var(--w,375px);height:var(--h,720px);background:var(--paper);overflow:hidden;outline:1px solid #93A1A8;container-type:inline-size;font-family:var(--f)}
+html[lang=ar] .device{font-size:17px;line-height:1.7}html[lang=en] .device{font-size:16px;line-height:1.5}
+.note{max-width:980px;margin:0 auto 40px;padding:16px 24px;background:#fff;font:14px/1.6 system-ui,sans-serif;color:#26343B;text-align:start}
+.note h2{font-size:16px;margin:12px 0 4px}.note ul{margin:4px 0;padding-inline-start:20px}
+.keys [data-k]{outline:1px dashed var(--gulf)}.keys [data-k]::after{content:" [" attr(data-k) "]";font:11px/1 monospace;color:var(--gulf)}.keys .prop::after{content:" [+" attr(data-k) "]";color:var(--out)}
+@container (max-width:1023px){.dk{display:none!important}}@container (min-width:1024px){.ph{display:none!important}}
+.app{height:100%;display:flex;flex-direction:column;overflow:auto;position:relative}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
+.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sy{width:20px;height:20px;flex:none}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:var(--r);border:1px solid var(--edge);background:var(--paper);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--gulf);border-color:var(--gulf);color:#fff}.btn.dng{color:var(--out);border-color:var(--out)}.btn.dngs{background:var(--out);border-color:var(--out);color:#fff}.btn.gh{border-color:transparent;background:none}.btn.ic{padding:0}.btn.bk{width:100%}
+:focus-visible{outline:3px solid var(--gulf);outline-offset:2px}
+.hdr{display:flex;align-items:center;gap:4px;min-height:56px;padding-inline:4px 8px;background:var(--paper);border-block-end:1px solid var(--line);position:sticky;top:0;z-index:6}
+.hdr h1{flex:1;font-size:1.1em;padding-inline:4px}
+.tnav{display:flex;align-items:center;gap:2px;min-height:60px;padding-inline:20px;background:var(--gulf-d);color:#fff;position:sticky;top:0;z-index:6}
+.tnav .brand{display:flex;align-items:center;gap:8px;font-weight:700;margin-inline-end:16px}
+.tnav a.n{color:#D7E7EE;text-decoration:none;padding-inline:10px;min-height:44px;display:flex;align-items:center;border-radius:6px;white-space:nowrap;font-size:.94em}
+.tnav a.n[aria-current]{background:rgba(255,255,255,.16);color:#fff;font-weight:600}.tnav .sp{flex:1}.tnav .btn.gh{color:#fff}
+.ban{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r);margin-block:0 16px;border-inline-start:4px solid}
+.ban.e{background:var(--e-bg);color:var(--e-ink)}.ban.w{background:var(--w-bg);color:var(--w-ink)}.ban.i{background:var(--gulf-l);color:var(--gulf-d)}.ban p{margin:0}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.scrim{position:absolute;inset:0;z-index:20;background:rgba(18,30,36,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-height:92%;display:flex;flex-direction:column;background:#fff;border-radius:16px 16px 0 0}
+.sheet .sh{padding:16px 16px 8px}.sheet .sh h2{font-size:1.15em}
+.sheet .sb{overflow:auto;padding:4px 16px 8px}.sheet .sb p{margin:0 0 12px}
+.sheet .sf{padding:12px 16px 16px;display:flex;gap:12px}.sheet .sf .btn{flex:1}
+@container (min-width:1024px){.scrim{align-items:center}.sheet{width:480px;border-radius:12px}}
+.toast{position:absolute;inset-inline:16px;inset-block-end:88px;z-index:30;display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:var(--r);background:var(--ink);color:#fff}
+@container (min-width:1024px){.toast{inset-inline:auto 24px;inset-block-end:24px;max-width:420px}}
+.sk{display:block;height:12px;border-radius:6px;background:#E3E9EC;margin-block:10px}
+.map{position:absolute;inset:0;direction:ltr;background:radial-gradient(ellipse 34% 90% at 100% 50%,#3F6E7C 0 68%,transparent 71%),radial-gradient(ellipse 30% 22% at 22% 30%,#7E8C6A 0 60%,transparent 63%),linear-gradient(160deg,#A99E80,#9C9479 45%,#B0A68A)}
+.map svg.streets{position:absolute;inset:0;width:100%;height:100%}
+.mk{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+/* screen */
+.main{padding:16px;flex:1}
+.ptitle{display:none}
+.photos{display:flex;gap:8px;overflow-x:auto;padding-block-end:4px;margin-block-end:16px}
+.ph-btn{flex:none;width:150px;height:112px;border-radius:var(--r);border:0;padding:0;cursor:zoom-in;background:linear-gradient(135deg,#9AA58B,#6F7C66)}
+.ph-btn:nth-child(2){background:linear-gradient(135deg,#B7AE95,#857C66)}.ph-btn:nth-child(3){background:linear-gradient(135deg,#8E9AA0,#5E6A70)}
+.name{font-size:1.35em;overflow-wrap:anywhere;margin-block-end:6px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-block-end:16px}
+dl{margin:0;display:grid;gap:0}
+dl>div{padding-block:10px;border-block-end:1px solid var(--line)}
+dt{color:var(--slate);font-size:.86em}dd{margin:0;overflow-wrap:anywhere}
+.mini{position:relative;height:160px;border-radius:var(--r);overflow:hidden;margin-block:8px}
+.acts{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;padding:12px 16px;background:#fff;border-block-start:1px solid var(--line);margin-block-start:auto}
+.acts .btn{flex:1}.acts .btn.ic{flex:none}
+.del{display:inline-flex;gap:6px;align-items:center;padding:2px 10px;border-radius:6px;background:var(--e-bg);color:var(--e-ink);font-weight:700}
+.viewer{position:absolute;inset:0;z-index:40;background:#11191D;color:#fff;display:flex;flex-direction:column}
+.viewer .vh{display:flex;align-items:center;justify-content:space-between;padding:8px}
+.viewer .img{flex:1;margin:8px;border-radius:4px;background:linear-gradient(135deg,#9AA58B,#6F7C66)}
+.viewer .vf{display:flex;justify-content:space-between;padding:8px 8px 16px}
+.viewer .btn{background:transparent;border-color:#6F8089;color:#fff}
+.empty{padding:64px 24px;text-align:center;display:grid;gap:16px;justify-items:center}
+@container (min-width:1024px){.main{padding:24px 32px;max-width:1200px;margin-inline:auto;width:100%}.ptitle{display:flex;align-items:center;gap:12px;margin-block-end:20px}.ptitle .grow{flex:1}.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px}.mini{height:320px;margin:0}.acts{display:none}.photos .ph-btn{width:200px;height:150px}}
+/* glass: the phone action bar is chrome; desktop content is a solid card on a calm canvas */
+.acts{background:var(--g-sheen),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+@container (max-width:1023px){.app:has(>.scrim:not([hidden])) .acts{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--g-solid)}}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.acts{background:var(--g-solid)}}
+@media (prefers-reduced-transparency:reduce){.acts{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@container (min-width:1024px){.app{background:linear-gradient(180deg,#E3EEF2,#F3F6F7 420px)}.main{background:var(--paper);border-radius:16px;margin-block:24px;box-shadow:0 1px 3px rgba(10,40,55,.08),0 8px 24px rgba(10,40,55,.06)}}
+/* ===== Glass layer (D-067). Same block in every screen; tokens and recipes: design-system.md section 4 ===== */
+:root{--g-l1:rgba(255,255,255,.78);--g-l2:rgba(255,255,255,.9);--g-chip:rgba(255,255,255,.94);--g-tint:rgba(10,71,96,.84);--g-blur:blur(20px) saturate(160%);--g-edge:rgba(255,255,255,.7);--g-edge-t:rgba(255,255,255,.22);--g-sheen:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%);--g-shadow:0 8px 24px rgba(10,40,55,.14),0 1px 3px rgba(10,40,55,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.8);--g-solid:#F7F9FA;--g-solid-t:#0A4760;--scrim:rgba(13,30,38,.55)}
+.hdr,.bnav,.gl{background:var(--g-sheen),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi)}
+.gl{border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
+.sheet,.gl2{background:var(--g-sheen),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
+.tnav,.glt{background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-block-end:1px solid var(--g-edge-t);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.gchip{background:var(--g-chip);border:1px solid var(--g-edge);box-shadow:0 1px 4px rgba(10,40,55,.3)}
+.bnav a[aria-current]{color:var(--gulf-d)}
+.scrim{background:var(--scrim)}
+@container (max-width:1023px){.app:has(>.scrim:not([hidden])) :is(.hdr,.bnav,.gl,.tnav){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--g-solid)}}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.hdr,.bnav,.gl,.sheet,.gl2{background:var(--g-solid)}.tnav,.glt{background:var(--g-solid-t)}}
+@media (prefers-reduced-transparency:reduce){.hdr,.bnav,.gl,.sheet,.gl2,.gchip{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}.gl,.sheet,.gl2,.gchip{border-color:var(--line)}.tnav,.glt{background:var(--g-solid-t);-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="logo" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="5" fill="#0D5C7A" stroke="none"/><path d="M12 19s-5-5.2-5-8.6a5 5 0 0 1 10 0C17 13.8 12 19 12 19z" fill="#fff" stroke="none"/><circle cx="12" cy="10.4" r="1.8" fill="#0D5C7A" stroke="none"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="restore" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="pin" viewBox="0 0 32 44"><path d="M16 43S2 26 2 16a14 14 0 0 1 28 0c0 10-14 27-14 27z" fill="#0D5C7A" stroke="#fff" stroke-width="2.5"/><circle cx="16" cy="16" r="5" fill="#fff" stroke="none"/></symbol>
+<symbol id="s-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#00805E" stroke="#fff" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="wf" dir="ltr"><b>04 Asset details</b>
+<button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
+<button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
+<label>Role <select data-sel="role"><option value="admin">System Administrator</option><option value="de">Data Entry</option><option value="de2">Data Entry, geofenced, asset outside districts</option><option value="viewer">Viewer</option></select></label>
+<label>State <select data-sel="state"><option value="default">Details</option><option value="saved">Just saved (toast)</option><option value="photo">Photo full size</option><option value="delete">Delete dialog (admin)</option><option value="deleted">Deleted asset (admin)</option><option value="restore">Restore dialog (admin)</option><option value="restored">Restored (toast)</option><option value="loading">Loading</option><option value="notfound">Not found</option></select></label>
+<label><input type="checkbox" id="keys"> Show text keys</label></div>
+
+<div class="stage"><div class="device"><div class="app">
+
+<nav class="tnav dk" data-al="nav.main">
+ <span class="brand"><svg class="i" aria-hidden="true"><use href="#logo"/></svg><span data-k="app.name"></span></span>
+ <a class="n" href="06-map.html" data-k="nav.map"></a>
+ <a class="n" href="03-asset-list.html" aria-current="page" data-k="nav.assets"></a>
+ <a class="n" href="09-import.html" data-ro="admin de de2" data-k="action.import"></a>
+ <a class="n" href="07-categories.html" data-ro="admin de de2" data-k="nav.categories"></a>
+ <a class="n" href="08-dashboard.html" data-ro="admin" data-k="dashboard"></a>
+ <a class="n" href="10-users.html" data-ro="admin" data-k="users"></a>
+ <a class="n" href="11-deleted-assets.html" data-ro="admin" data-k="deleted_assets"></a>
+ <span class="sp"></span>
+ <a class="btn pri" href="05-asset-form.html" data-ro="admin de de2"><svg class="i" aria-hidden="true"><use href="#plus"/></svg><span data-k="action.add_asset"></span></a>
+ <button class="btn gh" data-s="lang:toggle" data-k="lang.switch"></button>
+ <a class="btn gh ic" href="02-home-navigation.html#state=account" data-al="nav.account"><svg class="i" aria-hidden="true"><use href="#user"/></svg></a>
+</nav>
+<header class="hdr ph">
+ <a class="btn gh ic" href="03-asset-list.html" data-al="nav.back_assets"><svg class="i flip" aria-hidden="true"><use href="#back"/></svg></a>
+ <h1><bdi dir="ltr" data-d="GA-000010" data-st="!notfound !loading"></bdi></h1>
+ <button class="btn gh" data-s="lang:toggle" data-k="lang.switch"></button>
+ <a class="btn gh ic" href="02-home-navigation.html#state=account" data-al="nav.account"><svg class="i" aria-hidden="true"><use href="#user"/></svg></a>
+</header>
+
+<div class="empty" data-st="notfound" role="alert"><svg class="i" aria-hidden="true" style="width:40px;height:40px;color:var(--slate)"><use href="#search"/></svg><p style="margin:0;font-weight:600" data-k="msg.not_found"></p><a class="btn pri" href="03-asset-list.html"><span data-k="nav.back_assets"></span></a></div>
+
+<div class="main" data-st="loading" aria-busy="true"><span class="sk" style="height:112px;width:100%"></span><span class="sk" style="width:60%;height:20px"></span><span class="sk" style="width:40%"></span><span class="sk"></span><span class="sk" style="width:80%"></span></div>
+
+<main class="main" data-st="!notfound !loading">
+ <div class="ptitle">
+  <a class="btn gh" href="03-asset-list.html"><svg class="i flip" aria-hidden="true"><use href="#back"/></svg><span data-k="nav.assets"></span></a>
+  <span class="grow"></span>
+  <a class="btn pri" href="05-asset-form.html#state=edit" data-ro="admin de" data-st="!deleted !restore"><svg class="i" aria-hidden="true"><use href="#edit"/></svg><span data-k="action.edit"></span></a>
+  <a class="btn" href="12-change-history.html" data-ro="admin"><svg class="i" aria-hidden="true"><use href="#history"/></svg><span data-k="action.history"></span></a>
+  <button class="btn dng" data-ro="admin" data-st="!deleted !restore" data-go="delete"><svg class="i" aria-hidden="true"><use href="#trash"/></svg><span data-k="action.delete"></span></button>
+  <button class="btn pri" data-ro="admin" data-st="deleted restore" data-go="restore"><svg class="i" aria-hidden="true"><use href="#restore"/></svg><span data-k="action.restore"></span></button>
+ </div>
+
+ <div class="ban e" data-ro="admin" data-st="deleted restore"><svg class="i" aria-hidden="true"><use href="#trash"/></svg><p><b data-k="asset.deleted"></b> <span data-k="asset.deleted_by_on" data-a='{"who":["نورة العتيبي","نورة العتيبي"]}'></span> <span data-t="2026-12-10T09:30:00+03:00" data-m="time"></span></p></div>
+ <div class="ban i" data-ro="de2"><svg class="i" aria-hidden="true"><use href="#info"/></svg><p data-k="asset.outside_my_districts" data-a='{"districts":["العليا، الملز","Al Olaya, Al Malaz"]}'></p></div>
+
+ <div class="cols">
+  <div>
+   <div class="photos" role="list" data-al="asset.photos">
+    <button class="ph-btn" role="listitem" data-go="photo" data-al="photo.open1"></button><button class="ph-btn" role="listitem" data-go="photo" data-al="photo.open2"></button><button class="ph-btn" role="listitem" data-go="photo" data-al="photo.open3"></button>
+   </div>
+   <h2 class="name"><bdi>Street light A</bdi></h2>
+   <div class="facts">
+    <span class="st"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></span>
+    <span data-k="data:cat.lights"></span>
+    <span class="dk" style="color:var(--slate)"><bdi dir="ltr" data-d="GA-000010"></bdi></span>
+   </div>
+   <dl>
+    <div class="ph"><dt data-k="asset.location"></dt><dd><div class="mini" aria-hidden="true"><div class="map"><svg class="streets" viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="none" stroke="#E8E1CF"><path vector-effect="non-scaling-stroke" stroke-width="6" d="M0 40h70M36 0v100"/><path vector-effect="non-scaling-stroke" stroke-width="2" d="M0 70h68M14 0v100M56 0v100"/></g></svg><svg class="mk" style="inset-inline-start:42%;inset-block-start:48%"><use href="#s-good"/></svg></div></div></dd></div>
+    <div><dt data-k="coordinates"></dt><dd><bdi dir="ltr"><span data-d="26.420700"></span>, <span data-d="50.088800"></span></bdi></dd></div>
+    <div><dt data-k="asset.notes"></dt><dd><bdi dir="auto">بجانب المدخل الشمالي لحديقة الكورنيش.</bdi></dd></div>
+    <div><dt data-k="asset.registered_at"></dt><dd data-t="2026-12-01T10:15:00+03:00" data-m="full"></dd></div>
+    <div><dt data-k="asset.created_by"></dt><dd><bdi>خالد الدوسري</bdi></dd></div>
+    <div><dt data-k="asset.last_edited_by"></dt><dd><bdi>نورة العتيبي</bdi></dd></div>
+    <div><dt data-k="asset.last_edited_at"></dt><dd data-t="2026-12-09T14:20:00+03:00" data-m="time"></dd></div>
+   </dl>
+  </div>
+  <div class="dk"><div class="mini" aria-hidden="true"><div class="map"><svg class="streets" viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="none" stroke="#E8E1CF"><path vector-effect="non-scaling-stroke" stroke-width="6" d="M0 40h70M36 0v100"/><path vector-effect="non-scaling-stroke" stroke-width="2" d="M0 70h68M14 0v100M56 0v100"/></g></svg><svg class="mk" style="inset-inline-start:42%;inset-block-start:48%"><use href="#s-good"/></svg></div></div></div>
+ </div>
+</main>
+
+<!-- phone action bar: shown only when the role has an action -->
+<div class="acts ph" data-ro="admin de" data-st="!notfound !loading">
+ <a class="btn pri" href="05-asset-form.html#state=edit" data-st="!deleted !restore"><svg class="i" aria-hidden="true"><use href="#edit"/></svg><span data-k="action.edit"></span></a>
+ <button class="btn pri" data-ro="admin" data-st="deleted restore" data-go="restore"><svg class="i" aria-hidden="true"><use href="#restore"/></svg><span data-k="action.restore"></span></button>
+ <a class="btn" href="12-change-history.html" data-ro="admin"><svg class="i" aria-hidden="true"><use href="#history"/></svg><span data-k="action.history"></span></a>
+ <button class="btn dng ic" data-ro="admin" data-st="!deleted !restore" data-go="delete" data-al="action.delete"><svg class="i" aria-hidden="true"><use href="#trash"/></svg></button>
+</div>
+
+<!-- photo viewer -->
+<div class="viewer" data-st="photo" role="dialog" aria-modal="true" data-al="asset.photos">
+ <div class="vh"><span data-k="photo.count" data-a='{"i":1,"n":3}'></span><button class="btn ic" data-go="default" data-al="action.close"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
+ <div class="img" role="img" data-al="photo.open1"></div>
+ <div class="vf"><button class="btn" data-al="action.prev"><svg class="i flip" aria-hidden="true"><use href="#back"/></svg></button><button class="btn" data-al="action.next"><svg class="i flip" aria-hidden="true"><use href="#chev"/></svg></button></div>
+</div>
+
+<!-- delete dialog -->
+<div class="scrim" data-st="delete" data-ro="admin"><div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="dh">
+ <div class="sh"><h2 id="dh" data-k="asset.delete_title"></h2></div>
+ <div class="sb"><p><b><bdi dir="ltr" data-d="GA-000010"></bdi></b><br><bdi>Street light A</bdi></p><p data-k="asset.delete_body"></p></div>
+ <div class="sf"><button class="btn" data-go="default" autofocus><span data-k="action.cancel"></span></button><a class="btn dngs" href="03-asset-list.html"><svg class="i" aria-hidden="true"><use href="#trash"/></svg><span data-k="action.delete"></span></a></div>
+</div></div>
+
+<!-- restore dialog -->
+<div class="scrim" data-st="restore" data-ro="admin"><div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="rh">
+ <div class="sh"><h2 id="rh" data-k="asset.restore_title"></h2></div>
+ <div class="sb"><p><b><bdi dir="ltr" data-d="GA-000010"></bdi></b><br><bdi>Street light A</bdi></p><p data-k="asset.restore_body"></p></div>
+ <div class="sf"><button class="btn" data-go="deleted" autofocus><span data-k="action.cancel"></span></button><button class="btn pri" data-go="restored"><svg class="i" aria-hidden="true"><use href="#restore"/></svg><span data-k="action.restore"></span></button></div>
+</div></div>
+
+<div class="toast" role="status" data-st="saved"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span data-k="msg.asset_saved"></span></div>
+<div class="toast" role="status" data-st="restored"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span data-k="msg.asset_restored"></span></div>
+
+</div></div></div>
+
+<section class="note" dir="ltr">
+<h2>Screen note: 04 Asset details</h2>
+<ul>
+<li><b>Stories:</b> US-023 (all fields, status with icon and text, coordinates, small map, photos, notes, registration date in Hijri and Gregorian, Created by, Last edited by/on; photo opens full size AC2; actions by role AC3; deleted / not found AC4), US-015 (delete dialog with number, name, Delete and Cancel), US-045 (restore with confirm and Cancel), US-039 AC4 (geofenced user: Edit hidden on an asset outside their districts), US-043 (History link, admin only), US-047 / US-048.</li>
+<li><b>Actions by role (US-023 AC3):</b> Viewer none (no action bar at all); Data Entry Edit; admin Edit, History, Delete. Deleted asset (admin only, via Deleted assets or its URL): "Deleted" label, Restore and History, no Edit and no Delete. Data Entry and Viewer get <code>msg.not_found</code> for a deleted asset.</li>
+<li><b>Phone:</b> the tab bar is hidden on this pushed page; Back returns to the list (or map) with its filters and scroll kept. Actions sit in a bar at the bottom (thumb zone). Delete is a separate icon button in the destructive style, apart from Edit.</li>
+<li><b>Desktop:</b> actions sit at the end of the title row; the small map is in the end column.</li>
+<li><b>Delete dialog:</b> focus starts on Cancel. Delete returns to the list with a toast. The body says the record is kept and can be restored. <b>Restore</b> asks for confirmation (US-045 AC3), stays on the asset and shows a toast; no nearby check runs (A-03).</li>
+<li><b>Geofenced user, asset outside their districts:</b> Edit is hidden (D-036). The one-line note naming the districts is <b>proposed</b> (key <code>asset.outside_my_districts</code>, open question in HO-004) so that the missing button is not a mystery.</li>
+<li><b>Text safety:</b> name, notes and full names are rendered as text in <code>bdi</code> (US-009 AC7–AC8). Coordinates and the asset number are LTR isolates with Arabic-Indic digits in Arabic.</li>
+<li><b>Map:</b> the small map is not interactive (no pan conflicts with page scrolling); it shows the asset's own status symbol.</li>
+<li><b>Glass (D-067):</b> phone: the header and the sticky action bar (Edit, Delete, History) are light glass, so the page blurs as it scrolls under them. The delete and restore dialogs are near-solid glass (0.90) over a 0.55 scrim; the bars under the scrim turn solid. Desktop: Gulf-tinted top bar; the details sit on one solid white card over a calm static canvas. The photo viewer stays solid dark. All facts, the mini-map and long text are on solid surfaces. Fallback: opaque <code>#F7F9FA</code> / <code>#0A4760</code>.</li>
+</ul>
+</section>
+
+<script>
+const K={
+'lang.switch':['English','العربية'],
+'+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],
+'+nav.back_assets':['العودة إلى الأصول','Back to assets'],
+'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],
+'action.edit':['تعديل','Edit'],'action.delete':['حذف','Delete'],'action.cancel':['إلغاء','Cancel'],'action.restore':['استعادة','Restore'],'action.history':['سجل التغييرات','Change history'],
+'+action.close':['إغلاق','Close'],'+action.prev':['السابق','Previous'],'+action.next':['التالي','Next'],
+'asset.photos':['صور الأصل','Asset photos'],'+photo.open1':['الصورة ١','Photo 1'],'+photo.open2':['الصورة ٢','Photo 2'],'+photo.open3':['الصورة ٣','Photo 3'],'+photo.count':['{i} من {n}','{i} of {n}'],
+'asset.location':['الموقع الجغرافي','Location'],'coordinates':['الإحداثيات','Coordinates'],'asset.notes':['الملاحظات','Notes'],'asset.registered_at':['تاريخ التسجيل','Registration date'],
+'asset.created_by':['أُنشئ بواسطة','Created by'],'asset.last_edited_by':['آخر تعديل بواسطة','Last edited by'],'asset.last_edited_at':['تاريخ آخر تعديل','Last edited on'],
+'asset.deleted':['محذوف','Deleted'],'+asset.deleted_by_on':['حذفه {who} في','by {who} on'],
+'status.good':['بحالة جيدة','Good condition'],'data:cat.lights':['أعمدة الإنارة','Street lights'],
+'+asset.outside_my_districts':['هذا الأصل خارج الأحياء المسندة إليك ({districts})، لذا يمكنك عرضه دون تعديله.','This asset is outside your assigned districts ({districts}), so you can view it but not edit it.'],
+'+asset.delete_title':['حذف هذا الأصل؟','Delete this asset?'],
+'+asset.delete_body':['سيختفي من القوائم والخريطة والبحث ولوحة المؤشرات، ويبقى سجله محفوظًا ويمكن استعادته.','It will disappear from lists, the map, search and the dashboard. Its record is kept and it can be restored.'],
+'+asset.restore_title':['استعادة هذا الأصل؟','Restore this asset?'],
+'+asset.restore_body':['سيعود إلى القوائم والخريطة والبحث ولوحة المؤشرات ببياناته كما كانت.','It will return to lists, the map, search and the dashboard with all its data as it was.'],
+'+msg.asset_saved':['تم حفظ الأصل.','Asset saved.'],'+msg.asset_restored':['تمت استعادة الأصل.','Asset restored.'],
+'msg.not_found':['الأصل غير موجود.','Asset not found.']
+};
+const P=new Set();for(const k of Object.keys(K))if(k[0]=='+'){K[k.slice(1)]=K[k];P.add(k.slice(1));delete K[k]}
+const S={lang:'ar',w:375,state:'',role:''},L=()=>S.lang=='ar',$$=q=>document.querySelectorAll(q);
+const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
+const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
+function df(iso,m){const d=new Date(iso),z={timeZone:'Asia/Riyadh',dateStyle:'long'},h=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-islamic-umalqura-nu-arab':'en-GB-u-ca-islamic-umalqura',z).format(d),g=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-gregory-nu-arab':'en-GB',z).format(d),t=new Intl.DateTimeFormat(L()?'ar-SA-u-nu-arab':'en-GB',{timeZone:'Asia/Riyadh',timeStyle:'short'}).format(d);return m=='short'?[g,h]:[h+' — '+g+(m=='time'?(L()?'، ':', ')+t:''),'']}
+function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x in a){let r=a[x];r=Array.isArray(r)?r[L()?0:1]:typeof r=='number'?nf(r):'⁦'+dg(r)+'⁩';s=s.split('{'+x+'}').join(r)}return s}
+const ok=(l,v)=>{const a=l.split(' ');return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
+function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';const dv=document.querySelector('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
+$$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(e.dataset.a));e.classList.toggle('prop',P.has(e.dataset.k))});
+$$('[data-ph]').forEach(e=>e.placeholder=tx(e.dataset.ph));$$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al)));
+$$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));$$('[data-dv]').forEach(e=>e.value=dg(e.dataset.dv));$$('[data-n]').forEach(e=>e.textContent=nf(+e.dataset.n));
+$$('[data-t]').forEach(e=>{const[a,b]=df(e.dataset.t,e.dataset.m);e.textContent=a;if(b)e.title=b});
+$$('[data-st],[data-ro]').forEach(e=>e.hidden=!((!e.dataset.st||ok(e.dataset.st,S.state))&&(!e.dataset.ro||ok(e.dataset.ro,S.role))));
+$$('.wf [data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
+$$('.wf [data-sel]').forEach(s=>S[s.dataset.sel]=s.value);
+{const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state']){const v=q.get(k);if(v==null)continue;if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');if(v=='toggle')v=L()?'en':'ar';S[k]=k=='w'?+v:v;R();return}
+const g=e.target.closest('[data-go]');if(g){e.preventDefault();S.state=g.dataset.go;R();return}
+const a=e.target.closest('a[href*=".html"]');if(a){const[f,hs]=a.getAttribute('href').split('#');const p=new URLSearchParams(hs||'');p.set('lang',S.lang);p.set('w',S.w);if(S.role&&!p.has('role'))p.set('role',S.role);a.href=f+'#'+p;return}
+const d=e.target.closest('.dt');if(d)d.classList.toggle('open')});
+document.addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(s){S[s.dataset.sel]=s.value;R()}if(e.target.id=='keys')document.body.classList.toggle('keys',e.target.checked)});
+R();
+</script>
+</body>
+</html>

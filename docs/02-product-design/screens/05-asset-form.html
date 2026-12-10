@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoAssets wireframe: 05 Add / edit asset</title>
+<style>
+:root{--gulf:#0D5C7A;--gulf-d:#0A4760;--gulf-l:#E4F0F4;--ink:#1D2B33;--slate:#3D4C55;--mist:#F3F6F7;--line:#CCD6DB;--edge:#7B8C95;--paper:#fff;--good:#00805E;--maint:#F0B323;--out:#B3261E;--e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--s-bg:#E3F3EE;--s-ink:#0B5641;--r:8px;--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#D5DDE1;color:var(--ink)}
+.wf{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:#26343B;color:#fff;font:13px/1.4 system-ui,sans-serif}
+.wf button,.wf select{font:inherit;min-height:30px;padding-inline:10px;border-radius:6px;border:1px solid #6F8089;background:#34444C;color:#fff;cursor:pointer}
+.wf button[aria-pressed=true]{background:#fff;color:#26343B}.wf label{display:inline-flex;gap:6px;align-items:center}
+.stage{padding:20px;overflow:auto}
+.device{position:relative;margin-inline:auto;width:var(--w,375px);height:var(--h,720px);background:var(--paper);overflow:hidden;outline:1px solid #93A1A8;container-type:inline-size;font-family:var(--f)}
+html[lang=ar] .device{font-size:17px;line-height:1.7}html[lang=en] .device{font-size:16px;line-height:1.5}
+.note{max-width:980px;margin:0 auto 40px;padding:16px 24px;background:#fff;font:14px/1.6 system-ui,sans-serif;color:#26343B;text-align:start}
+.note h2{font-size:16px;margin:12px 0 4px}.note ul{margin:4px 0;padding-inline-start:20px}
+.keys [data-k]{outline:1px dashed var(--gulf)}.keys [data-k]::after{content:" [" attr(data-k) "]";font:11px/1 monospace;color:var(--gulf)}.keys .prop::after{content:" [+" attr(data-k) "]";color:var(--out)}
+@container (max-width:1023px){.dk{display:none!important}}@container (min-width:1024px){.ph{display:none!important}}
+.app{height:100%;display:flex;flex-direction:column;overflow:auto;position:relative}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
+.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sy{width:22px;height:22px;flex:none}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:var(--r);border:1px solid var(--edge);background:var(--paper);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--gulf);border-color:var(--gulf);color:#fff}.btn.out{border-color:var(--gulf);color:var(--gulf-d)}.btn.dngs{background:var(--out);border-color:var(--out);color:#fff}.btn.gh{border-color:transparent;background:none}.btn.ic{padding:0}.btn.bk{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gulf);outline-offset:2px}
+.hdr{display:flex;align-items:center;gap:4px;min-height:56px;padding-inline:4px 8px;background:var(--paper);border-block-end:1px solid var(--line);position:sticky;top:0;z-index:6}
+.hdr h1{flex:1;font-size:1.1em;padding-inline:4px}
+.fld{display:block;margin-block-end:20px}.lb{display:flex;justify-content:space-between;gap:8px;font-weight:600;margin-block-end:6px}
+.req::after{content:" *";color:var(--out)}.opt-l{color:var(--slate);font-weight:400}
+.in{display:block;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--edge);border-radius:var(--r);background:#fff;color:inherit;font:inherit}
+textarea.in{min-height:96px;resize:vertical}
+.in.bad{border:2px solid var(--out)}.in:disabled{background:var(--mist)}
+.hint{color:var(--slate);font-size:.86em;margin-block-start:4px}
+.ferr{display:flex;gap:6px;align-items:flex-start;color:var(--e-ink);font-size:.9em;font-weight:600;margin-block-start:6px}.ferr .i{width:18px;height:18px;margin-block-start:2px}
+.ban{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r);margin-block:0 16px;border-inline-start:4px solid}
+.ban.e{background:var(--e-bg);color:var(--e-ink)}.ban.w{background:var(--w-bg);color:var(--w-ink)}.ban.i{background:var(--gulf-l);color:var(--gulf-d)}.ban p{margin:0}
+.scrim{position:absolute;inset:0;z-index:20;background:rgba(18,30,36,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-height:92%;display:flex;flex-direction:column;background:#fff;border-radius:16px 16px 0 0}
+.sheet .sh{padding:16px 16px 4px}.sheet .sh h2{font-size:1.15em}
+.sheet .sb{overflow:auto;padding:4px 16px 8px}.sheet .sb>p{margin:0 0 8px}
+.sheet .sf{padding:12px 16px 16px;display:flex;gap:12px;border-block-start:1px solid var(--line)}.sheet .sf .btn{flex:1}
+@container (min-width:1024px){.scrim{align-items:center}.sheet{width:520px;border-radius:12px}}
+.map{position:absolute;inset:0;direction:ltr;background:radial-gradient(ellipse 34% 90% at 100% 50%,#3F6E7C 0 68%,transparent 71%),radial-gradient(ellipse 30% 22% at 22% 30%,#7E8C6A 0 60%,transparent 63%),radial-gradient(ellipse 26% 18% at 62% 74%,#8D9572 0 55%,transparent 58%),linear-gradient(160deg,#A99E80,#9C9479 45%,#B0A68A)}
+.map svg.streets{position:absolute;inset:0;width:100%;height:100%}
+.mk{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.pin{position:absolute;inset-inline-start:50%;inset-block-start:50%;width:32px;height:44px;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.pin+.dot{position:absolute;inset-inline-start:50%;inset-block-start:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--gulf)}
+.mctl{position:absolute;inset-block-start:64px;inset-inline-start:12px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.mctl .btn{background:#fff;border-color:transparent;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.dlabel{position:absolute;transform:translate(-50%,-50%);padding:0 6px;border-radius:4px;background:rgba(255,255,255,.88);color:var(--gulf-d);font-weight:700;font-size:.8em;white-space:nowrap}
+/* screen */
+.lay{display:flex;flex:1}
+.form{flex:1;min-width:0;display:flex;flex-direction:column}
+.fbody{padding:16px;flex:1}
+.mapcol{display:none}
+section.grp{margin-block-end:8px}
+.prev{position:relative;height:132px;border-radius:var(--r);overflow:hidden;border:0;padding:0;width:100%;display:block;cursor:pointer}
+.prev .none{position:absolute;inset:0;display:grid;place-items:center;background:var(--mist);color:var(--slate);border:1px dashed var(--edge);border-radius:var(--r)}
+.locbtns{display:grid;gap:8px;margin-block:8px 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .fld{margin:0}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{position:relative;aspect-ratio:1;border-radius:var(--r);background:linear-gradient(135deg,#9AA58B,#6F7C66)}
+.slot:nth-child(2){background:linear-gradient(135deg,#B7AE95,#857C66)}
+.slot .rm{position:absolute;inset-block-start:4px;inset-inline-end:4px;background:rgba(255,255,255,.92);border-color:transparent}
+.slot.add{background:#fff;border:2px dashed var(--edge);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--gulf-d);font:inherit;font-weight:600;font-size:.86em;cursor:pointer;text-align:center;padding:4px}
+.slot.bad{background:var(--e-bg);border:2px solid var(--out);display:grid;place-items:center;color:var(--e-ink);font-size:.78em;text-align:center;padding:6px}
+.sts{display:grid;gap:8px}
+.so{display:flex;align-items:center;gap:12px;min-height:52px;padding-inline:12px;border:1px solid var(--edge);border-radius:var(--r);cursor:pointer;font-weight:600}
+.so input{width:20px;height:20px;accent-color:var(--gulf);flex:none}
+.so:has(input:checked){border:2px solid var(--gulf);background:var(--gulf-l)}
+.ro{display:grid;gap:0;margin:0 0 16px;padding:8px 12px;background:var(--mist);border-radius:var(--r)}
+.ro div{display:flex;justify-content:space-between;gap:12px;padding-block:4px}.ro dt{color:var(--slate)}.ro dd{margin:0;text-align:end}
+.savebar{position:sticky;bottom:0;z-index:5;background:#fff;border-block-start:1px solid var(--line);padding:10px 16px 12px}
+.savebar .ferr{margin:0 0 8px}
+.near{list-style:none;margin:8px 0 0;padding:0}
+.near li{display:flex;gap:10px;align-items:center;padding-block:10px;border-block-end:1px solid var(--line)}
+.near .grow{flex:1;min-width:0}.near b{display:block;overflow-wrap:anywhere}.near small{color:var(--slate)}
+.near .dist{font-weight:700;white-space:nowrap}
+.picker{position:absolute;inset:0;z-index:15;background:#fff;display:flex;flex-direction:column}
+.picker .mapw{position:relative;flex:1}
+.tip{position:absolute;inset-block-start:12px;inset-inline:12px;z-index:3;background:rgba(255,255,255,.95);border-radius:var(--r);padding:8px 12px;font-size:.9em;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.pbar{padding:12px 16px 16px;display:grid;gap:8px;border-block-start:1px solid var(--line)}
+.coords{font-weight:600;text-align:center}
+@container (min-width:1024px){.lay{min-height:0}.form{flex:0 0 560px;border-inline-end:1px solid var(--line);overflow:auto}.fbody{padding:24px 32px}.mapcol{display:block;flex:1;position:relative}.prev{display:none}.savebar{padding-inline:32px}}
+/* glass: save bar (chrome over the scrolling form); picker = full-bleed map with a glass header, tip and bottom bar.
+   Form fields always stay on the solid white form surface. */
+.savebar,.pbar{background:var(--g-sheen),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi)}
+.picker .mapw{position:absolute;inset:0}.picker .pbar{margin-block-start:auto;position:relative;z-index:4}.picker .hdr{position:relative;z-index:4}
+.picker .tip{inset-block-start:68px}.picker .mctl{inset-block-start:124px}
+.picker .pin,.picker .pin+.dot{inset-block-start:calc(50% - 52px)}
+@container (max-width:1023px){.app:has(>.scrim:not([hidden])) :is(.savebar,.pbar){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--g-solid)}}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.savebar,.pbar{background:var(--g-solid)}}
+@media (prefers-reduced-transparency:reduce){.savebar,.pbar{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* ===== Glass layer (D-067). Same block in every screen; tokens and recipes: design-system.md section 4 ===== */
+:root{--g-l1:rgba(255,255,255,.78);--g-l2:rgba(255,255,255,.9);--g-chip:rgba(255,255,255,.94);--g-tint:rgba(10,71,96,.84);--g-blur:blur(20px) saturate(160%);--g-edge:rgba(255,255,255,.7);--g-edge-t:rgba(255,255,255,.22);--g-sheen:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%);--g-shadow:0 8px 24px rgba(10,40,55,.14),0 1px 3px rgba(10,40,55,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.8);--g-solid:#F7F9FA;--g-solid-t:#0A4760;--scrim:rgba(13,30,38,.55)}
+.hdr,.bnav,.gl{background:var(--g-sheen),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi)}
+.gl{border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
+.sheet,.gl2{background:var(--g-sheen),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
+.tnav,.glt{background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-block-end:1px solid var(--g-edge-t);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.gchip{background:var(--g-chip);border:1px solid var(--g-edge);box-shadow:0 1px 4px rgba(10,40,55,.3)}
+.bnav a[aria-current]{color:var(--gulf-d)}
+.scrim{background:var(--scrim)}
+@container (max-width:1023px){.app:has(>.scrim:not([hidden])) :is(.hdr,.bnav,.gl,.tnav){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--g-solid)}}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.hdr,.bnav,.gl,.sheet,.gl2{background:var(--g-solid)}.tnav,.glt{background:var(--g-solid-t)}}
+@media (prefers-reduced-transparency:reduce){.hdr,.bnav,.gl,.sheet,.gl2,.gchip{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}.gl,.sheet,.gl2,.gchip{border-color:var(--line)}.tnav,.glt{background:var(--g-solid-t);-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="zin" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+<symbol id="zout" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+<symbol id="pin" viewBox="0 0 32 44"><path d="M16 43S2 26 2 16a14 14 0 0 1 28 0c0 10-14 27-14 27z" fill="#0D5C7A" stroke="#fff" stroke-width="2.5"/><circle cx="16" cy="16" r="5" fill="#fff" stroke="none"/></symbol>
+<symbol id="s-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#00805E" stroke="#fff" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-maint" viewBox="0 0 24 24"><path d="M12 2.5 22.5 21h-21z" fill="#F0B323" stroke="#5C4200" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5M12 17.6v.2" stroke="#3D2C00" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="s-out" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="#B3261E" stroke="#fff" stroke-width="2"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="streets" viewBox="0 0 100 100"><g fill="none" stroke="#E8E1CF"><path vector-effect="non-scaling-stroke" stroke-width="6" d="M0 34h70M0 68h66M30 0v100M58 0v100M0 92 66 6"/><path vector-effect="non-scaling-stroke" stroke-width="2" d="M0 18h68M0 50h68M0 82h64M14 0v100M44 0v100"/></g></symbol>
+</svg>
+
+<div class="wf" dir="ltr"><b>05 Add / edit asset</b>
+<button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
+<button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
+<label>Role <select data-sel="role"><option value="de">Data Entry (de1)</option><option value="de2">Data Entry, geofenced (de2)</option><option value="admin">System Administrator</option></select></label>
+<label>State <select data-sel="state">
+<optgroup label="Add"><option value="add">1 Empty form</option><option value="picker">2 Location picker (phone)</option><option value="locating">Finding my location</option><option value="denied">Location permission refused</option><option value="timeout">No position in 15 s</option><option value="filled">3 Filled, ready to save</option><option value="photos3">3 photos (Add photo hidden)</option><option value="photoerr">Photo refused (type)</option><option value="invalid">Save with missing fields</option><option value="outside">Outside the Eastern Province</option><option value="geofence">Outside my districts (de2)</option><option value="nobound">Boundaries unavailable (de2)</option><option value="nearby">Nearby-asset warning</option><option value="saving">Saving</option><option value="failed">Save failed (network)</option><option value="nocat">No categories</option><option value="discard">Cancel with unsaved input</option></optgroup>
+<optgroup label="Edit"><option value="edit">Edit GA-000010</option><option value="nophoto">Edit imported asset with no photo</option><option value="conflict">Edit conflict</option></optgroup>
+</select></label>
+<label><input type="checkbox" id="keys"> Show text keys</label></div>
+
+<div class="stage"><div class="device"><div class="app">
+
+<header class="hdr">
+ <button class="btn gh ic" data-go="discard" data-al="action.cancel"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button>
+ <h1><span data-st="!edit !nophoto !conflict" data-k="action.add_asset"></span><span data-st="edit nophoto conflict" data-k="asset.edit_title"></span></h1>
+ <button class="btn gh" data-s="lang:toggle" data-k="lang.switch"></button>
+ <a class="btn gh ic" href="02-home-navigation.html#state=account" data-al="nav.account"><svg class="i" aria-hidden="true"><use href="#user"/></svg></a>
+</header>
+
+<div class="lay">
+<form class="form" onsubmit="return false" novalidate>
+<div class="fbody">
+
+ <div class="ban e" role="alert" data-st="conflict"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><div><p data-k="msg.edit_conflict"></p><button class="btn" style="margin-block-start:8px" data-go="edit"><span data-k="action.reload"></span></button></div></div>
+ <div class="ban e" role="alert" data-st="invalid"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><p data-k="msg.check_fields"></p></div>
+
+ <!-- read-only facts on edit (US-014 AC2) -->
+ <dl class="ro" data-st="edit nophoto conflict">
+  <div><dt data-k="asset.number"></dt><dd><bdi dir="ltr" data-d="GA-000010"></bdi></dd></div>
+  <div><dt data-k="asset.registered_at"></dt><dd data-t="2026-12-01T10:15:00+03:00" data-m="full"></dd></div>
+  <div><dt data-k="asset.created_by"></dt><dd><bdi>خالد الدوسري</bdi></dd></div>
+ </dl>
+
+ <!-- LOCATION -->
+ <section class="grp" aria-labelledby="lh">
+  <div class="lb"><span id="lh" class="req" data-k="asset.location"></span></div>
+  <div class="ban e" role="alert" data-st="outside"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><p data-k="msg.outside_province"></p></div>
+  <div class="ban e" role="alert" data-st="geofence"><svg class="i" aria-hidden="true"><use href="#lock"/></svg><p data-k="msg.geofence_blocked" data-a='{"districts":["العليا، الملز","Al Olaya, Al Malaz"]}'></p></div>
+  <div class="ban e" role="alert" data-st="nobound"><svg class="i" aria-hidden="true"><use href="#lock"/></svg><p data-k="msg.boundaries_unavailable"></p></div>
+  <div class="ban w" role="status" data-st="denied"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><p data-k="msg.location_denied"></p></div>
+  <div class="ban w" role="status" data-st="timeout"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><p data-k="msg.location_timeout"></p></div>
+  <button type="button" class="prev" data-go="picker" data-al="loc.set_on_map">
+   <span class="none" data-st="add invalid nocat locating denied timeout"><span data-k="loc.none"></span></span>
+   <span class="map" data-st="!add !invalid !nocat !locating !denied !timeout"><svg class="streets" viewBox="0 0 100 100" preserveAspectRatio="none"><use href="#streets"/></svg><svg class="pin"><use href="#pin"/></svg></span>
+  </button>
+  <p class="ferr" data-st="invalid"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><span data-k="msg.location_required"></span></p>
+  <div class="locbtns">
+   <button type="button" class="btn out bk" data-go="filled" data-st="!locating"><svg class="i" aria-hidden="true"><use href="#locate"/></svg><span data-k="action.use_my_location"></span></button>
+   <button type="button" class="btn out bk" disabled aria-busy="true" data-st="locating"><svg class="i" aria-hidden="true"><use href="#locate"/></svg><span data-k="loc.finding"></span></button>
+   <button type="button" class="btn bk ph" data-go="picker"><svg class="i" aria-hidden="true"><use href="#target"/></svg><span data-k="loc.set_on_map"></span></button>
+  </div>
+  <div class="two">
+   <label class="fld"><span class="lb" data-k="latitude"></span><input class="in" dir="ltr" inputmode="decimal" autocomplete="off" data-st="add invalid nocat locating denied timeout"><input class="in" dir="ltr" inputmode="decimal" data-dv="26.420700" data-st="!add !invalid !nocat !locating !denied !timeout !outside"><input class="in bad" dir="ltr" inputmode="decimal" aria-invalid="true" data-dv="26.228500" data-st="outside"></label>
+   <label class="fld"><span class="lb" data-k="longitude"></span><input class="in" dir="ltr" inputmode="decimal" autocomplete="off" data-st="add invalid nocat locating denied timeout"><input class="in" dir="ltr" inputmode="decimal" data-dv="50.088800" data-st="!add !invalid !nocat !locating !denied !timeout !outside"><input class="in bad" dir="ltr" inputmode="decimal" aria-invalid="true" data-dv="50.586000" data-st="outside"></label>
+  </div>
+  <p class="hint" data-k="loc.coords_hint"></p>
+ </section>
+
+ <!-- PHOTOS -->
+ <section class="grp fld" aria-labelledby="phh" style="margin-block-start:20px">
+  <div class="lb"><span id="phh" class="req" data-k="asset.photos"></span><span class="opt-l" data-st="!add !invalid !nocat !locating !denied !timeout !photos3 !nophoto" data-k="photo.count" data-a='{"i":2,"n":3}'></span><span class="opt-l" data-st="photos3" data-k="photo.count" data-a='{"i":3,"n":3}'></span><span class="opt-l" data-st="add invalid nocat locating denied timeout nophoto" data-k="photo.count" data-a='{"i":0,"n":3}'></span></div>
+  <div class="ban w" data-st="nophoto"><svg class="i" aria-hidden="true"><use href="#camera"/></svg><p data-k="msg.photo_required"></p></div>
+  <div class="photos">
+   <div class="slot" data-st="!add !invalid !nocat !locating !denied !timeout !nophoto"><button type="button" class="btn ic rm" data-al="photo.remove1"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
+   <div class="slot" data-st="!add !invalid !nocat !locating !denied !timeout !nophoto"><button type="button" class="btn ic rm" data-al="photo.remove2"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
+   <div class="slot" data-st="photos3" style="background:linear-gradient(135deg,#8E9AA0,#5E6A70)"><button type="button" class="btn ic rm" data-al="photo.remove3"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
+   <div class="slot bad" role="alert" data-st="photoerr"><span><bdi dir="ltr">IMG_2231.heic</bdi><br><span data-k="msg.photo_type"></span></span></div>
+   <button type="button" class="slot add" data-st="!photos3 !photoerr"><svg class="i" aria-hidden="true"><use href="#camera"/></svg><span data-k="action.add_photo"></span></button>
+  </div>
+  <p class="ferr" data-st="invalid"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><span data-k="msg.photo_required"></span></p>
+  <p class="hint" data-k="photo.rules"></p>
+ </section>
+
+ <!-- NAME -->
+ <label class="fld"><span class="lb"><span class="req" data-k="asset.name"></span></span>
+  <input class="in" dir="auto" maxlength="150" data-st="add nocat locating denied timeout">
+  <input class="in bad" dir="auto" aria-invalid="true" data-st="invalid">
+  <input class="in" dir="auto" value="عمود ١٢ - شارع العليا" data-st="!add !invalid !nocat !locating !denied !timeout !edit !nophoto !conflict">
+  <input class="in" dir="auto" value="Street light A" data-st="edit nophoto conflict">
+  <span class="ferr" data-st="invalid"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><span data-k="msg.required"></span></span>
+ </label>
+
+ <!-- CATEGORY -->
+ <label class="fld"><span class="lb"><span class="req" data-k="asset.category"></span></span>
+  <select class="in" data-st="add locating denied timeout"><option value="" data-k="cat.choose"></option><option data-k="data:cat.lights"></option><option data-k="data:cat.trees"></option><option data-k="data:cat.signs"></option></select>
+  <select class="in bad" aria-invalid="true" data-st="invalid"><option data-k="cat.choose"></option></select>
+  <select class="in" disabled data-st="nocat"><option data-k="cat.choose"></option></select>
+  <select class="in" data-st="!add !invalid !nocat !locating !denied !timeout"><option data-k="data:cat.lights" selected></option><option data-k="data:cat.trees"></option><option data-k="data:cat.signs"></option></select>
+  <span class="ferr" data-st="invalid"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><span data-k="msg.required"></span></span>
+  <span class="ban w" data-st="nocat" style="margin-block-start:8px"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><span><span data-k="msg.no_categories"></span> <a href="07-categories.html" data-k="nav.categories"></a></span></span>
+ </label>
+
+ <!-- STATUS: three options, none preselected on add -->
+ <fieldset class="fld" style="border:0;padding:0;margin-inline:0"><legend class="lb"><span class="req" data-k="asset.status"></span></legend>
+  <div class="sts" data-st="add invalid nocat locating denied timeout">
+   <label class="so"><input type="radio" name="s1"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></label>
+   <label class="so"><input type="radio" name="s1"><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><span data-k="status.needs_maintenance"></span></label>
+   <label class="so"><input type="radio" name="s1"><svg class="sy" aria-hidden="true"><use href="#s-out"/></svg><span data-k="status.out_of_service"></span></label>
+  </div>
+  <div class="sts" data-st="!add !invalid !nocat !locating !denied !timeout">
+   <label class="so"><input type="radio" name="s2" checked><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></label>
+   <label class="so"><input type="radio" name="s2"><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><span data-k="status.needs_maintenance"></span></label>
+   <label class="so"><input type="radio" name="s2"><svg class="sy" aria-hidden="true"><use href="#s-out"/></svg><span data-k="status.out_of_service"></span></label>
+  </div>
+  <span class="ferr" data-st="invalid"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><span data-k="msg.required"></span></span>
+ </fieldset>
+
+ <!-- NOTES -->
+ <label class="fld"><span class="lb"><span data-k="asset.notes"></span><span class="opt-l" data-k="field.optional"></span></span><textarea class="in" dir="auto" maxlength="1000"></textarea></label>
+</div>
+
+<div class="savebar">
+ <p class="ferr" role="alert" data-st="failed"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><span data-k="msg.save_failed"></span></p>
+ <button class="btn pri bk" data-st="!saving !nocat" data-go="nearby"><span data-k="action.save"></span></button>
+ <button class="btn pri bk" disabled aria-busy="true" data-st="saving"><span data-k="action.saving"></span></button>
+ <button class="btn pri bk" disabled data-st="nocat"><span data-k="action.save"></span></button>
+</div>
+</form>
+
+<!-- DESKTOP: the map column is the picker (same centre-pin interaction) -->
+<div class="mapcol">
+ <div class="map"><svg class="streets" viewBox="0 0 100 100" preserveAspectRatio="none"><use href="#streets"/></svg>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" data-ro="de2" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><path d="M8 10 46 6 50 46 12 52z" fill="rgba(13,92,122,.12)" stroke="#0D5C7A" stroke-width="3" vector-effect="non-scaling-stroke" stroke-dasharray="8 5"/><path d="M50 46 88 40 84 86 46 90z" fill="rgba(13,92,122,.12)" stroke="#0D5C7A" stroke-width="3" vector-effect="non-scaling-stroke" stroke-dasharray="8 5"/></svg>
+  <span class="dlabel" data-ro="de2" style="inset-inline-start:28%;inset-block-start:28%" data-k="data:d.olaya"></span><span class="dlabel" data-ro="de2" style="inset-inline-start:68%;inset-block-start:66%" data-k="data:d.malaz"></span>
+  <svg class="mk" style="inset-inline-start:36%;inset-block-start:40%"><use href="#s-good"/></svg><svg class="mk" style="inset-inline-start:62%;inset-block-start:72%"><use href="#s-maint"/></svg>
+  <svg class="pin" data-st="!add !invalid !nocat !locating !denied !timeout"><use href="#pin"/></svg>
+ </div>
+ <p class="tip gl" data-k="loc.tip"></p>
+ <div class="mctl"><button class="btn ic" data-al="map.zoom_in"><svg class="i" aria-hidden="true"><use href="#zin"/></svg></button><button class="btn ic" data-al="map.zoom_out"><svg class="i" aria-hidden="true"><use href="#zout"/></svg></button><button class="btn ic" data-al="action.use_my_location"><svg class="i" aria-hidden="true"><use href="#locate"/></svg></button></div>
+</div>
+</div>
+
+<!-- PHONE: full-screen location picker -->
+<div class="picker ph" data-st="picker" role="dialog" aria-modal="true" aria-labelledby="pk">
+ <header class="hdr"><button class="btn gh ic" data-go="add" data-al="action.cancel"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button><h1 id="pk" data-k="loc.set_on_map"></h1></header>
+ <div class="mapw">
+  <div class="map"><svg class="streets" viewBox="0 0 100 100" preserveAspectRatio="none"><use href="#streets"/></svg>
+   <svg viewBox="0 0 100 100" preserveAspectRatio="none" data-ro="de2" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><path d="M4 8 52 4 56 50 8 56z" fill="rgba(13,92,122,.12)" stroke="#0D5C7A" stroke-width="3" vector-effect="non-scaling-stroke" stroke-dasharray="8 5"/></svg>
+   <span class="dlabel" data-ro="de2" style="inset-inline-start:24%;inset-block-start:22%" data-k="data:d.olaya"></span>
+   <svg class="mk" style="inset-inline-start:34%;inset-block-start:38%"><use href="#s-good"/></svg>
+   <svg class="pin"><use href="#pin"/></svg>
+  </div>
+  <p class="tip gl" data-k="loc.tip"></p>
+  <div class="mctl"><button class="btn ic" data-al="map.zoom_in"><svg class="i" aria-hidden="true"><use href="#zin"/></svg></button><button class="btn ic" data-al="map.zoom_out"><svg class="i" aria-hidden="true"><use href="#zout"/></svg></button></div>
+ </div>
+ <div class="pbar">
+  <p class="coords" style="margin:0"><bdi dir="ltr"><span data-d="26.420700"></span>, <span data-d="50.088800"></span></bdi></p>
+  <button class="btn out bk"><svg class="i" aria-hidden="true"><use href="#locate"/></svg><span data-k="action.use_my_location"></span></button>
+  <button class="btn pri bk" data-go="filled"><span data-k="loc.use_this"></span></button>
+ </div>
+</div>
+
+<!-- nearby warning -->
+<div class="scrim" data-st="nearby"><div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="nh" aria-describedby="nd">
+ <div class="sh"><h2 id="nh" data-k="nearby.title"></h2></div>
+ <div class="sb"><p id="nd" data-k="msg.nearby_warning" data-a='{"distance":10}'></p>
+  <ul class="near">
+   <li><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><span class="grow"><b><bdi>عمود إنارة 3</bdi></b><small><bdi dir="ltr" data-d="GA-000044"></bdi> <span data-k="status.needs_maintenance"></span></small></span><span class="dist" data-k="nearby.m" data-a='{"d":4}'></span></li>
+   <li><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span class="grow"><b><bdi>Street light A</bdi></b><small><bdi dir="ltr" data-d="GA-000010"></bdi> <span data-k="status.good"></span></small></span><span class="dist" data-k="nearby.m" data-a='{"d":10}'></span></li>
+  </ul>
+ </div>
+ <div class="sf"><button class="btn" data-go="filled" autofocus><span data-k="action.cancel"></span></button><a class="btn" href="04-asset-details.html#state=saved"><span data-k="action.save_anyway"></span></a></div>
+</div></div>
+
+<!-- discard -->
+<div class="scrim" data-st="discard"><div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="xh">
+ <div class="sh"><h2 id="xh" data-k="form.discard_title"></h2></div>
+ <div class="sb"><p data-k="form.discard_body"></p></div>
+ <div class="sf"><a class="btn dngs" href="03-asset-list.html"><span data-k="form.discard"></span></a><button class="btn pri" data-go="filled" autofocus><span data-k="form.keep_editing"></span></button></div>
+</div></div>
+
+</div></div></div>
+
+<section class="note" dir="ltr">
+<h2>Screen note: 05 Add / edit asset</h2>
+<ul>
+<li><b>Stories:</b> US-009 (fields, none preselected, <code>msg.no_categories</code>), US-010 (location on the map or typed; <code>inputmode="decimal"</code>; Arabic-Indic digits and <code>٫</code> accepted), US-011 (outside the boundary → refused), US-012 (1–3 photos, Remove, Add photo hidden at 3, camera or gallery), US-013 (nearby dialog), US-014 (edit, read-only number / date / Created by, <code>msg.edit_conflict</code>, photo needed on an imported asset), US-016 (Use my current location, denied, 15 s timeout), US-017 (whole flow on a phone, Save anyway and Cancel visible without scrolling, <code>msg.save_failed</code> keeps input, double-tap guard), US-038 / US-039 (geofence block, no Save anyway), US-041 Could (own districts outlined and named on the map for a geofenced user), US-046 AC2 (language switch keeps input).</li>
+<li><b>Location-picking interaction (decided here, D-032 point 6): fixed centre pin.</b> The pin stays in the centre of the map; the user moves the map under it. A tap or click on the map moves that point to the centre. The coordinates under the pin update live, and typing coordinates moves the map. "Use my current location" centres the map on the device position. The same interaction is used on the phone picker, the desktop map column and Change location on edit. Why: no small marker to grab with a thumb, no conflict between dragging a marker and panning the map, one-handed, and it works the same with GPS, typing and panning.</li>
+<li><b>Phone structure:</b> one scrolling form, location first (field staff stand next to the asset), then photos, name, category, status, notes. The location preview is a static picture, so it never fights page scrolling. Tapping it or "Set on map" opens the full-screen picker. The picker returns with "Use this location"; Cancel (✕) keeps the previous location. Save is pinned to the bottom (thumb zone); Cancel is the ✕ in the header.</li>
+<li><b>Desktop:</b> the form is on the start side and the end side is the live map with the same centre pin. No separate picker.</li>
+<li><b>Check order on Save (D-032 point 2):</b> fields → province boundary → geofence → photos → nearby. Field errors show under each field, a summary banner at the top, and focus moves to the first error. The province and geofence messages appear in the Location section, which scrolls into view. Neither has Save anyway.</li>
+<li><b>Nearby dialog:</b> lists up to 5 same-category assets, nearest first (status symbol, name, number, distance rounded to whole metres). Cancel (initial focus) returns to the form with every value and photo kept. Save anyway saves and opens the details with a toast. On a phone it is a bottom sheet whose buttons are pinned, so both are visible without scrolling (US-017 AC2).</li>
+<li><b>Photos:</b> each picked photo is checked for type and size at once and uploads in the background; a refused file shows its name and the reason in its slot. At 3 photos the Add photo tile disappears and the counter reads 3 of 3.</li>
+<li><b>Busy / failure:</b> Save becomes "Saving…" and is disabled, so a double tap creates one asset. On a network error the message sits right above Save and all input stays.</li>
+<li><b>Edit:</b> the same form, prefilled. The nearby check runs only if the location or category changed (D-038). Cancel with changes asks "Discard changes?" with Keep editing as the safe, focused option.</li>
+<li><b>Outside message:</b> <code>msg.outside_province</code> (glossary revision 3, D-062); test points: Riyadh, Jeddah, Manama, Doha, Kuwait City, Gulf water, swapped P. The asset's sample point is P (Dammam, 26.420700, 50.088800).</li>
+<li><b>Glass (D-067):</b> every form field, the status choices, the photo grid and the read-only box sit on the solid white form. Glass is used only for chrome: the header and the sticky Save bar (light glass; the error line in it is <code>#8A1C15</code>, at least 5.5:1 over a black worst case). The phone picker is a full-bleed map under a glass header, a glass tip and a glass bottom bar (coordinates, Use my current location, Use this location). The pin is drawn at the centre of the visible map between the header and the bottom bar (in the build: ArcGIS <code>view.padding</code>). Map buttons are near-solid chips. Desktop: the tip floats as light glass over the live map column. The nearby, discard and conflict dialogs are near-solid glass (0.90) over a 0.55 scrim; bars under the scrim turn solid. Fallback: opaque <code>#F7F9FA</code>.</li>
+</ul>
+</section>
+
+<script>
+const K={
+'lang.switch':['English','العربية'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],
+'action.add_asset':['إضافة أصل','Add asset'],'+asset.edit_title':['تعديل الأصل','Edit asset'],
+'action.cancel':['إلغاء','Cancel'],'action.save':['حفظ','Save'],'+action.saving':['جارٍ الحفظ…','Saving…'],'action.save_anyway':['حفظ على أي حال','Save anyway'],'action.reload':['إعادة التحميل','Reload'],
+'action.use_my_location':['استخدام موقعي الحالي','Use my current location'],'action.add_photo':['إضافة صورة','Add photo'],
+'asset.number':['رقم الأصل','Asset number'],'asset.registered_at':['تاريخ التسجيل','Registration date'],'asset.created_by':['أُنشئ بواسطة','Created by'],
+'asset.location':['الموقع الجغرافي','Location'],'latitude':['خط العرض','Latitude'],'longitude':['خط الطول','Longitude'],
+'asset.photos':['صور الأصل','Asset photos'],'asset.name':['اسم الأصل','Asset name'],'asset.category':['التصنيف','Category'],'asset.status':['الحالة','Status'],'asset.notes':['الملاحظات','Notes'],
+'status.good':['بحالة جيدة','Good condition'],'status.needs_maintenance':['يحتاج إلى صيانة','Needs maintenance'],'status.out_of_service':['خارج الخدمة','Out of service'],
+'data:cat.lights':['أعمدة الإنارة','Street lights'],'data:cat.trees':['الأشجار','Trees'],'data:cat.signs':['اللوحات الإرشادية','Guide signs'],
+'data:d.olaya':['العليا','Al Olaya'],'data:d.malaz':['الملز','Al Malaz'],
+'+cat.choose':['اختر التصنيف','Choose a category'],'+field.optional':['اختياري','Optional'],
+'+loc.none':['لم يُحدَّد الموقع بعد','No location set yet'],'+loc.set_on_map':['تحديد الموقع على الخريطة','Set location on map'],'+loc.finding':['جارٍ تحديد موقعك…','Finding your location…'],
+'+loc.use_this':['استخدام هذا الموقع','Use this location'],'+loc.tip':['حرّك الخريطة حتى يصبح الدبوس فوق الأصل.','Move the map until the pin is on the asset.'],
+'+loc.coords_hint':['أو اكتب الإحداثيات بالدرجات العشرية.','Or type the coordinates in decimal degrees.'],
+'+photo.count':['{i} من {n}','{i} of {n}'],'+photo.rules':['من ١ إلى ٣ صور بصيغة JPG أو PNG، حتى ١٠ ميجابايت لكل صورة.','1 to 3 photos, JPG or PNG, up to 10 MB each.'],
+'+photo.remove1':['إزالة الصورة ١','Remove photo 1'],'+photo.remove2':['إزالة الصورة ٢','Remove photo 2'],'+photo.remove3':['إزالة الصورة ٣','Remove photo 3'],
+'+map.zoom_in':['تكبير','Zoom in'],'+map.zoom_out':['تصغير','Zoom out'],
+'+nearby.title':['يوجد أصل قريب من التصنيف نفسه','A nearby asset has the same category'],'+nearby.m':['{d} م','{d} m'],
+'+form.discard_title':['تجاهل ما أدخلته؟','Discard your changes?'],'+form.discard_body':['ستُفقد البيانات والصور التي أضفتها.','The details and photos you added will be lost.'],'+form.discard':['تجاهل','Discard'],'+form.keep_editing':['متابعة التعديل','Keep editing'],
+'+msg.check_fields':['راجع الحقول المشار إليها أدناه.','Check the fields marked below.'],
+'msg.required':['هذا الحقل مطلوب.','This field is required.'],'msg.location_required':['الموقع مطلوب.','Location is required.'],
+'msg.outside_province':['الموقع خارج المنطقة الشرقية. اختر موقعًا داخل المنطقة الشرقية.','This location is outside the Eastern Province. Choose a location inside the Eastern Province.'],
+'msg.geofence_blocked':['لا يمكنك حفظ أصل خارج الأحياء المسندة إليك: {districts}.','You can only save assets inside your assigned districts: {districts}.'],
+'msg.boundaries_unavailable':['حدود الأحياء والبلديات غير متاحة حاليًا.','District and municipality boundaries are not available.'],
+'msg.nearby_warning':['توجد أصول من التصنيف نفسه ضمن {distance} م من هذا الموقع. هل تريد الحفظ على أي حال؟','There are assets of the same category within {distance} m of this location. Save anyway?'],
+'msg.photo_required':['أضف صورة واحدة على الأقل.','Add at least one photo.'],'msg.photo_type':['الصيغ المقبولة: JPG أو PNG.','Only JPG or PNG photos.'],
+'msg.no_categories':['لا توجد تصنيفات. أضف تصنيفًا أولًا من صفحة التصنيفات.','There are no categories. Add one first on the Categories page.'],
+'msg.save_failed':['تعذّر الحفظ. تحقق من الاتصال ثم حاول مرة أخرى؛ بياناتك محفوظة في النموذج.','Couldn’t save. Check your connection and try again; your entries are kept.'],
+'msg.edit_conflict':['عدّل مستخدم آخر هذا الأصل بعد أن فتحته. أعد التحميل ثم عدّل مرة أخرى.','Someone else changed this asset after you opened it. Reload and edit again.'],
+'msg.location_denied':['الوصول إلى الموقع غير مفعّل. حدّد الموقع على الخريطة.','Location access is off. Set the location on the map.'],
+'msg.location_timeout':['تعذّر تحديد موقعك. حدّد الموقع على الخريطة.','Couldn’t get your location. Set the location on the map.']
+};
+const P=new Set();for(const k of Object.keys(K))if(k[0]=='+'){K[k.slice(1)]=K[k];P.add(k.slice(1));delete K[k]}
+const S={lang:'ar',w:375,state:'',role:''},L=()=>S.lang=='ar',$$=q=>document.querySelectorAll(q);
+const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
+const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
+function df(iso,m){const d=new Date(iso),z={timeZone:'Asia/Riyadh',dateStyle:'long'},h=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-islamic-umalqura-nu-arab':'en-GB-u-ca-islamic-umalqura',z).format(d),g=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-gregory-nu-arab':'en-GB',z).format(d),t=new Intl.DateTimeFormat(L()?'ar-SA-u-nu-arab':'en-GB',{timeZone:'Asia/Riyadh',timeStyle:'short'}).format(d);return m=='short'?[g,h]:[h+' — '+g+(m=='time'?(L()?'، ':', ')+t:''),'']}
+function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x in a){let r=a[x];r=Array.isArray(r)?r[L()?0:1]:typeof r=='number'?nf(r):'⁦'+dg(r)+'⁩';s=s.split('{'+x+'}').join(r)}return s}
+const ok=(l,v)=>{const a=l.split(' ');return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
+function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';const dv=document.querySelector('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
+$$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(e.dataset.a));e.classList.toggle('prop',P.has(e.dataset.k))});
+$$('[data-ph]').forEach(e=>e.placeholder=tx(e.dataset.ph));$$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al)));
+$$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));$$('[data-dv]').forEach(e=>e.value=dg(e.dataset.dv));$$('[data-n]').forEach(e=>e.textContent=nf(+e.dataset.n));
+$$('[data-t]').forEach(e=>{const[a,b]=df(e.dataset.t,e.dataset.m);e.textContent=a;if(b)e.title=b});
+$$('[data-st],[data-ro]').forEach(e=>e.hidden=!((!e.dataset.st||ok(e.dataset.st,S.state))&&(!e.dataset.ro||ok(e.dataset.ro,S.role))));
+$$('.wf [data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
+$$('.wf [data-sel]').forEach(s=>S[s.dataset.sel]=s.value);
+{const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state']){const v=q.get(k);if(v==null)continue;if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');if(v=='toggle')v=L()?'en':'ar';S[k]=k=='w'?+v:v;R();return}
+const g=e.target.closest('[data-go]');if(g){e.preventDefault();S.state=g.dataset.go;R();return}
+const a=e.target.closest('a[href*=".html"]');if(a){const[f,hs]=a.getAttribute('href').split('#');const p=new URLSearchParams(hs||'');p.set('lang',S.lang);p.set('w',S.w);if(S.role&&!p.has('role'))p.set('role',S.role);a.href=f+'#'+p;return}
+const d=e.target.closest('.dt');if(d)d.classList.toggle('open')});
+document.addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(s){S[s.dataset.sel]=s.value;R()}if(e.target.id=='keys')document.body.classList.toggle('keys',e.target.checked)});
+R();
+</script>
+</body>
+</html>

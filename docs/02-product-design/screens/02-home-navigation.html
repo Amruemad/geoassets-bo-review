@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoAssets wireframe: 02 Home and navigation</title>
+<style>
+:root{--gulf:#0D5C7A;--gulf-d:#0A4760;--gulf-l:#E4F0F4;--ink:#1D2B33;--slate:#3D4C55;--mist:#F3F6F7;--line:#CCD6DB;--edge:#7B8C95;--paper:#fff;--good:#00805E;--maint:#F0B323;--out:#B3261E;--e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--s-bg:#E3F3EE;--s-ink:#0B5641;--r:8px;--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#D5DDE1;color:var(--ink)}
+.wf{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:#26343B;color:#fff;font:13px/1.4 system-ui,sans-serif}
+.wf button,.wf select{font:inherit;min-height:30px;padding-inline:10px;border-radius:6px;border:1px solid #6F8089;background:#34444C;color:#fff;cursor:pointer}
+.wf button[aria-pressed=true]{background:#fff;color:#26343B}.wf label{display:inline-flex;gap:6px;align-items:center}
+.stage{padding:20px;overflow:auto}
+.device{position:relative;margin-inline:auto;width:var(--w,375px);height:var(--h,720px);background:var(--paper);overflow:hidden;outline:1px solid #93A1A8;container-type:inline-size;font-family:var(--f)}
+html[lang=ar] .device{font-size:17px;line-height:1.7}html[lang=en] .device{font-size:16px;line-height:1.5}
+.note{max-width:980px;margin:0 auto 40px;padding:16px 24px;background:#fff;font:14px/1.6 system-ui,sans-serif;color:#26343B;text-align:start}
+.note h2{font-size:16px;margin:12px 0 4px}.note ul{margin:4px 0;padding-inline-start:20px}.note table{border-collapse:collapse}.note td,.note th{border:1px solid #ccc;padding:2px 8px;text-align:start}
+.keys [data-k]{outline:1px dashed var(--gulf)}.keys [data-k]::after{content:" [" attr(data-k) "]";font:11px/1 monospace;color:var(--gulf)}.keys .prop::after{content:" [+" attr(data-k) "]";color:var(--out)}
+@container (max-width:1023px){.dk{display:none!important}}@container (min-width:1024px){.ph{display:none!important}}
+.app{height:100%;display:flex;flex-direction:column;overflow:auto;position:relative}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
+.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sy{width:20px;height:20px;flex:none}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:var(--r);border:1px solid var(--edge);background:var(--paper);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--gulf);border-color:var(--gulf);color:#fff}.btn.dng{color:var(--out);border-color:var(--out)}.btn.gh{border-color:transparent;background:none}.btn.ic{padding:0}.btn.bk{width:100%}
+:focus-visible{outline:3px solid var(--gulf);outline-offset:2px}
+.hdr{display:flex;align-items:center;gap:4px;min-height:56px;padding-inline:4px 8px;background:var(--paper);border-block-end:1px solid var(--line);position:sticky;top:0;z-index:6}
+.hdr h1{flex:1;font-size:1.1em;padding-inline:12px 4px}
+.tnav{display:flex;align-items:center;gap:2px;min-height:60px;padding-inline:20px;background:var(--gulf-d);color:#fff;position:sticky;top:0;z-index:6}
+.tnav .brand{display:flex;align-items:center;gap:8px;font-weight:700;margin-inline-end:16px}
+.tnav a.n{color:#D7E7EE;text-decoration:none;padding-inline:10px;min-height:44px;display:flex;align-items:center;border-radius:6px;white-space:nowrap;font-size:.94em}
+.tnav a.n[aria-current]{background:rgba(255,255,255,.16);color:#fff;font-weight:600}.tnav .sp{flex:1}.tnav .btn.gh{color:#fff}
+.bnav{display:flex;position:sticky;bottom:0;z-index:6;background:var(--paper);border-block-start:1px solid var(--line);margin-block-start:auto}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:var(--slate);text-decoration:none;font-size:.76em;font-weight:600}
+.bnav a[aria-current]{color:var(--gulf)}.bnav a[aria-current] .i{stroke-width:2.6}
+.bnav .add .i{background:var(--gulf);color:#fff;border-radius:50%;padding:5px;width:34px;height:34px}
+.scrim{position:absolute;inset:0;z-index:20;background:rgba(18,30,36,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-height:92%;display:flex;flex-direction:column;background:#fff;border-radius:16px 16px 0 0}
+.sheet .sh{padding:16px 16px 8px;display:flex;align-items:center;gap:8px}.sheet .sh h2{flex:1;font-size:1.15em}
+.sheet .sb{overflow:auto;padding:4px 16px 16px}
+@container (min-width:1024px){.scrim{align-items:flex-start;justify-content:flex-end;background:transparent}.sheet{width:320px;margin:64px 16px 0;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.25);border:1px solid var(--line)}}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:center;gap:14px;padding-inline:8px;min-height:56px;border-block-end:1px solid var(--line);color:inherit;text-decoration:none;font-weight:600}
+.row .grow{flex:1}
+.mapw{position:relative;flex:1;min-height:300px;overflow:hidden}
+.map{position:absolute;inset:0;direction:ltr;background:radial-gradient(ellipse 34% 90% at 100% 50%,#3F6E7C 0 68%,transparent 71%),radial-gradient(ellipse 30% 22% at 22% 30%,#7E8C6A 0 60%,transparent 63%),radial-gradient(ellipse 26% 18% at 62% 74%,#8D9572 0 55%,transparent 58%),linear-gradient(160deg,#A99E80,#9C9479 45%,#B0A68A)}
+.map svg.streets{position:absolute;inset:0;width:100%;height:100%}
+.cl{position:absolute;transform:translate(-50%,-50%);min-width:44px;height:44px;padding-inline:8px;border-radius:22px;background:#fff;border:3px solid var(--gulf);color:var(--gulf-d);font-weight:700;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.mbar{position:absolute;inset-block-start:12px;inset-inline:12px;z-index:3;display:flex;gap:8px}
+.sbox{flex:1;display:flex;align-items:center;gap:8px;min-height:48px;padding-inline:12px;background:#fff;border-radius:var(--r);box-shadow:0 1px 4px rgba(0,0,0,.35);color:var(--slate)}
+.mbar .btn{background:#fff;border-color:transparent;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.who{display:flex;gap:12px;align-items:center;padding:8px 8px 16px;border-block-end:1px solid var(--line);margin-block-end:12px}
+.who b{display:block}.who span{color:var(--slate);font-size:.9em}
+.av{width:48px;height:48px;border-radius:50%;background:var(--gulf-l);color:var(--gulf-d);display:grid;place-items:center}
+/* home = full-bleed map under glass bars */
+.app{--t:56px}.mapw{position:absolute;inset:0;min-height:0}.mbar{inset-block-start:calc(var(--t) + 12px)}
+@container (min-width:1024px){.app{--t:60px}.mbar{inset-inline-end:auto;width:460px}}
+/* ===== Glass layer (D-067). Same block in every screen; tokens and recipes: design-system.md section 4 ===== */
+:root{--g-l1:rgba(255,255,255,.78);--g-l2:rgba(255,255,255,.9);--g-chip:rgba(255,255,255,.94);--g-tint:rgba(10,71,96,.84);--g-blur:blur(20px) saturate(160%);--g-edge:rgba(255,255,255,.7);--g-edge-t:rgba(255,255,255,.22);--g-sheen:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%);--g-shadow:0 8px 24px rgba(10,40,55,.14),0 1px 3px rgba(10,40,55,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.8);--g-solid:#F7F9FA;--g-solid-t:#0A4760;--scrim:rgba(13,30,38,.55)}
+.hdr,.bnav,.gl{background:var(--g-sheen),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi)}
+.gl{border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
+.sheet,.gl2{background:var(--g-sheen),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
+.tnav,.glt{background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-block-end:1px solid var(--g-edge-t);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.gchip{background:var(--g-chip);border:1px solid var(--g-edge);box-shadow:0 1px 4px rgba(10,40,55,.3)}
+.bnav a[aria-current]{color:var(--gulf-d)}
+.scrim{background:var(--scrim)}
+/* never glass on glass: while a phone sheet is open, the bars under the scrim turn solid */
+@container (max-width:1023px){.app:has(>.scrim:not([hidden])) :is(.hdr,.bnav,.gl,.tnav){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--g-solid)}}
+/* opaque fallbacks: no backdrop-filter support, or the user asks for less transparency */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.hdr,.bnav,.gl,.sheet,.gl2{background:var(--g-solid)}.tnav,.glt{background:var(--g-solid-t)}}
+@media (prefers-reduced-transparency:reduce){.hdr,.bnav,.gl,.sheet,.gl2,.gchip{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}.gl,.sheet,.gl2,.gchip{border-color:var(--line)}.tnav,.glt{background:var(--g-solid-t);-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="logo" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="5" fill="#0D5C7A" stroke="none"/><path d="M12 19s-5-5.2-5-8.6a5 5 0 0 1 10 0C17 13.8 12 19 12 19z" fill="#fff" stroke="none"/><circle cx="12" cy="10.4" r="1.8" fill="#0D5C7A" stroke="none"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+<symbol id="tag" viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .7 3.4 2.6 4 5.5"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="logout" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</svg>
+
+<div class="wf" dir="ltr"><b>02 Home and navigation</b>
+<button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
+<button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
+<label>Role <select data-sel="role"><option value="admin">System Administrator (admin1)</option><option value="de">Data Entry (de1)</option><option value="de2">Data Entry, geofenced (de2)</option><option value="viewer">Viewer (viewer1)</option></select></label>
+<label>State <select data-sel="state"><option value="default">Home (map)</option><option value="more">"More" menu open (phone)</option><option value="account">Account menu open</option></select></label>
+<label><input type="checkbox" id="keys"> Show text keys</label></div>
+
+<div class="stage"><div class="device"><div class="app">
+
+<nav class="tnav dk" data-al="nav.main">
+ <span class="brand"><svg class="i" aria-hidden="true"><use href="#logo"/></svg><span data-k="app.name"></span></span>
+ <a class="n" href="06-map.html" aria-current="page" data-k="nav.map"></a>
+ <a class="n" href="03-asset-list.html" data-k="nav.assets"></a>
+ <a class="n" href="09-import.html" data-ro="admin de de2" data-k="action.import"></a>
+ <a class="n" href="07-categories.html" data-ro="admin de de2" data-k="nav.categories"></a>
+ <a class="n" href="08-dashboard.html" data-ro="admin" data-k="dashboard"></a>
+ <a class="n" href="10-users.html" data-ro="admin" data-k="users"></a>
+ <a class="n" href="11-deleted-assets.html" data-ro="admin" data-k="deleted_assets"></a>
+ <span class="sp"></span>
+ <a class="btn pri" href="05-asset-form.html" data-ro="admin de de2"><svg class="i" aria-hidden="true"><use href="#plus"/></svg><span data-k="action.add_asset"></span></a>
+ <button class="btn gh" data-s="lang:toggle" data-k="lang.switch"></button>
+ <button class="btn gh" data-go="account" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#user"/></svg><span data-ro="admin">نورة العتيبي</span><span data-ro="de">خالد الدوسري</span><span data-ro="de2">فهد الغامدي</span><span data-ro="viewer">سامي الشهري</span></button>
+</nav>
+
+<header class="hdr ph">
+ <h1 data-k="nav.map"></h1>
+ <button class="btn gh" data-s="lang:toggle" data-k="lang.switch"></button>
+ <button class="btn gh ic" data-go="account" data-al="nav.account" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#user"/></svg></button>
+</header>
+
+<div class="mapw">
+ <div class="map" aria-hidden="true">
+  <svg class="streets" viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="none" stroke="#E8E1CF"><path vector-effect="non-scaling-stroke" stroke-width="6" d="M0 34h70M0 68h66M30 0v100M58 0v100M0 92 66 6"/><path vector-effect="non-scaling-stroke" stroke-width="2" d="M0 18h68M0 50h68M0 82h64M14 0v100M44 0v100"/></g></svg>
+  <span class="cl" style="inset-inline-start:26%;inset-block-start:36%" data-n="2140"></span>
+  <span class="cl" style="inset-inline-start:48%;inset-block-start:58%" data-n="6315"></span>
+  <span class="cl" style="inset-inline-start:20%;inset-block-start:76%" data-n="1545"></span>
+ </div>
+ <div class="mbar">
+  <div class="sbox gl"><svg class="i" aria-hidden="true"><use href="#search"/></svg><span data-k="search.placeholder"></span></div>
+  <a class="btn ic gchip" href="03-asset-list.html#state=filters" data-al="filter"><svg class="i" aria-hidden="true"><use href="#filter"/></svg></a>
+ </div>
+</div>
+
+<nav class="bnav ph" data-al="nav.main">
+ <a href="02-home-navigation.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#map"/></svg><span data-k="nav.map"></span></a>
+ <a href="03-asset-list.html"><svg class="i" aria-hidden="true"><use href="#list"/></svg><span data-k="nav.assets"></span></a>
+ <a class="add" href="05-asset-form.html" data-ro="admin de de2"><svg class="i" aria-hidden="true"><use href="#plus"/></svg><span data-k="action.add_asset"></span></a>
+ <a href="#" data-go="more" data-ro="admin de de2" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#menu"/></svg><span data-k="nav.more"></span></a>
+</nav>
+
+<!-- More (phone only) -->
+<div class="scrim ph" data-st="more" data-ro="admin de de2"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mh">
+ <div class="sh"><h2 id="mh" data-k="nav.more"></h2><button class="btn gh ic" data-go="default" data-al="action.close"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
+ <div class="sb"><ul class="rows">
+  <li><a class="row" href="09-import.html"><svg class="i" aria-hidden="true"><use href="#upload"/></svg><span class="grow" data-k="action.import"></span><svg class="i flip" aria-hidden="true"><use href="#chev"/></svg></a></li>
+  <li><a class="row" href="07-categories.html"><svg class="i" aria-hidden="true"><use href="#tag"/></svg><span class="grow" data-k="nav.categories"></span><svg class="i flip" aria-hidden="true"><use href="#chev"/></svg></a></li>
+  <li data-ro="admin"><a class="row" href="08-dashboard.html"><svg class="i" aria-hidden="true"><use href="#grid"/></svg><span class="grow" data-k="dashboard"></span><svg class="i flip" aria-hidden="true"><use href="#chev"/></svg></a></li>
+  <li data-ro="admin"><a class="row" href="10-users.html"><svg class="i" aria-hidden="true"><use href="#users"/></svg><span class="grow" data-k="users"></span><svg class="i flip" aria-hidden="true"><use href="#chev"/></svg></a></li>
+  <li data-ro="admin"><a class="row" href="11-deleted-assets.html"><svg class="i" aria-hidden="true"><use href="#trash"/></svg><span class="grow" data-k="deleted_assets"></span><svg class="i flip" aria-hidden="true"><use href="#chev"/></svg></a></li>
+ </ul></div>
+</div></div>
+
+<!-- Account (phone sheet / desktop menu) -->
+<div class="scrim" data-st="account"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ah">
+ <div class="sh"><h2 id="ah" data-k="nav.account"></h2><button class="btn gh ic" data-go="default" data-al="action.close"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
+ <div class="sb">
+  <div class="who"><span class="av"><svg class="i" aria-hidden="true"><use href="#user"/></svg></span><div>
+   <b data-ro="admin">نورة العتيبي</b><b data-ro="de">خالد الدوسري</b><b data-ro="de2">فهد الغامدي</b><b data-ro="viewer">سامي الشهري</b>
+   <span dir="ltr" data-ro="admin">admin1</span><span dir="ltr" data-ro="de">de1</span><span dir="ltr" data-ro="de2">de2</span><span dir="ltr" data-ro="viewer">viewer1</span><br>
+   <span data-ro="admin" data-k="role.admin"></span><span data-ro="de de2" data-k="role.data_entry"></span><span data-ro="viewer" data-k="role.viewer"></span>
+  </div></div>
+  <a class="btn bk" href="01-login.html"><svg class="i flip" aria-hidden="true"><use href="#logout"/></svg><span data-k="action.logout"></span></a>
+ </div>
+</div></div>
+
+</div></div></div>
+
+<section class="note" dir="ltr">
+<h2>Screen note: 02 Home and navigation</h2>
+<ul>
+<li><b>Stories:</b> US-001 AC1 (menu per role), US-002 (Log out from every screen, AC3), US-003 AC6 (actions hidden, not greyed out), US-046 (language switch on every screen), NFR-015 / D-051 (every main task in at most 2 taps).</li>
+<li><b>Home is the map</b> for every role. One home keeps the user guide the same for everyone, and the map is the product's main view. Full map behaviour is in <code>06-map.html</code>.</li>
+<li><b>Phone:</b> bottom bar with Map, Assets (the list), Add asset (admin, Data Entry) and More (admin, Data Entry). A Viewer has only Map and Assets, so no More. Add asset is a bar item, not a floating button, because US-001 lists it as a menu item and it sits in the thumb zone in both directions.</li>
+<li><b>Header (every screen):</b> the screen title, the language switch (shows the other language in its own script; a text button, at least 44 px) and the Account button. Account opens name, username, role and <b>Log out</b>. Because Account is in the header of every screen, including the full-screen Add asset form, Log out is always within 2 taps (US-002 AC3).</li>
+<li><b>Desktop (≥ 1024 px):</b> one top bar holds every section the role may use, then Add asset, the language switch and the account menu. No bottom bar.</li>
+<li><b>Glass (D-067):</b> the map runs full-bleed under the header and the tab bar, which are light glass (white 0.78, blur 20 px). The desktop top bar is Gulf-tinted glass with white text. The search box is light glass; the filter button is a near-solid chip. Sheets (More, Account) are near-solid glass (white 0.90). While a phone sheet is open, the bars under the scrim turn solid, so glass never sits on glass. Fallback: opaque <code>#F7F9FA</code> (bars, sheets) and <code>#0A4760</code> (desktop bar).</li>
+<li><b>Tap count from home:</b> Add asset 1, search 1, list 1, map 0, Import 2 (More → Import), Categories 2, Dashboard 2, Users 2, Deleted assets 2. On desktop every item is 1 click.</li>
+</ul>
+<table><tr><th>Menu item</th><th>admin</th><th>de / de2</th><th>viewer</th></tr>
+<tr><td>Map, Assets</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td>Add asset</td><td>yes</td><td>yes</td><td>hidden</td></tr><tr><td>Import, Categories</td><td>yes</td><td>yes</td><td>hidden</td></tr><tr><td>Dashboard, Users, Deleted assets</td><td>yes</td><td>hidden</td><td>hidden</td></tr></table>
+</section>
+
+<script>
+const K={
+'lang.switch':['English','العربية'],
+'+app.name':['الأصول الجغرافية','GeoAssets'],
+'+nav.main':['القائمة الرئيسية','Main menu'],
+'+nav.map':['الخريطة','Map'],
+'+nav.assets':['الأصول','Assets'],
+'+nav.more':['المزيد','More'],
+'+nav.account':['الحساب','Account'],
+'+nav.categories':['التصنيفات','Categories'],
+'action.add_asset':['إضافة أصل','Add asset'],
+'action.import':['استيراد','Import'],
+'dashboard':['لوحة المؤشرات','Dashboard'],
+'users':['المستخدمون','Users'],
+'deleted_assets':['الأصول المحذوفة','Deleted assets'],
+'action.logout':['تسجيل الخروج','Log out'],
+'+action.close':['إغلاق','Close'],
+'filter':['التصفية','Filter'],
+'+search.placeholder':['ابحث برقم الأصل أو اسمه','Search by asset number or name'],
+'role.admin':['مدير النظام','System Administrator'],
+'role.data_entry':['مستخدم إدخال البيانات','Data Entry user'],
+'role.viewer':['مستخدم الاستعراض','Viewer']
+};
+const P=new Set();for(const k of Object.keys(K))if(k[0]=='+'){K[k.slice(1)]=K[k];P.add(k.slice(1));delete K[k]}
+const S={lang:'ar',w:375,state:'',role:''},L=()=>S.lang=='ar',$$=q=>document.querySelectorAll(q);
+const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
+const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
+function df(iso,m){const d=new Date(iso),z={timeZone:'Asia/Riyadh',dateStyle:'long'},h=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-islamic-umalqura-nu-arab':'en-GB-u-ca-islamic-umalqura',z).format(d),g=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-gregory-nu-arab':'en-GB',z).format(d),t=new Intl.DateTimeFormat(L()?'ar-SA-u-nu-arab':'en-GB',{timeZone:'Asia/Riyadh',timeStyle:'short'}).format(d);return m=='short'?[g,h]:[h+' — '+g+(m=='time'?(L()?'، ':', ')+t:''),'']}
+function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x in a){let r=a[x];r=Array.isArray(r)?r[L()?0:1]:typeof r=='number'?nf(r):'⁦'+dg(r)+'⁩';s=s.split('{'+x+'}').join(r)}return s}
+const ok=(l,v)=>{const a=l.split(' ');return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
+function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';const dv=document.querySelector('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
+$$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(e.dataset.a));e.classList.toggle('prop',P.has(e.dataset.k))});
+$$('[data-ph]').forEach(e=>e.placeholder=tx(e.dataset.ph));$$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al)));
+$$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));$$('[data-dv]').forEach(e=>e.value=dg(e.dataset.dv));$$('[data-n]').forEach(e=>e.textContent=nf(+e.dataset.n));
+$$('[data-t]').forEach(e=>{const[a,b]=df(e.dataset.t,e.dataset.m);e.textContent=a;if(b)e.title=b});
+$$('[data-st],[data-ro]').forEach(e=>e.hidden=!((!e.dataset.st||ok(e.dataset.st,S.state))&&(!e.dataset.ro||ok(e.dataset.ro,S.role))));
+$$('.wf [data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
+$$('.wf [data-sel]').forEach(s=>S[s.dataset.sel]=s.value);
+{const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state']){const v=q.get(k);if(v==null)continue;if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');if(v=='toggle')v=L()?'en':'ar';S[k]=k=='w'?+v:v;R();return}
+const g=e.target.closest('[data-go]');if(g){e.preventDefault();S.state=g.dataset.go;R();return}
+const a=e.target.closest('a[href*=".html"]');if(a){const[f,hs]=a.getAttribute('href').split('#');const p=new URLSearchParams(hs||'');p.set('lang',S.lang);p.set('w',S.w);if(S.role&&!p.has('role'))p.set('role',S.role);a.href=f+'#'+p;return}
+const d=e.target.closest('.dt');if(d)d.classList.toggle('open')});
+document.addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(s){S[s.dataset.sel]=s.value;R()}if(e.target.id=='keys')document.body.classList.toggle('keys',e.target.checked)});
+R();
+</script>
+</body>
+</html>

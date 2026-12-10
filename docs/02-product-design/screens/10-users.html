@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoAssets wireframe: 10 Users</title>
+<style>
+:root{--gulf:#0D5C7A;--gulf-d:#0A4760;--gulf-l:#E4F0F4;--ink:#1D2B33;--slate:#3D4C55;--mist:#F3F6F7;--line:#CCD6DB;--edge:#7B8C95;--paper:#fff;--good:#00805E;--maint:#F0B323;--out:#B3261E;--e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--s-bg:#E3F3EE;--s-ink:#0B5641;--r:8px;--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#D5DDE1;color:var(--ink)}
+.wf{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:#26343B;color:#fff;font:13px/1.4 system-ui,sans-serif}
+.wf button,.wf select{font:inherit;min-height:30px;padding-inline:10px;border-radius:6px;border:1px solid #6F8089;background:#34444C;color:#fff;cursor:pointer}
+.wf button[aria-pressed=true]{background:#fff;color:#26343B}.wf label{display:inline-flex;gap:6px;align-items:center}
+.stage{padding:20px;overflow:auto}
+.device{position:relative;margin-inline:auto;width:var(--w,375px);height:var(--h,720px);background:var(--paper);overflow:hidden;outline:1px solid #93A1A8;container-type:inline-size;font-family:var(--f)}
+html[lang=ar] .device{font-size:17px;line-height:1.7}html[lang=en] .device{font-size:16px;line-height:1.5}
+.note{max-width:980px;margin:0 auto 40px;padding:16px 24px;background:#fff;font:14px/1.6 system-ui,sans-serif;color:#26343B;text-align:start}
+.note h2{font-size:16px;margin:12px 0 4px}.note ul{margin:4px 0;padding-inline-start:20px}
+.keys [data-k]{outline:1px dashed var(--gulf)}.keys [data-k]::after{content:" [" attr(data-k) "]";font:11px/1 monospace;color:var(--gulf)}.keys .prop::after{content:" [+" attr(data-k) "]";color:var(--out)}
+@container (max-width:1023px){.dk{display:none!important}}@container (min-width:1024px){.ph{display:none!important}}
+.app{height:100%;display:flex;flex-direction:column;overflow:auto;position:relative}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
+.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:var(--r);border:1px solid var(--edge);background:var(--paper);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--gulf);border-color:var(--gulf);color:#fff}.btn.dng{color:var(--out);border-color:var(--out)}.btn.dngs{background:var(--out);border-color:var(--out);color:#fff}.btn.gh{border-color:transparent;background:none}.btn.ic{padding:0}.btn.bk{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gulf);outline-offset:2px}
+.hdr{display:flex;align-items:center;gap:4px;min-height:56px;padding-inline:4px 8px;background:var(--paper);border-block-end:1px solid var(--line);position:sticky;top:0;z-index:6}
+.hdr h1{flex:1;font-size:1.1em;padding-inline:12px 4px}
+.tnav{display:flex;align-items:center;gap:2px;min-height:60px;padding-inline:20px;background:var(--gulf-d);color:#fff;position:sticky;top:0;z-index:6}
+.tnav .brand{display:flex;align-items:center;gap:8px;font-weight:700;margin-inline-end:16px}
+.tnav a.n{color:#D7E7EE;text-decoration:none;padding-inline:10px;min-height:44px;display:flex;align-items:center;border-radius:6px;white-space:nowrap;font-size:.94em}
+.tnav a.n[aria-current]{background:rgba(255,255,255,.16);color:#fff;font-weight:600}.tnav .sp{flex:1}.tnav .btn.gh{color:#fff}
+.bnav{display:flex;position:sticky;bottom:0;z-index:6;background:var(--paper);border-block-start:1px solid var(--line);margin-block-start:auto}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:var(--slate);text-decoration:none;font-size:.76em;font-weight:600}
+.bnav a[aria-current]{color:var(--gulf)}.bnav a[aria-current] .i{stroke-width:2.6}
+.bnav .add .i{background:var(--gulf);color:#fff;border-radius:50%;padding:5px;width:34px;height:34px}
+.fld{display:block;margin-block-end:18px}.lb{display:block;font-weight:600;margin-block-end:6px}.req::after{content:" *";color:var(--out)}
+.in{display:block;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--edge);border-radius:var(--r);background:#fff;color:inherit;font:inherit}
+.in.bad{border:2px solid var(--out)}.in:disabled{background:var(--mist)}
+.hint{color:var(--slate);font-size:.86em;margin:4px 0 0}
+.ferr{display:flex;gap:6px;align-items:flex-start;color:var(--e-ink);font-size:.9em;font-weight:600;margin-block-start:6px}.ferr .i{width:18px;height:18px;margin-block-start:2px}
+.ban{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r);margin-block:0 16px;border-inline-start:4px solid}
+.ban.e{background:var(--e-bg);color:var(--e-ink)}.ban.w{background:var(--w-bg);color:var(--w-ink)}.ban.i{background:var(--gulf-l);color:var(--gulf-d)}.ban p{margin:0}
+.scrim{position:absolute;inset:0;z-index:20;background:rgba(18,30,36,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-height:92%;display:flex;flex-direction:column;background:#fff;border-radius:16px 16px 0 0}
+.sheet .sh{padding:16px 16px 8px}.sheet .sh h2{font-size:1.15em}
+.sheet .sb{overflow:auto;padding:4px 16px 8px}.sheet .sb>p{margin:0 0 12px}
+.sheet .sf{padding:12px 16px 16px;display:flex;gap:12px;border-block-start:1px solid var(--line)}.sheet .sf .btn{flex:1}
+@container (min-width:1024px){.scrim{align-items:center}.sheet{width:480px;border-radius:12px}}
+.toast{position:absolute;inset-inline:16px;inset-block-end:76px;z-index:30;display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:var(--r);background:var(--ink);color:#fff}
+@container (min-width:1024px){.toast{inset-inline:auto 24px;inset-block-end:24px;max-width:420px}}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{text-align:start;padding:8px 14px;border-block-end:1px solid var(--line);vertical-align:middle}
+.tbl th{background:var(--mist);color:var(--slate);font-size:.86em;font-weight:600}
+/* screen */
+.main{padding:16px;flex:1}
+.ptitle{display:flex;align-items:center;gap:12px;margin-block-end:12px}.ptitle h1{flex:1;font-size:1.3em}
+.rows{list-style:none;margin:0;padding:0;border-block-start:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-block-end:1px solid var(--line);color:inherit;text-decoration:none;cursor:pointer;width:100%;background:none;border-inline:0;border-block-start:0;font:inherit;text-align:start}
+.row .grow{flex:1;min-width:0}.row b{display:block}.row small{display:block;color:var(--slate)}
+.act{display:inline-flex;gap:6px;align-items:center;font-size:.86em;font-weight:600}.act .i{width:16px;height:16px}
+.act.off{color:var(--slate)}
+.roles{display:grid;gap:8px}
+.ro{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border:1px solid var(--edge);border-radius:var(--r);cursor:pointer}
+.ro input{width:20px;height:20px;margin-block-start:4px;accent-color:var(--gulf);flex:none}
+.ro b{display:block}.ro small{color:var(--slate)}
+.ro:has(input:checked){border:2px solid var(--gulf);background:var(--gulf-l)}
+.ro:has(input:disabled){opacity:.6;cursor:not-allowed}
+.geo{border:1px solid var(--line);border-radius:12px;padding:12px;margin-block-end:18px}
+.geo legend{font-weight:700;padding-inline:4px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-weight:600}
+.sw input{width:24px;height:24px;accent-color:var(--gulf)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-block:8px}
+.chip{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding-inline:12px 2px;border-radius:22px;background:var(--gulf-l);color:var(--gulf-d);font-weight:600;font-size:.9em}
+.dlist{max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:var(--r);margin-block-start:8px}
+.dlist label{display:flex;align-items:center;gap:12px;min-height:48px;padding-inline:12px;border-block-end:1px solid var(--line)}
+.dlist input{width:20px;height:20px;accent-color:var(--gulf)}
+.dz{border-block-start:1px solid var(--line);padding-block-start:16px;margin-block-start:8px;display:flex;gap:8px;flex-wrap:wrap}
+.savebar{position:sticky;bottom:0;background:#fff;padding:12px 16px;border-block-start:1px solid var(--line);display:flex;gap:12px}
+.savebar .btn{flex:1}
+.ro-f{display:grid;gap:2px;margin:0 0 16px;padding:8px 12px;background:var(--mist);border-radius:var(--r)}
+.ro-f div{display:flex;justify-content:space-between;gap:12px}.ro-f dt{color:var(--slate)}.ro-f dd{margin:0}
+@container (min-width:1024px){.main{padding:24px 32px;max-width:1000px;margin-inline:auto;width:100%}.form{max-width:640px}.savebar{position:static;padding-inline:0;justify-content:flex-start}.savebar .btn{flex:none}}
+/* phone save bar is chrome (light glass); desktop: solid content card on a calm static canvas */
+@container (max-width:1023px){.savebar{background:var(--g-sheen),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}.app:has(>.scrim:not([hidden])) .savebar{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--g-solid)}}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.savebar{background:var(--g-solid)!important}}
+@media (prefers-reduced-transparency:reduce){.savebar{background:var(--g-solid)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@container (min-width:1024px){.app{background:linear-gradient(180deg,#E3EEF2,#F3F6F7 420px)}.main{background:var(--paper);border-radius:16px;margin-block:24px;flex:none;box-shadow:0 1px 3px rgba(10,40,55,.08),0 8px 24px rgba(10,40,55,.06)}.savebar{background:none}}
+/* ===== Glass layer (D-067). Same block in every screen; tokens and recipes: design-system.md section 4 ===== */
+:root{--g-l1:rgba(255,255,255,.78);--g-l2:rgba(255,255,255,.9);--g-chip:rgba(255,255,255,.94);--g-tint:rgba(10,71,96,.84);--g-blur:blur(20px) saturate(160%);--g-edge:rgba(255,255,255,.7);--g-edge-t:rgba(255,255,255,.22);--g-sheen:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%);--g-shadow:0 8px 24px rgba(10,40,55,.14),0 1px 3px rgba(10,40,55,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.8);--g-solid:#F7F9FA;--g-solid-t:#0A4760;--scrim:rgba(13,30,38,.55)}
+.hdr,.bnav,.gl{background:var(--g-sheen),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi)}
+.gl{border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
+.sheet,.gl2{background:var(--g-sheen),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
+.tnav,.glt{background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-block-end:1px solid var(--g-edge-t);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.gchip{background:var(--g-chip);border:1px solid var(--g-edge);box-shadow:0 1px 4px rgba(10,40,55,.3)}
+.bnav a[aria-current]{color:var(--gulf-d)}
+.scrim{background:var(--scrim)}
+@container (max-width:1023px){.app:has(>.scrim:not([hidden])) :is(.hdr,.bnav,.gl,.tnav){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--g-solid)}}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.hdr,.bnav,.gl,.sheet,.gl2{background:var(--g-solid)}.tnav,.glt{background:var(--g-solid-t)}}
+@media (prefers-reduced-transparency:reduce){.hdr,.bnav,.gl,.sheet,.gl2,.gchip{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}.gl,.sheet,.gl2,.gchip{border-color:var(--line)}.tnav,.glt{background:var(--g-solid-t);-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="logo" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="5" fill="#0D5C7A" stroke="none"/><path d="M12 19s-5-5.2-5-8.6a5 5 0 0 1 10 0C17 13.8 12 19 12 19z" fill="#fff" stroke="none"/><circle cx="12" cy="10.4" r="1.8" fill="#0D5C7A" stroke="none"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="14" r="4"/><path d="M11 11l9-9M17 5l2 2M15 7l2 2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+<symbol id="fence" viewBox="0 0 24 24"><path d="M4 20V8l2-3 2 3v12M10 20V8l2-3 2 3v12M16 20V8l2-3 2 3v12M2 11h20M2 16h20"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+</svg>
+
+<div class="wf" dir="ltr"><b>10 Users</b>
+<button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
+<button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
+<label>Role <select data-sel="role"><option value="admin">System Administrator only</option></select></label>
+<label>State <select data-sel="state">
+<optgroup label="List"><option value="default">Users list</option><option value="saved">User saved (toast)</option></optgroup>
+<optgroup label="Create"><option value="new">New user: role not chosen</option><option value="newde">New user: Data Entry, geofencing off</option><option value="newerr">New user: errors</option></optgroup>
+<optgroup label="Edit"><option value="edit">Edit de2: geofencing on, 2 districts</option><option value="nodist">Geofencing on, no district</option><option value="nobound">Boundaries unavailable</option><option value="lastadmin">Edit admin1: last active admin</option><option value="reset">Reset password dialog</option><option value="deact">Deactivate dialog</option><option value="deacted">Edit a deactivated user</option></optgroup>
+</select></label>
+<label><input type="checkbox" id="keys"> Show text keys</label></div>
+
+<div class="stage"><div class="device"><div class="app">
+
+<nav class="tnav dk" data-al="nav.main">
+ <span class="brand"><svg class="i" aria-hidden="true"><use href="#logo"/></svg><span data-k="app.name"></span></span>
+ <a class="n" href="06-map.html" data-k="nav.map"></a><a class="n" href="03-asset-list.html" data-k="nav.assets"></a>
+ <a class="n" href="09-import.html" data-k="action.import"></a><a class="n" href="07-categories.html" data-k="nav.categories"></a>
+ <a class="n" href="08-dashboard.html" data-k="dashboard"></a><a class="n" href="10-users.html" aria-current="page" data-k="users"></a><a class="n" href="11-deleted-assets.html" data-k="deleted_assets"></a>
+ <span class="sp"></span>
+ <a class="btn pri" href="05-asset-form.html"><svg class="i" aria-hidden="true"><use href="#plus"/></svg><span data-k="action.add_asset"></span></a>
+ <button class="btn gh" data-s="lang:toggle" data-k="lang.switch"></button>
+ <a class="btn gh ic" href="02-home-navigation.html#state=account" data-al="nav.account"><svg class="i" aria-hidden="true"><use href="#user"/></svg></a>
+</nav>
+<header class="hdr ph">
+ <button class="btn gh ic" data-go="default" data-st="!default !saved" data-al="users"><svg class="i flip" aria-hidden="true"><use href="#back"/></svg></button>
+ <h1><span data-st="default saved" data-k="users"></span><span data-st="new newde newerr" data-k="user.new"></span><span data-st="edit nodist nobound lastadmin reset deact deacted" data-k="user.edit"></span></h1>
+ <button class="btn gh" data-s="lang:toggle" data-k="lang.switch"></button>
+ <a class="btn gh ic" href="02-home-navigation.html#state=account" data-al="nav.account"><svg class="i" aria-hidden="true"><use href="#user"/></svg></a>
+</header>
+
+<!-- LIST -->
+<main class="main" data-st="default saved">
+ <div class="ptitle"><h1 class="dk" data-k="users"></h1><span class="ph" style="flex:1"></span><button class="btn pri" data-go="new"><svg class="i" aria-hidden="true"><use href="#plus"/></svg><span data-k="user.new"></span></button></div>
+ <ul class="rows ph">
+  <li><button class="row" data-go="lastadmin"><span class="grow"><b><bdi>نورة العتيبي</bdi></b><small><bdi dir="ltr">admin1</bdi></small><small data-k="role.admin"></small></span><span class="act"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span data-k="user.active"></span></span><svg class="i flip" aria-hidden="true"><use href="#chev"/></svg></button></li>
+  <li><button class="row" data-go="edit"><span class="grow"><b><bdi>خالد الدوسري</bdi></b><small><bdi dir="ltr">de1</bdi></small><small><span data-k="role.data_entry"></span> · <span data-k="geofence.off"></span></small></span><span class="act"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span data-k="user.active"></span></span><svg class="i flip" aria-hidden="true"><use href="#chev"/></svg></button></li>
+  <li><button class="row" data-go="edit"><span class="grow"><b><bdi>فهد الغامدي</bdi></b><small><bdi dir="ltr">de2</bdi></small><small><span data-k="role.data_entry"></span> · <span data-k="geofence.on_n" data-a='{"n":2}'></span></small></span><span class="act"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span data-k="user.active"></span></span><svg class="i flip" aria-hidden="true"><use href="#chev"/></svg></button></li>
+  <li><button class="row" data-go="edit"><span class="grow"><b><bdi>سامي الشهري</bdi></b><small><bdi dir="ltr">viewer1</bdi></small><small data-k="role.viewer"></small></span><span class="act"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span data-k="user.active"></span></span><svg class="i flip" aria-hidden="true"><use href="#chev"/></svg></button></li>
+  <li><button class="row" data-go="deacted"><span class="grow"><b><bdi>&lt;b&gt;Sara&lt;/b&gt;</bdi></b><small><bdi dir="ltr">sara.k</bdi></small><small><span data-k="role.data_entry"></span> · <span data-k="geofence.off"></span></small></span><span class="act off"><svg class="i" aria-hidden="true"><use href="#ban"/></svg><span data-k="user.deactivated"></span></span><svg class="i flip" aria-hidden="true"><use href="#chev"/></svg></button></li>
+ </ul>
+ <div class="tw dk"><table class="tbl">
+  <thead><tr><th data-k="user.full_name"></th><th data-k="user.username"></th><th data-k="user.role"></th><th data-k="geofencing"></th><th data-k="user.state"></th><th><span data-k="action.edit"></span></th></tr></thead>
+  <tbody>
+   <tr><td><bdi>نورة العتيبي</bdi></td><td><bdi dir="ltr">admin1</bdi></td><td data-k="role.admin"></td><td></td><td><span class="act"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span data-k="user.active"></span></span></td><td><button class="btn" data-go="lastadmin"><span data-k="action.edit"></span></button></td></tr>
+   <tr><td><bdi>خالد الدوسري</bdi></td><td><bdi dir="ltr">de1</bdi></td><td data-k="role.data_entry"></td><td data-k="geofence.off"></td><td><span class="act"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span data-k="user.active"></span></span></td><td><button class="btn" data-go="edit"><span data-k="action.edit"></span></button></td></tr>
+   <tr><td><bdi>فهد الغامدي</bdi></td><td><bdi dir="ltr">de2</bdi></td><td data-k="role.data_entry"></td><td data-k="geofence.on_n" data-a='{"n":2}'></td><td><span class="act"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span data-k="user.active"></span></span></td><td><button class="btn" data-go="edit"><span data-k="action.edit"></span></button></td></tr>
+   <tr><td><bdi>سامي الشهري</bdi></td><td><bdi dir="ltr">viewer1</bdi></td><td data-k="role.viewer"></td><td></td><td><span class="act"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span data-k="user.active"></span></span></td><td><button class="btn" data-go="edit"><span data-k="action.edit"></span></button></td></tr>
+   <tr><td><bdi>&lt;b&gt;Sara&lt;/b&gt;</bdi></td><td><bdi dir="ltr">sara.k</bdi></td><td data-k="role.data_entry"></td><td data-k="geofence.off"></td><td><span class="act off"><svg class="i" aria-hidden="true"><use href="#ban"/></svg><span data-k="user.deactivated"></span></span></td><td><button class="btn" data-go="deacted"><span data-k="action.edit"></span></button></td></tr>
+  </tbody></table></div>
+</main>
+
+<!-- FORM (create / edit) -->
+<main class="main" data-st="!default !saved">
+ <h1 class="dk" style="font-size:1.4em;margin-block-end:16px"><span data-st="new newde newerr" data-k="user.new"></span><span data-st="!new !newde !newerr" data-k="user.edit"></span></h1>
+ <form class="form" onsubmit="return false" novalidate>
+  <!-- create: identity fields -->
+  <div data-st="new newde newerr">
+   <label class="fld"><span class="lb req" data-k="user.full_name"></span><input class="in" dir="auto" value="Sara K" data-st="!new"><input class="in" dir="auto" data-st="new"></label>
+   <label class="fld"><span class="lb req" data-k="user.username"></span><input class="in" dir="ltr" autocapitalize="none" spellcheck="false" value="sara.k" data-st="newde"><input class="in" dir="ltr" data-st="new"><input class="in bad" dir="ltr" value="SARA.K" aria-invalid="true" data-st="newerr"><span class="hint" style="display:block" data-st="!newerr" data-k="msg.username_rule"></span><span class="ferr" data-st="newerr"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><span data-k="msg.username_taken"></span></span></label>
+   <label class="fld"><span class="lb req" data-k="user.password"></span><input class="in" type="password" dir="ltr" autocomplete="new-password" value="Start2026" data-st="newde"><input class="in" type="password" dir="ltr" data-st="new"><input class="in bad" type="password" dir="ltr" value="abcdefgh" aria-invalid="true" data-st="newerr"><span class="hint" style="display:block" data-st="!newerr" data-k="msg.password_rule"></span><span class="ferr" data-st="newerr"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><span data-k="msg.password_rule"></span></span></label>
+  </div>
+  <!-- edit: identity read-only -->
+  <dl class="ro-f" data-st="!new !newde !newerr">
+   <div><dt data-k="user.full_name"></dt><dd><bdi data-st="lastadmin">نورة العتيبي</bdi><bdi data-st="!lastadmin !deacted">فهد الغامدي</bdi><bdi data-st="deacted">&lt;b&gt;Sara&lt;/b&gt;</bdi></dd></div>
+   <div><dt data-k="user.username"></dt><dd><bdi dir="ltr" data-st="lastadmin">admin1</bdi><bdi dir="ltr" data-st="!lastadmin !deacted">de2</bdi><bdi dir="ltr" data-st="deacted">sara.k</bdi></dd></div>
+   <div><dt data-k="user.state"></dt><dd><span class="act" data-st="!deacted"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span data-k="user.active"></span></span><span class="act off" data-st="deacted"><svg class="i" aria-hidden="true"><use href="#ban"/></svg><span data-k="user.deactivated"></span></span></dd></div>
+  </dl>
+
+  <fieldset class="fld" style="border:0;padding:0;margin-inline:0"><legend class="lb req" data-k="user.role"></legend>
+   <div class="ban i" data-st="lastadmin"><svg class="i" aria-hidden="true"><use href="#lock"/></svg><p data-k="msg.last_admin"></p></div>
+   <div class="roles">
+    <label class="ro"><input type="radio" name="r1" data-st="lastadmin" checked disabled><input type="radio" name="r2" data-st="!lastadmin"><span><b data-k="role.admin"></b><small data-k="role.admin_desc"></small></span></label>
+    <label class="ro"><input type="radio" name="r1" data-st="lastadmin" disabled><input type="radio" name="r2" data-st="newde edit nodist nobound reset deact deacted" checked><input type="radio" name="r3" data-st="new newerr"><span><b data-k="role.data_entry"></b><small data-k="role.data_entry_desc"></small></span></label>
+    <label class="ro"><input type="radio" name="r1" data-st="lastadmin" disabled><input type="radio" name="r4" data-st="!lastadmin"><span><b data-k="role.viewer"></b><small data-k="role.viewer_desc"></small></span></label>
+   </div>
+   <span class="ferr" data-st="newerr"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><span data-k="msg.required"></span></span>
+  </fieldset>
+
+  <!-- GEOFENCING: Data Entry accounts only -->
+  <fieldset class="geo" data-st="newde edit nodist nobound reset deact deacted">
+   <legend><svg class="i" aria-hidden="true" style="width:18px;height:18px;vertical-align:middle"><use href="#fence"/></svg> <span data-k="geofencing"></span></legend>
+   <div class="ban w" data-st="nobound"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><p data-k="msg.boundaries_unavailable"></p></div>
+   <label class="sw"><span data-k="geofence.toggle"></span><input type="checkbox" role="switch" data-st="newde deacted"><input type="checkbox" role="switch" checked data-st="edit nodist reset deact"><input type="checkbox" role="switch" checked disabled data-st="nobound"></label>
+   <p class="hint" data-k="geofence.hint"></p>
+   <div data-st="edit nodist nobound reset deact">
+    <span class="lb" style="margin-block-start:12px" data-k="assigned_districts"></span>
+    <div class="chips" data-st="edit nobound reset deact"><span class="chip"><span data-k="data:d.olaya"></span><button type="button" class="btn gh ic" data-al="action.remove" data-st="!nobound"><svg class="i" aria-hidden="true" style="width:18px;height:18px"><use href="#close"/></svg></button></span><span class="chip"><span data-k="data:d.malaz"></span><button type="button" class="btn gh ic" data-al="action.remove" data-st="!nobound"><svg class="i" aria-hidden="true" style="width:18px;height:18px"><use href="#close"/></svg></button></span></div>
+    <label class="fld" style="margin:0" data-st="!nobound"><span class="sbox" style="position:relative;display:block"><input class="in" type="search" data-ph="geofence.search" data-al="geofence.search" style="padding-inline-start:40px"><svg class="i" aria-hidden="true" style="position:absolute;inset-inline-start:10px;inset-block-start:12px;color:var(--slate)"><use href="#search"/></svg></span></label>
+    <div class="dlist" data-st="!nobound" role="group" data-al="assigned_districts">
+     <label><input type="checkbox" checked data-st="!nodist"><input type="checkbox" data-st="nodist"><span data-k="data:d.olaya"></span></label>
+     <label><input type="checkbox" checked data-st="!nodist"><input type="checkbox" data-st="nodist"><span data-k="data:d.malaz"></span></label>
+     <label><input type="checkbox"><span data-k="data:d.rawdah"></span></label>
+     <label><input type="checkbox"><span data-k="data:d.faisaliyah"></span></label>
+     <label><input type="checkbox"><span data-k="data:d.thuqbah"></span></label>
+    </div>
+    <span class="ferr" data-st="nodist"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><span data-k="msg.select_district"></span></span>
+   </div>
+  </fieldset>
+
+  <!-- account actions (edit only) -->
+  <div class="dz" data-st="edit nodist nobound lastadmin reset deact deacted">
+   <button type="button" class="btn" data-go="reset"><svg class="i" aria-hidden="true"><use href="#key"/></svg><span data-k="action.reset_password"></span></button>
+   <button type="button" class="btn dng" data-st="edit nodist nobound reset deact" data-go="deact"><svg class="i" aria-hidden="true"><use href="#ban"/></svg><span data-k="action.deactivate"></span></button>
+   <button type="button" class="btn" data-st="deacted" data-go="saved"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span data-k="action.reactivate"></span></button>
+  </div>
+ </form>
+</main>
+<div class="savebar" data-st="!default !saved">
+ <button class="btn" data-go="default"><span data-k="action.cancel"></span></button>
+ <button class="btn pri" data-go="saved"><span data-k="action.save"></span></button>
+</div>
+
+<nav class="bnav ph" data-st="default saved" data-al="nav.main">
+ <a href="06-map.html"><svg class="i" aria-hidden="true"><use href="#map"/></svg><span data-k="nav.map"></span></a>
+ <a href="03-asset-list.html"><svg class="i" aria-hidden="true"><use href="#list"/></svg><span data-k="nav.assets"></span></a>
+ <a class="add" href="05-asset-form.html"><svg class="i" aria-hidden="true"><use href="#plus"/></svg><span data-k="action.add_asset"></span></a>
+ <a href="02-home-navigation.html#state=more" aria-current="page"><svg class="i" aria-hidden="true"><use href="#menu"/></svg><span data-k="nav.more"></span></a>
+</nav>
+
+<div class="scrim" data-st="reset"><form class="sheet" role="dialog" aria-modal="true" aria-labelledby="rh" onsubmit="return false">
+ <div class="sh"><h2 id="rh" data-k="action.reset_password"></h2></div>
+ <div class="sb"><p><bdi>فهد الغامدي</bdi> (<bdi dir="ltr">de2</bdi>)</p>
+  <label class="fld"><span class="lb req" data-k="user.new_password"></span><input class="in" type="password" dir="ltr" autocomplete="new-password"><span class="hint" style="display:block" data-k="msg.password_rule"></span></label>
+  <p class="hint" data-k="user.reset_hint"></p></div>
+ <div class="sf"><button type="button" class="btn" data-go="edit"><span data-k="action.cancel"></span></button><button type="button" class="btn pri" data-go="saved"><span data-k="action.save"></span></button></div>
+</form></div>
+
+<div class="scrim" data-st="deact"><div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="dh">
+ <div class="sh"><h2 id="dh" data-k="user.deactivate_title"></h2></div>
+ <div class="sb"><p><bdi>فهد الغامدي</bdi> (<bdi dir="ltr">de2</bdi>)</p><p data-k="user.deactivate_body"></p></div>
+ <div class="sf"><button class="btn" data-go="edit" autofocus><span data-k="action.cancel"></span></button><button class="btn dngs" data-go="saved"><span data-k="action.deactivate"></span></button></div>
+</div></div>
+
+<div class="toast" role="status" data-st="saved"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span data-k="msg.user_saved"></span></div>
+
+</div></div></div>
+
+<section class="note" dir="ltr">
+<h2>Screen note: 10 Users</h2>
+<ul>
+<li><b>Stories:</b> US-004 (create: full name, username, password, role; <code>msg.username_taken</code>, <code>msg.username_rule</code>, <code>msg.password_rule</code>, <code>msg.required</code>; full name shown as literal text, AC7), US-005 (change role; <code>msg.last_admin</code>), US-006 (reset password dialog), US-007 Must per D-065 (deactivate with confirmation, reactivate; no Deactivate on the last active admin), US-037 (geofencing toggle and district multi-select, only on Data Entry accounts; <code>msg.select_district</code>; <code>msg.boundaries_unavailable</code>).</li>
+<li><b>Admin only.</b> Data Entry and Viewer have no Users item; the URL shows the no-permission page (13).</li>
+<li><b>Geofencing section</b> appears only while the chosen role is Data Entry (D-030). It starts Off for a new user (US-004 AC1). With the toggle on, the district picker shows chosen districts as removable chips, a search box and a checkbox list (439 districts, names in the UI language, Arabic name when the English one is missing, D-064). Changing the role away from Data Entry removes the section, and on save the districts are cleared (D-049); the hint says so.</li>
+<li><b>Last active admin:</b> the role options are shown disabled with the reason above them, and Deactivate is not offered (US-005 AC3, US-007 AC4).</li>
+<li><b>Edit:</b> full name and username are read-only, because no story edits them (open question in HO-004). Account actions (Reset password, Deactivate or Reactivate) sit below the form, apart from Save.</li>
+<li><b>Reset password:</b> a dialog with the new password and the rule; its hint says the user's open sessions end (D-047). Deactivate asks for confirmation; the body says the history keeps the user's name.</li>
+<li><b>Lists:</b> phone rows (name, username LTR, role, geofencing summary for Data Entry, Active / Deactivated with icon and text); desktop table. 50 users, so no paging or search.</li>
+<li><b>Glass (D-067):</b> phone: light-glass header, tab bar (list) and sticky Save bar (form). The user table, the form fields, the role choice and the district list are on solid white. The reset-password, deactivate and last-admin dialogs are near-solid glass (white 0.90) over a 0.55 scrim; bars under the scrim turn solid. Desktop: Gulf-tinted top bar and one solid white content card on a calm static canvas. Fallback: opaque <code>#F7F9FA</code> / <code>#0A4760</code>.</li>
+</ul>
+</section>
+
+<script>
+const K={
+'lang.switch':['English','العربية'],
+'+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.more':['المزيد','More'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],
+'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],
+'action.edit':['تعديل','Edit'],'action.save':['حفظ','Save'],'action.cancel':['إلغاء','Cancel'],'action.remove':['إزالة','Remove'],
+'action.reset_password':['إعادة تعيين كلمة المرور','Reset password'],'action.deactivate':['تعطيل الحساب','Deactivate'],'action.reactivate':['إعادة تفعيل الحساب','Reactivate'],
+'user.username':['اسم المستخدم','Username'],'user.full_name':['الاسم الكامل','Full name'],'user.password':['كلمة المرور','Password'],'user.role':['الدور','Role'],'user.active':['نشط','Active'],'user.deactivated':['معطّل','Deactivated'],
+'+user.state':['حالة الحساب','Account'],'+user.new':['إضافة مستخدم','Add user'],'+user.edit':['تعديل المستخدم','Edit user'],'+user.new_password':['كلمة المرور الجديدة','New password'],
+'+user.reset_hint':['ستنتهي جلسات هذا المستخدم المفتوحة، ويدخل بكلمة المرور الجديدة.','This user’s open sessions will end; they log in with the new password.'],
+'+user.deactivate_title':['تعطيل هذا الحساب؟','Deactivate this account?'],'+user.deactivate_body':['لن يتمكن من تسجيل الدخول، ويبقى اسمه في سجل التغييرات. يمكنك إعادة تفعيله لاحقًا.','They won’t be able to log in. Their name stays in the change history. You can reactivate the account later.'],
+'role.admin':['مدير النظام','System Administrator'],'role.data_entry':['مستخدم إدخال البيانات','Data Entry user'],'role.viewer':['مستخدم الاستعراض','Viewer'],
+'+role.admin_desc':['تحكم كامل.','Full control.'],'+role.data_entry_desc':['يضيف الأصول ويعدّلها، ويستورد، ويدير التصنيفات.','Adds and edits assets, imports, manages categories.'],'+role.viewer_desc':['يستعرض ويبحث ويستخدم الخريطة فقط.','Views, searches and uses the map only.'],
+'geofencing':['السياج الجغرافي','Geofencing'],'geofence.on':['السياج الجغرافي مفعّل','Geofencing on'],'geofence.off':['السياج الجغرافي غير مفعّل','Geofencing off'],'+geofence.on_n':['السياج الجغرافي مفعّل: {n} حي','Geofencing on: {n} districts'],
+'+geofence.toggle':['قصر عمل المستخدم على أحياء محددة','Limit this user to chosen districts'],
+'+geofence.hint':['عند التفعيل، يضيف المستخدم الأصول ويعدّلها داخل هذه الأحياء فقط. تغيير الدور يلغي السياج ويمسح الأحياء.','When on, the user can add and edit assets only inside these districts. Changing the role turns it off and clears the districts.'],
+'+geofence.search':['ابحث عن حي','Search districts'],'assigned_districts':['الأحياء المسندة','Assigned districts'],
+'data:d.olaya':['العليا','Al Olaya'],'data:d.malaz':['الملز','Al Malaz'],'data:d.rawdah':['حي الاختبار','حي الاختبار'],'data:d.faisaliyah':['الفيصلية','Al Faisaliyah'],'data:d.thuqbah':['الثقبة','الثقبة'],
+'msg.username_taken':['اسم المستخدم مستخدم من قبل.','This username is already used.'],'msg.username_rule':['اسم المستخدم من ٣ إلى ٣٠ حرفًا: حروف إنجليزية صغيرة أو أرقام أو . أو _','Username: 3–30 characters, a–z, 0–9, . or _'],
+'msg.password_rule':['كلمة المرور ٨ أحرف على الأقل وتحتوي على حرف ورقم.','Password: at least 8 characters, with a letter and a digit.'],'msg.required':['هذا الحقل مطلوب.','This field is required.'],
+'msg.last_admin':['لا يمكن تغيير دور آخر مدير نظام نشط أو تعطيل حسابه.','The last active System Administrator can’t change role or be deactivated.'],
+'msg.select_district':['اختر حيًا واحدًا على الأقل.','Select at least one district.'],'msg.boundaries_unavailable':['حدود الأحياء والبلديات غير متاحة حاليًا.','District and municipality boundaries are not available.'],
+'+msg.user_saved':['تم حفظ المستخدم.','User saved.']
+};
+const P=new Set();for(const k of Object.keys(K))if(k[0]=='+'){K[k.slice(1)]=K[k];P.add(k.slice(1));delete K[k]}
+const S={lang:'ar',w:375,state:'',role:''},L=()=>S.lang=='ar',$$=q=>document.querySelectorAll(q);
+const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
+const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
+function df(iso,m){const d=new Date(iso),z={timeZone:'Asia/Riyadh',dateStyle:'long'},h=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-islamic-umalqura-nu-arab':'en-GB-u-ca-islamic-umalqura',z).format(d),g=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-gregory-nu-arab':'en-GB',z).format(d),t=new Intl.DateTimeFormat(L()?'ar-SA-u-nu-arab':'en-GB',{timeZone:'Asia/Riyadh',timeStyle:'short'}).format(d);return m=='short'?[g,h]:[h+' — '+g+(m=='time'?(L()?'، ':', ')+t:''),'']}
+function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x in a){let r=a[x];r=Array.isArray(r)?r[L()?0:1]:typeof r=='number'?nf(r):'⁦'+dg(r)+'⁩';s=s.split('{'+x+'}').join(r)}return s}
+const ok=(l,v)=>{const a=l.split(' ');return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
+function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';const dv=document.querySelector('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
+$$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(e.dataset.a));e.classList.toggle('prop',P.has(e.dataset.k))});
+$$('[data-ph]').forEach(e=>e.placeholder=tx(e.dataset.ph));$$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al)));
+$$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));$$('[data-dv]').forEach(e=>e.value=dg(e.dataset.dv));$$('[data-n]').forEach(e=>e.textContent=nf(+e.dataset.n));
+$$('[data-t]').forEach(e=>{const[a,b]=df(e.dataset.t,e.dataset.m);e.textContent=a;if(b)e.title=b});
+$$('[data-st],[data-ro]').forEach(e=>e.hidden=!((!e.dataset.st||ok(e.dataset.st,S.state))&&(!e.dataset.ro||ok(e.dataset.ro,S.role))));
+$$('.wf [data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
+$$('.wf [data-sel]').forEach(s=>S[s.dataset.sel]=s.value);
+{const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state']){const v=q.get(k);if(v==null)continue;if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');if(v=='toggle')v=L()?'en':'ar';S[k]=k=='w'?+v:v;R();return}
+const g=e.target.closest('[data-go]');if(g){e.preventDefault();S.state=g.dataset.go;R();return}
+const a=e.target.closest('a[href*=".html"]');if(a){const[f,hs]=a.getAttribute('href').split('#');const p=new URLSearchParams(hs||'');p.set('lang',S.lang);p.set('w',S.w);if(S.role&&!p.has('role'))p.set('role',S.role);a.href=f+'#'+p;return}
+const d=e.target.closest('.dt');if(d)d.classList.toggle('open')});
+document.addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(s){S[s.dataset.sel]=s.value;R()}if(e.target.id=='keys')document.body.classList.toggle('keys',e.target.checked)});
+R();
+</script>
+</body>
+</html>
