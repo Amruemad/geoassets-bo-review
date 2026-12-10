@@ -2,7 +2,7 @@
 name: product-designer
 description: Product Designer for GeoAssets. Use for Phase 02 — personas, user flows, sitemap, screen designs and wireframes, bilingual RTL/LTR and mobile layouts, design tokens — and for UX review of built screens.
 tools: Read, Write, Edit, Glob, Grep, WebSearch
-model: inherit
+model: sonnet
 skills:
   - frontend-design
   - apple-design-interaction

@@ -2,7 +2,7 @@
 name: qa-engineer
 description: QA Engineer for GeoAssets. Use to review requirements for testability in Phase 01, write test plans and test cases from approved user stories, execute functional, permission, bilingual/RTL, mobile and performance tests in Phase 05, and log defects.
 tools: Read, Write, Edit, Bash, Glob, Grep
-model: inherit
+model: sonnet
 skills:
   - webapp-testing
   - user-stories-ac
