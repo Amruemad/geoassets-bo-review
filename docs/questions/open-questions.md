@@ -15,9 +15,9 @@ Once answered, the decision is copied into `docs/decisions/decision-log.md`.
 | Q-008 | Lead | BO | Photos per asset? | One, optional | ANSWERED | D-009 |
 | Q-009 | Lead | BO | Must data be hosted inside Saudi Arabia? | Assume yes until confirmed | ANSWERED | D-017 (local machine first) |
 | Q-010 | Lead | BO | Do asset and category names need both Arabic and English values? | Interface bilingual; category names bilingual; asset names as entered | ANSWERED | D-015 |
-| Q-011 | Lead | BO | Deadline for final submission? | — | OPEN | |
+| Q-011 | Lead | BO | Deadline for final submission? | — | ANSWERED | D-022 (Sunday 2026-12-13) |
 | Q-012 | Lead | BO | Geofencing: how is a user's boundary defined, and what happens outside it? | Admin draws one polygon per user on the map; saving outside it is blocked with a message; Viewers unaffected | ANSWERED | D-012 (predefined districts) |
 | Q-013 | Lead | BO | Photos: is at least one photo required, or optional up to three? | At least 1 required, max 3, 5 MB each, JPG/PNG | ANSWERED | D-013 |
 | Q-014 | Lead | BO | Can the Data Entry user manage categories or import CSV? | No categories; CSV import allowed | ANSWERED | D-014 |
 | Q-015 | Lead | BO | Districts: where do district boundaries come from, and can one user be assigned several districts? | Admin uploads district boundaries (GeoJSON) once; a user can have one or more districts | ANSWERED | D-016, D-019 (several districts per user: yes) |
-| Q-016 | Lead | BO | Map server: which product and protocol (e.g. ArcGIS Server REST, GeoServer WMS/WFS), its URL, and which layers (districts, municipalities, …)? | — | OPEN | Partly answered → D-020: layers = districts and municipalities only; assets in PostGIS. Still open: product, protocol, URL. |
+| Q-016 | Lead | BO | Map server: which product and protocol (e.g. ArcGIS Server REST, GeoServer WMS/WFS), its URL, and which layers (districts, municipalities, …)? | — | DEFERRED | BO: leave for now. Partly answered → D-020: layers = districts and municipalities only; assets in PostGIS. Still open: product, protocol, URL. |

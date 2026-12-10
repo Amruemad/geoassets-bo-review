@@ -33,7 +33,9 @@ The user is doing an assignment: build **GeoAssets**, a bilingual (Arabic/Englis
 | `.mcp.json` (GitHub MCP) | Done — needs a Claude Code restart to load |
 | Local Git repo + first commit | Done — **local only, never push** (D-021) |
 | Skills for each agent (`.claude/skills/` + copy in `ai-team/skills/`) | **BO is preparing them** — Lead reviews, then wires them into agent frontmatter |
-| Private GitHub repo `asyadko/mapassets-a-elmahdi`, board, issues | **Not started** — create via GitHub MCP after restart; no push |
+| Private GitHub repo `asyadko/mapassets-a-elmahdi` + labels, milestones, board (#35) | Done (D-023) — **no push, no remote** |
+| GitHub CLI | Installed; use `GH_TOKEN` = user env `GITHUB_PAT` |
+| Issues for Epics/Stories | Not started — created after Phase 01 approval |
 | Phase 01 work | **On hold** until the BO's skills are reviewed and in place |
 
 ## 3. Key decisions (summary — full list in the decision log)
@@ -53,7 +55,8 @@ The user is doing an assignment: build **GeoAssets**, a bilingual (Arabic/Englis
 ## 4. Still open (ask the BO)
 
 - **Q-011** Submission deadline (affects the plan; time management is graded).
-- **Q-016** Map server product/protocol (ArcGIS Server REST? GeoServer WMS/WFS?) and URL. Layers are known: districts + municipalities only (D-020).
+- **Q-016** DEFERRED by the BO. Map server product/protocol and URL unknown; layers known: districts + municipalities only (D-020). Plan with a stub/sample boundary layer.
+- **Deadline: Sunday 2026-12-13** (D-022) — 3 days. Plan tightly; confirm the date reading with the BO.
 
 Answered this session: several districts per user (D-019); assets live in PostgreSQL/PostGIS, map server is read-only for boundaries (D-020); local repo, no push (D-021).
 
@@ -79,5 +82,5 @@ Answered this session: several districts per user (D-019); assets live in Postgr
 
 - Keep it simple; avoid over-engineering (the grade rewards it). Scale: 50 users, 10,000 assets.
 - Likely technical direction to evaluate in Phase 03 (not decided): one web app + PostgreSQL/PostGIS, map with clustering, server-side permission checks, i18n with RTL.
-- Log time per task — needed for the final report. Time so far: ~1.5 h of setup and analysis on 2026-12-10.
+- Log time per task — needed for the final report. Time so far: ~2 h of setup and analysis on 2026-12-10.
 - Commit messages: `<phase>: <what> (TASK-NNN)`.
