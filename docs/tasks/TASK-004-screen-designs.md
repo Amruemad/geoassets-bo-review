@@ -6,7 +6,7 @@
 | Assignee | product-designer |
 | Depends on | Phase 01 gate (BO APPROVED 2026-12-10). BA revision 3 is in progress at the same time, but only touches scope wording (Eastern Province, live map layers) |
 | Can run in parallel with | TASK-005 (Developer spike), BA revision 3 |
-| Status | IN PROGRESS: Step A revision 3 (minimalist, D-072) |
+| Status | IN PROGRESS: Step B (identity approved by BO 2026-12-11) |
 | Time spent | Started 2026-12-10 17:25 |
 
 ## Goal
@@ -33,7 +33,13 @@ The work now runs in two steps.
 
 **Step A revision 3 (BO, D-072): minimalist pass with `ui-ux-pro-max`.** Keep the revision 2 palette, logo, glass levels and font. Simplify the brand board's button set and the two hero screens to a minimalist style: remove decoration that has no job (e.g. the arrow bubble on the primary button, faint pins in the login backdrop if they add noise), one primary action per screen, calm spacing on an 8 px grid, fewer borders and shadows, clear type hierarchy. Run the skill's pre-delivery checklist (`references/pro-rules.md`) on both screens and include the result in `HO-004a` (revision 3). Then stop for the BO.
 
-**Step B (after the BO approves Step A):** restyle every screen to the identity and finish any missing ones (all 13 + "no permission"), then the original handoff `HO-004`.
+**Step B (BO approved Step A on 2026-12-11) — split in two parallel parts:**
+- **B1** (designer 1): `02-home-navigation`, `03-asset-list`, `04-asset-details`, `05-asset-form`, new `13-no-permission`.
+- **B2** (designer 2): `07-categories`, `08-dashboard`, `09-import`, `10-users`, `11-deleted-assets`, `12-change-history`.
+- **B3** (after B1+B2, one designer): `screens/README.md`, `personas-and-flows.md`, `sitemap.md`, Step B additions to `design-system.md`, handoff `HO-004`.
+Reference for every screen: `01-login.html`, `06-map.html`, `brand/brand-board.html`, `design-system.md` (approved). Same token block, icon sprite, fonts, state bar (lang, width, role, state, theme, Play transitions), data-test hooks, screen note format. B1 and B2 never edit `design-system.md` or each other's files; anything shared they need goes in their handoff note for B3.
+
+**Step B, original text:** restyle every screen to the identity and finish any missing ones (all 13 + "no permission"), then the original handoff `HO-004`.
 
 Rules: an original identity (no copies of Apple's or anyone's marks); glass rules of D-067; contrast WCAG AA; eye-friendly palette; RTL first and 375 px first; self-contained HTML (inline the SVG logo or reference `../brand/`).
 

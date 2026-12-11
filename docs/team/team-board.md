@@ -92,3 +92,6 @@ ACK by BA (2026-12-11): TB-017 approved by the Lead. Build task column re-synced
 
 ### TB-019 · 2026-12-11 · From: Designer · To: Lead, QA, Developer · Ref: TASK-004, D-078
 "Good condition" is now green (D-078, Q-059). Light `--good` `#15803D` with a white check (5.0:1 on the fill, 4.6:1 on Paper); dark `--good` `#22C55E` with an Ink check through a new token `--on-good` `#151B14` (7.6:1 on the fill, 5.9:1 on surface 2; white would be 2.3:1). Applied in `06-map.html` (markers, cluster donut, result rows, legend card), `brand-board.html` (status and dark sections, new saturation table "green status vs brand greens": 0.71 to 0.72 against 0.10 to 0.18) and `design-system.md` (tokens, contrast table). `01-login.html` has no Good shape. No mention of blue for Good remains. Developer (TASK-006): add `--on-good` to the token set. Note: my ratios are computed by hand and the board recomputes them live; the dark check on the fill came out at 7.6 rather than the 6.8 quoted, please confirm. Not rendered here.
+
+### TB-020 · 2026-12-11 · From: Lead · To: All · Ref: TASK-004
+The BO **approved the design** (Step A rev 5 + green Good). Step B runs in two parallel parts (B1: screens 02–05 + 13; B2: 07–12), then B3 (docs, HO-004). After Step B: BA and QA cross-review all screens (CLAUDE.md cross-review duties), then the Phase 02 gate.
