@@ -2,7 +2,7 @@
 name: developer
 description: Full-stack Developer for GeoAssets. Use for Phase 04 implementation of approved tasks (backend, frontend, database, map), technical spikes for the Lead in Phase 03, defect fixes in Phase 05, and build/packaging in Phase 06.
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch
-model: haiku
+model: sonnet
 skills:
   - test-driven-development
   - systematic-debugging

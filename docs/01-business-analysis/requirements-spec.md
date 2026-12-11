@@ -6,7 +6,7 @@
 | Task | TASK-001 |
 | Author | Business Analyst |
 | Revision | 4 (revision 3 plus FR-057 and NFR-016, D-075; no other requirement text changed) |
-| Status | Revision 3 APPROVED by BO 2026-12-10. **FR-057 and NFR-016 are DRAFT until the BO approves revision 4** (TASK-016). |
+| Status | Revision 4 APPROVED by BO 2026-12-11 (adds FR-057 and NFR-016; revision 3 approved 2026-12-10). |
 | Date | 2026-12-10 |
 | Sources | `docs/00-inputs/business-requirements.md` (the brief), `docs/decisions/decision-log.md` D-001…D-055, `docs/questions/open-questions.md`, `docs/05-testing/testability-review.md` |
 

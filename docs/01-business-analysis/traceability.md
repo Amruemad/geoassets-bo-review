@@ -6,7 +6,7 @@
 | Task | TASK-001, TASK-016 |
 | Author | Business Analyst |
 | Revision | 4 (adds FR-057, NFR-016, US-052, the Build task column; statuses of revision 3 rows set to APPROVED) |
-| Status | Revision 3 APPROVED by BO 2026-12-10. Rows FR-057 and NFR-016 are DRAFT until the BO approves revision 4. |
+| Status | Revision 4 APPROVED by BO 2026-12-11 (adds FR-057, NFR-016 and US-052; revision 3 approved 2026-12-10). |
 
 Status values: `DRAFT` (written, not approved) · `APPROVED` (approved by the BO in revision 3) · `APPROVED (ASSUMPTION: …)` (approved with the named open assumption, spec section 8) · later `TESTED`, `WITHDRAWN`.
 Build task: the Phase 04 task(s) in `docs/03-engineering/plan.md` section 2 that build the row's stories, taken from the plan's task-to-story table. A story can be in more than one task (for example US-001 is in TASK-007 and TASK-010). Rows without a story use the task named in the plan for that work.
@@ -233,7 +233,7 @@ Every FR has at least one story; every story traces to at least one FR (section 
 | D-063 | FR-029, NFR-013 | US-027 | Display only |
 | D-064 | BR-030, FR-023, FR-029, FR-043 | US-021, US-027 | |
 | D-065 | Priorities | US-007, US-008 | Should → Must |
-| D-075 | FR-057, NFR-016 | US-052 | Light and dark theme (revision 4, DRAFT) |
+| D-075 | FR-057, NFR-016 | US-052 | Light and dark theme (revision 4, APPROVED) |
 | D-076 | FR-057 (screen layout only) | US-052 | Primary action on the start side is a Phase 02 design rule; no separate requirement |
 
 ## 6. Story → requirement check

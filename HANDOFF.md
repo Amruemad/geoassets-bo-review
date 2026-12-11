@@ -25,7 +25,7 @@ Then follow **"Next steps"** below. Report to the user (the BO) in English.
 | TASK-015 test plan + 421 TCs | APPROVED (D-070 answers) | #68 closed |
 | TASK-006…014 build tasks | Planned; start after Phase 02 + 03 gates | #69–#77 open |
 
-- Models: Lead on Opus, the 4 agents on **Haiku** (D-082; Sonnet before, D-069).
+- Models: Lead on Opus, BA, Designer and QA on **Haiku** (D-082), Developer on **Sonnet** (D-085).
 - Team communication: `docs/team/team-board.md` + cross-review duties in `CLAUDE.md`.
 - GitHub: issues and board are synced with `tools/github/create_issues.py` (idempotent; re-run after adding tasks). Code is **not pushed** (no remote) unless the BO says otherwise.
 - Waiting for the BO: identity revision 2 review, Q-053/Q-054, Phase 03 approval, Docker Desktop, Q-058 (devices for Mon 14).

@@ -4,7 +4,7 @@
 |---|---|
 | Phase | 03 Engineering Planning & Solution Design |
 | Owner | Technical Lead |
-| Status | SUBMITTED for BO approval |
+| Status | APPROVED by BO 2026-12-11 (Phase 03 gate) |
 | Date | 2026-12-10 |
 | Inputs | Approved Phase 01 (revision 3), decisions D-001…D-066, spike report `docs/03-engineering/spike-report.md` |
 

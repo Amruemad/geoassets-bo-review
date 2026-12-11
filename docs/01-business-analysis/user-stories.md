@@ -6,7 +6,7 @@
 | Task | TASK-001 |
 | Author | Business Analyst |
 | Revision | 4 (adds US-052, D-075; revision 3 text otherwise unchanged) |
-| Status | Revision 3 APPROVED by BO 2026-12-10. **US-052 is DRAFT until the BO approves revision 4** (TASK-016). |
+| Status | Revision 4 APPROVED by BO 2026-12-11 (adds US-052; revision 3 approved 2026-12-10). |
 | Date | 2026-12-10 |
 
 Requirements (FR/NFR/BR) are in `requirements-spec.md`; terms and message texts in `glossary.md` (ACs cite message **keys**, and the glossary text is the expected result); the matrix in `traceability.md`.
