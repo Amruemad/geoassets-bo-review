@@ -465,3 +465,106 @@ Category and district names in the wireframes are data, not keys (prefixed `data
 - Asset numbers, coordinates and usernames are shown in LTR isolates. Names and notes use `<bdi>`.
 - Arabic-Indic digits are used in Arabic. Dates are Hijri and Gregorian in Riyadh time.
 - On the desktop asset list, the registration date cell shows the Gregorian date, with the Hijri date as a tooltip and on tap.
+
+## 11. Step B patterns (all 13 screens; added in Step B3)
+
+These patterns were first drawn in screens 02 to 05 and 07 to 13. Each one is used by more than one screen, so this is the rule to build (TASK-006 and the page tasks). Sizes are on the 8 px grid; every colour is a semantic token from section 4b.
+
+### 11.1 Page title rule (D-080)
+
+- **Content screens** (02 to 05, 07 to 13): a large `h1.ttl` (1.25em, weight 600) sits **in the content**, below the header. The phone header holds only the brand mark (or a Back button on pushed pages), a spacer, the language switch and the account button, so a long Arabic title never clips at 360 px.
+- **The full-bleed map (06)** keeps its title in the header, because the map is the page and there is no content block to hold a title.
+- **Pushed pages** on a phone (details, form, deleted assets, history, users form): Back button first in the header, no tab bar (`.app.nob`, `--b:0`). On desktop the same pages have the top bar plus a text Back button above the title.
+- **Shell:** `.app` is the frame; `.pg` is the scroller; the glass header, top bar and tab bar are `position:absolute` over it so content scrolls under the glass. `--t` = 56 px phone, 64 px desktop; `--b` = 64 px with the tab bar, 0 without. `.main` has `padding-block-start: var(--t) + 16px`.
+
+### 11.2 Action bar on asset details (04)
+
+- Order from the start side (D-076): **Edit** (the one primary), **History** (secondary, Admin only), then **Delete** as an icon button (`trash`, Admin only) last. Data Entry sees Edit only; a Viewer sees no actions; a geofenced user on an asset outside their districts sees the note `asset.outside_my_districts` instead of Edit.
+- Phone: a glass action bar pinned to the bottom of the pushed page (no tab bar). Desktop: the same three controls in a row under the title.
+- A deleted asset (Admin) swaps the bar for **Restore** (primary) and **History**.
+
+### 11.3 Dialogs and the confirm order
+
+- One component: bottom sheet on a phone (full width, top corners 24 px), centred 480 px card on desktop; level-2 glass with a Forest-tinted scrim `--scrim`; title (1.25em), solid body for any form fields or long text, footer of buttons.
+- **Order, start side first (D-076):** the confirm is first (primary), Cancel second. DOM order is the same, so Tab reaches the primary first.
+- **Initial focus:** on a destructive or hard-to-undo confirm (delete, deactivate, restore, discard, reset) **Cancel has the focus** (`autofocus`). On a plain form dialog (add or edit category, reset password) focus starts in the first field.
+- **A destructive confirm stays a Forest primary** with the consequence in its label ("Delete asset", "Deactivate"); it is never red. The danger is carried by the title, the body text and the icon.
+- While a dialog is open the bars under the scrim turn solid (one blurred layer at a time, phone-safe).
+- Esc closes; the close button is an icon button at the end of the header where there is no Cancel.
+- **Restore dialog (04 and 11, same text):** title `asset.restore_title`, body `asset.restore_body`, buttons Restore (icon `arrow-counter-clockwise`) then Cancel; toast `msg.asset_restored`.
+
+### 11.4 Toasts
+
+A pill (48 px tall) at the bottom, above the tab bar when there is one, on the start side on desktop. `--text` fill with `--bg` text, an icon (`check-circle`) and one short sentence, `role="status"`. It confirms an action that finished (saved, restored, deleted) and names the same verb as the button. It holds no action and never takes focus.
+
+### 11.5 Stepper (09 import)
+
+A real sequence, so it is numbered: three steps (Upload, Check, Report). Current step = filled `--primary-solid` circle with the number; done = `--sel` circle with a check; later = outlined circle. Each step is also named in text, and the current one has `aria-current="step"`. A line joins the steps. Do not use numbered markers anywhere the content is not a sequence.
+
+### 11.6 Before / after cells (12 history)
+
+Every changed field is two cells, **Before** (strike-through, muted) and **After** (bold, `--sel-soft` fill, 1 px `--line-strong` border), each carrying its own label on a phone. Desktop: three columns (field, Before, After) with one column header per entry. The meaning is carried by the labels and the strike-through, never by the tint. Created entries use a two-column field/value list. Values in LTR (coordinates, numbers) are isolates; status values keep their shape and label.
+
+### 11.7 KPI cards and chart tokens (08 dashboard)
+
+- **KPI card:** a solid link card (24 px corners, 16 px padding), label with the status shape where it is a status, a 2em numeral, and "View" with a mirrored caret. 2 x 2 on a phone, four across on desktop. The whole card is the drill-down link to the asset list (`#status=all|good|maint|out`).
+- **Status breakdown:** one stacked bar (`.sgm` segments in `--good`, `--maint`, `--out`, each carrying its shape, minimum 8 px) plus a legend row per status (shape, label, share, count).
+- **Category bars:** rows sorted by count, every category shown (0 included), whole row is a link (`#category=<id>`). Chart tokens: `--c1` to `--c4`, each bar has a **pattern** and a 1.5 px `--text-accent` outline, and the name and number are printed on the row, so colour is never the only cue.
+
+| Token | Light | Dark | Pattern |
+|---|---|---|---|
+| `--c1` | Forest `#404E3B` | Pale jade `#BAC8B1` | solid |
+| `--c2` | Sage `#7B9669` | Sage `#7B9669` | diagonal hatch (`--c-pat`) |
+| `--c3` | Slate green `#6C8480` | Slate green `#6C8480` | dots (`--c-pat`) |
+| `--c4` | Pale jade `#BAC8B1` | Mist `#E6E6E6` | horizontal lines (`--c-pat4`) |
+| `--c-pat` | white .55 | Night .5 | pattern ink on c2 and c3 |
+| `--c-pat4` | Forest .55 | Night .5 | pattern ink on c4 |
+
+The four chart colours are the brand greens, never the status colours, so a category can never be mistaken for a status. If there are more than four categories the fifth and later reuse c1 to c4 with the same patterns and the row label stays the identifier.
+
+### 11.8 Empty, loading and error patterns
+
+| State | Pattern |
+|---|---|
+| Loading | Skeleton blocks in the same shape as the content (`.sk`, `--surface-2`, 12 px tall bars, 6 px corners); the list container has `aria-busy="true"`. No full-page spinner. Buttons that wait use `aria-busy` and a progressive label. |
+| Empty | Centred 40 px icon (`--text-2`), one message from a glossary key, and one action only if the role may take it (a Viewer gets the message alone). Search and filters that match nothing use `msg.no_assets` with Clear filters. |
+| Error | `.ban.e` banner (icon `warning-circle` plus text, `role="alert"`) with a secondary **Try again**; the user's search, filters and typed values are kept. |
+| Field error | 2 px `--out` border, icon plus message under the field, `aria-invalid`; the first error scrolls into view. |
+| Disabled | Button tint .10 with the reason printed next to it. Actions a role can never use are hidden, not disabled. |
+| No permission | Page 13: one message (`msg.forbidden`), no hint about the page, one action (Back to home). |
+
+### 11.9 Other shared components
+
+- **Account menu** (every screen, `.acc`): who and role, theme switch (System / Light / Dark, each with icon, label and a check on the selected one, US-052 AC3), language switch, Log out (`sign-out`, secondary). Role-specific name and username are LTR isolates.
+- **Switch** (`.swt`, 52 x 32 px, thumb moves, the line under the label says On or Off) for geofencing; **role cards** (`.ro`, radios with a one-line description); **district chips** (44 px, removable) and a solid checkbox list.
+- **Result pills** (`.res`, 09): icon plus label (check, map-pin, stack, x-circle, image), tinted by the banner tokens. Deliberately different from the status shapes.
+- **Saved bar** (phone forms): glass bar with Save first, then Cancel.
+- **Desktop top bar links:** 12 px horizontal padding, 8 px gap, so the English Admin bar fits at 1366 px.
+- **Category list:** one list of ids and names for every screen (`lights`, `trees`, `signs`, `bins`; keys `data:cat.*`), so 03, 06, 07 and 08 agree.
+- **Hash parameters** on every wireframe: `lang`, `w`, `role`, `state`, `theme`; the list also reads `status` and `category` (drill-down from the dashboard).
+
+### 11.10 Semantic tokens added in Step B
+
+Beyond the table in section 4b, Step B added only these colour tokens: `--c1`, `--c2`, `--c3`, `--c4`, `--c-pat`, `--c-pat4` (section 11.7). Layout variables, not colours: `--t` (top height), `--b` (bottom bar height), `--pt` and `--pb` (visible padding for the fixed centre pin in 05). `--on-good` (D-078) is in section 4b. Nothing else uses a raw hex outside the token blocks, the logo symbols and the wireframe state bar.
+
+### 11.11 Location picker (D-079)
+
+One interaction everywhere a location is set (add, edit, move): a fixed centre pin. The user pans the map under the pin; "Use my location" (`crosshair`) centres on GPS and shows the accuracy; tapping the map centres there; the coordinates (6 decimals) show under the map and can be typed. Phone: full-screen picker with "Use this location". Desktop: the live map beside the form. See section 8.
+
+## 12. Proposed text keys, consolidated (for the BA's glossary)
+
+Every key below is marked proposed (+) in the wireframes ("Show text keys" shows them in red). The BA adds them to `glossary.md` or renames them; the wireframes follow. Existing glossary keys are not repeated. Section 9 lists the first batch by area; this list is the complete set after Step B.
+
+| Area | Keys |
+|---|---|
+| Shell and account | `app.name`, `nav.main`, `nav.map`, `nav.assets`, `nav.more`, `nav.account`, `nav.categories`, `action.back`, `action.close`, `action.retry`, `action.logout`, `action.go_home`, `lang.switch`, `theme.label`, `theme.system` (تلقائي, until the BO answers Q-061), `theme.light`, `theme.dark`, `forbidden.title` |
+| Lists and search | `search.placeholder`, `filter.all`, `filter.from`, `filter.to`, `filter.remove`, `filter.show`, `filter.show_plain`, `list.count`, `list.range`, `list.pages`, `loading`, `msg.load_failed`, `action.prev`, `action.next` |
+| Asset, form and location | `asset.outside_my_districts`, `asset.deleted_by_on`, `asset.delete_title`, `asset.delete_body`, `asset.restore_title`, `asset.restore_body`, `asset.edit_title`, `msg.asset_saved`, `msg.asset_restored`, `msg.check_fields`, `photo.open1`, `photo.open2`, `photo.open3`, `photo.count`, `photo.rules`, `photo.remove`, `cat.choose`, `field.optional`, `loc.accuracy`, `loc.tip`, `loc.none`, `loc.set_on_map`, `loc.use_this`, `loc.finding`, `loc.coords_hint`, `nearby.title`, `nearby.m`, `form.discard_title`, `form.discard_body`, `form.discard`, `form.keep_editing`, `action.restore` |
+| Map | `map.loading`, `map.zoom_in`, `map.zoom_out`, `map.locate`, `map.controls`, `map.scale`, `sheet.toggle`, `list.results`, `legend.marker`, `legend.cluster` |
+| Categories (07) | `category.assets`, `category.asset_count`, `category.add`, `category.edit`, `category.list_hint`, `category.distance_hint`, `category.distance_edit_hint`, `category.delete_title`, `category.delete_body`, `category.empty`, `unit.m`, `msg.category_saved` |
+| Dashboard (08) | `dash.zero`, `dash.share`, `dash.view` |
+| Import (09) | `import.steps`, `import.step_upload`, `import.step_check`, `import.step_report`, `import.template`, `import.template_hint`, `import.csv_label`, `import.photos_label`, `import.choose_csv`, `import.choose_photos`, `import.size_mb`, `import.photos_chosen`, `import.photos_hint`, `import.total`, `import.total_label`, `import.need_csv`, `import.uploading`, `import.rows_done`, `import.keep_open`, `import.saved_nearby_label`, `import.duplicate_label`, `import.unused_label`, `import.rows_to_check`, `import.row`, `import.col_row`, `import.col_result`, `import.col_reason`, `import.go_assets`, `import.another` |
+| Users (10) | `user.state`, `user.new`, `user.edit`, `user.new_password`, `user.reset_hint`, `user.deactivate_title`, `user.deactivate_body`, `role.admin_desc`, `role.data_entry_desc`, `role.viewer_desc`, `geofence.on_n`, `geofence.toggle`, `geofence.hint`, `geofence.search`, `msg.user_saved` |
+| Deleted assets and history (11, 12) | `deleted.by`, `deleted.on`, `deleted.by_on`, `hist.created`, `hist.created_import`, `hist.edited`, `hist.deleted`, `hist.restored`, `hist.before`, `hist.after`, `hist.photo_added`, `hist.photo_removed`, `hist.photo_count`, `hist.nearby_confirmed` |
+
+Category, district and municipality names in the wireframes are data, not keys (prefixed `data:`).

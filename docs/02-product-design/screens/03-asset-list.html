@@ -405,7 +405,7 @@ fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}legend{padding:0;font-we
 <li><b>Glass:</b> only the header, tab bar, desktop bar, account menu and the <b>shell</b> of the filter sheet (title row and the buttons row). The sheet's body, which holds the form fields, is a solid surface, as are the search pill, chips, rows, table and side panel. While the sheet is open, the bars under its scrim turn solid so glass never sits on glass.</li>
 <li><b>Paging:</b> 25 rows per page, newest first, Previous and Next (secondary) with "1 to 25 of 10,000" between; Previous is disabled on page 1. Numbered pages keep the browser Back button predictable (FR-020 leaves the page size to the design).</li>
 <li><b>Registration date filter (US-022):</b> two text fields in the UI date format (dd/mm/yyyy, Arabic-Indic digits in Arabic, always LTR) with the Hijri date under each; stacked one per line in the 270 px desktop panel, side by side in the phone sheet. The native browser date control is not used (its format follows the device, not the app). <b>Desktop table photo column:</b> every row with a photo shows a 48 px tile (mock image: gradient with the image icon); "No photo" only for assets without one.</li>
-<li><b>Dashboard drill-down (D-080):</b> on load the page reads <code>#status=good|maint|out|all</code> and <code>#category=&lt;key&gt;</code> (keys <code>lights</code>, <code>trees</code>, <code>signs</code> in this wireframe) next to <code>lang, w, role, state, theme</code>. They become the active filters: the matching status chip is pressed (none if only a category), the checkbox is ticked in the panel and the sheet, the filter badge counts the active groups, the result count shows the matching rows, and each active filter has a removable tag. There is no municipality drill-down.</li>
+<li><b>Dashboard drill-down (D-080):</b> on load the page reads <code>#status=good|maint|out|all</code> and <code>#category=&lt;key&gt;</code> (keys <code>lights</code>, <code>trees</code>, <code>signs</code>, <code>bins</code>, the same ids and names as screens 07 and 08) next to <code>lang, w, role, state, theme</code>. They become the active filters: the matching status chip is pressed (none if only a category), the checkbox is ticked in the panel and the sheet, the filter badge counts the active groups, the result count shows the matching rows, and each active filter has a removable tag. There is no municipality drill-down.</li>
 <li><b>Roles in the state bar:</b> Admin, Data Entry, Data Entry geofenced, Viewer. Geofencing does not change this page, so the geofenced user sees what Data Entry sees.</li>
 <li><b>Dates on desktop (US-048 AC4):</b> the table shows the Gregorian date; the Hijri date is the tooltip and opens under the date on tap (dotted underline). Phone rows show the full Hijri and Gregorian date on their last line because the row is a link.</li>
 <li><b>District picker:</b> 439 districts, so the build uses a type-to-filter combobox (shown as a select here); names in the UI language, sorted. An English district without an English name shows its Arabic name (D-064).</li>
@@ -425,7 +425,7 @@ const K={
 'asset.photos':['صور الأصل','Asset photos'],'asset.number':['رقم الأصل','Asset number'],'asset.name':['اسم الأصل','Asset name'],'asset.category':['التصنيف','Category'],'asset.status':['الحالة','Status'],'asset.registered_at':['تاريخ التسجيل','Registration date'],
 'status.good':['بحالة جيدة','Good condition'],'status.needs_maintenance':['يحتاج إلى صيانة','Needs maintenance'],'status.out_of_service':['خارج الخدمة','Out of service'],
 'district':['الحي','District'],'municipality':['البلدية','Municipality'],
-'data:cat.lights':['أعمدة الإنارة','Street lights'],'data:cat.trees':['الأشجار','Trees'],'data:cat.signs':['اللوحات الإرشادية','Guide signs'],
+'data:cat.lights':['أعمدة الإنارة','Street lights'],'data:cat.trees':['الأشجار','Trees'],'data:cat.signs':['اللوحات الإرشادية','Guide signs'],'data:cat.bins':['حاويات النفايات','Waste bins'],
 'data:d.olaya':['العليا','Al Olaya'],'data:d.malaz':['الملز','Al Malaz'],
 'import.no_photo':['لا توجد صورة','No photo'],'action.clear_filters':['مسح عوامل التصفية','Clear filters'],
 '+filter.all':['الكل','All'],'+filter.from':['من','From'],'+filter.to':['إلى','To'],'+filter.remove':['إزالة عامل التصفية','Remove filter'],
@@ -439,6 +439,8 @@ const K={
 };
 const P=new Set();for(const k of Object.keys(K))if(k[0]=='+'){K[k.slice(1)]=K[k];P.add(k.slice(1));delete K[k]}
 const $$=q=>document.querySelectorAll(q),$=q=>document.querySelector(q);
+/* one category list for the whole wireframe set: same ids and names as 07 and 08 (keys data:cat.*) */
+const CATS=['lights','trees','signs','bins'];
 const S={lang:'ar',w:375,state:'',role:'',fs:'maint',fc:'lights',acct:false,theme:(()=>{try{return localStorage.getItem('ga-theme')||'system'}catch(e){return 'system'}})()},L=()=>S.lang=='ar';
 const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
 const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
@@ -467,7 +469,7 @@ function FF(f){const nb=S.state=='nobound',de=S.state=='daterr';
  const cb=(on,inner)=>'<label class="opt"><input type="checkbox"'+(on?' checked':'')+'>'+inner+'</label>';
  const d1=de?'2026-12-10':'2026-12-05',d2=de?'2026-12-05':'2026-12-10';
  const dt=(k,v,e)=>'<label><span class="hint" data-k="'+k+'"></span><input class="in'+(e?' bad':'')+'" type="text" inputmode="numeric" dir="ltr" placeholder="'+dg('dd/mm/yyyy')+'" value="'+fd(v)+'"'+(e?' aria-invalid="true"':'')+'><span class="hij" data-t="'+v+'T12:00:00+03:00" data-m="hij"></span></label>';
- return '<fieldset><legend data-k="asset.category"></legend>'+['lights','trees','signs'].map(c=>cb(f&&S.fc==c,'<span data-k="data:cat.'+c+'"></span>')).join('')+'</fieldset>'
+ return '<fieldset><legend data-k="asset.category"></legend>'+CATS.map(c=>cb(f&&S.fc==c,'<span data-k="data:cat.'+c+'"></span>')).join('')+'</fieldset>'
  +'<fieldset><legend data-k="asset.status"></legend>'+['good','maint','out'].map(s=>cb(f&&S.fs==s,'<svg class="sy" aria-hidden="true"><use href="#'+SS[s][0]+'"/></svg><span data-k="'+SS[s][1]+'"></span>')).join('')+'</fieldset>'
  +(nb?'<div class="ban w" role="status"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><p data-k="msg.boundaries_unavailable"></p></div>':'')
  +'<label class="fld"><span class="lb" data-k="district"></span><select class="in"'+(nb?' disabled':'')+'><option data-k="filter.all"></option>'+(nb?'':'<option data-k="data:d.olaya"></option><option data-k="data:d.malaz"></option>')+'</select></label>'
@@ -495,7 +497,7 @@ $$('.wf [data-sel]').forEach(s=>{if(s.dataset.sel!='theme')S[s.dataset.sel]=s.va
 {const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state','theme']){let v=q.get(k);if(v==null)continue;if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}
  /* dashboard drill-down (D-080): #status=good|maint|out|all and #category=<key> become the active filters */
  const ds=q.get('status'),dc=q.get('category');
- if(ds!=null||dc!=null){S.fs=['good','maint','out'].includes(ds)?ds:'all';S.fc=['lights','trees','signs'].includes(dc)?dc:'';if(S.fs!='all'||S.fc)S.state='filtered'}}
+ if(ds!=null||dc!=null){S.fs=['good','maint','out'].includes(ds)?ds:'all';S.fc=CATS.includes(dc)?dc:'';if(S.fs!='all'||S.fc)S.state='filtered'}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');S[k]=k=='w'?+v:v;R();return}
 const ch=e.target.closest('[data-chip]');if(ch){S.fs=ch.dataset.chip;if(S.fs=='all'&&!S.fc)S.state='default';else{S.state='filtered'}R();return}
 const rm=e.target.closest('[data-rm]');if(rm){if(rm.dataset.rm=='fs')S.fs='all';else S.fc='';if(S.fs=='all'&&!S.fc)S.state='default';R();return}

@@ -147,7 +147,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 .tnav{display:flex;align-items:center;gap:8px;min-height:var(--t);padding-inline:24px;color:var(--on-bar);--ring-in:var(--ring-in-bar);--ring-out:var(--ring-out-bar)}
 .tnav .brand{display:flex;align-items:center;gap:8px;font-weight:700;margin-inline-end:16px}
 .tnav .brand .bm{width:32px;height:32px}
-.tnav a.n{color:var(--on-bar);text-decoration:none;padding-inline:16px;min-height:44px;display:flex;align-items:center;border-radius:999px;white-space:nowrap;font-weight:600}
+.tnav a.n{color:var(--on-bar);text-decoration:none;padding-inline:12px;min-height:44px;display:flex;align-items:center;border-radius:999px;white-space:nowrap;font-weight:600}
 .tnav a.n[aria-current]{background:var(--bar-active)}
 .tnav a.n:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
 .tnav .sp{flex:1}.tnav .btn.ic{color:var(--on-bar)}
@@ -164,6 +164,15 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 /* account menu with the theme switch (D-075) */
 .acc{position:absolute;z-index:7;inset-inline-end:8px;inset-block-start:calc(var(--t) + 8px);width:min(280px,calc(100% - 16px));padding:16px;border-radius:24px;color:var(--text);display:grid;gap:16px}
 .acc h2{font-size:1em;color:var(--text)}.acc .seg{justify-self:stretch}
+.acc .who{display:flex;gap:16px;align-items:center}
+.acc .av{width:48px;height:48px;border-radius:50%;background:var(--track);color:var(--text-accent);display:grid;place-items:center;flex:none}
+.acc .who b{display:block;color:var(--text);overflow-wrap:anywhere}
+.acc .who small{display:block;font-size:.85em;color:var(--text)}
+.acc .fl{display:grid;gap:8px}
+.acc .lbl{font-size:.85em;font-weight:600;color:var(--text)}
+.acc .seg.s3 button{flex-direction:column;gap:0;min-height:56px;padding:6px 4px;line-height:1.3;white-space:nowrap}
+.acc .seg.s3 button .ck{position:absolute;inset-block-start:4px;inset-inline-end:6px;width:14px;height:14px;display:none}
+.acc .seg.s3 button[aria-pressed=true] .ck{display:block}
 .ready .acc{transition:opacity .25s,visibility 0s}
 .acc[hidden]{display:none!important}
 .bnav a:focus-visible{outline:2px solid transparent;box-shadow:inset 0 0 0 2px var(--ring-in),inset 0 0 0 4px var(--ring-out)}
@@ -327,13 +336,15 @@ html[dir=rtl] .pop .card{direction:rtl}
 <symbol id="ph-list-bullets" viewBox="0 0 256 256"><path d="M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z"/></symbol>
 <symbol id="ph-sun"viewBox="0 0 256 256"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
 <symbol id="ph-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+<symbol id="ph-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="ph-sign-out" viewBox="0 0 256 256"><path d="M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z"/></symbol>
 <symbol id="ph-desktop" viewBox="0 0 256 256"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24h72v16H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V200h72a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40ZM48,56H208a8,8,0,0,1,8,8v80H40V64A8,8,0,0,1,48,56ZM208,184H48a8,8,0,0,1-8-8V160H216v16A8,8,0,0,1,208,184Z"/></symbol>
 </svg>
 
 <div class="wf" dir="ltr"><b>06 Map</b>
 <button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
 <button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
-<label>Role <select data-sel="role"><option value="viewer">Viewer</option><option value="de">Data Entry</option><option value="admin">System Administrator</option></select></label>
+<label>Role <select data-sel="role"><option value="viewer">Viewer</option><option value="de">Data Entry</option><option value="de2">Data Entry, geofenced (same as Data Entry here)</option><option value="admin">System Administrator</option></select></label>
 <label>State <select data-sel="state"><option value="default">Province view: clusters</option><option value="zoomed">Street level: markers</option><option value="popup">Marker selected</option><option value="nophoto">Selected: imported, no photo</option><option value="list">Phone: sheet expanded to results</option><option value="layers">Layers and legend open</option><option value="nobound">Boundary layers unavailable</option><option value="filtered">Filtered by status chip</option><option value="search">Search GA-000010</option><option value="empty">No match</option><option value="loading">Loading assets</option><option value="error">Assets failed to load</option></select></label>
 <button type="button" data-go="acct" data-acct aria-expanded="false">Account menu (theme switch)</button>
 <button type="button" data-go="legend">Legend card</button>
@@ -366,13 +377,18 @@ html[dir=rtl] .pop .card{direction:rtl}
 </header>
 <!-- account menu: holds the theme switch (D-075). The full account menu belongs to screen 02 (Step B); this is the minimum to show the switch in place. Glass level 2, one layer. -->
 <div class="acc" id="acc" role="dialog" aria-labelledby="acch" hidden>
- <h2 id="acch" data-k="theme.label"></h2>
- <div class="seg s3" role="group" data-al="theme.label" data-theme-seg>
-  <button type="button" data-s="theme:system" data-al="theme.system" title=""><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg></button>
-  <button type="button" data-s="theme:light" data-al="theme.light"><svg class="ph" aria-hidden="true"><use href="#ph-sun"/></svg></button>
-  <button type="button" data-s="theme:dark" data-al="theme.dark"><svg class="ph" aria-hidden="true"><use href="#ph-moon"/></svg></button>
- </div>
- <a class="btn sec" href="02-home-navigation.html#state=account"><span data-k="nav.account"></span></a>
+ <div class="who"><span class="av"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><div>
+  <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="de">خالد الدوسري</bdi><bdi data-ro="de2">فهد الغامدي</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
+  <small><bdi dir="ltr" data-ro="admin">admin1</bdi><bdi dir="ltr" data-ro="de">de1</bdi><bdi dir="ltr" data-ro="de2">de2</bdi><bdi dir="ltr" data-ro="viewer">viewer1</bdi> <span data-ro="admin" data-k="role.admin"></span><span data-ro="de de2" data-k="role.data_entry"></span><span data-ro="viewer" data-k="role.viewer"></span></small></div></div>
+ <div class="fl"><span class="lbl" data-k="theme.label"></span>
+  <div class="seg s3" role="group" data-al="theme.label" data-theme-seg>
+   <button type="button" data-s="theme:system"><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg><span data-k="theme.system"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
+   <button type="button" data-s="theme:light"><svg class="ph" aria-hidden="true"><use href="#ph-sun"/></svg><span data-k="theme.light"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
+   <button type="button" data-s="theme:dark"><svg class="ph" aria-hidden="true"><use href="#ph-moon"/></svg><span data-k="theme.dark"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
+  </div></div>
+ <div class="fl"><span class="lbl" data-k="lang.switch"></span>
+  <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div></div>
+ <a class="btn sec bk" href="01-login.html" data-test="logout"><svg class="ph flip" aria-hidden="true"><use href="#ph-sign-out"/></svg><span data-k="action.logout"></span></a>
 </div>
 
 <!-- desktop: results panel, solid, synced with the map -->
@@ -543,7 +559,7 @@ html[dir=rtl] .pop .card{direction:rtl}
 
 <script>
 const K={
-'+lang.switch':['اللغة','Language'],'+legend.marker':['أصل: الرمز يبيّن التصنيف والشكل يبيّن الحالة.','Asset: the icon shows the category, the shape shows the status.'],'+legend.cluster':['مجموعة أصول: الرقم هو العدد والحلقة توزّع الحالات.','Group of assets: the number is the count, the ring splits the statuses.'],'+theme.label':['المظهر','Theme'],'+theme.system':['حسب الجهاز','System'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
+'+lang.switch':['اللغة','Language'],'+legend.marker':['أصل: الرمز يبيّن التصنيف والشكل يبيّن الحالة.','Asset: the icon shows the category, the shape shows the status.'],'+legend.cluster':['مجموعة أصول: الرقم هو العدد والحلقة توزّع الحالات.','Group of assets: the number is the count, the ring splits the statuses.'],'+theme.label':['المظهر','Theme'],'+theme.system':['تلقائي','System'],'role.admin':['مدير النظام','System Administrator'],'role.data_entry':['مستخدم إدخال البيانات','Data Entry user'],'role.viewer':['مستخدم الاستعراض','Viewer'],'+action.logout':['تسجيل الخروج','Log out'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
 '+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.more':['المزيد','More'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],
 'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],
 'interactive_map':['الخريطة التفاعلية','Interactive map'],'search':['البحث','Search'],'filter':['التصفية','Filter'],'+search.placeholder':['ابحث برقم الأصل أو اسمه','Search by asset number or name'],
@@ -552,7 +568,7 @@ const K={
 'boundary_layers':['طبقات الحدود','Boundary layers'],'layer.districts':['الأحياء','Districts'],'layer.municipalities':['البلديات','Municipalities'],
 'map.legend':['دليل الرموز','Legend'],
 'status.good':['بحالة جيدة','Good condition'],'status.needs_maintenance':['يحتاج إلى صيانة','Needs maintenance'],'status.out_of_service':['خارج الخدمة','Out of service'],
-'data:cat.lights':['أعمدة الإنارة','Street lights'],'data:cat.sign':['اللوحات الإرشادية','Guide signs'],'data:cat.bench':['المقاعد','Benches'],'data:cat.bin':['الحاويات','Bins'],
+'data:cat.lights':['أعمدة الإنارة','Street lights'],'data:cat.signs':['اللوحات الإرشادية','Guide signs'],'data:cat.bench':['المقاعد','Benches'],'data:cat.bins':['حاويات النفايات','Waste bins'],
 'data:d.olaya':['العليا','Al Olaya'],'data:d.malaz':['الملز','Al Malaz'],'data:d.rawdah':['حي الاختبار','حي الاختبار'],
 'import.no_photo':['لا توجد صورة','No photo'],'action.view_details':['عرض التفاصيل','View details'],'+action.close':['إغلاق','Close'],
 'action.clear_filters':['مسح عوامل التصفية','Clear filters'],'+action.retry':['إعادة المحاولة','Try again'],
@@ -564,19 +580,19 @@ const S={lang:'ar',w:375,state:'',role:'',chip:'all',sel:1,theme:(()=>{try{retur
 const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
 const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
 function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x in a){let r=a[x];r=Array.isArray(r)?r[L()?0:1]:typeof r=='number'?nf(r):'⁦'+dg(r)+'⁩';s=s.split('{'+x+'}').join(r)}return s}
-const ok=(l,v)=>{const a=l.split(' ');return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
+const ok=(l,v)=>{const a=l.split(' ');if(v=='de2'&&!a.includes('de2'))v='de';return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
 /* sample data: asset names are stored as entered (D-015) */
 const A=[
 {id:1,no:'GA-000010',nm:'Street light A',c:'lights',s:'good',x:50,y:52},
 {id:2,no:'GA-000011',nm:'عمود إنارة ب',c:'lights',s:'maint',x:24,y:62},
-{id:3,no:'GA-000012',nm:'Guide sign 4',c:'sign',s:'out',x:48,y:76},
+{id:3,no:'GA-000012',nm:'Guide sign 4',c:'signs',s:'out',x:48,y:76},
 {id:4,no:'GA-000013',nm:'Bench 7',c:'bench',s:'good',x:30,y:36},
-{id:5,no:'GA-000014',nm:'Bin 12',c:'bin',s:'good',x:62,y:42},
+{id:5,no:'GA-000014',nm:'Bin 12',c:'bins',s:'good',x:62,y:42},
 {id:6,no:'GA-000015',nm:'Street light C',c:'lights',s:'good',x:58,y:68},
-{id:7,no:'GA-000016',nm:'لوحة إرشادية 9',c:'sign',s:'maint',x:38,y:48},
-{id:8,no:'GA-000017',nm:'Bin 3',c:'bin',s:'out',x:20,y:80},
+{id:7,no:'GA-000016',nm:'لوحة إرشادية 9',c:'signs',s:'maint',x:38,y:48},
+{id:8,no:'GA-000017',nm:'Bin 3',c:'bins',s:'out',x:20,y:80},
 {id:9,no:'GA-000018',nm:'Bench 2',c:'bench',s:'out',x:44,y:28}];
-const ICON={lights:'lightbulb',sign:'signpost',bench:'armchair',bin:'trash'};
+const ICON={lights:'lightbulb',signs:'signpost',bench:'armchair',bins:'trash'};
 const SS={good:['s-good','status.good'],maint:['s-maint','status.needs_maintenance'],out:['s-out','status.out_of_service']};
 const CNT={all:10000,good:7800,maint:2188,out:12};
 const CH=[['all'],['good'],['maint'],['out']];
@@ -622,7 +638,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&(S.legend||S.acct)){
 function fit(){const app=$('#app'),si=$('#si'),li=$('#li');app.style.setProperty('--gh',($('#lgi').offsetHeight||220)+'px');app.style.setProperty('--sh',(si.offsetHeight||0)+'px');app.style.setProperty('--lh',(li.offsetHeight||320)+'px')}
 if(window.ResizeObserver){const ro=new ResizeObserver(fit);ro.observe($('#si'));ro.observe($('#li'));ro.observe($('#lgi'))}
 $$('.wf [data-sel]').forEach(s=>{if(s.dataset.sel!='theme')S[s.dataset.sel]=s.value});
-{const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state','theme']){let v=q.get(k);if(v==null)continue;if(k=='role'&&v=='de2')v='de';if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
+{const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state','theme']){let v=q.get(k);if(v==null)continue;if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');S[k]=k=='w'?+v:v;R();return}
 const c=e.target.closest('[data-chip]');if(c){S.chip=c.dataset.chip;S.state=S.chip=='all'?'default':'filtered';R();return}
 const g=e.target.closest('[data-go]');if(g&&g.dataset.go=='acct'){S.acct=!S.acct;R();return}
