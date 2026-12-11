@@ -263,6 +263,16 @@ describe('refusals from the server (US-011, US-036, BR-026)', () => {
     await waitFor(() => expect(screen.getByTestId('geofence').textContent).toContain('Al Olaya'));
     expect(screen.queryByTestId('nearby-dialog')).toBeNull();
   });
+  it('geofence: names the districts from the signed-in user (/me), in the language of the page', async () => {
+    const geofenced = { ...DE, geofence_on: true, districts: [{ id: 1, name_ar: 'العليا', name_en: 'Al Olaya' }, { id: 2, name_ar: 'الملز', name_en: null }] };
+    stubApi(geofenced, { 'POST /api/assets': () => ({ status: 403, json: { code: 'msg.geofence_blocked', params: { districts: 'stale server text' } } }) });
+    open('/assets/new');
+    await ready();
+    await fillValid();
+    fireEvent.click(screen.getByTestId('save'));
+    await waitFor(() => expect(screen.getByTestId('geofence').textContent).toContain('Al Olaya, الملز'));
+    expect(screen.getByTestId('geofence').textContent).not.toContain('stale server text');
+  });
   it('boundaries unavailable for a geofenced user', async () => {
     await submit({ status: 503, json: { code: 'msg.boundaries_unavailable' } });
     await waitFor(() => expect(screen.getByTestId('nobound')).toBeTruthy());

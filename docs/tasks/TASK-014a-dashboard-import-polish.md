@@ -6,7 +6,7 @@
 | Assignee | developer (Sonnet, D-085) |
 | Depends on | TASK-011, TASK-012, TASK-013 APPROVED |
 | Can run in parallel with | TASK-014b (packaging; different files) |
-| Status | IN PROGRESS |
+| Status | APPROVED (Lead, 2026-12-12) |
 | Time spent | start 2026-12-12 |
 
 ## Goal

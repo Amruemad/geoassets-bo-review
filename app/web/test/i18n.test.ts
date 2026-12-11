@@ -78,9 +78,7 @@ describe('text keys used in the source', () => {
 
   it('carries every server message key (msg.*) so a server error can be shown in the current language', () => {
     const server = JSON.parse(readFileSync(join(root, '../server/src/core/messages/en.json'), 'utf8')) as Record<string, string>;
-    // The CSV import messages (msg.import_*, msg.upload_failed) belong to the import page task, which copies them.
-    const wanted = Object.keys(server).filter((k) => !k.startsWith('msg.import_') && k !== 'msg.upload_failed');
-    for (const key of wanted) {
+    for (const key of Object.keys(server)) {
       expect(arKeys[key], key).toBeDefined();
       expect(enKeys[key], key).toBe(server[key]);
     }

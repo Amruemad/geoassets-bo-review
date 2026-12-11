@@ -47,9 +47,9 @@ export default defineConfig({
   test: { setupFiles: ['./test/setup.ts'] },
   server: {
     port: 5173,
-    // The API runs on port 3000 (npm run dev:server).
+    // The API runs on port 3000 (npm run dev:server); set API_TARGET when it runs elsewhere (another service may hold 3000).
     // changeOrigin must stay false: the server's Origin check (D-083) compares Origin with the Host header, so the
     // proxy has to pass the browser's own Host (localhost:5173) through. The string shorthand turns it on.
-    proxy: { '/api': { target: 'http://127.0.0.1:3000', changeOrigin: false } },
+    proxy: { '/api': { target: process.env.API_TARGET ?? 'http://127.0.0.1:3000', changeOrigin: false } },
   },
 });

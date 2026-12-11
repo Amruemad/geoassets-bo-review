@@ -36,6 +36,10 @@ const REQUIRED = [
   '--ring-in', '--ring-out', '--good', '--maint', '--out', '--on-good',
   '--e-bg', '--e-ink', '--w-bg', '--w-ink', '--i-bg',
   '--logo-l', '--logo-d', '--disabled-bg', '--disabled-text', '--hi-pri', '--hi-sec', '--p-shade',
+  // TASK-014a: status ring and amber outline, map objects and photo placeholders (design-system section 2).
+  '--st-ring', '--maint-line', '--maint-mark',
+  '--c1', '--c2', '--c3', '--c4', '--c-pat', '--c-pat4', // dashboard category bars (design 08)
+  '--map-bg', '--map-mk', '--map-mk-fg', '--map-mk-line', '--map-mk-sel', '--map-ink', '--map-line', '--ph-1', '--ph-2',
 ];
 
 describe('design tokens (D-075: every colour is a semantic token with a light and a dark value)', () => {
@@ -65,6 +69,12 @@ describe('design tokens (D-075: every colour is a semantic token with a light an
     expect(light['--bg']).toBe('#E6E6E6');
     expect(dark['--bg']).toBe('#151B14');
     expect(dark['--text']).toBe('#E6E6E6');
+  });
+
+  it('keeps the map and status-ring tokens in tokens.css only, not in map.css', () => {
+    const mapCss = readFileSync(`${ROOT}src/map/map.css`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(mapCss).not.toMatch(/--(map-bg|map-mk|map-ink|map-line|ph-1|ph-2)\s*:/);
+    expect(mapCss).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
   });
 
   it('uses the D-078 green for Good, with an Ink check in dark', () => {

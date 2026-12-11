@@ -1,0 +1,24 @@
+# One site, HTTPS with Caddy's own certificate authority (tls internal, D-039).
+# SITE_ADDRESS is the name and/or the fixed LAN IP of this machine, comma separated (see app/.env.example).
+{$SITE_ADDRESS:localhost} {
+	tls internal
+	encode zstd gzip
+
+	# The API and the photos live in the app container.
+	handle /api/* {
+		reverse_proxy app:3000
+	}
+
+	# Everything else is the built web app. Unknown paths fall back to index.html (client-side routes).
+	handle {
+		root * /srv
+		@assets path /assets/* /arcgis-assets/* /fonts/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		@pages not path /assets/* /arcgis-assets/* /fonts/*
+		header @pages Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server {
+			precompressed br gzip
+		}
+	}
+}

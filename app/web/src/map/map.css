@@ -1,10 +1,5 @@
 /* Map objects shared by the map page (screen 06) and the location picker (screen 05).
-   The map-only colour tokens come from design-system.md section 2 (they are the same in light and dark, because
-   they sit on satellite imagery). Everything else is a semantic token from tokens.css. The map is never mirrored. */
-:root {
-  --map-bg: #9C9479; --map-mk: #FFFFFF; --map-mk-fg: #404E3B; --map-mk-line: rgba(38,47,35,.55); --map-mk-sel: #404E3B;
-  --map-ink: #262F23; --map-line: #FFFFFF; --ph-1: #9BAA8C; --ph-2: #5E7252;
-}
+   The map-only colour tokens (--map-*, --ph-*) live in tokens.css. Everything else is a semantic token from tokens.css. The map is never mirrored. */
 .mapview { position: absolute; inset: 0; direction: ltr; background: var(--map-bg); }
 .mapview .esri-view-surface, .mapview .esri-view-root { outline: none; }
 .mapview .esri-ui .esri-attribution { font-size: .85em; }
@@ -30,3 +25,6 @@
 .mctl .btn.ic::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; }
 .mctl .btn.ic[aria-expanded="true"] { --bg: var(--primary); --bg-h: var(--primary-h); --bg-a: var(--primary-a); --hi: var(--hi-pri); background-image: var(--p-shade); color: var(--on-primary); }
 .tip { position: absolute; z-index: 5; inset-inline: 16px; padding: 8px 16px; border-radius: 20px; color: var(--text); font-weight: 600; text-align: center; background: var(--g-spec), var(--glass-2); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); border: 1px solid var(--g-edge); box-shadow: var(--shadow), var(--g-hi); }
+
+/* the small map on the asset details (design 04): 160 px, not interactive, never mirrored */
+.static-map { position: relative; block-size: 160px; margin-block-start: 8px; border-radius: 16px; overflow: hidden; direction: ltr; background: var(--map-bg); pointer-events: none; }

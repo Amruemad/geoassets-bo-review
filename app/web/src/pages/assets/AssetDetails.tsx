@@ -2,12 +2,15 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useAuth } from '../../auth';
 import { Icon } from '../../components/Icon';
+import { StaticMap } from '../../map/StaticMap';
 import { useFormChrome } from '../../components/Shell';
+import { districtNames } from '../../districts';
 import { Toast } from '../../components/Toast';
 import { useT } from '../../useT';
 import { Coordinates, ErrorBanner, catName, useLoad, type AssetDetails as Asset } from './common';
 import { formatDateTime } from './dates';
 import { DeleteDialog, RestoreDialog } from './dialogs';
+import type { StatusCode } from './filterStore';
 import { StatusShape } from './StatusShape';
 import './assets.css';
 
@@ -122,7 +125,7 @@ export function AssetDetails() {
           <div className="ad-full">
             <div className="ban i" role="status" data-test="outside-districts">
               <Icon name="ph-info" />
-              <p>{t('asset.outside_my_districts')}</p>
+              <p>{user?.districts?.length ? t('asset.outside_my_districts_named', { districts: districtNames(user.districts, lang) }) : t('asset.outside_my_districts')}</p>
             </div>
           </div>
         )}
@@ -165,6 +168,7 @@ export function AssetDetails() {
               <dt>{t('coordinates')}</dt>
               <dd>
                 <Coordinates values={[a.latitude, a.longitude]} testId="coordinates" />
+                <StaticMap lat={a.latitude} lng={a.longitude} status={a.status as StatusCode} lang={lang} />
               </dd>
             </div>
             <div>

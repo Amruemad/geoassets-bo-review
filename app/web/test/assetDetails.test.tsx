@@ -40,6 +40,15 @@ describe('asset details (US-023)', () => {
     expect(d.getByText('Good condition')).toBeTruthy();
   });
 
+  it('shows a small map of the location (not mirrored, hidden from screen readers) and keeps the coordinates as text', async () => {
+    installApi({ ...me(VIEWER), ...get({}) });
+    renderApp('/assets/10');
+    const map = await screen.findByTestId('static-map');
+    expect(map.getAttribute('aria-hidden')).toBe('true');
+    expect(map.closest('dd')).toBeTruthy();
+    expect(screen.getByTestId('coordinates').textContent).toBe('26.420700, 50.088800');
+  });
+
   it('shows Arabic-Indic digits for the number and the coordinates in Arabic', async () => {
     await useLang('ar');
     installApi({ ...me(VIEWER), ...get({}) });
@@ -95,6 +104,18 @@ describe('actions by role (US-023 AC3, US-039 AC4, US-043)', () => {
     await waitFor(() => expect(screen.getByTestId('details')).toBeTruthy());
     expect(buttons(['edit', 'history', 'delete', 'restore'])).toEqual([true, false, false, false]);
     expect(screen.getAllByTestId('edit')[0]!.getAttribute('href')).toBe('/assets/10/edit');
+  });
+
+  it('the outside-districts note names the user\'s own districts (TASK-014a item 5)', async () => {
+    const districts = [{ id: 1, name_ar: 'العليا', name_en: 'Al Olaya' }, { id: 2, name_ar: 'الملز', name_en: 'Al Malaz' }];
+    installApi({ ...me({ ...DE, geofence_on: true, districts }), ...get({ can_edit: false }) });
+    renderApp('/assets/10');
+    await waitFor(() => expect(screen.getByTestId('outside-districts').textContent).toContain('Al Olaya, Al Malaz'));
+    cleanup();
+    await useLang('ar');
+    installApi({ ...me({ ...DE, geofence_on: true, districts }), ...get({ can_edit: false }) });
+    renderApp('/assets/10');
+    await waitFor(() => expect(screen.getByTestId('outside-districts').textContent).toContain('العليا، الملز'));
   });
 
   it('a geofenced Data Entry user outside their districts sees no Edit and a note', async () => {

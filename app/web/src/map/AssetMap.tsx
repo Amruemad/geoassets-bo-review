@@ -3,7 +3,8 @@ import { useT } from '../useT';
 import { getPosition, type LocateFailure } from './geolocation';
 import type { Lang } from '../i18n';
 import type { MapAsset } from './mapData';
-import { BOUNDARY_LAYERS, BOUNDARY_ORDER, BOUNDARY_SERVICE, countExpression, labelExpression, loadSdk, type BoundaryKey, type Sdk } from './sdk';
+import { clusterReduction, FLAG_FIELDS, statusFlags } from './cluster';
+import { BOUNDARY_LAYERS, BOUNDARY_ORDER, BOUNDARY_SERVICE, labelExpression, loadSdk, type BoundaryKey, type Sdk } from './sdk';
 import { markerSvg, readTokens, svgUrl, type MapTokens } from './symbols';
 import type MapViewType from '@arcgis/core/views/MapView.js';
 import type FeatureLayerType from '@arcgis/core/layers/FeatureLayer.js';
@@ -200,7 +201,7 @@ function makeAssetLayer(s: Sdk, assets: MapAsset[], lang: Lang, tk: MapTokens, t
     (a, i) =>
       new s.Graphic({
         geometry: { type: 'point', longitude: a.longitude, latitude: a.latitude },
-        attributes: { oid: i + 1, id: a.id, status: a.status },
+        attributes: { oid: i + 1, id: a.id, status: a.status, ...statusFlags(a.status) },
       }),
   );
   const symbol = (status: (typeof STATUS_ORDER)[number]) => ({ type: 'picture-marker', url: svgUrl(markerSvg(status, tk)), width: 40, height: 40 });
@@ -214,25 +215,11 @@ function makeAssetLayer(s: Sdk, assets: MapAsset[], lang: Lang, tk: MapTokens, t
       { name: 'oid', type: 'oid' },
       { name: 'id', type: 'integer' },
       { name: 'status', type: 'string' },
+      ...FLAG_FIELDS.map((name) => ({ name, type: 'integer' })),
     ],
     listMode: 'hide',
     popupEnabled: false,
     renderer: { type: 'unique-value', field: 'status', uniqueValueInfos: STATUS_ORDER.map((st) => ({ value: st, symbol: symbol(st) })) },
-    featureReduction: {
-      type: 'cluster',
-      clusterRadius: '70px',
-      clusterMinSize: '40px',
-      clusterMaxSize: '60px',
-      popupEnabled: false,
-      symbol: { type: 'simple-marker', style: 'circle', color: tk.markerBg, size: 40, outline: { color: tk.markerLine, width: 2 } },
-      labelingInfo: [
-        {
-          deconflictionStrategy: 'none',
-          labelPlacement: 'center-center',
-          labelExpressionInfo: { expression: countExpression(lang) },
-          symbol: { type: 'text', color: tk.ink, font: { size: 12, weight: 'bold', family: 'Arial Unicode MS' } },
-        },
-      ],
-    } as never,
+    featureReduction: clusterReduction(tk, lang, (status) => svgUrl(markerSvg(status, tk))) as never,
   } as never);
 }

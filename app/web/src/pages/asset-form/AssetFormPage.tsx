@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useNavigate, useParams } from 'react-router';
 import { api, ApiError } from '../../api';
 import { useAuth } from '../../auth';
+import { districtNames } from '../../districts';
 import { Forbidden, NotFound } from '../../components/Forbidden';
 import { Icon } from '../../components/Icon';
 import { useFormChrome } from '../../components/Shell';
@@ -401,7 +402,7 @@ export function AssetFormPage() {
             )}
             {banner === 'geofence' && (
               <Banner kind="e" icon="ph-lock-key" testId="geofence">
-                <p data-test="state-error">{errorText({ code: 'msg.geofence_blocked', params: geofenceParams })}</p>
+                <p data-test="state-error">{errorText({ code: 'msg.geofence_blocked', params: user?.districts?.length ? { districts: districtNames(user.districts, lang) } : geofenceParams })}</p>
               </Banner>
             )}
             {banner === 'nobound' && (

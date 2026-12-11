@@ -59,3 +59,9 @@ export async function api<T>(path: string, { method = 'GET', body, quiet401 = fa
   if (res.status === 403) handlers.onForbidden?.();
   throw err;
 }
+
+// For callers that cannot use api() (an upload with a progress bar): the same reaction to 401 and 403.
+export function reportStatus(status: number): void {
+  if (status === 401) handlers.onUnauthorized?.();
+  if (status === 403) handlers.onForbidden?.();
+}

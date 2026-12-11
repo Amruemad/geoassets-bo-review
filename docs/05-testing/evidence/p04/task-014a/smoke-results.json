@@ -1,0 +1,527 @@
+[
+ {
+  "check": "seed: the district Al Etsalat is in the database",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "seed: SMK14 inside b49e59 created",
+  "pass": true,
+  "detail": "201 {\"asset\":{\"id\":40110,\"asset_no\":\"GA-040110\",\"name\":\"SMK14 inside b49e59\",\"category\":{\"id\":10,\"name_ar\":\"أعمدة إنارة اختبار ١٢\",\"name_en\":\"Smoke 012 lights\"},\"status\":\"maint\",\"latitude\":26.4207,\"longit"
+ },
+ {
+  "check": "seed: SMK14 outside b49e59 created",
+  "pass": true,
+  "detail": "201 {\"asset\":{\"id\":40111,\"asset_no\":\"GA-040111\",\"name\":\"SMK14 outside b49e59\",\"category\":{\"id\":10,\"name_ar\":\"أعمدة إنارة اختبار ١٢\",\"name_en\":\"Smoke 012 lights\"},\"status\":\"out\",\"latitude\":26.2794,\"longitu"
+ },
+ {
+  "check": "[ar-375-light] dashboard: total matches the API (82)",
+  "pass": true,
+  "detail": "إجمالي عدد الأصول\n٨٢\nعرض"
+ },
+ {
+  "check": "[ar-375-light] dashboard: Arabic-Indic digits only",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-light] dashboard: total = good + maint + out",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-light] dashboard: every category is listed (with 0)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-light] dashboard: no horizontal scroll",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-light] dashboard: the stacked bar has a shape on each segment",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-light] drill-down: the Needs maintenance chip is pressed on the list",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-light] drill-down: a category row opens the list with that category",
+  "pass": true,
+  "detail": "http://localhost:5173/assets#category=10"
+ },
+ {
+  "check": "[ar-375-dark] dashboard: total matches the API (82)",
+  "pass": true,
+  "detail": "إجمالي عدد الأصول\n٨٢\nعرض"
+ },
+ {
+  "check": "[ar-375-dark] dashboard: Arabic-Indic digits only",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-dark] dashboard: total = good + maint + out",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-dark] dashboard: every category is listed (with 0)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-dark] dashboard: no horizontal scroll",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-dark] dashboard: the stacked bar has a shape on each segment",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-light] dashboard: total matches the API (82)",
+  "pass": true,
+  "detail": "Total assets\n82\nView"
+ },
+ {
+  "check": "[en-1366-light] dashboard: total = good + maint + out",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-light] dashboard: every category is listed (with 0)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-light] dashboard: no horizontal scroll",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-light] dashboard: the stacked bar has a shape on each segment",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-light] drill-down: the Needs maintenance chip is pressed on the list",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-light] drill-down: a category row opens the list with that category",
+  "pass": true,
+  "detail": "http://localhost:5173/assets#category=10"
+ },
+ {
+  "check": "[en-1366-dark] dashboard: total matches the API (82)",
+  "pass": true,
+  "detail": "Total assets\n82\nView"
+ },
+ {
+  "check": "[en-1366-dark] dashboard: total = good + maint + out",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-dark] dashboard: every category is listed (with 0)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-dark] dashboard: no horizontal scroll",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-dark] dashboard: the stacked bar has a shape on each segment",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Data Entry: /dashboard shows the no-permission page",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Data Entry: no Dashboard in the menu",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Data Entry: GET /api/dashboard is 403",
+  "pass": true,
+  "detail": "403"
+ },
+ {
+  "check": "Viewer: /dashboard shows the no-permission page",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Viewer: no Dashboard in the menu",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Viewer: GET /api/dashboard is 403",
+  "pass": true,
+  "detail": "403"
+ },
+ {
+  "check": "anonymous: GET /api/dashboard is 401",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Viewer: /import shows the no-permission page",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Viewer: POST /api/imports is 403",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Viewer: GET /api/imports/template.xlsx is 403",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "import: a CSV with a missing column is refused with the reason and the file stays chosen",
+  "pass": true,
+  "detail": "The file can't be imported. The column \"latitude\" is missing from the first row."
+ },
+ {
+  "check": "[en-1366-light-smoke_de] import: the template button points at the server file",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-light-smoke_de] import: Import is disabled until a CSV is chosen",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-light-smoke_de] import: no horizontal scroll",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-light-smoke_de] import: the template downloads as an Excel file (zip header)",
+  "pass": true,
+  "detail": "b'PK'"
+ },
+ {
+  "check": "[en-1366-light-smoke_de] import: both files are shown, and Import is enabled",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-light-smoke_de] report: the five counts are right",
+  "pass": true,
+  "detail": "{'count-saved': '1', 'count-nearby': '1', 'count-duplicate': '1', 'count-rejected': '2', 'count-unused': '1'} vs {'count-saved': '1', 'count-nearby': '1', 'count-duplicate': '1', 'count-rejected': '2', 'count-unused': '1'}"
+ },
+ {
+  "check": "[en-1366-light-smoke_de] report: only the rows that need a look are listed (not the plain saved rows)",
+  "pass": true,
+  "detail": "4"
+ },
+ {
+  "check": "[en-1366-light-smoke_de] report: step 3 is current",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-light-smoke_de] report: no horizontal scroll",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-light-smoke_de] report: the report downloads as a CSV with a BOM",
+  "pass": true,
+  "detail": "b'\\xef\\xbb\\xbfRow number,Result,Reason,Asset number'"
+ },
+ {
+  "check": "[en-1366-light-smoke_de] report: View assets goes to the list",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-light-smoke_de] import: the template button points at the server file",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-light-smoke_de] import: Import is disabled until a CSV is chosen",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-light-smoke_de] import: no horizontal scroll",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-light-smoke_de] import: the template downloads as an Excel file (zip header)",
+  "pass": true,
+  "detail": "b'PK'"
+ },
+ {
+  "check": "[ar-375-light-smoke_de] import: both files are shown, and Import is enabled",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-light-smoke_de] report: the five counts are right",
+  "pass": true,
+  "detail": "{'count-saved': '1', 'count-nearby': '1', 'count-duplicate': '1', 'count-rejected': '2', 'count-unused': '1'} vs {'count-saved': '1', 'count-nearby': '1', 'count-duplicate': '1', 'count-rejected': '2', 'count-unused': '1'}"
+ },
+ {
+  "check": "[ar-375-light-smoke_de] report: Arabic-Indic digits only",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-light-smoke_de] report: only the rows that need a look are listed (not the plain saved rows)",
+  "pass": true,
+  "detail": "4"
+ },
+ {
+  "check": "[ar-375-light-smoke_de] report: step 3 is current",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-light-smoke_de] report: no horizontal scroll",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-light-smoke_de] report: the report downloads as a CSV with a BOM",
+  "pass": true,
+  "detail": "b'\\xef\\xbb\\xbf\\xd8\\xb1\\xd9\\x82\\xd9\\x85 \\xd8\\xa7\\xd9\\x84\\xd8\\xb5\\xd9\\x81,\\xd8\\xa7\\xd9\\x84\\xd9\\x86\\xd8\\xaa\\xd9\\x8a\\xd8\\xac\\xd8\\xa9,\\xd8\\xa7\\xd9\\x84\\xd8\\xb3'"
+ },
+ {
+  "check": "[ar-375-light-smoke_de] report: View assets goes to the list",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-dark-smoke_admin] import: the template button points at the server file",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-dark-smoke_admin] import: Import is disabled until a CSV is chosen",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-dark-smoke_admin] import: no horizontal scroll",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-dark-smoke_admin] import: the template downloads as an Excel file (zip header)",
+  "pass": true,
+  "detail": "b'PK'"
+ },
+ {
+  "check": "[ar-375-dark-smoke_admin] import: both files are shown, and Import is enabled",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-dark-smoke_admin] report: the five counts are right",
+  "pass": true,
+  "detail": "{'count-saved': '1', 'count-nearby': '1', 'count-duplicate': '1', 'count-rejected': '2', 'count-unused': '1'} vs {'count-saved': '1', 'count-nearby': '1', 'count-duplicate': '1', 'count-rejected': '2', 'count-unused': '1'}"
+ },
+ {
+  "check": "[ar-375-dark-smoke_admin] report: Arabic-Indic digits only",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-dark-smoke_admin] report: only the rows that need a look are listed (not the plain saved rows)",
+  "pass": true,
+  "detail": "4"
+ },
+ {
+  "check": "[ar-375-dark-smoke_admin] report: step 3 is current",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-dark-smoke_admin] report: no horizontal scroll",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-dark-smoke_admin] report: the report downloads as a CSV with a BOM",
+  "pass": true,
+  "detail": "b'\\xef\\xbb\\xbf\\xd8\\xb1\\xd9\\x82\\xd9\\x85 \\xd8\\xa7\\xd9\\x84\\xd8\\xb5\\xd9\\x81,\\xd8\\xa7\\xd9\\x84\\xd9\\x86\\xd8\\xaa\\xd9\\x8a\\xd8\\xac\\xd8\\xa9,\\xd8\\xa7\\xd9\\x84\\xd8\\xb3'"
+ },
+ {
+  "check": "[ar-375-dark-smoke_admin] report: View assets goes to the list",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-dark-smoke_geo] import: the template button points at the server file",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-dark-smoke_geo] import: Import is disabled until a CSV is chosen",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-dark-smoke_geo] import: no horizontal scroll",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-dark-smoke_geo] import: the template downloads as an Excel file (zip header)",
+  "pass": true,
+  "detail": "b'PK'"
+ },
+ {
+  "check": "[en-1366-dark-smoke_geo] import: both files are shown, and Import is enabled",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-dark-smoke_geo] report: the five counts are right",
+  "pass": true,
+  "detail": "{'count-saved': '0', 'count-nearby': '2', 'count-duplicate': '1', 'count-rejected': '3', 'count-unused': '1'} vs {'count-saved': '0', 'count-nearby': '2', 'count-duplicate': '1', 'count-rejected': '3', 'count-unused': '1'}"
+ },
+ {
+  "check": "[en-1366-dark-smoke_geo] report: only the rows that need a look are listed (not the plain saved rows)",
+  "pass": true,
+  "detail": "6"
+ },
+ {
+  "check": "[en-1366-dark-smoke_geo] report: the row outside the districts is rejected and names the district",
+  "pass": true,
+  "detail": "2\t\nSaved – nearby\n\tSaved. Near the same category asset GA-000009, GA-000020, GA-000027, GA-010034, GA-010035.\tGA-040118 3\t\nDuplicate\n\tAlready exists as GA-040118. Not saved.\t 4\t\nSaved – nearby\n\tSaved. Near the same category asset GA-000009, GA-000020, GA-000027, GA-010034, GA-010035.\tGA-040119 5\t\nRe"
+ },
+ {
+  "check": "[en-1366-dark-smoke_geo] report: step 3 is current",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-dark-smoke_geo] report: no horizontal scroll",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-dark-smoke_geo] report: the report downloads as a CSV with a BOM",
+  "pass": true,
+  "detail": "b'\\xef\\xbb\\xbfRow number,Result,Reason,Asset number'"
+ },
+ {
+  "check": "[en-1366-dark-smoke_geo] report: View assets goes to the list",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "item 3: the Good shape has the white ring (stroke is the --st-ring token)",
+  "pass": true,
+  "detail": "rgb(255, 255, 255)"
+ },
+ {
+  "check": "item 3: the tokens are defined in tokens.css",
+  "pass": true,
+  "detail": "['#FFFFFF', '#5C4200', '#3D2C00', '#9C9479', '#9BAA8C', '#404E3B']"
+ },
+ {
+  "check": "[ar-375-light] item 4: the details page draws the small map and keeps the coordinates text",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-light] item 4: the small map is about 160 px high",
+  "pass": true,
+  "detail": "{'x': 32, 'y': 596.46875, 'width': 311, 'height': 160}"
+ },
+ {
+  "check": "[ar-375-light] item 4: no horizontal scroll",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-dark] item 4: the details page draws the small map and keeps the coordinates text",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-dark] item 4: the small map is about 160 px high",
+  "pass": true,
+  "detail": "{'x': 707, 'y': 287.25, 'width': 520, 'height': 160}"
+ },
+ {
+  "check": "[en-1366-dark] item 4: no horizontal scroll",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-light] item 5: the outside-districts note names the district (الأتصالات)",
+  "pass": true,
+  "detail": "هذا الأصل خارج الأحياء المسندة إليك (الأتصالات)، لذا يمكنك عرضه دون تعديله."
+ },
+ {
+  "check": "[ar-375-light] item 5: the geofence message names the district (الأتصالات)",
+  "pass": true,
+  "detail": "لا يمكنك العمل خارج أحيائك المعيّنة: الأتصالات."
+ },
+ {
+  "check": "[en-1366-light] item 5: the outside-districts note names the district (Al Etsalat)",
+  "pass": true,
+  "detail": "This asset is outside your assigned districts (Al Etsalat), so you can view it but not edit it."
+ },
+ {
+  "check": "[en-1366-light] item 5: the geofence message names the district (Al Etsalat)",
+  "pass": true,
+  "detail": "You can only work inside your assigned districts: Al Etsalat."
+ },
+ {
+  "check": "item 7: English search placeholder is 'Search number or name'",
+  "pass": true,
+  "detail": "Search number or name"
+ },
+ {
+  "check": "item 7: the search text is gone after logout and a new login",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[ar-375-light] item 6: the map with the cluster ring draws",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[en-1366-dark] item 6: the map with the cluster ring draws",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "no API key or token in any request URL",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "the SDK files come from this app, not from js.arcgis.com",
+  "pass": true,
+  "detail": ""
+ }
+]

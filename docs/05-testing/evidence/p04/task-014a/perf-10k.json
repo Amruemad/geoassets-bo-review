@@ -1,0 +1,21 @@
+{
+  "runs": [
+    {
+      "fromNavigation": 2240.2000000029802,
+      "fromMapStart": 2155,
+      "count": 10080
+    },
+    {
+      "fromNavigation": 2303.5999999940395,
+      "fromMapStart": 2178.699999988079,
+      "count": 10080
+    },
+    {
+      "fromNavigation": 2377.0999999940395,
+      "fromMapStart": 2241.0999999940395,
+      "count": 10080
+    }
+  ],
+  "median_from_navigation_ms": 2303.5999999940395,
+  "median_from_map_start_ms": 2178.699999988079
+}

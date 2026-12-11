@@ -1,6 +1,7 @@
 /* GeoAssets design tokens (TASK-006).
    Source: docs/02-product-design/design-system.md sections 2, 4, 4b and the approved login screen (Jade pebble morning, D-071;
    light and dark, D-075; Good is green in both themes, D-078).
+   Status ring, amber outline, map objects and photo placeholders (--st-ring, --maint-*, --map-*, --ph-*) have the same value in both themes because they sit on imagery (design-system section 2).
    Components use these semantic tokens only, never a raw hex value (D-075).
    Light is the default. Dark applies with [data-theme="dark"], or with no data-theme while the device is dark (prefers-color-scheme).
    The two dark blocks must stay identical; tests/tokens.test.ts checks this. */
@@ -43,6 +44,9 @@
   --plate:rgba(255,255,255,.94);--plate-2:rgba(245,245,245,.92);
   --ring-in:#F5F5F5;--ring-out:#404E3B;
   --good:#15803D;--maint:#F0B323;--out:#B3261E;--on-good:#FFFFFF;
+  --st-ring:#FFFFFF;--maint-line:#5C4200;--maint-mark:#3D2C00;
+  --c1:#404E3B;--c2:#7B9669;--c3:#6C8480;--c4:#BAC8B1;--c-pat:rgba(255,255,255,.55);--c-pat4:rgba(64,78,59,.5);
+  --map-bg:#9C9479;--map-mk:#FFFFFF;--map-mk-fg:#404E3B;--map-mk-line:rgba(38,47,35,.55);--map-mk-sel:#404E3B;--map-ink:#262F23;--map-line:#FFFFFF;--ph-1:#9BAA8C;--ph-2:#5E7252;
   --e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--i-bg:#DFE3E2;
   --line-g:rgba(108,132,128,.5);--sel:#BAC8B1;--sel-soft:rgba(186,200,177,.5);--inv-h:#FFFFFF;--inv-a:#E6E6E6;
   --bar-active:rgba(38,47,35,.34);--bar-hover:rgba(255,255,255,.16);--bar-track:rgba(38,47,35,.4);--bar-thumb:#F5F5F5;--on-bar-thumb:#404E3B;--ring-in-bar:#303B2C;--ring-out-bar:#FFFFFF;
@@ -73,6 +77,9 @@
   --plate:rgba(30,38,28,.94);--plate-2:rgba(30,38,28,.92);
   --ring-in:#151B14;--ring-out:#BAC8B1;
   --good:#22C55E;--maint:#F0B323;--out:#E5564B;--on-good:#151B14;
+  --st-ring:#FFFFFF;--maint-line:#5C4200;--maint-mark:#3D2C00;
+  --c1:#BAC8B1;--c2:#7B9669;--c3:#6C8480;--c4:#E6E6E6;--c-pat:rgba(21,27,20,.5);--c-pat4:rgba(21,27,20,.4);
+  --map-bg:#9C9479;--map-mk:#FFFFFF;--map-mk-fg:#404E3B;--map-mk-line:rgba(38,47,35,.55);--map-mk-sel:#404E3B;--map-ink:#262F23;--map-line:#FFFFFF;--ph-1:#9BAA8C;--ph-2:#5E7252;
   --e-bg:#3A1F1C;--e-ink:#F5B5AE;--w-bg:#3A2F12;--w-ink:#F2D58A;--i-bg:#26322F;
   --line-g:rgba(255,255,255,.14);--sel:rgba(186,200,177,.2);--sel-soft:rgba(186,200,177,.12);--inv-h:#CCD8C4;--inv-a:#A3B398;
   --bar-active:rgba(186,200,177,.22);--bar-hover:rgba(255,255,255,.1);--bar-track:rgba(21,27,20,.45);--bar-thumb:#BAC8B1;--on-bar-thumb:#262F23;--ring-in-bar:#151B14;--ring-out-bar:#BAC8B1;
@@ -104,6 +111,9 @@
     --plate:rgba(30,38,28,.94);--plate-2:rgba(30,38,28,.92);
     --ring-in:#151B14;--ring-out:#BAC8B1;
     --good:#22C55E;--maint:#F0B323;--out:#E5564B;--on-good:#151B14;
+    --st-ring:#FFFFFF;--maint-line:#5C4200;--maint-mark:#3D2C00;
+    --c1:#BAC8B1;--c2:#7B9669;--c3:#6C8480;--c4:#E6E6E6;--c-pat:rgba(21,27,20,.5);--c-pat4:rgba(21,27,20,.4);
+    --map-bg:#9C9479;--map-mk:#FFFFFF;--map-mk-fg:#404E3B;--map-mk-line:rgba(38,47,35,.55);--map-mk-sel:#404E3B;--map-ink:#262F23;--map-line:#FFFFFF;--ph-1:#9BAA8C;--ph-2:#5E7252;
     --e-bg:#3A1F1C;--e-ink:#F5B5AE;--w-bg:#3A2F12;--w-ink:#F2D58A;--i-bg:#26322F;
     --line-g:rgba(255,255,255,.14);--sel:rgba(186,200,177,.2);--sel-soft:rgba(186,200,177,.12);--inv-h:#CCD8C4;--inv-a:#A3B398;
     --bar-active:rgba(186,200,177,.22);--bar-hover:rgba(255,255,255,.1);--bar-track:rgba(21,27,20,.45);--bar-thumb:#BAC8B1;--on-bar-thumb:#262F23;--ring-in-bar:#151B14;--ring-out-bar:#BAC8B1;

@@ -1,0 +1,45 @@
+/* Screen 08 dashboard (TASK-014a). Taken from the approved design: solid cards and charts (D-067).
+   Tokens only (tokens.css); logical properties only (bilingual-rtl). */
+.db-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.db-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (min-width: 1024px) { .db-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.db-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 16px; color: var(--text); }
+.db-card > h2 { margin-block-end: 16px; }
+
+a.db-kpi { display: flex; flex-direction: column; gap: 8px; min-height: 128px; text-decoration: none; color: var(--text); outline: 2px solid transparent; }
+@media (hover: hover) { a.db-kpi:hover { background: var(--sel-soft); } }
+a.db-kpi:focus-visible { box-shadow: 0 0 0 2px var(--ring-in), 0 0 0 5px var(--ring-out); }
+.db-kpi .lab { display: flex; align-items: center; gap: 8px; color: var(--text-2); font-size: .85em; font-weight: 600; }
+.db-kpi .num { font-size: 2em; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--text); }
+.db-kpi .go { margin-block-start: auto; display: flex; align-items: center; gap: 4px; color: var(--text-accent); font-size: .85em; font-weight: 600; }
+.db-kpi .go .ph { width: 20px; height: 20px; }
+
+/* status breakdown: one stacked bar with the shape on each segment; the legend carries label, share and count */
+.db-stk { display: flex; gap: 2px; block-size: 32px; border-radius: 16px; overflow: hidden; background: var(--surface-2); }
+.db-sgm { flex: 1 1 0; min-inline-size: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.db-sgm.g { background: var(--good); }
+.db-sgm.m { background: var(--maint); box-shadow: inset 0 0 0 1.5px var(--maint-line); }
+.db-sgm.o { background: var(--out); }
+.db-leg { list-style: none; margin: 16px 0 0; padding: 0; }
+.db-leg li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 16px; min-height: 44px; border-block-start: 1px solid var(--line); }
+.db-leg li:first-child { border-block-start: 0; }
+.db-leg .pc { color: var(--text-2); font-size: .85em; min-inline-size: 3.5em; text-align: end; font-variant-numeric: tabular-nums; }
+.db-leg .vl { font-weight: 700; min-inline-size: 2em; text-align: end; font-variant-numeric: tabular-nums; }
+
+/* category bars: the whole row is the drill-down link; a pattern as well as a colour, so colour is never the only cue */
+.db-bl { list-style: none; margin: 0; padding: 0; }
+.db-br { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; row-gap: 8px; align-items: center; min-height: 64px; padding-block: 8px; color: var(--text); text-decoration: none; border-block-start: 1px solid var(--line); outline: 2px solid transparent; }
+.db-bl li:first-child .db-br { border-block-start: 0; }
+@media (hover: hover) { .db-br:hover { background: var(--sel-soft); } }
+.db-br:focus-visible { box-shadow: 0 0 0 2px var(--ring-in), 0 0 0 5px var(--ring-out); border-radius: 12px; }
+.db-br .tp { display: flex; justify-content: space-between; gap: 16px; }
+.db-br .nm { font-weight: 600; overflow-wrap: anywhere; }
+.db-br .vl { font-weight: 700; font-variant-numeric: tabular-nums; }
+.db-br .ph { color: var(--text-2); grid-row: 1 / 3; grid-column: 2; }
+.db-br .trk { grid-column: 1; display: block; block-size: 16px; border-radius: 8px; background: var(--surface-2); overflow: hidden; }
+.db-fl { display: block; block-size: 100%; border-radius: 8px; background-color: var(--c); box-shadow: inset 0 0 0 1.5px var(--text-accent); transition: inline-size .4s var(--ease); }
+.db-fl.p1 { --c: var(--c1); }
+.db-fl.p2 { --c: var(--c2); background-image: repeating-linear-gradient(135deg, var(--c-pat) 0 2px, transparent 2px 7px); }
+.db-fl.p3 { --c: var(--c3); background-image: radial-gradient(var(--c-pat) 1.5px, transparent 1.6px); background-size: 8px 8px; }
+.db-fl.p4 { --c: var(--c4); background-image: repeating-linear-gradient(0deg, var(--c-pat4) 0 2px, transparent 2px 6px); }
+@media (prefers-reduced-motion: reduce) { .db-fl { transition: none; } }

@@ -1,0 +1,10 @@
+# Keeps secrets, test data and build output out of the image (used by docker/Dockerfile).
+**/node_modules
+**/dist
+.env
+.env.*
+data
+docker
+!docker/app-start.sh
+!docker/precompress.mjs
+**/*.log
