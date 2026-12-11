@@ -24,7 +24,7 @@ Contrast figures here were calculated by hand with the WCAG 2.2 formula and are 
 **Review against the defaults.** Checked against the common generated looks: no cream with terracotta, no black with neon, no newspaper hairlines, no ALL-CAPS eyebrows, no identical card grid. Changes made during the review:
 1. First draft used Sage for buttons. White on Sage is 3.28:1, so buttons moved to Forest.
 2. First draft put Slate green text on glass. Over dark imagery it fails, so text on glass is Ink or Forest only, and anything paler goes on a plate.
-3. The old Good colour (green) now sits in the brand's hue family, so it became blue (section 3).
+3. Good condition is a vivid green (D-078, BO answer to Q-059). It is kept apart from the muted brand greens by saturation, and always carries its circle, check and label (section 3).
 4. The dark logo could not be the same colourway (a Forest tile vanishes on a Forest bar), so it is an inverse colourway of the same shape.
 
 ## 1. Brand identity
@@ -111,11 +111,11 @@ Each is a mix of the five, made only for text, hover/pressed states, borders or 
 
 | Status | Key | Fill | Shape and sign | Contrast on Paper |
 |---|---|---|---|---|
-| Good condition | `status.good` | `#1A62B5` (changed) | Filled circle, white check, white outline | 5.6:1 |
+| Good condition | `status.good` | `#15803D` light, `#22C55E` dark (D-078) | Filled circle, check (white in light, Ink `#151B14` in dark), white outline | 4.6:1 on Paper; check 5.0:1 on the fill (light) |
 | Needs maintenance | `status.needs_maintenance` | `#F0B323` | Filled triangle, dark "!", outline `#5C4200` | Outline 8.6:1 (fill alone 1.7:1) |
 | Out of service | `status.out_of_service` | `#B3261E` | Filled square, white ✕, white outline | 6.0:1 |
 
-**Why Good changed from green to blue.** Brand hues: Sage 96°, Forest 104°, Pale jade 96°, Slate green 170°. The old Good `#00805E` has hue 164°, only 6° from Slate green, so on a map beside Sage clusters and Slate icons it read as "brand", not "status". The new `#1A62B5` has hue 212° (42° from Slate green, and a blue family). Amber (42°) and red (3°) are far from every brand hue. Blue, amber and red also stay apart for people with red-green colour blindness; shapes carry the rest. The brand board shows the comparison. Open question Q-059 asks the BO to confirm.
+**Good is green (D-078, Q-059 answered by the BO).** Good has hue 142° but saturation about 0.72, while the brand greens are muted (saturation 0.10–0.18: Sage 0.18, Forest 0.14, Slate green 0.10, Pale jade 0.17). So it reads as a status, not as brand, and the circle with a check plus the label back it up. Because green and red can be confused in red-green colour blindness, the shapes (circle, triangle, square) and labels always carry the status. In dark the fill is `#22C55E` and the check is Ink (token `--on-good` `#151B14`, 7.6:1 on the fill; white would be only 2.3:1). The brand board shows the comparison table.
 
 Rules: brand colours are never used for status, and status colours are never used for the brand. Map markers keep their white or dark outline on imagery.
 
@@ -264,7 +264,8 @@ White on the tinted bar (Forest .80) over a white backdrop (`#667162`): 5.1:1; t
 | `--shadow` | Ink .16 | black .45 | The one shadow level |
 | `--plate`, `--plate-2` | white .94, Paper .92 | `#1E261C` .94 / .92 | Search pill, district labels, scale plate |
 | `--ring-in` / `--ring-out` | Paper / Forest | Night / Pale jade | Focus double ring |
-| `--good` `--maint` `--out` | `#1A62B5` `#F0B323` `#B3261E` | `#3D8BE0` `#F0B323` `#E5564B` | Status shapes (white outline on all three) |
+| `--good` `--maint` `--out` | `#15803D` `#F0B323` `#B3261E` | `#22C55E` `#F0B323` `#E5564B` | Status shapes (white outline on all three) |
+| `--on-good` | `#FFFFFF` | `#151B14` (Ink) | Check mark inside the Good circle (D-078) |
 | `--e-bg/--e-ink`, `--w-bg/--w-ink`, `--i-bg` | tints as in section 2 | `#3A1F1C/#F5B5AE`, `#3A2F12/#F2D58A`, `#26322F` | Banners |
 
 **What does not change:** the base map (Esri hybrid, or the imagery stand-in) and the map objects (white marker badges, cluster discs), the brand colours as brand, and the status shapes. Glass in dark is the same recipe with a Night tint: same blur 18 px, same levels logic, fainter highlight, and the same opaque fallback (the fallback maps to `--surface` and `--bar-solid` of the active theme). The logo uses the dark-surface mark (`mark-d`, `logo-dark.svg`) in dark and on the Forest bar, switched by tokens `--logo-l` / `--logo-d`.
@@ -288,13 +289,13 @@ White on the tinted bar (Forest .80) over a white backdrop (`#667162`): 5.1:1; t
 | Jade text on the segmented track (Night 0.45) | 6.2 | AA |
 | Ink on the Pale jade thumb | 7.9 | AAA |
 | Mist on plates (Night .94 over white) / placeholder | 11 / 7.5 | AAA |
-| Status shapes, fill against `--surface-2`: good / needs maintenance / out | 3.9 / 7.2 / 3.7 | UI 3:1, pass |
-| Status glyph: white on `#3D8BE0` / white on `#E5564B` / `#3D2C00` on amber | 3.5 / 3.6 / 7.2 | UI 3:1, pass |
+| Status shapes, fill against `--surface-2`: good / needs maintenance / out | 5.9 / 7.2 / 3.7 | UI 3:1, pass |
+| Status glyph: Ink `#151B14` on `#22C55E` / white on `#E5564B` / `#3D2C00` on amber | 7.6 / 3.6 / 7.2 | UI 3:1, pass (white on `#22C55E` would be 2.3, so Ink) |
 | Banner text: error / warning / info | 8.7 / 9.2 / 10.7 | AAA |
 | Input border `#6C8480` on `--field` | 3.4 | UI 3:1, pass |
 | Focus ring jade on Night | 10.0 | pass |
 
-**Pairs that had to change from the first draft.** (1) Level 1 dark was Night 0.62, which gives Mist only 3.9:1 over white imagery; it is **0.72** (5.6). Level 2 is 0.80 and the chip 0.84 for the same reason. (2) Pale jade text on the jade-tinted secondary fails (3.9), so plain glass text is Mist in dark. (3) A jade track under unselected segment text gave 4.2; the dark track is Night 0.45 instead. (4) Pressed on a tint of 0.30 gave 4.2; pressed is a solid `#3B4A37`. (5) The three status colours darken too much against Night with the light-theme values (blue 2.6, red 2.4 against `--surface`), so blue and red are lighter in dark; the white outline stays.
+**Pairs that had to change from the first draft.** (1) Level 1 dark was Night 0.62, which gives Mist only 3.9:1 over white imagery; it is **0.72** (5.6). Level 2 is 0.80 and the chip 0.84 for the same reason. (2) Pale jade text on the jade-tinted secondary fails (3.9), so plain glass text is Mist in dark. (3) A jade track under unselected segment text gave 4.2; the dark track is Night 0.45 instead. (4) Pressed on a tint of 0.30 gave 4.2; pressed is a solid `#3B4A37`. (5) The three status colours darken too much against Night with the light-theme values (red 2.4 against `--surface`), so red is lighter in dark, and Good moves from `#15803D` to `#22C55E` with an Ink check (D-078); the white outline stays.
 
 The brand board shows these pairs and recomputes them in the browser (rounded down).
 
@@ -426,8 +427,8 @@ Further rules:
 ## 8. Map symbology and interaction
 
 - **Base map:** Esri hybrid (D-033). The map is never mirrored.
-- **Asset marker:** a white 28 px round badge with the category icon in Forest (street light `lightbulb`, sign `signpost`, bench `armchair`, bin `trash`) and a 16 px status badge on the corner (blue circle + check, amber triangle + "!", red square + X). Selected: 36 px with a 3 px Forest ring and a 2 px white outer ring. Tap area 44 px.
-- **Cluster:** a white disc with the count (Ink, 0.85em, bold) and an outer 6 px donut split by the status mix in blue, amber and red with white gaps (a slice is never thinner than 8%; one status = a solid ring). Sizes by count: under 100 = 44 px, under 1,000 = 52 px, 1,000 or more = 60 px. Accessible name lists the number per status label. A cluster is never tinted by the brand colours.
+- **Asset marker:** a white 28 px round badge with the category icon in Forest (street light `lightbulb`, sign `signpost`, bench `armchair`, bin `trash`) and a 16 px status badge on the corner (green circle + check, amber triangle + "!", red square + X). Selected: 36 px with a 3 px Forest ring and a 2 px white outer ring. Tap area 44 px.
+- **Cluster:** a white disc with the count (Ink, 0.85em, bold) and an outer 6 px donut split by the status mix in green, amber and red with white gaps (a slice is never thinner than 8%; one status = a solid ring). Sizes by count: under 100 = 44 px, under 1,000 = 52 px, 1,000 or more = 60 px. Accessible name lists the number per status label. A cluster is never tinted by the brand colours.
 - **Controls:** one glass chip stack (Paper .80, 1 px rim, one shadow) on the **start** side at both widths (right in Arabic; D-066), 44 px buttons: zoom in, zoom out, divider, my location, layers. Buttons inside are flat. The layers button opens the layers panel with the boundary switches and the legend (phone: bottom sheet; desktop: popover). A small Legend chip (the three shapes + label) on the start side opens the same panel. A small plate at the bottom start shows the scale bar and "Esri, Maxar" attribution. The status chips are on top (phone) or in the results panel (desktop).
 - **Phone layout:** slim glass header; search pill with the filter button inside; one row of scrollable status chips; bottom sheet with a grab handle. Peek = result count and Add asset (Data Entry and Admin). The handle (tap or drag) expands the sheet to a half-height results list, the same rows as the desktop panel; the Assets tab keeps the full list. A selected marker turns the sheet into the asset card (photo, number, name, category, status, View details). The sheet is level 2; dragging has button alternatives (the handle and the close button).
 - **Desktop layout:** a solid start-side panel (360 px) with search, status chips, count and a result list synced with the map (hover or focus on a row rings its marker; click selects it and opens the popover); the map fills the rest with a popover on the selected marker.

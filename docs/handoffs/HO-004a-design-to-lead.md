@@ -9,6 +9,8 @@ Revision: 5 (adds D-075, D-076, D-077 to revision 4; revisions 4 and 3 below are
 
 ## Revision 5
 
+**D-078 (Good is green):** Good is `#15803D` in light (white check 5.0:1 on the fill, 4.6:1 on Paper) and `#22C55E` in dark with an Ink check via new token `--on-good` `#151B14` (7.6:1 on the fill, 5.9:1 on surface 2; white would be 2.3:1). Applied in `06-map.html`, `brand-board.html` (status and dark sections, new "green status vs brand greens" saturation table) and `design-system.md`. `01-login.html` has no Good shape, so no change. Every blue-for-Good mention below is superseded.
+
 Files changed: `screens/06-map.html`, `screens/01-login.html`, `design-system.md` (new section 4b; buttons, chips, icons updated; new "Primary action placement" and "Map tools"), `brand/brand-board.html` (new Dark mode section, dark-ready button and segmented rules, markers note). Screens 02–05 and 07–12 untouched.
 
 ### D-076 Primary action on the start side
@@ -18,7 +20,7 @@ Files changed: `screens/06-map.html`, `screens/01-login.html`, `design-system.md
 
 ### D-075 Light and dark mode
 - **Tokens.** Both screens now use one set of semantic tokens (`--bg --surface --surface-2 --text --text-2 --text-accent --line --primary --on-primary --secondary --inv --track --thumb --glass-1 --glass-2 --chip --bar --g-hi --g-spec --shadow --plate --ring-* --good --maint --out --e-* --w-* --i-bg`, logo and coast tokens) with a light and a dark value, set by `data-theme="light|dark"` on `<html>`. No component uses a raw colour. The only raw hexes left are the token definitions, the wireframe state bar (tooling), and the mock satellite imagery (a stand-in for the Esri tiles). Status shapes inside the sprite read the status tokens.
-- **Dark palette.** Night `#151B14`; surfaces `#1E261C`, `#27311F`, `#2F3A2C`; text Mist `#E6E6E6`, text 2 `#B8C4B4`; accent and primary Pale jade `#BAC8B1` (Ink text); line `#34413A`; input border Slate `#6C8480`; blue `#3D8BE0`, amber `#F0B323`, red `#E5564B` with the white outline kept. Glass in dark: Night 0.72 / 0.80 / chip 0.84, bar `#1E261C` 0.86, same 18 px blur, highlight white 0.12, wash white 0.08, shadow black 0.45; same opaque fallback (swapped by variable).
+- **Dark palette.** Night `#151B14`; surfaces `#1E261C`, `#27311F`, `#2F3A2C`; text Mist `#E6E6E6`, text 2 `#B8C4B4`; accent and primary Pale jade `#BAC8B1` (Ink text); line `#34413A`; input border Slate `#6C8480`; green `#22C55E` (Ink check), amber `#F0B323`, red `#E5564B` with the white outline kept. Glass in dark: Night 0.72 / 0.80 / chip 0.84, bar `#1E261C` 0.86, same 18 px blur, highlight white 0.12, wash white 0.08, shadow black 0.45; same opaque fallback (swapped by variable).
 - **Switch.** Three-way segmented control, System / Light / Dark, official Phosphor `desktop`, `sun`, `moon` (pasted from `brand/icons/sprite.svg`), each with an accessible name and the sliding thumb. In `06-map.html` it is in the account menu (a small glass popover opened by the account button; the full account menu is screen 02, Step B); in `01-login.html` it sits next to the language switch. Default follows `prefers-color-scheme` and keeps following it while System is selected; the choice is saved in `localStorage` (`ga-theme`); the `<head>` script sets the attribute before first paint.
 - **State bar.** Both screens have a Theme selector (System / Light / Dark); `06-map.html` also has buttons to open the account menu and the legend card.
 - **Base map.** The imagery and map objects are identical in both themes. Logo: light mark in light, dark mark in dark and on the Forest bar (tokens `--logo-l`, `--logo-d`). District labels and the search pill are plates with dark values.
@@ -37,12 +39,12 @@ Files changed: `screens/06-map.html`, `screens/01-login.html`, `design-system.md
 | Ink on the prominent tint (0.90) over black, worst point | 5.1 |
 | Mist on plain glass (0.16, hover 0.22, pressed solid) | 5.5 / 4.8 / 7.6 |
 | Plate (Night 0.94) | 11 |
-| Status fills against surface 2: good, maintenance, out | 3.9 / 7.2 / 3.7 (UI 3:1) |
-| Status glyphs: white on blue, white on red, dark on amber | 3.5 / 3.6 / 7.2 (UI 3:1) |
+| Status fills against surface 2: good, maintenance, out | 5.9 / 7.2 / 3.7 (UI 3:1) |
+| Status glyphs: Ink on green, white on red, dark on amber | 7.6 / 3.6 / 7.2 (UI 3:1) |
 | Banners: error, warning, info | 8.7 / 9.2 / 10.7 |
 | Input border on field; focus ring on Night | 3.4; 10.0 |
 
-**Pairs that needed adjusting:** glass level 1 from Night 0.62 to 0.72 (Mist was 3.9 over white imagery), level 2 to 0.80 and chip to 0.84 with it; plain-glass text is Mist, not jade (jade on the jade tint was 3.9); the dark segmented track is Night 0.45, not a jade tint (4.2); pressed plain glass is a solid `#3B4A37` (a 0.30 tint gave 4.2); blue and red status colours are lighter in dark (the light values gave 2.6 and 2.4 against the surface). Text 2 stays off level-1 glass over imagery, the same rule as in light.
+**Pairs that needed adjusting:** glass level 1 from Night 0.62 to 0.72 (Mist was 3.9 over white imagery), level 2 to 0.80 and chip to 0.84 with it; plain-glass text is Mist, not jade (jade on the jade tint was 3.9); the dark segmented track is Night 0.45, not a jade tint (4.2); pressed plain glass is a solid `#3B4A37` (a 0.30 tint gave 4.2); the red status colour is lighter in dark (the light value gave 2.4 against the surface), and Good uses `#22C55E` with an Ink check (D-078). Text 2 stays off level-1 glass over imagery, the same rule as in light.
 
 ### D-077 Map tools (screen 06 and the brand board)
 1. The layers panel holds only the boundary switches and the "unavailable" warning; the legend is gone from it.
@@ -130,7 +132,7 @@ Screens 02–05 and 07–12 are untouched (they still use revision 1 values; Ste
 
 ## Kept from revision 2 (not changed)
 
-Jade palette and token names; Forest-for-text rule and contrast results; logo; glass levels 0.62 / 0.76 / chip 0.80 with blur 18 px; IBM Plex Sans Arabic, self-hosted, no network links; status shapes (blue for Good, Q-059 pending); RTL and 375 px behaviour; text keys; the state switcher bar; screen notes (rewritten for the new designs).
+Jade palette and token names; Forest-for-text rule and contrast results; logo; glass levels 0.62 / 0.76 / chip 0.80 with blur 18 px; IBM Plex Sans Arabic, self-hosted, no network links; status shapes (green for Good, D-078); RTL and 375 px behaviour; text keys; the state switcher bar; screen notes (rewritten for the new designs).
 
 ## What I removed, and why
 
@@ -179,7 +181,7 @@ Jade palette and token names; Forest-for-text rule and contrast results; logo; g
 | Show / hide password | `eye`, `eye-slash` | login (`eye-slash` is the toggled state, in the sprite, not yet wired) |
 | Category icons | `lightbulb` (street light), `signpost` (sign), `armchair` (bench), `trash` (bin) | markers, list rows |
 
-Status shapes (blue circle + check, amber triangle + "!", red square + X) are not Phosphor icons: they are the D-066 status shapes, drawn once and kept. No icon was missing from the 52 provided, so none needs adding. No emoji anywhere.
+Status shapes (green circle + check, amber triangle + "!", red square + X) are not Phosphor icons: they are the D-066 status shapes, drawn once and kept. No icon was missing from the 52 provided, so none needs adding. No emoji anywhere.
 
 ## Pre-delivery checklist (`ui-ux-pro-max` `references/pro-rules.md`), run on screens 01 and 06
 
@@ -254,7 +256,7 @@ No row fails. The Open rows need a rendered or device check (375 px and landscap
 |---|---|---|---|
 | Q-053 | Is "الأصول الجغرافية / GeoAssets" the official product name? | BO | Keep it. |
 | Q-054 | Should the public body's emblem appear next to the logo? | BO | No co-branding in v1. |
-| Q-059 | Is blue `#1A62B5` acceptable for "Good condition"? | BO | Yes. |
+| Q-059 | Should "Good condition" be a different colour from the brand greens? | BO | No: Good must be green (D-078). |
 | Q-060 | Please add the IBM Plex Sans Arabic WOFF2 files to `brand/fonts/`. | Lead | Add before the BO reviews. |
 | New | ANSWERED by the Lead: controls on the start side at both widths; handle expands to a results list; donut colours are acceptable as supplementary. Applied. | Lead | — |
 | — | Is this minimalist look with the new map the one the BO wants before all screens are restyled? | BO (checkpoint, D-068 rule 4) | — |

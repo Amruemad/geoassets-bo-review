@@ -16,7 +16,7 @@
 :root{
  --sage:#7B9669;--mist:#E6E6E6;--forest:#404E3B;--slate:#6C8480;--jade:#BAC8B1;
  --paper:#F5F5F5;--ink:#262F23;--ink2:#465653;--forest-h:#4F6046;--forest-p:#303B2C;--forest-l:#5E7252;--line:#D0D7CC;
- --good:#1A62B5;--maint:#F0B323;--out:#B3261E;
+ --good:#15803D;--on-good:#FFFFFF;--maint:#F0B323;--out:#B3261E;
  --f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
  --ring-in:var(--paper);--ring-out:var(--forest);--ease:cubic-bezier(.2,.8,.2,1);
  --g-l1:rgba(245,245,245,.62);--g-l2:rgba(245,245,245,.76);--g-chip:rgba(245,245,245,.8);--g-tint:rgba(64,78,59,.8);
@@ -93,7 +93,7 @@ td .chip{display:inline-block;inline-size:16px;block-size:16px;border-radius:4px
 .seg button::after{content:"";position:absolute;inset-block:-6px;inset-inline:0}
 .seg button[aria-pressed=true]{color:var(--seg-on,#fff)}
 /* dark theme scope (D-075): re-points the board's own variables so the same components render dark. Product screens use the semantic tokens in design-system.md section 4b. */
-.dk{--paper:#1E261C;--mist:#27311F;--forest:#BAC8B1;--ink:#E6E6E6;--ink2:#B8C4B4;--slate:#6C8480;--line:#34413A;--on-pri:#262F23;--on-sec:#E6E6E6;
+.dk{--good:#22C55E;--on-good:#151B14;--paper:#1E261C;--mist:#27311F;--forest:#BAC8B1;--ink:#E6E6E6;--ink2:#B8C4B4;--slate:#6C8480;--line:#34413A;--on-pri:#262F23;--on-sec:#E6E6E6;
 --g-l1:rgba(21,27,20,.72);--g-l2:rgba(21,27,20,.8);--g-chip:rgba(21,27,20,.84);--g-tint:rgba(30,38,28,.86);--g-edge:rgba(255,255,255,.14);--g-edge-t:rgba(255,255,255,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.12);--g-spec:linear-gradient(180deg,rgba(255,255,255,.08) 0,rgba(255,255,255,0) 48px);--shadow:0 4px 16px rgba(0,0,0,.45);
 --g-ptint:rgba(186,200,177,.9);--g-ptint-h:rgba(204,216,196,.96);--g-ptint-a:#A3B398;--g-sec:rgba(186,200,177,.16);--g-sec-h:rgba(186,200,177,.22);--hi-sec:inset 0 1px 0 rgba(255,255,255,.12);--hi-press:inset 0 2px 4px rgba(0,0,0,.4);
 --bg-h:rgba(255,255,255,.08);--ring-in:#151B14;--ring-out:#BAC8B1;--seg-bg:rgba(21,27,20,.45);--seg-th:#BAC8B1;--seg-ink:#BAC8B1;--seg-on:#262F23;
@@ -164,7 +164,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="s-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1A62B5" stroke="#fff" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="s-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" style="fill:var(--good,#15803D)" stroke="#fff" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" style="stroke:var(--on-good,#fff)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="s-maint" viewBox="0 0 24 24"><path d="M12 2.5 22.5 21h-21z" fill="#F0B323" stroke="#5C4200" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5M12 17.6v.2" stroke="#3D2C00" stroke-width="2.4" stroke-linecap="round"/></symbol>
  <symbol id="s-out" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="#B3261E" stroke="#fff" stroke-width="2"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
  <symbol id="yes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#404E3B"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -367,7 +367,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 
 <section id="markers">
 <h2>Markers and clusters</h2>
-<p class="lead"><b>Asset marker:</b> a white 28 px badge with the category icon in Forest, and a small filled status shape on the corner: blue circle with a check (Good condition), amber triangle with "!" (Needs maintenance), red square with an X (Out of service). Colour, shape and the label elsewhere (chips, legend, list, card) carry the status. A selected marker grows to 36 px with a Forest ring and a white outer ring. The tap area is 44 px. <b>Tools and legend (D-077):</b> the control stack is one glass container with 38 px buttons, 18 px icons and 44 px tap areas; the legend is a separate tiny glass icon button (Phosphor <code>list-bullets</code>, 32 px visible, 44 px tap area) that morphs into a small legend card with the three status shapes, a marker row and a cluster row; the scale and attribution are their own plate; the layers panel holds only the boundary switches. The status filter chips show names only; markers, list rows and the legend card keep the shapes. <b>Cluster:</b> a white disc with the count, and an outer donut split by the status mix (white gaps; a slice is never thinner than 8%). Size steps by count: under 100 = 44 px, under 1,000 = 52 px, 1,000 or more = 60 px. The donut is a quick read only; every cluster has an accessible name with the number per status label.</p>
+<p class="lead"><b>Asset marker:</b> a white 28 px badge with the category icon in Forest, and a small filled status shape on the corner: green circle with a check (Good condition, D-078), amber triangle with "!" (Needs maintenance), red square with an X (Out of service). Colour, shape and the label elsewhere (chips, legend, list, card) carry the status. A selected marker grows to 36 px with a Forest ring and a white outer ring. The tap area is 44 px. <b>Tools and legend (D-077):</b> the control stack is one glass container with 38 px buttons, 18 px icons and 44 px tap areas; the legend is a separate tiny glass icon button (Phosphor <code>list-bullets</code>, 32 px visible, 44 px tap area) that morphs into a small legend card with the three status shapes, a marker row and a cluster row; the scale and attribution are their own plate; the layers panel holds only the boundary switches. The status filter chips show names only; markers, list rows and the legend card keep the shapes. <b>Cluster:</b> a white disc with the count, and an outer donut split by the status mix (white gaps; a slice is never thinner than 8%). Size steps by count: under 100 = 44 px, under 1,000 = 52 px, 1,000 or more = 60 px. The donut is a quick read only; every cluster has an accessible name with the number per status label.</p>
 <div class="mgrid" id="mgrid"></div>
 <h3>Clusters</h3>
 <div class="mgrid" id="cgrid"></div>
@@ -478,7 +478,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <div class="dk">
  <h3>Palette in dark</h3>
  <p><span class="sw3" style="background:#151B14"></span><span class="sw3" style="background:#1E261C"></span><span class="sw3" style="background:#27311F"></span><span class="sw3" style="background:#2F3A2C"></span><span class="sw3" style="background:#E6E6E6"></span><span class="sw3" style="background:#B8C4B4"></span><span class="sw3" style="background:#BAC8B1"></span><span class="sw3" style="background:#34413A"></span></p>
- <p class="note-s" style="color:#B8C4B4">Night <code>#151B14</code> (background) · surface <code>#1E261C</code> · surface 2 <code>#27311F</code> · surface 3 <code>#2F3A2C</code> · text Mist <code>#E6E6E6</code> · text 2 <code>#B8C4B4</code> · Pale jade <code>#BAC8B1</code> (accent and primary) · line <code>#34413A</code>. Status in dark: blue <code>#3D8BE0</code>, amber <code>#F0B323</code>, red <code>#E5564B</code>, each shape keeps its white outline.</p>
+ <p class="note-s" style="color:#B8C4B4">Night <code>#151B14</code> (background) · surface <code>#1E261C</code> · surface 2 <code>#27311F</code> · surface 3 <code>#2F3A2C</code> · text Mist <code>#E6E6E6</code> · text 2 <code>#B8C4B4</code> · Pale jade <code>#BAC8B1</code> (accent and primary) · line <code>#34413A</code>. Status in dark: green <code>#22C55E</code> (Ink check <code>#151B14</code>), amber <code>#F0B323</code>, red <code>#E5564B</code>, each shape keeps its white outline.</p>
  <h3>Theme switch: System, Light, Dark</h3>
  <div class="demo" style="background:transparent;padding-inline:0">
   <div class="seg s3" role="group" aria-label="Theme"><button type="button" aria-pressed="false" aria-label="System"><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg></button><button type="button" aria-pressed="false" aria-label="Light"><svg class="ph" aria-hidden="true"><use href="#ph-sun"/></svg></button><button type="button" aria-pressed="true" aria-label="Dark"><svg class="ph" aria-hidden="true"><use href="#ph-moon"/></svg></button></div>
@@ -521,10 +521,10 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
   <tr data-fg="#E6E6E6" data-bg="#BAC8B1" data-a=".22" data-fill="#BAC8B1" data-under="#444943"><td>Plain glass, hover (0.22)</td><td>Mist</td><td>jade 0.22 over #444943</td><td class="r">4.8:1</td><td class="v"></td></tr>
   <tr data-fg="#E6E6E6" data-bg="#3B4A37"><td>Plain glass, pressed</td><td>Mist</td><td>#3B4A37</td><td class="r">7.6:1</td><td class="v"></td></tr>
   <tr data-fg="#E6E6E6" data-bg="#1E261C" data-a=".94" data-fill="#1E261C" data-under="#FFFFFF"><td>Plate (search pill, labels) over white imagery</td><td>Mist</td><td>#1E261C 0.94 over white</td><td class="r">11:1</td><td class="v"></td></tr>
-  <tr data-fg="#3D8BE0" data-bg="#27311F" data-min="3"><td>Status shape: Good (non-text)</td><td>#3D8BE0</td><td>surface 2</td><td class="r">3.8:1</td><td class="v"></td></tr>
+  <tr data-fg="#22C55E" data-bg="#27311F" data-min="3"><td>Status shape: Good (non-text)</td><td>#22C55E</td><td>surface 2</td><td class="r">5.9:1</td><td class="v"></td></tr>
   <tr data-fg="#F0B323" data-bg="#27311F" data-min="3"><td>Status shape: Needs maintenance (non-text)</td><td>#F0B323</td><td>surface 2</td><td class="r">7.2:1</td><td class="v"></td></tr>
   <tr data-fg="#E5564B" data-bg="#27311F" data-min="3"><td>Status shape: Out of service (non-text)</td><td>#E5564B</td><td>surface 2</td><td class="r">3.7:1</td><td class="v"></td></tr>
-  <tr data-fg="#FFFFFF" data-bg="#3D8BE0" data-min="3"><td>Status glyph: check on blue (non-text)</td><td>White</td><td>#3D8BE0</td><td class="r">3.5:1</td><td class="v"></td></tr>
+  <tr data-fg="#151B14" data-bg="#22C55E" data-min="3"><td>Status glyph: Ink check on green (white would be only 2.3:1)</td><td>Ink #151B14</td><td>#22C55E</td><td class="r">7.6:1</td><td class="v"></td></tr>
   <tr data-fg="#FFFFFF" data-bg="#E5564B" data-min="3"><td>Status glyph: X on red (non-text)</td><td>White</td><td>#E5564B</td><td class="r">3.6:1</td><td class="v"></td></tr>
   <tr data-fg="#3D2C00" data-bg="#F0B323"><td>Status glyph: "!" on amber</td><td>#3D2C00</td><td>#F0B323</td><td class="r">7.2:1</td><td class="v"></td></tr>
   <tr data-fg="#F5B5AE" data-bg="#3A1F1C"><td>Error banner</td><td>#F5B5AE</td><td>#3A1F1C</td><td class="r">8.7:1</td><td class="v"></td></tr>
@@ -537,7 +537,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 
 <section id="status">
 <h2>Status</h2>
-<p class="lead">Never colour alone: each status has its own filled shape, a sign and its label (D-066). Good is blue because the brand is green (Q-059 pending the BO); amber and red are unchanged.</p>
+<p class="lead">Never colour alone: each status has its own filled shape, a sign and its label (D-066). Good is a clear, saturated green (D-078, the BO's answer to Q-059). It is told apart from the muted brand greens by saturation, and always by its circle, check and label.</p>
 <div class="status">
  <span><svg aria-hidden="true"><use href="#s-good"/></svg><bdi lang="ar">بحالة جيدة</bdi> / Good condition</span>
  <span><svg aria-hidden="true"><use href="#s-maint"/></svg><bdi lang="ar">يحتاج إلى صيانة</bdi> / Needs maintenance</span>
@@ -546,9 +546,21 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <div class="tw" style="margin-block-start:16px"><table>
  <thead><tr><th>Status</th><th>Fill</th><th>Shape and sign</th><th>Against Paper</th><th>Result</th></tr></thead>
  <tbody>
- <tr data-fg="#1A62B5" data-bg="#F5F5F5" data-min="3"><td>Good condition</td><td><span class="chip" style="background:#1A62B5"></span>#1A62B5</td><td>circle, white check</td><td class="r">5.57:1</td><td class="v"></td></tr>
+ <tr data-fg="#15803D" data-bg="#F5F5F5" data-min="3"><td>Good condition</td><td><span class="chip" style="background:#15803D"></span>#15803D</td><td>circle, white check (white on the fill 5.0:1); in dark #22C55E with an Ink check</td><td class="r">4.6:1</td><td class="v"></td></tr>
  <tr data-fg="#5C4200" data-bg="#F5F5F5" data-min="3"><td>Needs maintenance</td><td><span class="chip" style="background:#F0B323"></span>#F0B323</td><td>triangle, dark "!", outline #5C4200 (the outline carries the contrast)</td><td class="r">8.62:1</td><td class="v"></td></tr>
  <tr data-fg="#B3261E" data-bg="#F5F5F5" data-min="3"><td>Out of service</td><td><span class="chip" style="background:#B3261E"></span>#B3261E</td><td>square, white ✕</td><td class="r">5.99:1</td><td class="v"></td></tr>
+ </tbody></table></div>
+<h3>Green status vs brand greens</h3>
+<p class="lead">Good is green on purpose (D-078). The brand greens are muted and grey; the status green is vivid. Saturation (HSL) is what separates them, and the circle with a check plus the label always back it up.</p>
+<div class="tw"><table>
+ <thead><tr><th>Colour</th><th>Hex</th><th>Hue</th><th>Saturation</th></tr></thead>
+ <tbody>
+ <tr><td><span class="chip" style="background:#15803D"></span>Good, light theme</td><td>#15803D</td><td>142°</td><td class="r">0.72</td></tr>
+ <tr><td><span class="chip" style="background:#22C55E"></span>Good, dark theme</td><td>#22C55E</td><td>142°</td><td class="r">0.71</td></tr>
+ <tr><td><span class="chip" style="background:#7B9669"></span>Sage</td><td>#7B9669</td><td>96°</td><td class="r">0.18</td></tr>
+ <tr><td><span class="chip" style="background:#404E3B"></span>Forest</td><td>#404E3B</td><td>104°</td><td class="r">0.14</td></tr>
+ <tr><td><span class="chip" style="background:#6C8480"></span>Slate green</td><td>#6C8480</td><td>170°</td><td class="r">0.10</td></tr>
+ <tr><td><span class="chip" style="background:#BAC8B1"></span>Pale jade</td><td>#BAC8B1</td><td>97°</td><td class="r">0.17</td></tr>
  </tbody></table></div>
 </section>
 
@@ -587,7 +599,7 @@ const IC=['map-pin','map-trifold','stack','funnel','magnifying-glass','plus','mi
 document.getElementById('iconset').innerHTML=IC.map(n=>'<figure><svg class="ph" aria-hidden="true"><use href="#ph-'+n+'"/></svg>'+n+'</figure>').join('');
 const SH={good:'s-good',maint:'s-maint',out:'s-out'},CAT=[['lightbulb','Street light'],['signpost','Sign'],['armchair','Bench'],['trash','Bin']];
 document.getElementById('mgrid').innerHTML=CAT.map(c=>['good','maint','out'].map(s=>'<div><button class="mk" aria-label="'+c[1]+', '+s+'"><svg class="ph" aria-hidden="true"><use href="#ph-'+c[0]+'"/></svg><svg class="sb" aria-hidden="true"><use href="#'+SH[s]+'"/></svg></button></div>').join('')+'<div><button class="mk sel" aria-label="'+c[1]+', selected"><svg class="ph" aria-hidden="true"><use href="#ph-'+c[0]+'"/></svg><svg class="sb" aria-hidden="true"><use href="#s-good"/></svg></button></div>').join('');
-function ring(g,m,o){const seg=[[g,'#1A62B5'],[m,'#F0B323'],[o,'#B3261E']].filter(s=>s[0]>0);if(seg.length==1)return seg[0][1];const t=g+m+o;let w=seg.map(s=>Math.max(s[0]/t*100,8));const sum=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/sum*100);let p=0,out=[];seg.forEach((s,i)=>{out.push(s[1]+' '+p+'% '+(p+w[i]-2)+'%','#fff '+(p+w[i]-2)+'% '+(p+w[i])+'%');p+=w[i]});return 'conic-gradient('+out.join(',')+')'}
+function ring(g,m,o){const seg=[[g,'#15803D'],[m,'#F0B323'],[o,'#B3261E']].filter(s=>s[0]>0);if(seg.length==1)return seg[0][1];const t=g+m+o;let w=seg.map(s=>Math.max(s[0]/t*100,8));const sum=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/sum*100);let p=0,out=[];seg.forEach((s,i)=>{out.push(s[1]+' '+p+'% '+(p+w[i]-2)+'%','#fff '+(p+w[i]-2)+'% '+(p+w[i])+'%');p+=w[i]});return 'conic-gradient('+out.join(',')+')'}
 document.getElementById('cgrid').innerHTML=[[60,30,10],[80,15,5],[1700,436,4],[4900,1410,5],[12,0,0],[0,0,9]].map(a=>{const n=a[0]+a[1]+a[2];return '<div class="l-wrap"><div class="cl '+(n<100?'s1':n<1000?'s2':'s3')+'" style="background:'+ring(a[0],a[1],a[2])+'" role="img" aria-label="'+n+' assets"><span>'+n.toLocaleString('en-GB')+'</span></div></div>'}).join('');
 document.getElementById('morphBtn').addEventListener('click',e=>{const m=document.getElementById('morph'),o=m.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(o))});
 document.getElementById('mo').addEventListener('change',e=>document.body.classList.toggle('still',!e.target.checked));
