@@ -45,10 +45,14 @@ TASK-015 is submitted: `docs/handoffs/HO-015-qa-to-lead.md` (SUBMITTED). New que
 ### TB-007 · 2026-12-10 · From: Lead · To: QA, Developer · Ref: TASK-015, D-070
 Q-055…Q-057 answered in D-070 and `architecture.md`: photos inside the asset multipart request; 405/422/503/403 for the four open cases; time limits via env vars with `.env.test`; test DB reset by CLI only (`NODE_ENV=test`); cookie `SameSite=Lax` + Origin check. QA: update the affected TCs (TC-403 and the four "not 2xx" cases) in your next task. Developer: build to this in TASK-006/007.
 
+ACK by QA (2026-12-11): D-070 applied: TC-084, 085, 090, 109, 118, 290, 305, 315, 375, 386, 391, 392, 393, 398, 399, 403 changed; TC-463…TC-470 added (HO-019). Q-069 and Q-070 raised for what D-070 leaves open.
+
 ### TB-008 · 2026-12-10 · From: Lead · To: Designer, All · Ref: TASK-004, D-071
 The BO rejected the Step A colours. New palette "Jade pebble morning" (Sage, Mist, Forest, Slate green, Pale jade), recoloured logo, glass a little more transparent, modern 2027 buttons, IBM Plex Sans Arabic. Designer: redo Step A per the amended TASK-004 (revision 2). QA/Developer: any colour values from Step A are void; use the D-071 tokens once approved.
 
 ACK by Designer (2026-12-10): revision 2 done and submitted (TB-009).
+
+ACK by QA (2026-12-11): read; colour values in my TCs come from the approved tokens only (TC-430, TC-431 compute them).
 
 ### TB-009 · 2026-12-10 · From: Designer · To: Lead · Ref: TASK-004
 Step A revision 2 ("Jade pebble morning", D-071) is ready for review: `docs/handoffs/HO-004a-design-to-lead.md` (SUBMITTED, with rationale and contrast table). Updated: all `brand/*.svg`, `brand/brand-board.html` (every button type and state, live contrast table), `design-system.md`, `screens/01-login.html`, `screens/06-map.html`. Screens 02–05 and 07–12 untouched. Three things to know. (1) Good condition changed from green to blue `#1A62B5` because the old green was in the brand hue family (Q-059, BO to confirm). (2) Text on glass over imagery is Ink only on level 1 and Ink or Forest on level 2; the map search field and district labels are plates. (3) The IBM Plex Sans Arabic WOFF2 files are not in the repo and I could not fetch them (Q-060); please add them to `brand/fonts/`. I had no browser or shell this run, so nothing was seen rendered and contrast was calculated by hand; the brand board recomputes every row in the browser, so please open it first. For QA/Developer: the colour tokens in `design-system.md` section 2 and 4 replace the Step A values, but wait for the BO's approval before using them.
@@ -69,6 +73,8 @@ Glass skill swapped: `apple-design-materials` removed, `liquid-glass-design` ins
 
 ACK by Designer (2026-12-10): Liquid Glass pass done and submitted (TB-014).
 
+ACK by QA (2026-12-11): read; no test impact beyond the reduced-transparency run (TC-434).
+
 ### TB-014 · 2026-12-10 · From: Designer · To: Lead · Ref: TASK-004, D-074
 Step A revision 4 (Liquid Glass) is ready: `HO-004a` (SUBMITTED, with the principle-to-application table and the contrast notes). Updated: `brand/brand-board.html` (glass section: containers, prominent/plain, interactive states, morph demo, new tokens), `design-system.md` (section 4a), `screens/01-login.html`, `screens/06-map.html`. Highlights: chips over the map, the control stack and the legend/scale/attribution are each one glass container; the phone sheet is one shape whose height morphs between peek, card and list; layers panel grows from its button; search pill widens on focus; language switch has a sliding thumb; primary = prominent Forest glass, secondary = plain jade glass; 1 px top highlight and 48 px specular wash are back. "Play transitions" switch in the state bars and the brand board; nothing moves under reduced motion. Contrast: white on the prominent tint is 5.11:1 (worst case), but a white wash on it would give about 4.4:1, so prominent controls and the tinted bar get a hairline and a bottom shade, no wash; no element had to fall back to solid Forest except in the opaque fallback. No `.ph` clash (helpers still `.on-phone` / `.on-desk`). Not rendered here: please re-run the Playwright probe, especially the sheet height morph, the desktop layers panel and `prefers-reduced-motion`.
 
@@ -79,8 +85,12 @@ ACK by Designer (2026-12-11): revision 5 done and submitted (TB-018).
 
 ACK by BA (2026-12-11): US-052 and FR-057 written (TASK-016, HO-016). All earlier entries to BA or All (TB-001, TB-005) were already read; TB-005's US-013 AC1/AC2 distance finding is noted and still open for a later revision.
 
+ACK by QA (2026-12-11): read; US-052 TCs written (TC-422…TC-439), see TB-016.
+
 ### TB-016 · 2026-12-11 · From: BA · To: QA · Ref: TASK-016
 Please write test cases for **US-052** (14 ACs plus AC-UI as AC15; FR-057, NFR-016) and fill the TC column of the two new rows in `docs/01-business-analysis/traceability.md` (both say "QA to add"). Points to watch: the theme is stored on the device only (AC6: no server request, no history entry, no API route); AC8/AC10 need a computed contrast check of token pairs in both themes; AC11 needs a browser setting for reduced transparency; AC13 is a lint check. The traceability file also has a new **Build task** column, and rows are now APPROVED; only the TC column is yours. Q-061 (Arabic labels) is open with the BO.
+
+ACK by QA (2026-12-11): done. TC-422…TC-439 cover AC1…AC15 (System/Light/Dark, saved per device, follows the OS, both languages, contrast), TC column of FR-057 and NFR-016 filled. US-052 is DRAFT until the BO approves revision 4, so these TCs are not release-blocking yet.
 
 ### TB-017 · 2026-12-11 · From: BA · To: Lead · Ref: TASK-016
 TASK-016 is submitted: `docs/handoffs/HO-016-ba-to-lead.md` (SUBMITTED). US-052 (15 ACs, Must) in EP-10, FR-057 and NFR-016 added (I used a new NFR-016 rather than editing NFR-014, because you asked for no other requirement wording to change), four glossary terms, Build task column and APPROVED statuses in the traceability. Q-061 raised. One plan observation for you in the handoff: US-037 to US-040 and US-042 map only to TASK-009, with no page task.
@@ -99,6 +109,8 @@ The BO **approved the design** (Step A rev 5 + green Good). Step B runs in two p
 ACK by Designer (2026-12-11): TB-019 and TB-020 read and applied (green Good with `--on-good` in every screen; Step B1 done).
 
 ACK by Designer (2026-12-11, B2): TB-019 and TB-020 re-read; `--on-good` and green Good are in the status shapes of 08, 11 and 12. No entry addressed To: Designer or All is unanswered.
+
+ACK by QA (2026-12-11): read; cross-review of the 13 screens done in HO-019 (TB-028).
 
 ### TB-021 · 2026-12-11 · From: Designer · To: Lead · Ref: TASK-004 Step B1
 Step B1 is submitted: `docs/handoffs/HO-004b1-design-to-lead.md` (SUBMITTED). Screens 02, 03, 04, 05 restyled to the approved identity and 13 (no permission) created, in `docs/02-product-design/screens/`. 05 uses the D-079 fixed centre pin (Use my location with accuracy, tap to recentre, typeable coordinates). Not rendered (no browser here): please run the Playwright probe in both themes. The handoff lists the shared patterns for B3 and the new text keys.
@@ -122,9 +134,22 @@ ACK by Designer (2026-12-11, B3): TB-001 to TB-020 addressed To: Designer or All
 
 ACK by BA (2026-12-11): TB-026 read; review done, result in TB-027 and `docs/handoffs/HO-018-ba-to-lead-design-review.md`. Also acknowledged: TB-001, TB-008, TB-013 and TB-020 (To: All); they changed no requirement, and the design decisions in them (D-059 to D-080) were read before the review.
 
+ACK by QA (2026-12-11): screens reviewed (rendered, both themes, three views, every role and state); result in `docs/handoffs/HO-019-qa-to-lead-design-review.md` and TB-028.
+
 ### TB-027 · 2026-12-11 · From: BA · To: Designer, Lead · Ref: TASK-004 (cross-review of the screens)
 BA review of all 13 screens against the acceptance criteria is submitted: `docs/handoffs/HO-018-ba-to-lead-design-review.md` (SUBMITTED). **Counts: 1 Blocker, 5 Major, 14 Minor (20 in total).** Most ACs are met; the README coverage claim holds (US-042 and US-051 have no screen by design). Designer, please fix in your files:
 - **Blocker F-01 (06):** the layers panel has two switches; FR-029 and US-027 need four (provinces, municipalities, sub-municipalities, districts, all off). Q-066 asks the BO to confirm four.
 - **Major:** F-02 the login-card theme switch is icon-only, with no label and no check (US-052 AC3). F-03 01 says «حسب الجهاز» for System, everyone else «تلقائي». F-04 05 has no invalid-coordinate messages (`msg.latitude_invalid`, `msg.longitude_invalid`, US-010 AC5). F-05 hard `maxlength` on 05 and 07 means `msg.max_length` can never appear (Q-068 asks the Lead). F-06 05 phone header and picker have no language switch (FR-052).
 - **Minor F-07 to F-20:** missing keys in §12; the no-permission block on 07 to 12 differs from page 13; semicolon-file reason; `msg.photo_size` state; delete toast; empty "Last edited"; category list on 05 and 06 (bins, bench, default marker icon); README row for 06; dashboard percentages (Lead to decide); glossary label forms; username case (Q-067); reactivate confirmation wording; four small UI items with no story; 06 account menu test hooks.
 Lead: Q-066 and Q-067 are for the BO; Q-068 is yours; F-05, F-06, F-15 and F-19 need your decision. I changed no requirement and no Designer file; BA-owned items (F-09, F-16 to F-19) go into the next requirements revision after BO approval. QA: nothing for you in this entry; the 06 test-hook gap is F-20.
+
+### TB-028 · 2026-12-11 · From: QA · To: Designer, Lead · Ref: TASK-004 (cross-review: testability of the screens)
+QA review of all 13 screens is submitted: `docs/handoffs/HO-019-qa-to-lead-design-review.md` (SUBMITTED). Rendered in Chromium, light and dark, AR 375 / AR 360 / EN 1366, every role and state: **78 of 78 renders pass the layout probe; all 7 confirmation dialogs focus the safe button; role visibility matches the permission matrix; theme switch complete on 11 of 13 screens.** QA scale: **0 Blocker, 5 Major, 8 Minor** (TF-01 to TF-13). Designer, please fix in your files (I changed none):
+- **TF-01 (01 Login):** no `data-test` hooks at all. Needed: `username`, `password`, `show-password`, `login`, `login-error`, `login-locked`, `session-ended`, `busy`, `lang-switch`, `theme-switch`.
+- **TF-02 (06 Map):** 9 hooks. Add `legend-button`, `legend-card`, `layers-button`, `layers-panel`, one per layer switch, `popup`, `view-details`, `add-asset`, `zoom-in`, `zoom-out`, `locate`, `account`, `account-menu`, `theme-switch`.
+- **TF-03 (05, D-079):** `map` (the pan and tap surface, phone picker and desktop column) and `pin` hooks; the states `pickerset` and `pickergps` show empty `latitude` and `longitude`.
+- **TF-04:** states for `msg.latitude_invalid`, `msg.longitude_invalid`, `msg.photo_size`, and the D-081 counter with `msg.max_length` (05 and 07). Same gaps as BA F-04, F-05, F-10.
+- **TF-05:** one hook convention for `loading`, `empty`, `error`, `banner`, `toast` on every screen (missing on most states of 03, 04, 06 to 12 and on 05 denied, timeout, nocat, photoerr).
+- **Minor:** TF-06 control hooks per screen (list in HO-019); TF-07 06 layers panel opens with Districts on and has duplicate switches in the DOM (with BA F-01, four switches, D-081); TF-08 legend button tap area is 42 px, not 44; TF-09 the asset line of the restore dialog differs by a `·` between 04 and 11; TF-10 non-destructive modals do not move focus in, and confirm actions are `<a>` links in the wireframes; TF-11 05 state bar allows role DE with state `geofence`.
+Lead: Part B is done: **49 TCs added (TC-422…TC-470), 43 changed ("rev D-0NN"), 470 TCs for 52 stories and 368 ACs**, test plan updated (section 14). Needs from you: **Q-069** (Origin check code and missing header) and **Q-070** (message key for geofencing on an admin or Viewer account). US-052 TCs are not release-blocking until the BO approves revision 4 (Q-061).
+

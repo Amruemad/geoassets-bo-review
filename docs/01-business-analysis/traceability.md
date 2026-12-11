@@ -19,7 +19,7 @@ Every FR has at least one story; every story traces to at least one FR (section 
 | FR-001 Log in (no hint which part is wrong) | brief (permissions), D-003, D-047 | US-001, US-008 | TASK-007, TASK-010 | TC-001–007, TC-051–055, TC-367 | APPROVED |
 | FR-002 Log out | brief (permissions) | US-002 | TASK-007, TASK-010 | TC-012–014, TC-368 | APPROVED |
 | FR-003 401, 8 h session + 60 min idle | brief, D-047, D-056 | US-001, US-003 | TASK-007, TASK-010 | TC-008–010, TC-013, TC-020 | APPROVED |
-| FR-004 Server role check, 403 in user's language, hidden UI | brief, D-004, D-050 | US-003 (+ permission AC in every data-changing story) | TASK-007, TASK-010 (+ the task of each data-changing story) | TC-015–024, TC-367–402 (matrix) | APPROVED |
+|  FR-004 Server role check, 403 in user's language, hidden UI | brief, D-004, D-050 | US-003 (+ permission AC in every data-changing story) | TASK-007, TASK-010 (+ the task of each data-changing story) | TC-015–024, TC-367–402 (matrix), TC-463, TC-464 | APPROVED  |
 | FR-005 Create user | D-003, D-004, D-047 | US-004 | TASK-007, TASK-010 | TC-025–033, TC-372 | APPROVED |
 | FR-006 Users list | D-003 | US-004 | TASK-007, TASK-010 | TC-025, TC-033, TC-371, TC-413 | APPROVED |
 | FR-007 Change role, last admin, clear districts | D-003, D-042, D-049 | US-005 | TASK-007, TASK-010 | TC-034–038, TC-373 | APPROVED |
@@ -27,12 +27,12 @@ Every FR has at least one story; every story traces to at least one FR (section 
 | FR-009 Deactivate / reactivate (Must) | D-042, D-065 | US-007 | TASK-007, TASK-010 | TC-044–050, TC-374 | APPROVED |
 | FR-010 Lockout (Must) | D-047, D-065 | US-008 | TASK-007, TASK-010 | TC-051–055 | APPROVED |
 | FR-011 Add asset (incl. Created by, save failure, double submit) | brief, D-013, D-043, D-044 | US-009, US-017 | TASK-009, TASK-012 | TC-056–066, TC-132–138, TC-384, TC-421 | APPROVED |
-| FR-012 Location on map or by coordinates (interaction-neutral) | brief, D-025, D-032 (6) | US-010, US-017 | TASK-009, TASK-012 | TC-067–074, TC-132 | APPROVED |
-| FR-013 Use my current location | D-052, D-039 | US-016, US-017 | TASK-012 | TC-127–131, TC-133, TC-136 | APPROVED |
+|  FR-012 Location on map or by coordinates (interaction-neutral) | brief, D-025, D-032 (6) | US-010, US-017 | TASK-009, TASK-012 | TC-067–074, TC-132, TC-446–455 | APPROVED  |
+|  FR-013 Use my current location | D-052, D-039 | US-016, US-017 | TASK-012 | TC-127–131, TC-133, TC-136, TC-448 | APPROVED  |
 | FR-014 Reject outside the Eastern Province | D-062, D-060, D-061 | US-011 | TASK-009, TASK-012 | TC-075–081, TC-130, TC-420 | APPROVED |
-| FR-015 Photos 1–3, JPG/PNG ≤ 10 MB, auth on photo files | brief, D-013, D-037 | US-012, US-015, US-017 | TASK-009, TASK-012 | TC-082–091, TC-124, TC-133, TC-392–395 | APPROVED |
+|  FR-015 Photos 1–3, JPG/PNG ≤ 10 MB, auth on photo files | brief, D-013, D-037 | US-012, US-015, US-017 | TASK-009, TASK-012 | TC-082–091, TC-124, TC-133, TC-392–395, TC-468 | APPROVED  |
 | FR-016 Nearby warning | brief, D-002, D-032 (1)(2), D-038, D-053 | US-013, US-014 | TASK-009, TASK-012 | TC-092–107, TC-110–112 | APPROVED |
-| FR-017 Edit asset (Last edited, ignored fields, conflict) | brief, D-004, D-044, D-032 (7) | US-014 | TASK-009, TASK-012 | TC-108–119, TC-385 | APPROVED |
+|  FR-017 Edit asset (Last edited, ignored fields, conflict) | brief, D-004, D-044, D-032 (7) | US-014 | TASK-009, TASK-012 | TC-108–119, TC-385, TC-453 | APPROVED  |
 | FR-018 Soft delete | brief, D-005 | US-015 | TASK-009, TASK-012 | TC-120–126, TC-387 | APPROVED |
 | FR-019 Asset details (incl. Created/Last edited; admin view of deleted) | brief, D-004, D-044, D-032 (8); A-02 | US-023 | TASK-011 | TC-175–180, TC-383 | APPROVED (ASSUMPTION: admin view of deleted) |
 | FR-020 Asset list (no Created/Last edited columns) | brief, D-044 | US-018 | TASK-011 | TC-139–145, TC-381 | APPROVED |
@@ -41,38 +41,38 @@ Every FR has at least one story; every story traces to at least one FR (section 
 | FR-023 Filter district/municipality (Arabic-name fallback) | D-016, D-060, D-061, D-064 | US-021 | TASK-011 | TC-161–169, TC-400 | APPROVED |
 | FR-024 Filter registration date (Riyadh days) | D-026, D-032 (4) | US-022 | TASK-011 | TC-170–174 | APPROVED |
 | FR-025 Combined filters shared by list and map | brief | US-020, US-026 | TASK-011, TASK-012 | TC-155–160, TC-192–196 | APPROVED |
-| FR-026 Map: ArcGIS SDK, Esri hybrid, clustering | brief, D-033, D-051 | US-024, US-026 | TASK-012 | TC-181–186, TC-192–196, TC-382 | APPROVED |
+|  FR-026 Map: ArcGIS SDK, Esri hybrid, clustering | brief, D-033, D-051 | US-024, US-026 | TASK-012 | TC-181–186, TC-192–196, TC-382, TC-440–445 | APPROVED  |
 | FR-027 Status by colour and icon | brief | US-024 | TASK-012 | TC-183, TC-415 | APPROVED |
 | FR-028 Marker popup (text only) | brief, D-032 (3) | US-025 | TASK-012 | TC-187–191 | APPROVED |
-| FR-029 Four boundary layers live from the map service; Al-Baha | D-016, D-020, D-060, D-061, D-063, D-064 | US-027 | TASK-008, TASK-012 | TC-197–204, TC-419 | APPROVED |
+|  FR-029 Four boundary layers live from the map service; Al-Baha | D-016, D-020, D-060, D-061, D-063, D-064 | US-027 | TASK-008, TASK-012 | TC-197–204, TC-419, TC-440, TC-445 | APPROVED  |
 | FR-030 Category list | brief, D-014 | US-028 | TASK-008, TASK-010 | TC-205–208, TC-377 | APPROVED |
 | FR-031 Add category | brief, D-002, D-015, D-040, D-046 | US-029 | TASK-008, TASK-010 | TC-209–216, TC-378 | APPROVED |
 | FR-032 Edit category | D-002 | US-030 | TASK-008, TASK-010 | TC-217–222, TC-379 | APPROVED |
 | FR-033 Delete unused category | brief, D-040 | US-031 | TASK-008, TASK-010 | TC-223–227, TC-380 | APPROVED |
 | FR-034 Seed categories | D-046 | US-028 | TASK-008, TASK-010 | TC-205 | APPROVED |
-| FR-035 Dashboard (incl. 0 assets) | brief, D-014 | US-032 | TASK-014 | TC-228–234, TC-402 | APPROVED |
+|  FR-035 Dashboard (incl. 0 assets) | brief, D-014 | US-032 | TASK-014 | TC-228–234, TC-402, TC-456, TC-457 | APPROVED  |
 | FR-036 Excel template with photo columns | D-008, D-018, D-048, D-055 | US-033 | TASK-013 | TC-235–241, TC-396 | APPROVED |
 | FR-037 CSV + photos upload, limits, Windows-1256 | D-008, D-048, D-055; A-06 | US-034, US-049 | TASK-013 | TC-242–255, TC-267–275, TC-397 | APPROVED (structure details ASSUMPTION) |
 | FR-038 Row validation in check order | D-008, D-031, D-048, D-032 (2), D-062 | US-034, US-040 | TASK-009, TASK-013 | TC-242–255, TC-316–319 | APPROVED |
 | FR-039 Exact duplicates skipped (incl. same file) | D-031, D-041 | US-035 | TASK-013 | TC-256–260, TC-264 | APPROVED |
 | FR-040 Nearby rows saved and flagged (incl. same file) | D-031, D-041 | US-035 | TASK-013 | TC-260–266 | APPROVED |
-| FR-041 Import progress and report; report visibility | D-008, D-031, D-032 (8); A-01 | US-050 | TASK-013 | TC-276–281, TC-398 | APPROVED (ASSUMPTION: visibility) |
+|  FR-041 Import progress and report; report visibility | D-008, D-031, D-032 (8); A-01 | US-050 | TASK-013 | TC-276–281, TC-398, TC-466 | APPROVED (ASSUMPTION: visibility)  |
 | FR-042 Download report, formula prefix | D-031, D-032 (3)(8) | US-036 | TASK-013 | TC-282–286, TC-399 | APPROVED |
-| FR-043 Geofence settings | D-010, D-012, D-019, D-030, D-049, D-061, D-064 | US-037 | TASK-009, TASK-010 | TC-287–294, TC-375 | APPROVED |
-| FR-044 Geofence on add; no boundaries → blocked | D-010, D-012, D-019, D-061 | US-038 | TASK-009, TASK-012 | TC-295–306 | APPROVED |
-| FR-045 Geofence on edit/move | D-036, D-061 | US-039 | TASK-009, TASK-012 | TC-307–315 | APPROVED |
+|  FR-043 Geofence settings | D-010, D-012, D-019, D-030, D-049, D-061, D-064 | US-037 | TASK-009, TASK-010 | TC-287–294, TC-375, TC-464 | APPROVED  |
+|  FR-044 Geofence on add; no boundaries → blocked | D-010, D-012, D-019, D-061 | US-038 | TASK-009, TASK-012 | TC-295–306, TC-465 | APPROVED  |
+|  FR-045 Geofence on edit/move | D-036, D-061 | US-039 | TASK-009, TASK-012 | TC-307–315, TC-453 | APPROVED  |
 | FR-046 Geofence on import | D-012, D-036 | US-040 | TASK-009, TASK-013 | TC-274, TC-316–319 | APPROVED |
 | FR-047 Own districts on map | D-012 | US-041 | TASK-012 | TC-320–322 | APPROVED |
 | FR-048 Record history | D-006, D-002 | US-042 | TASK-009 | TC-323–330 | APPROVED |
 | FR-049 View history (admin) | D-028 | US-043 | TASK-009, TASK-011 | TC-331–335, TC-390 | APPROVED |
-| FR-050 Deleted assets view | D-029 | US-044 | TASK-009, TASK-011 | TC-336–340, TC-389 | APPROVED |
-| FR-051 Restore (no nearby re-check) | D-029, D-032 (8); A-03 | US-045 | TASK-009, TASK-011 | TC-341–346, TC-388 | APPROVED (ASSUMPTION: no re-check) |
-| FR-052 Language switch, Arabic default, own preference | brief, D-050 | US-046 | TASK-010 | TC-347–353, TC-370 | APPROVED |
+|  FR-050 Deleted assets view | D-029 | US-044 | TASK-009, TASK-011 | TC-336–340, TC-389, TC-458 | APPROVED  |
+|  FR-051 Restore (no nearby re-check) | D-029, D-032 (8); A-03 | US-045 | TASK-009, TASK-011 | TC-341–346, TC-388, TC-458, TC-459 | APPROVED (ASSUMPTION: no re-check)  |
+|  FR-052 Language switch, Arabic default, own preference | brief, D-050 | US-046 | TASK-010 | TC-347–353, TC-370, TC-435 | APPROVED  |
 | FR-053 Digits | D-025 | US-047 | TASK-010 | TC-354–357 | APPROVED |
 | FR-054 Hijri + Gregorian, Riyadh, en-GB | D-026, D-032 (4) | US-048 | TASK-010 | TC-358–361 | APPROVED |
 | FR-055 Import with photos | D-034, D-055; A-06 | US-049 | TASK-013 | TC-267–275 | APPROVED (matching details ASSUMPTION) |
 | FR-056 Nightly backup and restore step | D-054 | US-051 | TASK-014 | TC-362–366 | APPROVED |
-| FR-057 Light/dark theme switch, saved on the device | D-075, D-076 | US-052 | TASK-006 (tokens), TASK-010 | QA to add | DRAFT |
+|  FR-057 Light/dark theme switch, saved on the device | D-075, D-076 | US-052 | TASK-006 (tokens), TASK-010 | TC-422–429, TC-432, TC-434, TC-435, TC-437–439 | DRAFT  |
 
 ## 2. Non-functional requirements
 
@@ -80,20 +80,20 @@ Every FR has at least one story; every story traces to at least one FR (section 
 |---|---|---|---|---|---|
 | NFR-001 Bilingual text | brief, D-015 | US-046 | TASK-010 | TC-347–353, TC-417 | APPROVED |
 | NFR-002 RTL/LTR checklist | brief | US-046 + AC-UI in every screen story | TASK-010 to TASK-014 (every page task) | AC-UI case of every screen (test-plan §12), TC-353, TC-418 | APPROVED |
-| NFR-003 Phone (360/375 px portrait) and desktop | brief, D-039, D-058 | US-017 + AC-UI in every screen story | TASK-010 to TASK-014 (every page task) | TC-014, TC-132–138, TC-145, TC-409, TC-410 + AC-UI (ENV-1/ENV-2) | APPROVED |
+|  NFR-003 Phone (360/375 px portrait) and desktop | brief, D-039, D-058 | US-017 + AC-UI in every screen story | TASK-010 to TASK-014 (every page task) | TC-014, TC-132–138, TC-145, TC-409, TC-410 + AC-UI (ENV-1/ENV-2), TC-442, TC-444, TC-455 | APPROVED  |
 | NFR-004 Browsers and smoke test | D-051 | US-017 | TASK-012 (smoke test over TASK-010 to TASK-014) | TC-133, TC-136, TC-408–410 | APPROVED |
 | NFR-005 Capacity, 20 concurrent users | brief, D-032 (8); A-04 | US-018, US-024 | TASK-011, TASK-012 | TC-139, TC-181, TC-412, TC-413 | APPROVED (ASSUMPTION: 20 concurrent) |
 | NFR-006 Performance (conditions in Phase 03) | D-051 | US-018, US-024, US-032 | TASK-011, TASK-012, TASK-014 (performance pass) | TC-139, TC-181, TC-231, TC-277, TC-411, TC-412, TC-414 | APPROVED |
-| NFR-007 Security, output safety | brief, D-032 (3), D-039 | US-001, US-003, US-004, US-009, US-019, US-025, US-029, US-034, US-036, US-043 | TASK-007 to TASK-013 | TC-031, TC-063, TC-153, TC-190, TC-214, TC-252, TC-284, TC-333, TC-367–402, TC-403–405 | APPROVED |
+|  NFR-007 Security, output safety | brief, D-032 (3), D-039 | US-001, US-003, US-004, US-009, US-019, US-025, US-029, US-034, US-036, US-043 | TASK-007 to TASK-013 | TC-031, TC-063, TC-153, TC-190, TC-214, TC-252, TC-284, TC-333, TC-367–402, TC-403–405, TC-467, TC-470 | APPROVED  |
 | NFR-008 Data stays local; only Esri base map (no key) and map-service boundary requests go out | brief, D-017, D-033, D-059, D-061 | US-024, US-027 | TASK-008, TASK-012 | TC-185, TC-407 | APPROVED |
 | NFR-009 History can't be changed | D-006 | US-042 | TASK-009 | TC-330, TC-391 | APPROVED |
 | NFR-010 Excel 2016 (UTF-8 and Windows-1256) | D-018, D-048 | US-033, US-034, US-036 | TASK-013 | TC-235–239, TC-244, TC-283 | APPROVED |
 | NFR-011 Local, portable deployment | D-017 | No story; Phase 06 install test | TASK-006 (compose), TASK-014 (HTTPS, backup); install test in Phase 06 | TC-364 (restore on a clean install); install test in Phase 06 | APPROVED |
 | NFR-012 Self-hosted fonts, scripts, SDK | D-017, D-033 | Cross-cutting (QA network capture) | TASK-006 to TASK-012 (cross-cutting) | TC-406 | APPROVED |
 | NFR-013 Boundaries only from the map service (live layers + loader copy); Al-Baha display | D-016, D-020, D-032 (5), D-060, D-061, D-062, D-063 | US-011, US-021, US-027, US-037, US-038, US-039 | TASK-008, TASK-009, TASK-010, TASK-011, TASK-012 | TC-168, TC-198, TC-203, TC-291, TC-305, TC-313, TC-419, TC-420 | APPROVED |
-| NFR-014 Status not by colour alone | brief | US-023, US-024, US-032 | TASK-011, TASK-012, TASK-014 | TC-175, TC-183, TC-232, TC-415 | APPROVED |
-| NFR-015 Simple (≤ 2 taps; add flow per Phase 02) | brief, D-051, D-032 (6) | US-009 (Phase 02 review) | TASK-009, TASK-012 | TC-416 | APPROVED |
-| NFR-016 Contrast in light and dark themes | D-075 | US-052 | TASK-006 (tokens), TASK-010 | QA to add | DRAFT |
+|  NFR-014 Status not by colour alone | brief | US-023, US-024, US-032 | TASK-011, TASK-012, TASK-014 | TC-175, TC-183, TC-232, TC-415, TC-433, TC-443 | APPROVED  |
+|  NFR-015 Simple (≤ 2 taps; add flow per Phase 02) | brief, D-051, D-032 (6) | US-009 (Phase 02 review) | TASK-009, TASK-012 | TC-416, TC-462 | APPROVED  |
+|  NFR-016 Contrast in light and dark themes | D-075 | US-052 | TASK-006 (tokens), TASK-010 | TC-430, TC-431, TC-433, TC-436, TC-438 | DRAFT  |
 
 ## 3. Business rules
 

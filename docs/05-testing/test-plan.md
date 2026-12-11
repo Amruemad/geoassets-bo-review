@@ -6,14 +6,14 @@
 | Task | TASK-015 |
 | Author | QA Engineer |
 | Status | SUBMITTED for Lead review |
-| Date | 2026-12-10 |
-| Approved inputs | `docs/01-business-analysis/` revision 3 (APPROVED by BO 2026-12-10); decisions D-001…D-068 |
-| Inputs not yet approved | `docs/03-engineering/architecture.md` and `plan.md` (SUBMITTED): API routes, status codes (section 6) and check order (section 7). Every test case that depends on them is marked **[ARCH]** in `test-cases.md`. Phase 02 screens (in redesign, D-067/D-068): UI steps are written interaction-neutral. |
-| Companion files | `test-cases.md` (TC-001…TC-421), `docs/01-business-analysis/traceability.md` (TC column) |
+| Date | 2026-12-10; revised 2026-12-11 (HO-019: Phase 02 designs, D-070, D-075, D-077, D-079, D-080, D-081) |
+| Approved inputs | `docs/01-business-analysis/` revision 3 (APPROVED by BO 2026-12-10); decisions D-001…D-081; Lead answers Q-055…Q-057 in D-070 and `architecture.md` §6–§7; the BO-approved design identity (Step A rev 5, 2026-12-11) |
+| Inputs not yet approved | `docs/03-engineering/architecture.md` and `plan.md` (SUBMITTED): API routes, status codes (section 6) and check order (section 7); cases that depend on them are marked **[ARCH]**. **US-052 (theme)** is DRAFT until the BO approves requirements revision 4 (Q-061 open for the Arabic labels): its 18 TCs (TC-422…TC-439) are written but not release-blocking until then. Phase 02 screens: SUBMITTED, in cross-review (HO-018, HO-019); the Phase 02 gate is open. Hooks marked † in the TCs are requested from the Designer in HO-019. |
+| Companion files | `test-cases.md` (TC-001…TC-470), `docs/01-business-analysis/traceability.md` (TC column), `docs/handoffs/HO-019-qa-to-lead-design-review.md` (screen testability review) |
 
 ## 1. Scope
 
-**In scope:** all 51 approved stories (47 Must, 3 Should, 1 Could), every acceptance criterion, NFR-001…NFR-015, the permission matrix for every API route in `architecture.md` section 6, and the minimum coverage tables from the `role-permissions`, `geo-postgis` and `bilingual-rtl` skills (section 11).
+**In scope:** all 52 stories (48 Must, 3 Should, 1 Could; US-052 is Must but still DRAFT), every acceptance criterion (368), NFR-001…NFR-016, the permission matrix for every API route in `architecture.md` section 6, and the minimum coverage tables from the `role-permissions`, `geo-postgis` and `bilingual-rtl` skills (section 11).
 
 **Out of scope (v1):**
 
@@ -42,8 +42,8 @@
 1. **The server is checked, not only the screen.** Every refused write is verified on three points: the status code and message key, the row count of the affected table unchanged, and the `asset_history` row count unchanged (stories' "Refused" convention).
 2. **Forbidden = 403 + no change + no history; logged out = 401** (AC-API convention). Each permission-matrix cell is a separate call with its own result.
 3. **Messages** are checked by glossary key: the expected text is the glossary text in the user's saved language (`glossary.md` §7–§8).
-4. **Location steps are interaction-neutral** ("set the location to P on the map") until the Phase 02 screens are approved (TB-003). The E2E scripts use a single helper `set_location(page, lat, lng)` so only one function changes when the interaction is fixed. Steps that need coordinates exactly use the coordinate fields.
-5. **Each count-based case starts from a known database state**: the 3 seed categories plus only the assets named in the TC (stories' convention). The reset is `tools/qa/reset_db.py` (calls the Developer's test-reset script; see Q-057).
+4. **Location steps use the D-079 picker**: a fixed centre pin; the map is panned or tapped under it; "Use my location" recentres on the GPS fix; the coordinates are typed in `latitude` / `longitude`. The E2E scripts use one helper `set_location(page, lat, lng)` (types the coordinates; the pan and tap cases TC-446…TC-455 drive the map directly). Steps that need exact coordinates always type them.
+5. **Each count-based case starts from a known database state**: the 3 seed categories plus only the assets named in the TC (stories' convention). The reset is `tools/qa/reset_db.py`, which calls the Developer's CLI `npm run db:reset:test`; that script refuses to run unless `NODE_ENV=test`, and there is no reset over HTTP (D-070; TC-470).
 6. **Evidence** goes to `docs/05-testing/evidence/`, named `TC-NNN-<view>.png` (views: `ar-360`, `ar-375`, `ar-1366`, `en-1366`), `TC-NNN-api.json` for API calls, `TC-NNN-har.har` for network captures, `TC-NNN-<device>.jpg` for manual device photos.
 7. **Python output encoding:** run QA scripts with `PYTHONIOENCODING=utf-8` (the Windows console is cp1256 and fails on Arabic output; seen when running `smoke_playwright.py` on 2026-12-10).
 
@@ -68,8 +68,9 @@
 | ENV-7 | **The BO's Excel 2016 build** (version and build number recorded in the evidence) | US-033 AC5, US-034 AC3 file creation, US-036 AC2 |
 | ENV-8 | **Performance reference machine**: "a normal office PC" (D-066 point 6). CPU, RAM, disk, OS and browser are recorded with each result. Which machine is still open (Q-058). | PERF cases |
 | ENV-9 | Docker Compose stack (`db`, `app`, `caddy`, `backup`) on the dev machine, with the **test configuration** (section 6) | All API/E2E runs |
+| Theme matrix | Every AC-UI view (ENV-1…ENV-4) is run in the **light and the dark theme** (D-075, US-052 AC15): Playwright `color_scheme`, and the `System` option once per screen. Reduced transparency is a separate run (TC-434). | AC-UI, contrast (TC-430, TC-431) |
 
-"AC-UI" in a test case means: run the screen in **ENV-1, ENV-2, ENV-3 and ENV-4** and pass the RTL checklist RC-01…RC-13 (section 11.3). One screenshot per view is saved.
+"AC-UI" in a test case means: run the screen in **ENV-1, ENV-2, ENV-3 and ENV-4, each in the light and the dark theme**, and pass the RTL checklist RC-01…RC-13 (section 11.3). One screenshot per view and theme is saved (`TC-NNN-<view>-<theme>.png`).
 
 ## 5. Test data
 
@@ -136,7 +137,7 @@ Generated by the Developer's seed script (TASK-014) with a fixed random seed: ex
 
 ## 6. Test configuration needed from the Developer
 
-The time-based ACs (US-001 AC6/AC6b, US-008 AC3, US-051) allow shortened settings in the test environment. QA needs these as server settings (environment variables), and a way to reset the database to the seed state between suites. Raised as **Q-057**.
+The time-based ACs (US-001 AC6/AC6b, US-008 AC3, US-051) use shortened settings in the test environment. **Answered (Q-057, D-070):** the limits are environment variables with production defaults (`SESSION_MAX_HOURS=8`, `SESSION_IDLE_MINUTES=60`, `LOCKOUT_MINUTES=15`, `LOCKOUT_ATTEMPTS=5`, `BACKUP_SCHEDULE`); `.env.test` shortens them; the test database is reset by `npm run db:reset:test` (needs `NODE_ENV=test`). TC-469 and TC-470 check both.
 
 | Setting | Production | Test value proposed |
 |---|---|---|
@@ -187,15 +188,15 @@ Status flow: `OPEN` → `IN FIX` → `READY FOR RETEST` → `CLOSED` (or `REOPEN
 
 | When | Build task | Test cases run (API first, then E2E when the pages exist) |
 |---|---|---|
-| Fri 11 Dec | TASK-007 auth, users | TC-001…TC-055 (API parts), permission matrix rows TC-367…TC-376, TC-403, TC-404 |
+| Fri 11 Dec | TASK-007 auth, users | TC-001…TC-055 (API parts), permission matrix rows TC-367…TC-376, TC-403, TC-404, **TC-461, TC-464, TC-467, TC-469, TC-470** |
 | Fri 11 Dec | TASK-008 loader, categories, province check | TC-419, TC-420, TC-205…TC-227 (API parts), TC-075…TC-081 (API), rows TC-377…TC-380, TC-400, TC-401 |
-| Fri 11 Dec | TASK-009 assets API | TC-056…TC-131 (API parts), TC-287…TC-319 (API parts), TC-323…TC-346 (API parts), rows TC-381…TC-395 |
-| Sat 12 Dec | TASK-010 pages 1 | E2E of TC-001…TC-055, TC-205…TC-227, TC-347…TC-361; AC-UI of login, no-permission, users, categories |
+| Fri 11 Dec | TASK-009 assets API | TC-056…TC-131 (API parts), TC-287…TC-319 (API parts), TC-323…TC-346 (API parts), rows TC-381…TC-395, **TC-463…TC-468, TC-453 (API part)** |
+| Sat 12 Dec | TASK-010 pages 1 | E2E of TC-001…TC-055, TC-205…TC-227, TC-347…TC-361, **TC-422…TC-439 (theme), TC-458…TC-462**; AC-UI of login, no-permission, users, categories |
 | Sat 12 Dec | TASK-011 pages 2 | TC-139…TC-180, E2E of TC-331…TC-346 |
-| Sat 12 Dec | TASK-012 pages 3 | E2E of TC-056…TC-138, TC-181…TC-204, TC-292…TC-322; ENV-1/ENV-2 phone flow |
+| Sat 12 Dec | TASK-012 pages 3 | E2E of TC-056…TC-138, TC-181…TC-204, TC-292…TC-322, **TC-440…TC-455**; ENV-1/ENV-2 phone flow |
 | Sun 13 Dec | TASK-013 import | TC-235…TC-286, TC-316…TC-319, rows TC-396…TC-399 |
 | Sun 13 Dec | TASK-014 dashboard, backup, HTTPS, seed | TC-228…TC-234, row TC-402, TC-362…TC-366, TC-421, PERF cases, first ENV-6 device check |
-| Mon 14 Dec | Phase 05 | Full regression of all P1 + P2 in the 4 views, the full permission matrix, PERF on ENV-8, devices (ENV-6), Excel 2016 (ENV-7), TC-403…TC-418; retests of fixed defects; `test-report.md` |
+| Mon 14 Dec | Phase 05 | Full regression of all P1 + P2 in the 4 views and both themes, the full permission matrix, PERF on ENV-8, devices (ENV-6), Excel 2016 (ENV-7), TC-403…TC-418, **TC-422…TC-470** (theme, map tools, picker, D-080, D-070); retests of fixed defects; `test-report.md` |
 
 Each Phase 04 run is posted on the team board To: Developer (cross-review duty), with any DEF-NNN.
 
@@ -254,11 +255,14 @@ Each Phase 04 run is posted on the team board To: Developer (cross-review duty),
 | RC-12 | Map controls on the start side, map not mirrored | TC-074, TC-186 |
 | RC-13 | Excel template and CSV accept Arabic; export with BOM, import with or without | TC-242, TC-243, TC-244, TC-282, TC-283 |
 
+| Theme / contrast (US-052, FR-057, NFR-016) | TC-422…TC-439 (all 15 ACs), AC-UI of every screen in both themes |
+| Phase 02 decisions | D-070 TC-463…TC-470 and the rev rows; D-077 TC-440…TC-445; D-079 TC-446…TC-455; D-080 TC-456…TC-462; D-081 TC-059, 061, 210, 353, 197 |
+
 Also covered from the skill: search normalization (TC-146…TC-149), digits in data (TC-356), dates with `Asia/Riyadh` and `en-GB` (TC-358, TC-359, TC-171), self-hosted font (TC-406).
 
 ## 12. Screen inventory and AC-UI cases
 
-The Phase 02 screen list is being redesigned; this list comes from the stories. It is aligned with the sitemap when the Designer posts that the screens are approved.
+The list comes from the stories and now matches the 13 Phase 02 screens (`screens/README.md`): 01 login, 02 home, 03 list, 04 details, 05 form, 06 map, 07 categories, 08 dashboard, 09 import, 10 users, 11 deleted, 12 history, 13 no permission. The state names in the screens' state bar are the states each AC-UI case must cover (see HO-019 section 3). Every AC-UI is run in both themes.
 
 | Screen / dialog | AC-UI TC | Screen / dialog | AC-UI TC |
 |---|---|---|---|
@@ -288,11 +292,27 @@ The Phase 02 screen list is being redesigned; this list comes from the stories. 
 
 | Item | Effect on testing | Handling |
 |---|---|---|
-| Architecture SUBMITTED, not approved | Status codes (403/409/422/404) and route paths in [ARCH] cases may change | Cases cite the code from `architecture.md` §6; updated if the approved version differs |
-| Phase 02 in redesign | UI steps and selectors unknown | Steps interaction-neutral; E2E helper functions isolate selectors; Designer posts on the board when approved (TB-003) |
-| Photos on create: part of `POST /assets` or a separate upload first? | US-012 API cases and the check order "photos before nearby" | **Q-055** |
-| `PATCH /assets/:id` not in the architecture; status codes for some refusals not stated (geofence on admin account, boundaries unavailable, other user's import report) | US-014 AC2/AC11, US-037 AC4, US-038 AC10, US-050 AC4 | **Q-056**; meanwhile the TCs expect "not 2xx + no change" |
-| Test settings and DB reset | Time-based cases take hours without them | **Q-057** |
+| Architecture SUBMITTED, not approved | Route paths in [ARCH] cases may change | Cases cite `architecture.md` §6 with D-070 (405, 422, 503, 403, photos in the multipart request, Origin check, `SameSite=Lax`); updated if the approved version differs |
+| Phase 02 hooks incomplete | 01 login has no `data-test` hooks and 06 map has 9 (HO-019 findings) | E2E helpers isolate selectors; hooks requested from the Designer; labels and roles used as a fallback |
+| US-052 not yet approved | Theme TCs may change if the BO changes revision 4 or the labels (Q-061) | TCs written; not release-blocking until approved |
+| Photos on create | Answered: inside the multipart request (D-070) | TC-468 and the rev rows |
+| Status codes for the four open refusals | Answered (D-070): 405, 422, 503, 403 | TC-463…TC-466 |
+| Origin check: response code and the case of a missing `Origin` header are not stated | TC-467 | **Q-069** (Developer/Lead); until answered the TC records the behaviour |
+| Test settings and DB reset | Answered (D-070) | TC-469, TC-470 |
 | Devices, Excel 2016, performance machine | MAN and PERF cases can't run without them | **Q-058** (testability review TR-08, TR-09, TR-05 still open) |
 | Coastal/island candidate points | US-011 AC1 may fail on a wrong candidate, not on the app | Verified on imagery and against the loaded polygon before use (TC-420) |
 | Live services (Esri, map service) unreachable on test day | US-024/US-027 live-layer cases blocked | Run them first in the day; US-027 AC7 tests the offline behaviour on purpose |
+
+## 14. Coverage numbers (revision 2026-12-11, HO-019)
+
+| Measure | Before (TASK-015, 2026-12-10) | Now |
+|---|---|---|
+| Stories | 51 (47 Must, 3 Should, 1 Could) | 52 (48 Must incl. US-052 DRAFT, 3 Should, 1 Could) |
+| Acceptance criteria | 353 | 368 (US-052: 15) |
+| Test cases | 421 (TC-001…TC-421) | **470** (TC-001…TC-470): 421 + 49 new |
+| Priority split | P1 262 (226 + 36 matrix rows), P2 144, P3 15 | **P1 278** (242 + 36 matrix rows), **P2 177**, **P3 15** |
+| TCs changed (marked "rev D-0NN") | — | 43: D-079 12, D-077 5, D-081 4, D-070 16, D-080 6 |
+| New TCs by topic | — | Theme US-052 18 (TC-422…439), map tools D-077 6 (440…445), location picker D-079 10 (446…455), D-080 7 (456…462), status codes and server rules D-070 8 (463…470) |
+| ACs without a TC | 0 | 0 (every one of the 368 ACs has at least one TC; US-052 AC1…AC15 each mapped) |
+| Permission matrix | 36 routes × 4 identities | 36 routes × 4 identities; 7 rows changed: TC-386 and TC-391 now 405, TC-392 and TC-393 now 404 (the photo routes were removed, D-070), TC-375, TC-398, TC-399 notes |
+| Screens reviewed for testability | 0 | 13 of 13 (HO-019); 78 renders (13 screens × 2 themes × 3 views) passed the layout probe |

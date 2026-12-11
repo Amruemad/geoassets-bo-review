@@ -1,0 +1,26 @@
+01-login ar 375 {"lang": "ar", "dir": "rtl", "theme": "dark", "west": [], "westN": 0, "dates": [], "sw": []}
+01-login en 1366 {"lang": "en", "dir": "ltr", "theme": "dark", "west": [], "westN": 0, "dates": [], "sw": []}
+02-home-navigation ar 375 {"lang": "ar", "dir": "rtl", "theme": "dark", "west": [], "westN": 0, "dates": [], "sw": []}
+02-home-navigation en 1366 {"lang": "en", "dir": "ltr", "theme": "dark", "west": [], "westN": 0, "dates": [], "sw": []}
+03-asset-list ar 375 {"lang": "ar", "dir": "rtl", "theme": "dark", "west": ["Light Pole 12", "عمود إنارة 4"], "westN": 2, "dates": ["١ رجب ١٤٤٨ هـ — ١٠ ديسمبر ٢٠٢٦", "٢٩ جمادى الآخرة ١٤٤٨ هـ — ٩ ديسمبر ٢٠٢٦", "٢٨ جمادى الآخرة ١٤٤٨ هـ — ٨ ديسمبر ٢٠٢٦"], "sw": []}
+03-asset-list en 1366 {"lang": "en", "dir": "ltr", "theme": "dark", "west": ["25 Jumada II 1448 AH", "1 Rajab 1448 AH", "10,000 assets", "GA-000124", "10 December 2026", "GA-000123"], "westN": 16, "dates": ["25 Jumada II 1448 AH", "1 Rajab 1448 AH"], "sw": []}
+04-asset-details ar 375 {"lang": "ar", "dir": "rtl", "theme": "dark", "west": [], "westN": 0, "dates": ["٢١ جمادى الآخرة ١٤٤٨ هـ — ١ ديسمبر ٢٠٢٦", "٢٩ جمادى الآخرة ١٤٤٨ هـ — ٩ ديسمبر ٢٠٢٦، ٢:٢٠ م"], "sw": []}
+04-asset-details en 1366 {"lang": "en", "dir": "ltr", "theme": "dark", "west": ["GA-000010", "26.420700", "50.088800", "21 Jumada II 1448 AH — 1 December 2026", "29 Jumada II 1448 AH — 9 December 2026, "], "westN": 5, "dates": ["21 Jumada II 1448 AH — 1 December 2026", "29 Jumada II 1448 AH — 9 December 2026, 14:20"], "sw": []}
+05-asset-form ar 375 {"lang": "ar", "dir": "rtl", "theme": "dark", "west": [], "westN": 0, "dates": [], "sw": []}
+05-asset-form en 1366 {"lang": "en", "dir": "ltr", "theme": "dark", "west": ["0 of 3", "1 to 3 photos, JPG or PNG, up to 10 MB e"], "westN": 2, "dates": [], "sw": []}
+06-map ar 375 {"lang": "ar", "dir": "rtl", "theme": "dark", "west": [], "westN": 0, "dates": [], "sw": []}
+06-map en 1366 {"lang": "en", "dir": "ltr", "theme": "dark", "west": ["10,000 assets", "GA-000010", "GA-000011", "Guide sign 4", "GA-000012", "Bench 7"], "westN": 20, "dates": [], "sw": []}
+07-categories ar 375 {"lang": "ar", "dir": "rtl", "theme": "dark", "west": [], "westN": 0, "dates": [], "sw": []}
+07-categories en 1366 {"lang": "en", "dir": "ltr", "theme": "dark", "west": ["10 m", "6", "10 m", "4", "10 m", "0"], "westN": 8, "dates": [], "sw": []}
+08-dashboard ar 375 {"lang": "ar", "dir": "rtl", "theme": "dark", "west": [], "westN": 0, "dates": [], "sw": []}
+08-dashboard en 1366 {"lang": "en", "dir": "ltr", "theme": "dark", "west": ["10", "5", "3", "2", "50%", "5"], "westN": 14, "dates": [], "sw": []}
+09-import ar 375 {"lang": "ar", "dir": "rtl", "theme": "dark", "west": ["الصور المذكورة في الأعمدة photo_1 إلى ph"], "westN": 1, "dates": [], "sw": []}
+09-import en 1366 {"lang": "en", "dir": "ltr", "theme": "dark", "west": ["1", "2", "3", "Up to 10,000 rows and 10 MB.", "The photos named in columns photo_1 to p"], "westN": 5, "dates": [], "sw": []}
+10-users ar 375 {"lang": "ar", "dir": "rtl", "theme": "dark", "west": ["admin1", "de1", "de2", "viewer1"], "westN": 4, "dates": [], "sw": []}
+10-users en 1366 {"lang": "en", "dir": "ltr", "theme": "dark", "west": ["admin1", "de1", "de2", "Geofencing on: 2 districts", "viewer1"], "westN": 5, "dates": [], "sw": []}
+11-deleted-assets ar 375 {"lang": "ar", "dir": "rtl", "theme": "dark", "west": [], "westN": 0, "dates": ["١ رجب ١٤٤٨ هـ — ١٠ ديسمبر ٢٠٢٦، ٩:٣٠ ص", "٢٨ جمادى الآخرة ١٤٤٨ هـ — ٨ ديسمبر ٢٠٢٦، ٢:٠٥ م"], "sw": []}
+11-deleted-assets en 1366 {"lang": "en", "dir": "ltr", "theme": "dark", "west": ["2 assets", "GA-000010", "1 Rajab 1448 AH — 10 December 2026, 09:3", "GA-000011", "28 Jumada II 1448 AH — 8 December 2026, "], "westN": 5, "dates": ["1 Rajab 1448 AH — 10 December 2026, 09:30", "28 Jumada II 1448 AH — 8 December 2026, 14:05"], "sw": []}
+12-change-history ar 375 {"lang": "ar", "dir": "rtl", "theme": "dark", "west": ["Tree 01", "Tree 1", "Tree 01", "Tree 1"], "westN": 4, "dates": ["٢٩ جمادى الآخرة ١٤٤٨ هـ — ٩ ديسمبر ٢٠٢٦، ٤:٢٠ م", "٢٨ جمادى الآخرة ١٤٤٨ هـ — ٨ ديسمبر ٢٠٢٦، ١٠:٠٥ ص", "٢٧ جمادى الآخرة ١٤٤٨ هـ — ٧ ديسمبر ٢٠٢٦، ٨:٤٠ ص"], "sw": []}
+12-change-history en 1366 {"lang": "en", "dir": "ltr", "theme": "dark", "west": ["GA-000040", "Tree 01", "29 Jumada II 1448 AH — 9 December 2026, ", "Tree 1", "Tree 01", "28 Jumada II 1448 AH — 8 December 2026, "], "westN": 16, "dates": ["29 Jumada II 1448 AH — 9 December 2026, 16:20", "28 Jumada II 1448 AH — 8 December 2026, 10:05", "27 Jumada II 1448 AH — 7 December 2026, 08:40"], "sw": []}
+13-no-permission ar 375 {"lang": "ar", "dir": "rtl", "theme": "dark", "west": [], "westN": 0, "dates": [], "sw": []}
+13-no-permission en 1366 {"lang": "en", "dir": "ltr", "theme": "dark", "west": [], "westN": 0, "dates": [], "sw": []}

@@ -1,0 +1,52 @@
+01-login light ar 375 checked 0 skipped 8 FAIL 0 
+01-login light en 1366 checked 0 skipped 8 FAIL 0 
+01-login dark ar 375 checked 0 skipped 8 FAIL 0 
+01-login dark en 1366 checked 0 skipped 8 FAIL 0 
+02-home-navigation light ar 375 checked 0 skipped 8 FAIL 0 
+02-home-navigation light en 1366 checked 11 skipped 0 FAIL 1 [{"t": "English", "r": 1.11, "px": 13.6, "cls": ""}]
+02-home-navigation dark ar 375 checked 0 skipped 8 FAIL 0 
+02-home-navigation dark en 1366 checked 11 skipped 0 FAIL 1 [{"t": "English", "r": 1.2, "px": 13.6, "cls": ""}]
+03-asset-list light ar 375 checked 34 skipped 7 FAIL 0 
+03-asset-list light en 1366 checked 69 skipped 0 FAIL 1 [{"t": "English", "r": 1.11, "px": 13.6, "cls": ""}]
+03-asset-list dark ar 375 checked 34 skipped 7 FAIL 0 
+03-asset-list dark en 1366 checked 69 skipped 0 FAIL 1 [{"t": "English", "r": 1.2, "px": 13.6, "cls": ""}]
+04-asset-details light ar 375 checked 18 skipped 5 FAIL 0 
+04-asset-details light en 1366 checked 33 skipped 1 FAIL 1 [{"t": "English", "r": 1.11, "px": 13.6, "cls": ""}]
+04-asset-details dark ar 375 checked 18 skipped 5 FAIL 0 
+04-asset-details dark en 1366 checked 33 skipped 1 FAIL 1 [{"t": "English", "r": 1.2, "px": 13.6, "cls": ""}]
+05-asset-form light ar 375 checked 19 skipped 2 FAIL 0 
+05-asset-form light en 1366 checked 27 skipped 3 FAIL 1 [{"t": "English", "r": 1.11, "px": 13.6, "cls": ""}]
+05-asset-form dark ar 375 checked 19 skipped 2 FAIL 0 
+05-asset-form dark en 1366 checked 27 skipped 3 FAIL 1 [{"t": "English", "r": 1.2, "px": 13.6, "cls": ""}]
+06-map light ar 375 checked 2 skipped 15 FAIL 0 
+06-map light en 1366 checked 45 skipped 3 FAIL 1 [{"t": "English", "r": 1.11, "px": 13.6, "cls": ""}]
+06-map dark ar 375 checked 2 skipped 15 FAIL 0 
+06-map dark en 1366 checked 45 skipped 3 FAIL 1 [{"t": "English", "r": 1.2, "px": 13.6, "cls": ""}]
+07-categories light ar 375 checked 18 skipped 6 FAIL 0 
+07-categories light en 1366 checked 38 skipped 1 FAIL 1 [{"t": "English", "r": 1.11, "px": 13.6, "cls": ""}]
+07-categories dark ar 375 checked 18 skipped 6 FAIL 0 
+07-categories dark en 1366 checked 38 skipped 1 FAIL 1 [{"t": "English", "r": 1.2, "px": 13.6, "cls": ""}]
+08-dashboard light ar 375 checked 32 skipped 5 FAIL 0 
+08-dashboard light en 1366 checked 43 skipped 0 FAIL 1 [{"t": "English", "r": 1.11, "px": 13.6, "cls": ""}]
+08-dashboard dark ar 375 checked 32 skipped 5 FAIL 0 
+08-dashboard dark en 1366 checked 43 skipped 0 FAIL 1 [{"t": "English", "r": 1.2, "px": 13.6, "cls": ""}]
+09-import light ar 375 checked 18 skipped 5 FAIL 1 [{"t": "استيراد", "r": 2.69, "px": 17, "cls": ""}]
+09-import light en 1366 checked 29 skipped 0 FAIL 2 [{"t": "English", "r": 1.11, "px": 13.6, "cls": ""}, {"t": "Import", "r": 2.69, "px": 16, "cls": ""}]
+09-import dark ar 375 checked 18 skipped 5 FAIL 1 [{"t": "استيراد", "r": 3.76, "px": 17, "cls": ""}]
+09-import dark en 1366 checked 29 skipped 0 FAIL 2 [{"t": "English", "r": 1.2, "px": 13.6, "cls": ""}, {"t": "Import", "r": 3.76, "px": 16, "cls": ""}]
+10-users light ar 375 checked 27 skipped 6 FAIL 0 
+10-users light en 1366 checked 48 skipped 1 FAIL 1 [{"t": "English", "r": 1.11, "px": 13.6, "cls": ""}]
+10-users dark ar 375 checked 27 skipped 6 FAIL 0 
+10-users dark en 1366 checked 48 skipped 1 FAIL 1 [{"t": "English", "r": 1.2, "px": 13.6, "cls": ""}]
+11-deleted-assets light ar 375 checked 16 skipped 2 FAIL 0 
+11-deleted-assets light en 1366 checked 34 skipped 0 FAIL 1 [{"t": "English", "r": 1.11, "px": 13.6, "cls": ""}]
+11-deleted-assets dark ar 375 checked 16 skipped 2 FAIL 0 
+11-deleted-assets dark en 1366 checked 34 skipped 0 FAIL 1 [{"t": "English", "r": 1.2, "px": 13.6, "cls": ""}]
+12-change-history light ar 375 checked 47 skipped 2 FAIL 0 
+12-change-history light en 1366 checked 53 skipped 0 FAIL 1 [{"t": "English", "r": 1.11, "px": 13.6, "cls": ""}]
+12-change-history dark ar 375 checked 47 skipped 2 FAIL 0 
+12-change-history dark en 1366 checked 53 skipped 0 FAIL 1 [{"t": "English", "r": 1.2, "px": 13.6, "cls": ""}]
+13-no-permission light ar 375 checked 2 skipped 7 FAIL 0 
+13-no-permission light en 1366 checked 9 skipped 1 FAIL 1 [{"t": "English", "r": 1.11, "px": 13.6, "cls": ""}]
+13-no-permission dark ar 375 checked 2 skipped 7 FAIL 0 
+13-no-permission dark en 1366 checked 9 skipped 1 FAIL 1 [{"t": "English", "r": 1.2, "px": 13.6, "cls": ""}]

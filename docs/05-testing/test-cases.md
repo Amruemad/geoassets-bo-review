@@ -5,7 +5,7 @@
 | Phase | 05 Testing & QA (written early, TASK-015) |
 | Author | QA Engineer |
 | Status | SUBMITTED for Lead review |
-| Date | 2026-12-10 |
+| Date | 2026-12-10; revised 2026-12-11 (HO-019: D-070, D-075, D-077, D-079, D-080, D-081; TC-422…TC-470 added; rows marked "(rev D-0NN)" changed) |
 | Source | `docs/01-business-analysis/user-stories.md` revision 3 (APPROVED); `docs/03-engineering/architecture.md` §6–§7 (SUBMITTED, cases marked **[ARCH]**) |
 | Plan | `test-plan.md` (environments, data, priorities, run order) |
 
@@ -15,12 +15,13 @@
 |---|---|
 | **Level** | `API` (Developer Vitest; QA re-runs P1 and the matrix) · `DB` (database-level Vitest) · `E2E` (QA Playwright) · `MAN` (manual: device, Excel 2016, host) · `PERF` |
 | **Pri** | P1 release-blocking · P2 other Must · P3 Should/Could (`test-plan.md` §3) |
-| **AC-UI** | Run the screen in ENV-1 (AR 360), ENV-2 (AR 375), ENV-3 (AR 1366), ENV-4 (EN 1366); pass RTL checklist RC-01…RC-13 (`test-plan.md` §11.3); one screenshot per view `TC-NNN-<view>.png` |
+| **AC-UI** (rev D-075) | Run the screen in ENV-1 (AR 360), ENV-2 (AR 375), ENV-3 (AR 1366), ENV-4 (EN 1366), **each in the light and the dark theme** (US-052 AC15); pass RTL checklist RC-01…RC-13 (`test-plan.md` §11.3); one screenshot per view and theme `TC-NNN-<view>-<theme>.png` |
 | **REFUSED(code, key)** | Response status = `code`; body `{code, message}` with the glossary text of `key` in the user's saved language; the affected table's row count unchanged; `asset_history` row count unchanged. In the UI the same `key` text is shown. |
 | **FORBIDDEN** | REFUSED(403, `msg.forbidden`) |
-| **Set location X** | Set the asset location to point X on the map, by the interaction of the approved Phase 02 design (helper `set_location`). Where exact coordinates matter, X is typed in the coordinate fields. |
+| **Set location X** (rev D-079) | Location picker = a **fixed centre pin**: the pin never moves, the map is panned under it; a tap on the map recentres on the tapped point; "Use my location" (`use-my-location`, `picker-locate`, `map-locate`) recentres on the GPS position and shows the accuracy; the coordinates are shown under the map (`latitude`, `longitude`) and can be typed. Helper `set_location(page, lat, lng)` types the coordinates (exact) or, for pan and tap TCs, drives the map. Phone: picker opened by `set-on-map` or `preview`, closed by `use-this-location`; desktop: no separate picker. |
 | **Points** | P, N-xx, B-xx, Al Khobar, Dhahran, Riyadh… as in `user-stories.md` Shared test data and `test-plan.md` §5 |
 | **Seed state** | 3 seed categories (10 m each), users of `test-plan.md` §5.1, no assets, unless the TC says otherwise |
+| **Hooks** | Selectors are the `data-test` names in each screen's note (`docs/02-product-design/screens/`). A name marked † is requested from the Designer in HO-019 and does not exist yet. |
 | `GA-000010` | Unless stated: "Street light A", Street lights, Good condition, at P, 1 photo, created by `de1` |
 
 Every **refused write** checks the database and history (rule 1 of the plan). Every TC saves evidence under `docs/05-testing/evidence/`.
@@ -135,9 +136,9 @@ Every **refused write** checks the database and history (rule 1 of the plan). Ev
 | TC-056 | AC1 | data_entry | Seed state; no Street lights within 10 m of P | `de1` adds name `عمود ١٢ - شارع العليا`, Street lights, Good condition, set location P, 1 photo, empty notes; Save | Details: asset number matches `^GA-\d{6,}$` (Arabic shows `GA-` + Arabic-Indic digits); registration date = today in Riyadh, Hijri and Gregorian; Created by = `de1`'s full name; Last edited by/on empty; one "Created" history entry | E2E + API | P1 |
 | TC-057 | AC2 | data_entry, admin | — | `de1` and `admin1` send `POST /api/assets` in parallel (10 pairs, same second) | 20 distinct asset numbers; no error | API | P1 |
 | TC-058 | AC3 | data_entry | — | `POST /api/assets` with `asset_no=GA-999999`, `registered_at=2020-01-01`, `created_by={admin1 id}`, `last_edited_by={admin1 id}`, `deleted_at=2026-01-01` | 201; server-generated number; `registered_at` = now; Created by = `de1`; Last edited empty; asset listed (not deleted) | API | P1 |
-| TC-059 | AC4 | data_entry | — | Save with name empty; `"   "`; 150 chars; 151 chars | Empty and spaces → REFUSED(422 [ARCH], `msg.required`); 150 → saved; 151 → `msg.max_length` (150) | API + E2E | P2 |
+| TC-059 (rev D-081) | AC4 | data_entry | — | Save with name empty; `"   "`; 150 chars; 151 chars | Empty and spaces → REFUSED(422 [ARCH], `msg.required`); 150 → saved; 151 → `msg.max_length` (150); in the form there is no hard `maxlength`: a live counter shows near the limit, the message appears inline at 151 and Save is blocked until fixed (Q-068) | API + E2E | P2 |
 | TC-060 | AC5 | data_entry | — | Open the form; save without category; save without status | Status list has exactly Good condition, Needs maintenance, Out of service, none preselected; each missing field → `msg.required`, nothing saved | E2E + API | P2 |
-| TC-061 | AC6 | data_entry | — | Notes of 1,000 and 1,001 chars | 1,000 → saved; 1,001 → `msg.max_length` (1,000) | API + E2E | P2 |
+| TC-061 (rev D-081) | AC6 | data_entry | — | Notes of 1,000 and 1,001 chars | 1,000 → saved; 1,001 → `msg.max_length` (1,000); counter and Save block as in TC-059 | API + E2E | P2 |
 | TC-062 | AC7 | data_entry | Arabic UI | Save name `Light Pole 12`; open Arabic details | Stored exactly `Light Pole 12`; displayed LTR inside `<bdi>` or `dir="auto"` | E2E | P2 |
 | TC-063 | AC8 | data_entry | — | Save name `<img src=x onerror=alert(1)>`; open list, details, map popup, trigger the nearby dialog with a second asset, open history as admin | Literal text in all 5 places; no `img` element created; no dialog/alert fired (Playwright `page.on("dialog")` never called) | E2E | P1 |
 | TC-064 | AC9 | data_entry | All 3 categories deleted (DB) | Open Add asset | `msg.no_categories` instead of the category list; Save not available | E2E | P2 |
@@ -148,14 +149,14 @@ Every **refused write** checks the database and history (rule 1 of the plan). Ev
 
 | TC | AC | Role | Preconditions / data | Steps | Expected | Level | Pri |
 |---|---|---|---|---|---|---|---|
-| TC-067 | AC1 | data_entry | Add asset form | Set location P on the map | Fields show `26.420700` / `50.088800`; in Arabic `٢٦٫٤٢٠٧٠٠` / `٥٠٫٠٨٨٨٠٠` | E2E | P1 |
-| TC-068 | AC2 | data_entry | Location P set | Change location on the map to Al Khobar | Fields show `26.279400` / `50.198000` (± the map's pick precision, recorded) | E2E | P2 |
-| TC-069 | AC3 | data_entry | — | Type latitude `٢٦٫٤٢٠٧`, longitude `٥٠٫٠٨٨٨`; save | Map shows P; stored `26.420700`, `50.088800` (API `GET`) | E2E + API | P1 |
+| TC-067 (rev D-079) | AC1 | data_entry | Add asset form: phone picker (ENV-2) and the desktop map column (ENV-4) | Set location P with `set_location`: phone, open the picker (`set-on-map` or `preview`), pan the map until the fixed centre pin is on P, tap `use-this-location`; desktop, pan the map under the pin | `latitude` / `longitude` show `26.420700` / `50.088800`; in Arabic `٢٦٫٤٢٠٧٠٠` / `٥٠٫٠٨٨٨٠٠`; on the phone the form's location card shows the preview and the same values | E2E | P1 |
+| TC-068 (rev D-079) | AC2 | data_entry | Location P set | Tap the map at Al Khobar (a tap recentres on the tapped point), then pan the map 200 px | After the tap the fields show `26.279400` / `50.198000` (± the map's pick precision, recorded); after the pan they show the new centre and the pin has not moved | E2E | P2 |
+| TC-069 (rev D-079) | AC3 | data_entry | — | Type latitude `٢٦٫٤٢٠٧` and longitude `٥٠٫٠٨٨٨` in `latitude` / `longitude` (picker and desktop); save | The map pans so the pin is on P (centre within 1 m of P); stored `26.420700`, `50.088800` (API `GET`) | E2E + API | P1 |
 | TC-070 | AC4 | data_entry | — | Save with latitude `26.42070049`; second asset with `26.4207005` | Stored `26.420700` and `26.420701` | API | P2 |
 | TC-071 | AC5 | data_entry | — | Latitude `abc`, `95`; longitude `abc`, `181` | `msg.latitude_invalid` ×2; `msg.longitude_invalid` ×2; nothing saved | API + E2E | P2 |
 | TC-072 | AC6 | data_entry | — | Save with no location; with latitude only | `msg.location_required`; nothing saved | API + E2E | P2 |
-| TC-073 | AC7 | data_entry | — | Inspect the coordinate inputs | `inputmode="decimal"` on both | E2E | P2 |
-| TC-074 | AC8 | data_entry | Arabic UI | AC-UI for the location map in the form | Map not mirrored (north up, east right, labels readable); zoom/locate controls on the start side (right in Arabic, left in English) | E2E | P2 |
+| TC-073 (rev D-079) | AC7 | data_entry | — | Inspect `latitude` and `longitude` in the form, the picker and the desktop map column | `inputmode="decimal"` on both; displayed LTR; height ≥ 44 px | E2E | P2 |
+| TC-074 (rev D-079) | AC8 | data_entry | Arabic UI | AC-UI for the location card, the phone picker and the desktop map column | Map not mirrored (north up, east right, labels readable); the pin is never mirrored and sits at the centre of the visible map (x ± 1 px; y at the middle between the picker header and the bottom bar ± 2 px); zoom / `picker-locate` controls on the start side (right in Arabic, left in English); coordinates LTR; both themes | E2E | P2 |
 
 ### US-011 · Reject a location outside the Eastern Province (Must)
 
@@ -175,13 +176,13 @@ Every **refused write** checks the database and history (rule 1 of the plan). Ev
 |---|---|---|---|---|---|---|---|
 | TC-082 | AC1 | data_entry | Valid asset, 0 photos | Save | REFUSED(422 [ARCH], `msg.photo_required`) | API + E2E | P1 |
 | TC-083 | AC2 | data_entry | — | Save with 1 photo; another with 3 photos | Both saved; details show 1 and 3 photos | E2E | P1 |
-| TC-084 | AC3 | data_entry | 3 photos attached in the form | Look for Add photo; send a create request with 4 photos (Q-055) | Add photo hidden; API REFUSED(422, `msg.photo_max`) | E2E + API [ARCH] | P1 |
-| TC-085 | AC4 | data_entry | `photo-10485760.jpg`, `photo-10485761.jpg` | Attach each and save | 10,485,760 bytes → accepted; 10,485,761 → `msg.photo_size` (413 or 422 [ARCH]) | API + E2E | P1 |
+| TC-084 (rev D-070) | AC3 | data_entry | 3 photos attached in the form | Look for Add photo; send `POST /api/assets` and `PUT /api/assets/{id}` multipart with 4 images (photos travel inside the request, D-070) | Add photo hidden; API REFUSED(422, `msg.photo_max`), nothing created or changed, no photo file left on disk | E2E + API [ARCH] | P1 |
+| TC-085 (rev D-070) | AC4 | data_entry | `photo-10485760.jpg`, `photo-10485761.jpg` | Attach each and save | 10,485,760 bytes → accepted; 10,485,761 → REFUSED(413, `msg.photo_size`) (architecture §6: 413 file too large) | API + E2E | P1 |
 | TC-086 | AC5 | data_entry | `photo.gif`, `photo.heic`, `not-image.jpg`, `photo-ok.png` | Attach each and save | gif, heic, fake jpg → `msg.photo_type`; png accepted | API | P1 |
 | TC-087 | AC6 | data_entry | A 10 MB JPG | Save; download the stored photo | Stored file smaller than the original; opens in Chrome, Edge (ENV-5) and Safari (ENV-6) | API + MAN | P2 |
 | TC-088 | AC7 | data_entry | 2 photos attached | Remove one before saving; save | 1 thumbnail remains; asset has 1 photo | E2E | P2 |
 | TC-089 | AC8 | data_entry | ENV-6 iPhone and Android | Tap Add photo | Choice to take a photo with the camera or pick from the gallery, on both phones | MAN | P1 |
-| TC-090 | AC9 | viewer | Asset with 1 photo | `viewer1` `POST /api/assets/{id}/photos` and `DELETE /api/assets/{id}/photos/{photoId}`; logged out `GET /api/photos/{file}` | FORBIDDEN ×2, photo count unchanged; logged-out GET → 401 | API [ARCH] | P1 |
+| TC-090 (rev D-070) | AC9 | viewer | Asset with 1 photo | `viewer1` sends `POST /api/assets` (multipart with 1 image) and `PUT /api/assets/{id}` (multipart changing the photos); logged out `GET /api/photos/{file}`; any role `POST /api/assets/{id}/photos` | Both writes FORBIDDEN, asset and photo counts unchanged; logged-out GET → 401; the separate photo route does not exist (404 or 405, D-070) | API [ARCH] | P1 |
 | TC-091 | AC10 | data_entry | — | AC-UI for the photo area (thumbnails, Remove, every photo message) | Checklist passes | E2E | P2 |
 
 ### US-013 · Warn about a nearby asset of the same category (Must)
@@ -212,7 +213,7 @@ Setup for all: `GA-000010` "Street light A", Street lights at P; Street lights d
 | TC | AC | Role | Preconditions / data | Steps | Expected | Level | Pri |
 |---|---|---|---|---|---|---|---|
 | TC-108 | AC1 | data_entry | `GA-000010` Good condition | `de1` changes status to Needs maintenance | Details and list show Needs maintenance; Last edited by `de1`, Last edited on = now (Riyadh); history "Status: Good condition → Needs maintenance" by `de1` | E2E + API | P1 |
-| TC-109 | AC2 | data_entry | `GA-000010` | Check edit form; send `PUT` with `asset_no`, `registered_at`, `created_by`, `deleted_at`, `deleted=true` (and same with `PATCH`) | Asset number, registration date and Created by read-only; sent values ignored; asset still listed, `deleted_at` null | API + E2E | P1 |
+| TC-109 (rev D-070) | AC2 | data_entry | `GA-000010` | Check edit form; send `PUT` with `asset_no`, `registered_at`, `created_by`, `deleted_at`, `deleted=true` (and `PATCH`, which returns 405) | Asset number, registration date and Created by read-only; sent values ignored; asset still listed, `deleted_at` null | API + E2E | P1 |
 | TC-110 | AC3 | data_entry | `GA-000010` only Street lights near P | Edit notes only, save | Saved, no nearby warning | API | P1 |
 | TC-111 | AC4 | data_entry | `GA-000011` Street lights at N-30 | Move it to N-03 | Warning lists `GA-000010` | API + E2E | P1 |
 | TC-112 | AC5 | data_entry | `GA-000012` Trees at N-03 | Change category to Street lights (no move); separately change only status | Category change → warning lists `GA-000010`; status-only change → saved, no nearby check (no 409) | API | P1 |
@@ -221,7 +222,7 @@ Setup for all: `GA-000010` "Street light A", Street lights at P; Street lights d
 | TC-115 | AC8 | data_entry, admin | Both open `GA-000010` (same `version`) | `admin1` saves a notes change; then `de1` saves a status change | `de1` REFUSED(409 [ARCH], `msg.edit_conflict`); `admin1`'s change stays; no history entry for `de1` | API + E2E | P1 |
 | TC-116 | AC9 | data_entry, admin | `GA-000099` soft-deleted | `de1` and `admin1` send `PUT` | 404 for both; unchanged | API | P1 |
 | TC-117 | AC10 | data_entry | — | Repeat the validation inputs of TC-059…TC-061, TC-071, TC-072, TC-076, TC-085, TC-086 on the edit form | Same messages as on add | API + E2E | P2 |
-| TC-118 | AC11 | viewer | `GA-000010` | `viewer1` opens details; sends `PUT` and `PATCH /api/assets/{id}`; logged out | No Edit action; FORBIDDEN for `PUT`; `PATCH` not 2xx (403, 404 or 405 per Q-056), unchanged; logged out 401 | E2E + API [ARCH] | P1 |
+| TC-118 (rev D-070) | AC11 | viewer | `GA-000010` | `viewer1` opens details; sends `PUT` and `PATCH /api/assets/{id}`; logged out | No Edit action; FORBIDDEN for `PUT`; `PATCH` → 405 (D-070), unchanged; logged out 401 | E2E + API [ARCH] | P1 |
 | TC-119 | AC12 | data_entry | — | AC-UI for Edit asset form and the conflict message | Checklist passes | E2E | P2 |
 
 ### US-015 · Delete an asset (soft delete) (Must)
@@ -240,19 +241,19 @@ Setup for all: `GA-000010` "Street light A", Street lights at P; Street lights d
 
 | TC | AC | Role | Preconditions / data | Steps | Expected | Level | Pri |
 |---|---|---|---|---|---|---|---|
-| TC-127 | AC1 | data_entry | Playwright `geolocation` = P, permission granted; ENV-2 | Tap "Use my current location" | Map and fields show `26.420700` / `50.088800` | E2E | P1 |
-| TC-128 | AC2 | data_entry | Permission denied | Tap the button | `msg.location_denied`; form still usable (location can be set on the map and saved) | E2E | P2 |
-| TC-129 | AC3 | data_entry | Geolocation never answers (stubbed `getCurrentPosition` with no callback) | Tap; wait 16 s | `msg.location_timeout` at 15 s (± 1 s) | E2E | P2 |
-| TC-130 | AC4 | data_entry | Geolocation = Riyadh | Tap; fill the rest; save | `msg.outside_province`; nothing saved | E2E | P1 |
-| TC-131 | AC5 | data_entry | — | AC-UI for the button and the 3 messages | Checklist passes | E2E | P2 |
+| TC-127 (rev D-079) | AC1 | data_entry | Playwright `geolocation` = P, accuracy 8 m, permission granted; ENV-2 and ENV-4 | Tap "Use my current location" (`use-my-location`, then `picker-locate` in the picker and `map-locate` on desktop) | The map recentres on P, the pin is on P, `latitude` / `longitude` show `26.420700` / `50.088800`; `accuracy` shows ±8 m (Arabic `الدقة ±٨ م`) and a translucent accuracy circle is drawn; with accuracy 120 m the circle and the line show 120 m | E2E | P1 |
+| TC-128 (rev D-079) | AC2 | data_entry | Permission denied | Tap the button | `msg.location_denied`; the pin and the previous location are unchanged; the map can still be panned or tapped, the location set that way, and the asset saved | E2E | P2 |
+| TC-129 (rev D-079) | AC3 | data_entry | Geolocation never answers (stubbed `getCurrentPosition` with no callback) | Tap; wait 16 s | `loc.finding` is shown while waiting, then `msg.location_timeout` at 15 s (± 1 s); the pin and previous location unchanged | E2E | P2 |
+| TC-130 (rev D-079) | AC4 | data_entry | Geolocation = Riyadh | Tap (the map recentres on Riyadh and "Use this location" is accepted); fill the rest; save | `msg.outside_province`; nothing saved | E2E | P1 |
+| TC-131 (rev D-079) | AC5 | data_entry | — | AC-UI for the button, the accuracy line and the 3 messages (`loc.finding`, `msg.location_denied`, `msg.location_timeout`) | Checklist passes | E2E | P2 |
 
 ### US-017 · Register an asset in the field on a phone (Must)
 
 | TC | AC | Role | Preconditions / data | Steps | Expected | Level | Pri |
 |---|---|---|---|---|---|---|---|
-| TC-132 | AC1 | data_entry | ENV-1 and ENV-2, emulated geolocation P | Add asset: name, category, status, current location, 3 photos (file chooser), notes; Save | Every field, the map and Save reachable; `document.documentElement.scrollWidth` ≤ viewport width at every step; asset saved | E2E | P1 |
+| TC-132 (rev D-079) | AC1 | data_entry | ENV-1 and ENV-2, emulated geolocation P | Add asset: name, category, status, current location (or the picker), 3 photos (file chooser), notes; Save | Every field, the map and Save reachable; `document.documentElement.scrollWidth` ≤ viewport width at every step; asset saved | E2E | P1 |
 | TC-133 | AC1 | data_entry | ENV-6 iPhone and Android over HTTPS | Same flow with 3 **camera** photos and real GPS standing in the office | Saved on both phones; no horizontal page scroll | MAN | P1 |
-| TC-134 | AC2 | data_entry | ENV-1, ENV-2; nearby situation (N-09) | Save | Save anyway and Cancel both inside the viewport without scrolling | E2E | P1 |
+| TC-134 (rev D-079) | AC2 | data_entry | ENV-1, ENV-2; nearby situation (N-09) | Save | `save-anyway` (first on the start side, right in Arabic) and `cancel-nearby` (focused) both inside the viewport without scrolling | E2E | P1 |
 | TC-135 | AC3 | data_entry | ENV-2; 3 photos attached | Set the context offline (`context.set_offline(True)`), tap Save; go online; tap Save | `msg.save_failed`; every field and photo kept; second Save → saved once | E2E | P1 |
 | TC-136 | AC4 | data_entry | ENV-6 phones at the HTTPS address | Tap Add photo; tap Use my current location | Camera opens; browser asks for location permission | MAN | P1 |
 | TC-137 | AC5 | data_entry | ENV-2 | Tap Save twice within 1 s (also: two identical `POST` in parallel without the UI) | Exactly one asset created | E2E + API | P1 |
@@ -335,7 +336,7 @@ Boundary fixture loaded (plan §5.4).
 | TC-176 | AC2 | viewer | — | Tap a thumbnail; close | Full-size photo opens and closes | E2E | P2 |
 | TC-177 | AC3 | all | — | Open details as `viewer1`, `de1`, `admin1` | `viewer1`: no Edit/Delete/History; `de1`: Edit only; `admin1`: Edit, Delete, History | E2E | P1 |
 | TC-178 | AC4 | viewer, data_entry | `GA-000099` soft-deleted | `viewer1`, `de1` open `/assets/GA-000099`; `GET /api/assets/{id}` | `msg.not_found` page; API 404 | E2E + API | P1 |
-| TC-179 | AC4 | admin | `GA-000099` soft-deleted | `admin1` opens `/assets/GA-000099` | Details with "Deleted" label, Restore, no Edit (A-02) | E2E | P2 |
+| TC-179 (rev D-080) | AC4 | admin | `GA-000099` soft-deleted | `admin1` opens `/assets/GA-000099` | Details with "Deleted" label, `restore` visible, no `edit` and no `delete` (A-02); `restore` opens `restore-dialog` with Cancel focused (same dialog as screen 11, TC-458); `de1` and `viewer1` get `not-found` | E2E | P2 |
 | TC-180 | AC5 | viewer | — | AC-UI for details and not-found page | Checklist passes; asset number and coordinates LTR-isolated; Arabic-Indic digits in Arabic | E2E | P2 |
 
 ---
@@ -348,10 +349,10 @@ Boundary fixture loaded (plan §5.4).
 |---|---|---|---|---|---|---|---|
 | TC-181 | AC1 | viewer | 10,000-asset seed, ENV-8, desktop | `viewer1` opens the map; time from navigation to the cluster layer drawn (layer view `updating=false`) (5 runs) | Esri hybrid base map (imagery + labels); sum of cluster counts = 10,000; median ≤ 3 s | PERF + E2E | P1 |
 | TC-182 | AC2 | viewer | — | Zoom in to street level over a cluster | Clusters split into single markers | E2E | P2 |
-| TC-183 | AC3 | viewer | One asset per status | View markers and legend in Arabic and English | 3 different colours **and** 3 different filled shapes; legend lists 3 statuses in UI language | E2E | P1 |
+| TC-183 (rev D-077) | AC3 | viewer | One asset per status | View markers on the map; open the legend with its small button (the `legend` area); in Arabic and English | 3 different colours **and** 3 different filled shapes; the legend card lists the 3 statuses (shape + label) in the UI language, with the marker and cluster explanations; the layers panel does not contain the legend | E2E | P1 |
 | TC-184 | AC4 | viewer | 1 soft-deleted asset | Map data `GET /api/assets/map`; view map | Deleted asset absent | API + E2E | P1 |
 | TC-185 | AC5 | viewer | Boundary layers off (the map-service host is checked in TC-198, TC-407) | HAR capture while panning, zooming, opening a popup, filtering | External hosts only Esri (basemap/SDK services) and none other; no request URL or body contains an asset number, name or coordinates of an asset; `Referer` = app origin only | E2E | P1 |
-| TC-186 | AC6 | viewer | — | AC-UI for the map screen | Map not mirrored; zoom and layer controls on the start side; legend translated | E2E | P2 |
+| TC-186 (rev D-077) | AC6 | viewer | — | AC-UI for the map screen (both themes) | Map not mirrored; the tool stack (zoom in, zoom out, my location, layers) on the start side; the legend button and card translated and not overlapping the stack, chips or sheet at 360 px; filter chips show names only | E2E | P2 |
 
 ### US-025 · See an asset's data by selecting it on the map (Must)
 
@@ -377,14 +378,14 @@ Boundary fixture loaded (plan §5.4).
 
 | TC | AC | Role | Preconditions / data | Steps | Expected | Level | Pri |
 |---|---|---|---|---|---|---|---|
-| TC-197 | AC1 | viewer | — | Open the map | All four boundary layers off | E2E | P2 |
+| TC-197 (rev D-081) | AC1 | viewer | — | Open the map; open the layers panel (layers button in the tool stack) | The panel holds exactly **four** switches (Provinces, Municipalities, Sub-municipalities, Districts; D-081), all off, and no legend; no boundary outline or label is drawn. (Phase 02 wireframe: two switches, Districts on: see HO-019 finding) | E2E | P2 |
 | TC-198 | AC2 | viewer | Internet available | Turn on Districts (HAR capture) | District outlines with names in UI language; requests to `…/MAPVIEWR_PUBLIC/MapServer/2/…`; other layers off | E2E | P1 |
-| TC-199 | AC3 | viewer | — | Turn on Districts and Municipalities; turn off Districts; repeat for Sub-municipalities and Provinces | Only the layers left on are drawn | E2E | P2 |
+| TC-199 (rev D-077) | AC3 | viewer | — | In the layers panel turn on Districts and Municipalities; turn off Districts; repeat for Sub-municipalities and Provinces | Only the layers left on are drawn | E2E | P2 |
 | TC-200 | AC4 | viewer | — | Turn on Provinces; zoom to the Kingdom | 13 provinces outlined, incl. Al-Baha | E2E | P2 |
 | TC-201 | AC5 | viewer | English UI; a district with no English name in the service (pick one from the loader log) | Turn on Districts, zoom to it | Label shows its Arabic name | E2E | P2 |
 | TC-202 | AC6 | all | — | Look for any boundary edit tool on the map as each role; `POST`/`PUT`/`DELETE` on `/api/boundaries` | No edit tool; no write route except admin `POST /api/boundaries/refresh` (TC-401) | E2E + API | P2 |
 | TC-203 | AC7 | viewer | Block the map-service host (`page.route` abort) | Open the map; toggle layers; filter by district; `de2` saves at B-OL | Toggles show `msg.boundaries_unavailable`; assets, filters and geofence checks keep working | E2E | P1 |
-| TC-204 | AC8 | viewer | — | AC-UI for the layer control | Checklist passes | E2E | P2 |
+| TC-204 (rev D-077) | AC8 | viewer | — | AC-UI for the layers panel: bottom sheet on a phone, popover from its button on desktop, separate from the legend; both themes | Checklist passes | E2E | P2 |
 
 ---
 
@@ -404,7 +405,7 @@ Boundary fixture loaded (plan §5.4).
 | TC | AC | Role | Preconditions / data | Steps | Expected | Level | Pri |
 |---|---|---|---|---|---|---|---|
 | TC-209 | AC1 | data_entry | — | Add `حاويات النفايات` / `Waste bins`, keep the prefilled 10 | Listed; appears in the asset form drop-down and the filter panel | E2E | P1 |
-| TC-210 | AC2 | data_entry | — | English empty; Arabic empty; 60-char names; 61-char name | Empty → `msg.required`, nothing saved; 60 → saved; 61 → `msg.max_length` (60) | API + E2E | P2 |
+| TC-210 (rev D-081) | AC2 | data_entry | — | English empty; Arabic empty; 60-char names; 61-char name | Empty → `msg.required`, nothing saved; 60 → saved; 61 → `msg.max_length` (60); counter and Save block as in TC-059 | API + E2E | P2 |
 | TC-211 | AC3 | data_entry | — | Distance 1, 100, 0, 101, 2.5 | 1 and 100 saved; 0, 101, 2.5 → `msg.distance_range` | API | P2 |
 | TC-212 | AC4 | data_entry | Seed categories | Arabic name `الاشجار`; English name `trees` | Each → `msg.category_exists` | API | P2 |
 | TC-213 | AC5 | data_entry | — | Distance typed `١٥` | Saved as 15 | API + E2E | P2 |
@@ -447,7 +448,7 @@ Boundary fixture loaded (plan §5.4).
 | TC-231 | AC4 | admin | 10,000 seed, ENV-8 | Time navigation → all counts rendered (5 runs) | Median ≤ 2 s | PERF | P1 |
 | TC-232 | AC5 | admin | Arabic UI | View dashboard | Arabic-Indic digits; Arabic labels; statuses labelled with text | E2E | P2 |
 | TC-233 | AC6 | data_entry, viewer | — | Menu; open dashboard URL; `GET /api/dashboard`; logged out | No item; no-permission page; FORBIDDEN; 401 | E2E + API | P1 |
-| TC-234 | AC7 | admin | — | AC-UI for the dashboard | Checklist passes | E2E | P2 |
+| TC-234 (rev D-080) | AC7 | admin | — | AC-UI for the dashboard | Checklist passes; no "by municipality" block (D-080); the category rows (`drill-category`) and status bars link to the asset list | E2E | P2 |
 
 ---
 
@@ -550,7 +551,7 @@ Boundary fixture loaded (plan §5.4); entry check TC-420 passed.
 | TC-287 | AC1 | admin | `de2` Data Entry, Off | Turn On with Al Olaya and Al Malaz; save | Users list: geofencing On; account shows both districts; `user_district` has 2 rows | E2E + API | P1 |
 | TC-288 | AC2 | admin | — | Turn On with no district; save (UI and `PUT /api/users/{de2}`) | `msg.select_district`; nothing saved (still Off) | API + E2E | P1 |
 | TC-289 | AC3 | admin | `de2` On (Al Olaya) | Turn Off; `de2` saves at Al Khobar | Saved | API + E2E | P1 |
-| TC-290 | AC4 | admin | `admin2`, `viewer1` accounts | Open each account; `PUT /api/users/{id}` with `geofence_on=true` + a district on each | No geofencing option; API refused (not 2xx; code per Q-056), `user_district` empty, `geofence_on` false | E2E + API | P1 |
+| TC-290 (rev D-070) | AC4 | admin | `admin2`, `viewer1` accounts | Open each account; `PUT /api/users/{id}` with `geofence_on=true` + a district on each | No geofencing option; API REFUSED(422, D-070), `user_district` empty, `geofence_on` false | E2E + API | P1 |
 | TC-291 | AC5 | admin | Fixture loaded; then `boundary` table emptied | Open the district picker | Lists loaded districts in UI language; when empty: disabled with `msg.boundaries_unavailable` | E2E | P2 |
 | TC-292 | AC6 | admin, data_entry | `de2` (Al Olaya) has Add form open at B-OL | `admin1` replaces Al Olaya with Al Malaz; `de2` saves | REFUSED(403 [ARCH], `msg.geofence_blocked`) | E2E + API | P1 |
 | TC-293 | AC7 | data_entry, viewer | — | `de1`, `viewer1` send `PUT /api/users/{de2}` with geofence and district changes; logged out | FORBIDDEN ×2; 401; `de2` settings unchanged | API | P1 |
@@ -572,7 +573,7 @@ Setup: `de2` On, districts Al Olaya and Al Malaz.
 | TC-302 | AC7 | data_entry | — | Same with `confirmNearby=true` | REFUSED(403, `msg.geofence_blocked`) | API [ARCH] | P1 |
 | TC-303 | AC8 | admin, data_entry | — | `admin1` saves at Al Khobar; `de1` (Off) saves at Al Khobar (different categories) | Both saved | API | P1 |
 | TC-304 | AC9 | data_entry | — | `de2` adds at Riyadh | REFUSED(422, `msg.outside_province`) (province checked first, not `msg.geofence_blocked`) | API | P1 |
-| TC-305 | AC10 | all | `boundary` districts emptied | `de2` saves at B-OL; `admin1` and `de1` save at P | `de2` refused `msg.boundaries_unavailable` (code per Q-056); `admin1`, `de1` saved | API | P1 |
+| TC-305 (rev D-070) | AC10 | all | `boundary` districts emptied | `de2` saves at B-OL; `admin1` and `de1` save at P | `de2` REFUSED(503, `msg.boundaries_unavailable`), nothing saved, no history, also with `confirmNearby=true`; `admin1`, `de1` saved | API | P1 |
 | TC-306 | AC11 | data_entry | — | AC-UI for the blocked message | Checklist passes; district names separated with Arabic comma `،` in Arabic | E2E | P2 |
 
 ### US-039 · Block a geofenced user from editing or moving outside their districts (Must)
@@ -589,7 +590,7 @@ Setup: `de2` On, district Al Olaya only. `GA-000020` at B-OL, `GA-000030` at Al 
 | TC-312 | AC6 | data_entry | — | `de2` `PUT` `GA-000030` with location B-OL | 403; still at Al Khobar | API | P1 |
 | TC-313 | AC7 | data_entry | `boundary` districts emptied | `de2` edits `GA-000020` | Refused `msg.boundaries_unavailable` | API | P1 |
 | TC-314 | AC8 | data_entry | — | AC-UI for the blocked message on edit | Checklist passes | E2E | P2 |
-| TC-315 | AC5 (D-036, photos) | data_entry | `GA-000030` with 1 photo | `de2` `POST /api/assets/{GA-000030}/photos` and `DELETE …/photos/{id}` | Both 403 `msg.geofence_blocked`; photos unchanged (a photo change is an edit, D-036) | API [ARCH] | P1 |
+| TC-315 (rev D-070) | AC5 (D-036, photos) | data_entry | `GA-000030` with 1 photo | `de2` sends `PUT /api/assets/{GA-000030}` as multipart that adds a photo, and one that removes the only other photo from the kept list | Both 403 `msg.geofence_blocked`; photos unchanged (a photo change is an edit, D-036; no separate photo routes, D-070) | API [ARCH] | P1 |
 
 ### US-040 · Apply geofencing to CSV import (Must)
 
@@ -639,7 +640,7 @@ Setup: `de2` On, district Al Olaya only. `GA-000020` at B-OL, `GA-000030` at Al 
 
 | TC | AC | Role | Preconditions / data | Steps | Expected | Level | Pri |
 |---|---|---|---|---|---|---|---|
-| TC-336 | AC1 | admin | `GA-000010`, `GA-000011` deleted | Open Deleted assets | Both with number, name, category, status, deleted by, deleted on (Hijri + Gregorian) | E2E | P1 |
+| TC-336 (rev D-080) | AC1 | admin | `GA-000010`, `GA-000011` deleted | Open Deleted assets | Both with number, name, category, status, deleted by, deleted on (Hijri + Gregorian) and a per-row `restore` action | E2E | P1 |
 | TC-337 | AC2 | admin | — | Search `GA-000011` | Only `GA-000011` | E2E | P2 |
 | TC-338 | AC3 | admin | None deleted | Open | `msg.no_deleted_assets` | E2E | P2 |
 | TC-339 | AC4 | data_entry, viewer | — | Menu; URL; `GET /api/assets/deleted`; logged out | No item; no-permission page; FORBIDDEN; 401 | E2E + API | P1 |
@@ -649,12 +650,12 @@ Setup: `de2` On, district Al Olaya only. `GA-000020` at B-OL, `GA-000030` at Al 
 
 | TC | AC | Role | Preconditions / data | Steps | Expected | Level | Pri |
 |---|---|---|---|---|---|---|---|
-| TC-341 | AC1 | admin | `GA-000010` deleted (record values captured before delete) | Restore and confirm | Back in list, search, map, dashboard counts and nearby checks (new Street lights at N-09 now warns); same number, registration date, Created by, Last edited by/on, photos, data | E2E + API | P1 |
+| TC-341 (rev D-080) | AC1 | admin | `GA-000010` deleted (record values captured before delete) | Restore from the per-row `restore` on screen 11 (and, in a second run, from `restore` on the asset's details, screen 04) and confirm (`confirm-restore` / `confirm`) | Back in list, search, map, dashboard counts and nearby checks (new Street lights at N-09 now warns); same number, registration date, Created by, Last edited by/on, photos, data | E2E + API | P1 |
 | TC-342 | AC2 | admin | After TC-341 | Open history | "Restored" by `admin1` after "Deleted" | API | P1 |
-| TC-343 | AC3 | admin | `GA-000010` deleted | Restore → Cancel | Still deleted | E2E | P2 |
+| TC-343 (rev D-080) | AC3 | admin | `GA-000010` deleted | Restore → Cancel (Cancel is focused when the dialog opens; Esc also cancels), on screens 04 and 11 | Still deleted | E2E | P2 |
 | TC-344 | AC4 | admin | `GA-000010` deleted; new Street lights saved at N-01 | Restore `GA-000010` | No nearby warning (no 409); restored as it was (A-03) | API | P2 |
 | TC-345 | AC5 | data_entry, viewer | — | `de1`, `viewer1` `POST /api/assets/{id}/restore`; logged out | FORBIDDEN ×2; 401; still deleted | API | P1 |
-| TC-346 | AC6 | admin | — | AC-UI for the restore dialog | Checklist passes | E2E | P2 |
+| TC-346 (rev D-080) | AC6 | admin | — | AC-UI for the restore dialog on screens 04 and 11 (identical title, body and buttons; Restore first on the start side) | Checklist passes | E2E | P2 |
 
 ---
 
@@ -670,7 +671,7 @@ Setup: `de2` On, district Al Olaya only. `GA-000020` at B-OL, `GA-000030` at Al 
 | TC-350 | AC4 | viewer | Categories, asset `Light Pole 12`, asset `عمود ١٢` | View in both languages | Category names follow language; asset names as entered in both | E2E | P2 |
 | TC-351 | AC5 | all | — | Run the key-parity unit test; crawl every screen in both languages and scan visible text for the pattern `^[a-z_]+(\.[a-z_]+)+$` | Test passes; no raw key on any screen | UNIT + E2E | P1 |
 | TC-352 | AC6 | viewer | — | `viewer1` `PUT /api/auth/me/language` with `en`; then with `{language:"en", role:"admin", user_id:<admin1 id>}` | 200; only `viewer1`'s language changes; role and other users unchanged | API [ARCH] | P1 |
-| TC-353 | AC7 | all | — | AC-UI: the language switch is visible and works on every screen of the inventory (plan §12) | Present on every screen; switch keeps the current screen | E2E | P2 |
+| TC-353 (rev D-081) | AC7 | all | — | AC-UI: the language switch is visible and works on every screen of the inventory (plan §12) | Present on every screen, including the phone Add/Edit header and the picker (compact toggle, D-081); switch keeps the current screen and every typed value | E2E | P2 |
 
 ### US-047 · Show numbers in the digits of the chosen language (Must)
 
@@ -723,7 +724,7 @@ Each row is P1. Level: API. Stories: US-003 AC1–AC5 plus the permission AC of 
 | TC-372 | `POST /api/users` | OK | 403 | 403 | 401 | US-004 AC8 |
 | TC-373 | `PUT /api/users/:id` (role) | OK | 403 | 403 | 401 | US-005 AC4 |
 | TC-374 | `PUT /api/users/:id` (active false/true) | OK | 403 | 403 | 401 | US-007 AC6 |
-| TC-375 | `PUT /api/users/:id` (geofence, districts) | OK (Data Entry target only) | 403 | 403 | 401 | US-037 AC4, AC7; admin/Viewer target refused (TC-290) |
+| TC-375 (rev D-070) | `PUT /api/users/:id` (geofence, districts) | OK (Data Entry target only) | 403 | 403 | 401 | US-037 AC4, AC7; admin/Viewer target → 422 (D-070, TC-290, TC-464) |
 | TC-376 | `POST /api/users/:id/password` | OK | 403 | 403 | 401 | US-006 AC4 |
 | TC-377 | `GET /api/categories` | OK | OK | OK | 401 | Read allowed for filters (US-028 AC3) |
 | TC-378 | `POST /api/categories` | OK | OK | 403 | 401 | US-029 AC7 |
@@ -734,20 +735,20 @@ Each row is P1. Level: API. Stories: US-003 AC1–AC5 plus the permission AC of 
 | TC-383 | `GET /api/assets/:id` (not deleted / deleted) | OK / OK (marked deleted) | OK / 404 | OK / 404 | 401 | US-023 AC4 |
 | TC-384 | `POST /api/assets` | OK | OK | 403 | 401 | US-009 AC10; `de2` outside districts → 403 `msg.geofence_blocked` (US-038) |
 | TC-385 | `PUT /api/assets/:id` | OK | OK | 403 | 401 | US-014 AC11; `de2` on an outside asset → 403 (US-039) |
-| TC-386 | `PATCH /api/assets/:id` | not 2xx | not 2xx | not 2xx | 401 | Route not in §6; must change nothing (Q-056) |
+| TC-386 (rev D-070) | `PATCH /api/assets/:id` | 405 | 405 | 405 | 401 (record if 405) | D-070: unsupported method; must change nothing; Allow header present (TC-463) |
 | TC-387 | `DELETE /api/assets/:id` | OK | 403 | 403 | 401 | US-003 AC2, US-015 AC6 |
 | TC-388 | `POST /api/assets/:id/restore` | OK | 403 | 403 | 401 | US-045 AC5 |
 | TC-389 | `GET /api/assets/deleted` | OK | 403 | 403 | 401 | US-044 AC4; must not be matched as `:id` |
 | TC-390 | `GET /api/assets/:id/history` | OK | 403 | 403 | 401 | US-043 AC4 |
-| TC-391 | `PUT`, `PATCH`, `DELETE /api/assets/:id/history` | not 2xx | not 2xx | not 2xx | 401 | US-042 AC8, NFR-009 |
-| TC-392 | `POST /api/assets/:id/photos` | OK | OK | 403 | 401 | US-012 AC9; `de2` on outside asset → 403 (TC-315) |
-| TC-393 | `DELETE /api/assets/:id/photos/:photoId` | OK | OK | 403 | 401 | US-012 AC9; asset keeps ≥ 1 photo rule (US-014 AC6) |
+| TC-391 (rev D-070) | `PUT`, `PATCH`, `DELETE /api/assets/:id/history` | 405 | 405 | 405 | 401 (record if 405) | US-042 AC8, NFR-009; D-070 |
+| TC-392 (rev D-070) | `POST /api/assets/:id/photos` (route removed) | 404 | 404 | 404 | 404 (401 if a global guard runs first: record) | D-070: photos are part of `POST` / `PUT /assets`; see TC-468, TC-090 |
+| TC-393 (rev D-070) | `DELETE /api/assets/:id/photos/:photoId` (route removed) | 404 | 404 | 404 | 404 (401 if a global guard runs first: record) | D-070; asset keeps ≥ 1 photo rule (US-014 AC6) is tested on `PUT /assets/:id` |
 | TC-394 | `GET /api/photos/:file` (visible asset) | OK | OK | OK | 401 | US-012 AC9 |
 | TC-395 | `GET /api/photos/:file` (soft-deleted asset) | OK | 404 | 404 | 401 | US-015 AC5 |
 | TC-396 | `GET /api/imports/template.xlsx` | OK | OK | 403 | 401 | US-033 AC6 |
 | TC-397 | `POST /api/imports` | OK | OK | 403 | 401 | US-034 AC11; no asset created on 403 |
-| TC-398 | `GET /api/imports/:id` (`de1`'s import) | OK | OK (owner) | 403 | 401 | US-050 AC4–AC5; `de2` → 403 (A-01) |
-| TC-399 | `GET /api/imports/:id/report.csv` (`de1`'s import) | OK | OK (owner) | 403 | 401 | US-036 AC4; `de2` → 403 |
+| TC-398 (rev D-070) | `GET /api/imports/:id` (`de1`'s import) | OK | OK (owner) | 403 | 401 | US-050 AC4–AC5; D-070: another user's import → 403 (`de2` opening `de1`'s import), admin OK; TC-466 |
+| TC-399 (rev D-070) | `GET /api/imports/:id/report.csv` (`de1`'s import) | OK | OK (owner) | 403 | 401 | US-036 AC4; another user's report → 403; TC-466 |
 | TC-400 | `GET /api/boundaries?layer=district` | OK | OK | OK | 401 | Names for pickers and filters (US-021) |
 | TC-401 | `POST /api/boundaries/refresh` | OK | 403 | 403 | 401 | Admin command (architecture §9) |
 | TC-402 | `GET /api/dashboard` | OK | 403 | 403 | 401 | US-032 AC6 |
@@ -760,7 +761,7 @@ Matrix size: 36 TCs; 144 role cells (4 per row) plus 8 `de2` checks (TC-384, 385
 
 | TC | Requirement | Role | Preconditions / data | Steps | Expected | Level | Pri |
 |---|---|---|---|---|---|---|---|
-| TC-403 | NFR-007 (cookie) | all | App over HTTPS (Caddy) and over `http://localhost` | Log in; inspect `Set-Cookie` | `HttpOnly`; `SameSite=Lax` or `Strict` (NFR-007 says Lax, architecture says Strict: either passes); `Secure` over HTTPS | API | P1 |
+| TC-403 (rev D-070) | NFR-007 (cookie) | all | App over HTTPS (Caddy) and over `http://localhost` | Log in; inspect `Set-Cookie` | `HttpOnly`; `SameSite=Lax` exactly (D-070: NFR-007 wins; `Strict` fails); `Secure` over HTTPS | API | P1 |
 | TC-404 | NFR-007 (hash) | admin | — | Call every route that returns user data (`/auth/me`, `/users`, create/update user, login) | No field named or containing `password`, `hash`, `salt`; no argon2 string (`$argon2`) anywhere in the body | API | P1 |
 | TC-405 | NFR-007 (SQL) | viewer | — | Send `' OR 1=1--`, `1;DROP TABLE asset`, `%27`, very long strings (10,000 chars) in `q`, `category`, `status`, `district`, `municipality`, `from`, `to`, `page` | 200 with 0 results or 400/422; never 500; no SQL error text in the body; asset count unchanged | API | P1 |
 | TC-406 | NFR-012 | all | HAR over a full session (login, list, details, map with layers, add asset, import, dashboard) | List hosts of all requests | Fonts, scripts, styles and `@arcgis/core` assets come from the app origin; external hosts only Esri basemap services and the BO map service host | E2E | P1 |
@@ -780,6 +781,86 @@ Matrix size: 36 TCs; 144 role cells (4 per row) plus 8 `de2` checks (TC-384, 385
 | TC-420 | D-032 (5), test data | — | Fixture and loaded province polygon | `ST_Covers` for B-OL, B-MZ, B-OLv, B-SH (both districts), B-OLout (none), B-PRv, the 100 m-outside point, CO-DMM, CO-KHB, TAR, P (Al Olaya) | Every point gives the value expected in `test-plan.md` §5; otherwise the point is fixed before the dependent TCs run | DB | P1 |
 | TC-421 | BR-001, D-043 | admin | Assets up to `GA-000050`; delete `GA-000050` | Create a new asset | New number `GA-000051` or higher; `GA-000050` never reused | API | P2 |
 
+## Added after the Phase 02 designs (HO-019, TASK-004 cross-review)
+
+New cases only; IDs continue from TC-421. Changed older cases are marked "(rev D-0NN)" in place. Selectors are the `data-test` hooks of the approved wireframes (†: requested in HO-019, not yet in the screens). The wireframes' theme keys (`<html data-theme>`, `localStorage` key `ga-theme`) are used in the steps; the build's names are confirmed with the Developer in TASK-006.
+
+### US-052 · Choose a light or dark theme (Must; story DRAFT until the BO approves revision 4, Q-061 open for the Arabic labels)
+
+Traces: FR-057, NFR-016, NFR-014. Playwright sets the device with `color_scheme="light"|"dark"` on the context and `page.emulate_media(...)`.
+
+| TC | AC | Role | Preconditions / data | Steps | Expected | Level | Pri |
+|---|---|---|---|---|---|---|---|
+| TC-422 | AC1 | visitor | New context, no saved choice, `color_scheme="dark"`; ENV-3 | Open the login screen; repeat with `color_scheme="light"` | Dark: `<html>` theme is dark and the switch shows **System** selected (check + label). Light: light theme, System selected | E2E | P1 |
+| TC-423 | AC2 | visitor | System selected, device light | Type `de1` in the username field; `emulate_media(color_scheme="dark")`; then back to light | Theme follows each change with no navigation or reload; the typed value stays | E2E | P2 |
+| TC-424 | AC3 | all | Login card; then logged in as `admin1`, `de1`, `viewer1` | Find `theme-switch` (login card †, account menu on every other screen); open the account menu on the 12 other screens | Exactly 3 options System, Light, Dark; the selected one has a check mark **and** its label; with the menu closed no theme control is visible on any screen | E2E | P2 |
+| TC-425 | AC3 | all | AR and EN | Read the labels of the group and the three options | AR `المظهر` / `تلقائي` / `فاتح` / `داكن`; EN Theme / System / Light / Dark; text equals the glossary (Q-061 pending: the Arabic is not final) | E2E | P2 |
+| TC-426 | AC4 | visitor | Device dark | Choose **Light**; then `emulate_media(color_scheme="dark")` | Whole screen light at once; stays light after the device change | E2E | P2 |
+| TC-427 | AC5 | viewer, admin | Browser profile with no choice | `viewer1` chooses **Dark**; reload; log out; log in; log in as `admin1`; visit 12 screens; choose **System** | Every screen dark throughout; after System the app follows the device again | E2E | P1 |
+| TC-428 | AC6 | viewer | Two browser contexts (device A, device B); HAR on | On A choose Dark; read the HAR and `asset_history` row count; on B log in as `viewer1` | No request is sent when choosing; no history entry; B uses its own saved choice, else its device setting | E2E + API | P1 |
+| TC-429 | AC7 | visitor | `add_init_script` makes `localStorage` throw; second run with the saved value `purple` and with `""` | Choose Dark; reload | Dark for that visit with no message and no console error; after reload it follows the device; invalid or empty value is treated as System | E2E | P2 |
+| TC-430 | AC8 | — | Built CSS tokens of `web/`; design-system §4b pair list | Run `tools/qa/contrast_tokens.py` for the light and the dark set | Every text/background pair ≥ 4.5:1; large text, icons, input borders and focus rings ≥ 3:1; status colours incl. `--on-good` on the dark fill ≥ the value in D-078 | UNIT (script) | P2 |
+| TC-431 | AC8 | all | 13 screens × light/dark × AR 375 / EN 1366; default state, every error, warning, empty and loading state, every dialog and toast | Run `tools/qa/probe_contrast.py` for text on solid surfaces; sample pixels (text colour against the pixel behind it) for text on glass | No text below 4.5:1 (3:1 large); disabled controls are exempt and listed. (Phase 02 wireframes: solid-surface probe found 0 failing texts; glass text still to be sampled on the build) | E2E | P2 |
+| TC-432 | AC9 | viewer | Map at one fixed view | Capture tile requests in light and in dark; compare a map region with no panels | Same tile URLs, no theme parameter; imagery pixels equal; only panels, chips, controls, lists and forms differ | E2E | P2 |
+| TC-433 | AC10 | viewer | One asset per status | List, details, map markers, legend and dashboard in both themes; greyscale screenshot | Each status has its shape and its label; its colour ≥ 3:1 against its surface (markers: against the outline); still distinguishable in greyscale | E2E | P2 |
+| TC-434 | AC11 | all | Chromium run with reduced transparency (`prefers-reduced-transparency: reduce`, or the OS setting on Safari/Chrome where the emulation is missing) and a run with `backdrop-filter` blocked | Open map chips, tool stack, sheet, a dialog, the login card, the account menu in light and dark | Computed `backdrop-filter` is none and the background is an opaque token; AC8 contrast re-run passes | E2E + MAN | P2 |
+| TC-435 | AC12 | all | — | Choose Dark, switch AR ↔ EN; choose Light, switch EN ↔ AR | Theme unchanged by the language switch and language unchanged by the theme switch | E2E | P2 |
+| TC-436 | AC13 | — | Front-end source | Run `tools/qa/lint_colours.py` (hex, `rgb()`, `rgba()`, `hsl()`, named colours in component files) | Zero matches outside the token definitions | UNIT (script) | P2 |
+| TC-437 | AC14 | visitor, all roles | — | Choose a theme as a visitor and as each role; send `GET`/`PUT /api/theme` and `PUT /api/auth/me/theme` as each identity | The switch works for all; the three requests return 404; `/api/auth/me` has no theme field | E2E + API | P1 |
+| TC-438 | AC15 | all | Login card and account menu | AC-UI in light and dark | Passes; three labels translated; switch not clipped or overlapping at 360 px; tap area ≥ 44 px | E2E | P2 |
+| TC-439 | FR-057 (ST-120) | visitor | Device dark, no saved choice | Reload 10 times; at `DOMContentLoaded` read `document.documentElement.dataset.theme` and take the first screenshot | Theme already set before first paint (no light flash) | E2E | P2 |
+
+### Map tools (D-077, with D-081 four layers) · US-024, US-026, US-027
+
+| TC | AC | Role | Preconditions / data | Steps | Expected | Level | Pri |
+|---|---|---|---|---|---|---|---|
+| TC-440 | US-027 AC8, D-077 | viewer | ENV-2, ENV-4 | Open the layers button (†); then the legend button; then the layers button again | Layers panel holds boundary switches only; the legend card holds the legend only; neither contains the other; opening one hides the other | E2E | P2 |
+| TC-441 | US-024 AC3, D-077 | viewer | ENV-2, ENV-4, AR and EN | Click the legend button (`list-bullets`, 28–32 px); click again; open and press Esc | Card opens (`aria-expanded` true) listing 3 statuses (shape + label), the marker and the cluster note; closes on second click and on Esc; focus returns to the button | E2E | P2 |
+| TC-442 | NFR-003, D-077 | viewer | ENV-1, ENV-2 (touch) | For zoom in, zoom out, my location, layers button and legend button measure the visual box and the tap area (box or `::before`; `elementFromPoint` 21 px from the centre) | Tools visually about 36–40 px and the legend button 28–32 px; every tap area ≥ 44 × 44 px. (Phase 02 wireframe: legend hit area 42 px, see HO-019) | E2E | P2 |
+| TC-443 | NFR-014, D-077 | viewer | One asset per status | Read the chip row in AR and EN; press each chip | Chips: All, Good condition, Needs maintenance, Out of service; names only, no icon inside; pressed state by fill and `aria-pressed`; markers, list rows and legend still show shapes | E2E | P2 |
+| TC-444 | RC-12, D-077 | viewer | ENV-1…ENV-4, both themes | AC-UI of the tool stack, legend button and attribution | Stack on the start side (right in Arabic, left in English); no overlap with chips, sheet or the Esri attribution at 360 px; map not mirrored | E2E | P2 |
+| TC-445 | US-027 AC7, D-077 | viewer | Map-service host blocked (`page.route` abort) | Open the layers panel; open the legend | Panel shows `msg.boundaries_unavailable` with the switches disabled; the legend still works; assets and chips still work | E2E | P2 |
+
+### Location picker (D-079) · US-010, US-014, US-016, US-017, US-039
+
+| TC | AC | Role | Preconditions / data | Steps | Expected | Level | Pri |
+|---|---|---|---|---|---|---|---|
+| TC-446 | US-010 AC1, D-079 | data_entry | ENV-2 picker, ENV-4 map column | Pan the map 300 px in four directions (mouse drag; touch swipe on ENV-2) | The pin's box centre never moves (± 1 px); `latitude` / `longitude` change to the new centre with 6 decimals; no marker is dragged | E2E | P1 |
+| TC-447 | US-010 AC2, D-079 | data_entry | Location P set | Tap the map 120 px from the centre; tap again elsewhere | The map recentres so the tapped point is under the pin; the fields equal the tapped coordinates (± pick precision, recorded) | E2E | P1 |
+| TC-448 | US-016 AC1, D-079 | data_entry | Geolocation P, accuracy 8 m, then 120 m | Press `picker-locate` (phone), `map-locate` (desktop) | Pin and map on P; `accuracy` reads ±8 m (AR `الدقة ±٨ م`), a translucent circle of 8 m; second run 120 m updates both | E2E | P1 |
+| TC-449 | US-010 AC3, AC5, D-079 | data_entry | Picker open | Type `26.4207` / `50.0888`; then Arabic-Indic `٢٦٫٤٢٠٧` / `٥٠٫٠٨٨٨`; then latitude `95`; then a Riyadh point | The map pans so the pin is on the typed point and the accuracy line is cleared; `95` → `msg.latitude_invalid` and the map does not move; Riyadh moves the map and is refused only at Save (`msg.outside_province`) | E2E | P1 |
+| TC-450 | US-010 AC6, D-079 | data_entry | New form, no location | Open the picker; then set a location | Before: pin muted (grey head, no dot), fields empty, `use-this-location` disabled, Save → `msg.location_required`. After: enabled | E2E | P2 |
+| TC-451 | US-010, D-079 | data_entry | Location P in the form | Open the picker, pan, press `picker-close`; open again, pan, press `use-this-location` | Close keeps P; Use this location stores the new centre and the preview map follows | E2E | P2 |
+| TC-452 | US-010, D-079 | data_entry | ENV-3, ENV-4 | Open Add asset | No separate picker (`picker` absent); the map column has the pin, tool stack, tip and fields; no horizontal scroll | E2E | P2 |
+| TC-453 | US-014, US-039 AC3, D-079 | data_entry | `GA-000030` at B-OL, `de2` districts Al Olaya | `de2` opens Edit and pans the pin to B-OLout, Save; then pans inside Al Olaya, Save | First REFUSED(403, `msg.geofence_blocked`), location unchanged, no history; second saved, history old → new coordinates | E2E + API | P1 |
+| TC-454 | D-079 | data_entry | Picker with existing assets as reference markers | Drag a reference marker | The map pans; no asset location changes (API before/after); the pin stays | E2E | P2 |
+| TC-455 | US-017, D-079 | data_entry | ENV-1, ENV-2 | Open the picker; focus `latitude` so the keyboard opens | Pin at the centre of the visible map (± 2 px); pin, fields and `use-this-location` stay visible and reachable | E2E + MAN | P2 |
+
+### Design decisions D-080 · US-032, US-045, US-050, US-004
+
+| TC | AC | Role | Preconditions / data | Steps | Expected | Level | Pri |
+|---|---|---|---|---|---|---|---|
+| TC-456 | US-032, D-080 | admin | Dashboard sample data | Read the page and `GET /api/dashboard` | No "by municipality" block (AR and EN); the response has no municipality field; total, 3 statuses and categories only | E2E + API | P2 |
+| TC-457 | US-032, D-080 | admin | 6 Street lights, 5 Good | Click `drill-category` Street lights; click the Good status; open `03-asset-list#category=zzz` | List opens with the category (or status) filter on and a count equal to the dashboard number (6; 5); an unknown id is ignored (full list) | E2E | P2 |
+| TC-458 | US-045 AC6, D-080 | admin | `GA-000010` deleted | Open the restore dialog from screen 04 and from a row on screen 11, in AR and EN | Same title, body, buttons (Restore first on the start side, Cancel focused) and the same toast `msg.asset_restored` | E2E | P2 |
+| TC-459 | US-045 AC3, D-080 | admin | `GA-000010` deleted | On screen 11: Restore → Esc; Restore → click outside; Restore → double-click confirm | Esc and outside click cancel; the double click restores once and writes one "Restored" entry | E2E | P2 |
+| TC-460 | US-050, D-080 | admin, data_entry | After one import | Look for a list of imports; `GET /api/imports` | No menu item or screen listing imports; the API list route does not exist (404 or 405); the report opens right after the import and by `GET /api/imports/{id}` | E2E + API | P2 |
+| TC-461 | US-005, D-080 | admin | `de1` | Open Edit user; `PUT /api/users/{id}` with a changed `username` and `full_name` | Both fields read-only; the request leaves them unchanged (ignored or 422, recorded) | E2E + API | P2 |
+| TC-462 | NFR-015, D-080 | all | ENV-1…ENV-4 | On each content screen count visible `h1`; check the phone header | Exactly one `h1`, in the content; the phone header holds only mark or Back, language and account; the map keeps its title in the header | E2E | P2 |
+
+### Status codes and server rules (D-070) · US-003, US-012, US-037, US-038, US-050, NFR-007
+
+| TC | AC | Role | Preconditions / data | Steps | Expected | Level | Pri |
+|---|---|---|---|---|---|---|---|
+| TC-463 | US-003, D-070 | all | — | As each identity send `PATCH /api/assets/{id}`, `PATCH`/`PUT`/`DELETE` on `/api/assets`, `DELETE /api/auth/me`, `POST /api/dashboard` | 405 with an `Allow` header; nothing changed; logged out 401 (record if 405) | API | P1 |
+| TC-464 | US-037 AC4, D-070 | admin | `admin2`, `viewer1`, `de1` | `PUT /api/users/{id}` with `geofence_on=true` + a district on each; the same call as `de1` | admin and Viewer targets REFUSED(422); `user_district` empty; `de1` target accepted; the call by `de1` is 403 (role first) | API | P1 |
+| TC-465 | US-038 AC10, D-070 | all | `boundary` districts emptied | `de2` creates at B-OL with and without `confirmNearby`; `de2` edits; `de1`, `admin1` create at P; boundaries reloaded | `de2` REFUSED(503, `msg.boundaries_unavailable`) each time, shown in the Location card, nothing saved, no history; `de1` and `admin1` 201; after reload `de2` works | API + E2E | P1 |
+| TC-466 | US-050 AC4, D-070 | data_entry | `de1` made an import | `de2`, `viewer1`, `de1`, `admin1` call `GET /api/imports/{id}` and `/report.csv`; unknown id | `de2` and `viewer1` 403 `msg.forbidden`; `de1` and `admin1` 200; unknown id 404 | API | P1 |
+| TC-467 | NFR-007, D-070 | data_entry | Valid `de1` cookie | `POST`, `PUT`, `DELETE` with `Origin: https://evil.example`; with the app origin; `GET /api/assets` with the foreign origin; no `Origin` header; a cross-site form POST from another local port | Foreign origin → 403, nothing created or changed, no history; app origin → 2xx; the foreign `GET` → 200; missing header: record the behaviour (Q-069); browser form POST not accepted | API + E2E | P1 |
+| TC-468 | US-012, D-070 | data_entry | 1, 2, 3 images; 0 images; 2nd image a GIF | `POST /api/assets` multipart; `PUT` listing photo ids to keep + new files; `POST /api/assets/{id}/photos`; `DELETE …/photos/{id}` | 201 with the photos stored (≤ 1600 px); 0 images 422 `msg.photo_required`; the bad second image refuses the whole request (no asset row, no file left); removing the last photo 422; the two separate routes 404 for every role | API | P1 |
+| TC-469 | Q-057, D-070 | operator | App started with no env vars; with `.env.test` | Read the effective limits | Defaults 8 h, 60 min idle, 15 min lock, 5 attempts, backup schedule; `.env.test` shorter; values recorded in the evidence of the time-based TCs | API | P2 |
+| TC-470 | Q-057, D-070 | operator, admin | — | `npm run db:reset:test` with `NODE_ENV` unset, `production`, `test`; call `POST /api/test/reset`, `/api/reset` as `admin1` | Refused with a non-zero exit and the DB untouched unless `NODE_ENV=test`; no reset route exists over HTTP (404 or 405) | UNIT (script) + API | P1 |
+
 ---
 
 ## Counts
@@ -795,8 +876,11 @@ Matrix size: 36 TCs; 144 role cells (4 per row) plus 8 `de2` checks (TC-384, 385
 | EP-07 CSV import and Excel template | 6 | 50 | 52 | TC-235…TC-286 |
 | EP-08 Geofencing | 5 | 34 | 36 | TC-287…TC-322 |
 | EP-09 History and deleted assets | 4 | 24 | 24 | TC-323…TC-346 |
-| EP-10 Language and layout | 3 | 15 | 15 | TC-347…TC-361 |
+| EP-10 Language, digits, dates, theme | 4 | 30 | 33 | TC-347…TC-361, TC-422…TC-439 (US-052: 15 ACs, 18 TCs; story DRAFT until BO approves revision 4) |
 | EP-11 Operations | 1 | 5 | 5 | TC-362…TC-366 |
 | Permission matrix (API) | all | — | 36 | TC-367…TC-402 |
 | Cross-cutting | — | — | 19 | TC-403…TC-421 |
-| **Total** | **51** | **353** | **421** | |
+| Phase 02 decisions: map tools D-077, location picker D-079, D-080 rules, status codes D-070 | existing ACs of EP-02, EP-04, EP-06, EP-09, US-003/012/037/038/050, NFR-007 | — | 31 | TC-440…TC-470 |
+| **Total** | **52** | **368** | **470** | |
+
+Revision 2026-12-11 (HO-019): 49 TCs added (TC-422…TC-470); **43 existing TCs changed** and marked "(rev D-0NN)": D-079 12 (TC-067, 068, 069, 073, 074, 127…132, 134), D-077/D-081 layers and map tools 5 (TC-183, 186, 197, 199, 204), D-081 text limits and language switch 4 (TC-059, 061, 210, 353), D-070 16 (TC-084, 085, 090, 109, 118, 290, 305, 315, 375, 386, 391, 392, 393, 398, 399, 403), D-080 6 (TC-179, 234, 336, 341, 343, 346). Priorities of the new TCs: 16 P1, 33 P2, no P3.

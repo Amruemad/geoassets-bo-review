@@ -1,0 +1,24 @@
+02-home-navigation ar {"role": "group", "label": "المظهر", "n": 3, "checked": 1, "texts": ["تلقائي", "فاتح", "داكن"], "check": 3, "logout": true, "sel": ["داكن"]}
+02-home-navigation en {"role": "group", "label": "Theme", "n": 3, "checked": 1, "texts": ["System", "Light", "Dark"], "check": 3, "logout": true, "sel": ["Dark"]}
+03-asset-list ar {"role": "group", "label": "المظهر", "n": 3, "checked": 1, "texts": ["تلقائي", "فاتح", "داكن"], "check": 3, "logout": true, "sel": ["داكن"]}
+03-asset-list en {"role": "group", "label": "Theme", "n": 3, "checked": 1, "texts": ["System", "Light", "Dark"], "check": 3, "logout": true, "sel": ["Dark"]}
+04-asset-details ar {"role": "group", "label": "المظهر", "n": 3, "checked": 1, "texts": ["تلقائي", "فاتح", "داكن"], "check": 3, "logout": true, "sel": ["داكن"]}
+04-asset-details en {"role": "group", "label": "Theme", "n": 3, "checked": 1, "texts": ["System", "Light", "Dark"], "check": 3, "logout": true, "sel": ["Dark"]}
+05-asset-form ar {"role": "group", "label": "المظهر", "n": 3, "checked": 1, "texts": ["تلقائي", "فاتح", "داكن"], "check": 3, "logout": true, "sel": ["داكن"]}
+05-asset-form en {"role": "group", "label": "Theme", "n": 3, "checked": 1, "texts": ["System", "Light", "Dark"], "check": 3, "logout": true, "sel": ["Dark"]}
+06-map ar {"sw": null}
+06-map en {"sw": null}
+07-categories ar {"role": "group", "label": "المظهر", "n": 3, "checked": 1, "texts": ["تلقائي", "فاتح", "داكن"], "check": 3, "logout": true, "sel": ["داكن"]}
+07-categories en {"role": "group", "label": "Theme", "n": 3, "checked": 1, "texts": ["System", "Light", "Dark"], "check": 3, "logout": true, "sel": ["Dark"]}
+08-dashboard ar {"role": "group", "label": "المظهر", "n": 3, "checked": 1, "texts": ["تلقائي", "فاتح", "داكن"], "check": 3, "logout": true, "sel": ["داكن"]}
+08-dashboard en {"role": "group", "label": "Theme", "n": 3, "checked": 1, "texts": ["System", "Light", "Dark"], "check": 3, "logout": true, "sel": ["Dark"]}
+09-import ar {"role": "group", "label": "المظهر", "n": 3, "checked": 1, "texts": ["تلقائي", "فاتح", "داكن"], "check": 3, "logout": true, "sel": ["داكن"]}
+09-import en {"role": "group", "label": "Theme", "n": 3, "checked": 1, "texts": ["System", "Light", "Dark"], "check": 3, "logout": true, "sel": ["Dark"]}
+10-users ar {"role": "group", "label": "المظهر", "n": 3, "checked": 1, "texts": ["تلقائي", "فاتح", "داكن"], "check": 3, "logout": true, "sel": ["داكن"]}
+10-users en {"role": "group", "label": "Theme", "n": 3, "checked": 1, "texts": ["System", "Light", "Dark"], "check": 3, "logout": true, "sel": ["Dark"]}
+11-deleted-assets ar {"role": "group", "label": "المظهر", "n": 3, "checked": 1, "texts": ["تلقائي", "فاتح", "داكن"], "check": 3, "logout": true, "sel": ["داكن"]}
+11-deleted-assets en {"role": "group", "label": "Theme", "n": 3, "checked": 1, "texts": ["System", "Light", "Dark"], "check": 3, "logout": true, "sel": ["Dark"]}
+12-change-history ar {"role": "group", "label": "المظهر", "n": 3, "checked": 1, "texts": ["تلقائي", "فاتح", "داكن"], "check": 3, "logout": true, "sel": ["داكن"]}
+12-change-history en {"role": "group", "label": "Theme", "n": 3, "checked": 1, "texts": ["System", "Light", "Dark"], "check": 3, "logout": true, "sel": ["Dark"]}
+13-no-permission ar {"role": "group", "label": "المظهر", "n": 3, "checked": 1, "texts": ["تلقائي", "فاتح", "داكن"], "check": 3, "logout": true, "sel": ["داكن"]}
+13-no-permission en {"role": "group", "label": "Theme", "n": 3, "checked": 1, "texts": ["System", "Light", "Dark"], "check": 3, "logout": true, "sel": ["Dark"]}
