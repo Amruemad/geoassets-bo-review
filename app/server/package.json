@@ -1,0 +1,22 @@
+{
+  "name": "@geoassets/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "dev": "tsx watch --env-file-if-exists=../.env src/server.ts",
+    "start": "tsx --env-file-if-exists=../.env src/server.ts",
+    "db:migrate": "tsx --env-file-if-exists=../.env src/cli/migrate.ts",
+    "db:reset:test": "tsx --env-file-if-exists=../.env.test src/cli/reset-test-db.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@geoassets/shared": "*",
+    "fastify": "^5.6.0",
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.15.0"
+  }
+}

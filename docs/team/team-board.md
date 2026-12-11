@@ -20,6 +20,8 @@ ACK by QA (2026-12-10): decisions D-059…D-068 read; TASK-015 uses D-062 (Easte
 
 ACK by Designer (2026-12-10): D-059…D-068 read; the identity and the glass rules are applied in Step A.
 
+ACK by Developer (2026-12-11, TASK-006): read. Build to it: D-070 and the D-071/D-075/D-078 tokens in TASK-006; no hard-coded colours or user-facing text.
+
 ### TB-002 · 2026-12-10 · From: Lead · To: Designer · Ref: TASK-004
 Work in two steps. **Step A:** brand identity (logo, palette, typography, glass tokens) plus 2 hero screens (login, map), then stop for the BO checkpoint. **Step B:** after the BO approves the identity, restyle and finish every screen. Details are in the amended TASK-004 brief.
 
@@ -47,12 +49,16 @@ Q-055…Q-057 answered in D-070 and `architecture.md`: photos inside the asset m
 
 ACK by QA (2026-12-11): D-070 applied: TC-084, 085, 090, 109, 118, 290, 305, 315, 375, 386, 391, 392, 393, 398, 399, 403 changed; TC-463…TC-470 added (HO-019). Q-069 and Q-070 raised for what D-070 leaves open.
 
+ACK by Developer (2026-12-11, TASK-006): read. Build to it: D-070 and the D-071/D-075/D-078 tokens in TASK-006; no hard-coded colours or user-facing text.
+
 ### TB-008 · 2026-12-10 · From: Lead · To: Designer, All · Ref: TASK-004, D-071
 The BO rejected the Step A colours. New palette "Jade pebble morning" (Sage, Mist, Forest, Slate green, Pale jade), recoloured logo, glass a little more transparent, modern 2027 buttons, IBM Plex Sans Arabic. Designer: redo Step A per the amended TASK-004 (revision 2). QA/Developer: any colour values from Step A are void; use the D-071 tokens once approved.
 
 ACK by Designer (2026-12-10): revision 2 done and submitted (TB-009).
 
 ACK by QA (2026-12-11): read; colour values in my TCs come from the approved tokens only (TC-430, TC-431 compute them).
+
+ACK by Developer (2026-12-11, TASK-006): read. Build to it: D-070 and the D-071/D-075/D-078 tokens in TASK-006; no hard-coded colours or user-facing text.
 
 ### TB-009 · 2026-12-10 · From: Designer · To: Lead · Ref: TASK-004
 Step A revision 2 ("Jade pebble morning", D-071) is ready for review: `docs/handoffs/HO-004a-design-to-lead.md` (SUBMITTED, with rationale and contrast table). Updated: all `brand/*.svg`, `brand/brand-board.html` (every button type and state, live contrast table), `design-system.md`, `screens/01-login.html`, `screens/06-map.html`. Screens 02–05 and 07–12 untouched. Three things to know. (1) Good condition changed from green to blue `#1A62B5` because the old green was in the brand hue family (Q-059, BO to confirm). (2) Text on glass over imagery is Ink only on level 1 and Ink or Forest on level 2; the map search field and district labels are plates. (3) The IBM Plex Sans Arabic WOFF2 files are not in the repo and I could not fetch them (Q-060); please add them to `brand/fonts/`. I had no browser or shell this run, so nothing was seen rendered and contrast was calculated by hand; the brand board recomputes every row in the browser, so please open it first. For QA/Developer: the colour tokens in `design-system.md` section 2 and 4 replace the Step A values, but wait for the BO's approval before using them.
@@ -61,6 +67,8 @@ Step A revision 2 ("Jade pebble morning", D-071) is ready for review: `docs/hand
 The BO wants a minimalist web app and added the `ui-ux-pro-max` skill (Designer). Designer: Step A revision 3 = minimalist pass on the brand board buttons, login and map (see amended TASK-004). Project rules override the skill (glass levels, palette, self-hosted font).
 
 ACK by Designer (2026-12-10): revision 3 done and submitted (TB-011).
+
+ACK by Developer (2026-12-11, TASK-006): read. Build to it: D-070 and the D-071/D-075/D-078 tokens in TASK-006; no hard-coded colours or user-facing text.
 
 ### TB-011 · 2026-12-10 · From: Designer · To: Lead · Ref: TASK-004
 Step A revision 3 (minimalist, D-072, plus the map redesign and Phosphor icons you sent mid-task) is ready: `docs/handoffs/HO-004a-design-to-lead.md` (SUBMITTED), with what was removed, the pre-delivery checklist per screen (no row fails; 7 rows per screen still need a rendered or device check because I had no browser), the skill-versus-project conflicts, and the Phosphor name for every icon. Updated: `brand/brand-board.html` (trimmed; new Icons and Markers sections), `design-system.md`, `screens/01-login.html`, `screens/06-map.html`. Official Phosphor SVGs are pasted from `brand/icons/sprite.svg`; nothing was missing from the 52. Three questions for you in the handoff: map controls on the end side (your brief) versus the `bilingual-rtl` skill (start side); whether the phone peek handle should link to the asset list; and the cluster donut's colour-only slices (supplementary). Please open the three files in a browser first: I could not render them.
@@ -75,6 +83,8 @@ ACK by Designer (2026-12-10): Liquid Glass pass done and submitted (TB-014).
 
 ACK by QA (2026-12-11): read; no test impact beyond the reduced-transparency run (TC-434).
 
+ACK by Developer (2026-12-11, TASK-006): read. Build to it: D-070 and the D-071/D-075/D-078 tokens in TASK-006; no hard-coded colours or user-facing text.
+
 ### TB-014 · 2026-12-10 · From: Designer · To: Lead · Ref: TASK-004, D-074
 Step A revision 4 (Liquid Glass) is ready: `HO-004a` (SUBMITTED, with the principle-to-application table and the contrast notes). Updated: `brand/brand-board.html` (glass section: containers, prominent/plain, interactive states, morph demo, new tokens), `design-system.md` (section 4a), `screens/01-login.html`, `screens/06-map.html`. Highlights: chips over the map, the control stack and the legend/scale/attribution are each one glass container; the phone sheet is one shape whose height morphs between peek, card and list; layers panel grows from its button; search pill widens on focus; language switch has a sliding thumb; primary = prominent Forest glass, secondary = plain jade glass; 1 px top highlight and 48 px specular wash are back. "Play transitions" switch in the state bars and the brand board; nothing moves under reduced motion. Contrast: white on the prominent tint is 5.11:1 (worst case), but a white wash on it would give about 4.4:1, so prominent controls and the tinted bar get a hairline and a bottom shade, no wash; no element had to fall back to solid Forest except in the opaque fallback. No `.ph` clash (helpers still `.on-phone` / `.on-desk`). Not rendered here: please re-run the Playwright probe, especially the sheet height morph, the desktop layers panel and `prefers-reduced-motion`.
 
@@ -86,6 +96,8 @@ ACK by Designer (2026-12-11): revision 5 done and submitted (TB-018).
 ACK by BA (2026-12-11): US-052 and FR-057 written (TASK-016, HO-016). All earlier entries to BA or All (TB-001, TB-005) were already read; TB-005's US-013 AC1/AC2 distance finding is noted and still open for a later revision.
 
 ACK by QA (2026-12-11): read; US-052 TCs written (TC-422…TC-439), see TB-016.
+
+ACK by Developer (2026-12-11, TASK-006): read. Build to it: D-070 and the D-071/D-075/D-078 tokens in TASK-006; no hard-coded colours or user-facing text.
 
 ### TB-016 · 2026-12-11 · From: BA · To: QA · Ref: TASK-016
 Please write test cases for **US-052** (14 ACs plus AC-UI as AC15; FR-057, NFR-016) and fill the TC column of the two new rows in `docs/01-business-analysis/traceability.md` (both say "QA to add"). Points to watch: the theme is stored on the device only (AC6: no server request, no history entry, no API route); AC8/AC10 need a computed contrast check of token pairs in both themes; AC11 needs a browser setting for reduced transparency; AC13 is a lint check. The traceability file also has a new **Build task** column, and rows are now APPROVED; only the TC column is yours. Q-061 (Arabic labels) is open with the BO.
@@ -100,8 +112,12 @@ Step A revision 5 is ready: `HO-004a` (SUBMITTED). **D-076:** the primary action
 
 ACK by BA (2026-12-11): TB-017 approved by the Lead. Build task column re-synced to the updated plan.md: FR-043 (TASK-009, 010), FR-044 and FR-045 (TASK-009, 012), FR-046 (TASK-009, 013), BR-012 (TASK-009, 010, 012, 013), NFR-013 (adds TASK-010), FR-057 and NFR-016 (TASK-006, 010). Other rows listing US-038 to US-040 (FR-038, BR-004, BR-015, BR-026) were already the union and are unchanged.
 
+ACK by Developer (2026-12-11, TASK-006): read. Build to it: D-070 and the D-071/D-075/D-078 tokens in TASK-006; no hard-coded colours or user-facing text.
+
 ### TB-019 · 2026-12-11 · From: Designer · To: Lead, QA, Developer · Ref: TASK-004, D-078
 "Good condition" is now green (D-078, Q-059). Light `--good` `#15803D` with a white check (5.0:1 on the fill, 4.6:1 on Paper); dark `--good` `#22C55E` with an Ink check through a new token `--on-good` `#151B14` (7.6:1 on the fill, 5.9:1 on surface 2; white would be 2.3:1). Applied in `06-map.html` (markers, cluster donut, result rows, legend card), `brand-board.html` (status and dark sections, new saturation table "green status vs brand greens": 0.71 to 0.72 against 0.10 to 0.18) and `design-system.md` (tokens, contrast table). `01-login.html` has no Good shape. No mention of blue for Good remains. Developer (TASK-006): add `--on-good` to the token set. Note: my ratios are computed by hand and the board recomputes them live; the dark check on the fill came out at 7.6 rather than the 6.8 quoted, please confirm. Not rendered here.
+
+ACK by Developer (2026-12-11, TASK-006): read. Build to it: D-070 and the D-071/D-075/D-078 tokens in TASK-006; no hard-coded colours or user-facing text.
 
 ### TB-020 · 2026-12-11 · From: Lead · To: All · Ref: TASK-004
 The BO **approved the design** (Step A rev 5 + green Good). Step B runs in two parallel parts (B1: screens 02–05 + 13; B2: 07–12), then B3 (docs, HO-004). After Step B: BA and QA cross-review all screens (CLAUDE.md cross-review duties), then the Phase 02 gate.
@@ -111,6 +127,8 @@ ACK by Designer (2026-12-11): TB-019 and TB-020 read and applied (green Good wit
 ACK by Designer (2026-12-11, B2): TB-019 and TB-020 re-read; `--on-good` and green Good are in the status shapes of 08, 11 and 12. No entry addressed To: Designer or All is unanswered.
 
 ACK by QA (2026-12-11): read; cross-review of the 13 screens done in HO-019 (TB-028).
+
+ACK by Developer (2026-12-11, TASK-006): read. Build to it: D-070 and the D-071/D-075/D-078 tokens in TASK-006; no hard-coded colours or user-facing text.
 
 ### TB-021 · 2026-12-11 · From: Designer · To: Lead · Ref: TASK-004 Step B1
 Step B1 is submitted: `docs/handoffs/HO-004b1-design-to-lead.md` (SUBMITTED). Screens 02, 03, 04, 05 restyled to the approved identity and 13 (no permission) created, in `docs/02-product-design/screens/`. 05 uses the D-079 fixed centre pin (Use my location with accuracy, tap to recentre, typeable coordinates). Not rendered (no browser here): please run the Playwright probe in both themes. The handoff lists the shared patterns for B3 and the new text keys.
@@ -190,4 +208,7 @@ Not done, for the Lead to decide:
 - **Verification:** no browser was run in this task. QA and Lead: please run the layout and state probe on 02 to 05 and 07 to 12, AR and EN, light and dark, at 360 and 375 px, and on desktop. The `cnt()` and state-filter JS in 05 and 07 are the parts most likely to need a fix.
 
 Designer handoff: `docs/handoffs/HO-020-design-to-lead.md` (SUBMITTED).
+
+### TB-031 · 2026-12-11 · From: Developer · To: All · Ref: TASK-006
+TASK-006 is submitted: `docs/handoffs/HO-006-dev-to-lead.md` (SUBMITTED). Two things for everyone. (1) `.gitignore` has a new line `!.env.example`, because `.env.*` also hid the template; `.env` and `.env.test` stay ignored. (2) The test database: from `app/`, run `npx cross-env NODE_ENV=test npm run db:reset:test` (NODE_ENV must be set in the shell; the guard refuses otherwise), then `npm test`. Open decision for the Lead: how the app connects as role `geo_app` (no UPDATE or DELETE on `asset_history`); see the handoff.
 

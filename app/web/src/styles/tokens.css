@@ -1,0 +1,102 @@
+/* GeoAssets design tokens (TASK-006).
+   Source: docs/02-product-design/design-system.md sections 2, 4, 4b and the approved login screen (Jade pebble morning, D-071;
+   light and dark, D-075; Good is green in both themes, D-078).
+   Components use these semantic tokens only, never a raw hex value (D-075).
+   Light is the default. Dark applies with [data-theme="dark"], or with no data-theme while the device is dark (prefers-color-scheme).
+   The two dark blocks must stay identical; tests/tokens.test.ts checks this. */
+
+/* Fonts: IBM Plex Sans Arabic, self-hosted in public/fonts (D-017). Arabic and Latin subsets joined by unicode-range. */
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:local("IBM Plex Sans Arabic"),local("IBMPlexSansArabic-Regular"),url("/fonts/IBMPlexSansArabic-Regular-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:local("IBM Plex Sans Arabic"),local("IBMPlexSansArabic-Regular"),url("/fonts/IBMPlexSansArabic-Regular-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:local("IBM Plex Sans Arabic SemiBold"),local("IBMPlexSansArabic-SemiBold"),url("/fonts/IBMPlexSansArabic-SemiBold-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:local("IBM Plex Sans Arabic SemiBold"),local("IBMPlexSansArabic-SemiBold"),url("/fonts/IBMPlexSansArabic-SemiBold-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:local("IBM Plex Sans Arabic Bold"),local("IBMPlexSansArabic-Bold"),url("/fonts/IBMPlexSansArabic-Bold-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:local("IBM Plex Sans Arabic Bold"),local("IBMPlexSansArabic-Bold"),url("/fonts/IBMPlexSansArabic-Bold-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Not colour: font family, easing and duration. The same in both themes. */
+:root {
+  --f: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --dur: .3s;
+}
+
+/* ===== Light (default) ===== */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg:#E6E6E6;--surface:#F5F5F5;--surface-2:#E6E6E6;--surface-3:#F7F7F7;--field:#FFFFFF;
+  --text:#262F23;--text-2:#465653;--text-accent:#404E3B;
+  --line:#D0D7CC;--line-strong:#6C8480;
+  --hover:rgba(64,78,59,.08);--hover-g:rgba(255,255,255,.6);--press:rgba(64,78,59,.16);
+  --primary:rgba(64,78,59,.8);--primary-h:rgba(64,78,59,.9);--primary-a:rgba(38,47,35,.96);--on-primary:#FFFFFF;
+  --primary-solid:#404E3B;--primary-solid-h:#303B2C;--primary-solid-a:#262F23;
+  --secondary:rgba(186,200,177,.72);--secondary-h:rgba(208,218,201,.92);--secondary-a:#BAC8B1;--on-secondary:#404E3B;
+  --inv:#F5F5F5;--on-inv:#404E3B;
+  --track:rgba(186,200,177,.85);--thumb:#404E3B;--on-thumb:#FFFFFF;--track-hover:rgba(255,255,255,.4);--track-press:rgba(64,78,59,.14);
+  --disabled-bg:rgba(64,78,59,.1);--disabled-text:rgba(64,78,59,.58);
+  --glass-1:rgba(245,245,245,.62);--glass-2:rgba(245,245,245,.76);--chip:rgba(245,245,245,.80);
+  --bar:rgba(64,78,59,.80);--on-bar:#FFFFFF;
+  --g-edge:rgba(255,255,255,.3);--g-hi:inset 0 1px 0 rgba(255,255,255,.5);
+  --g-spec:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,0) 48px);
+  --hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.5);--hi-press:inset 0 2px 4px rgba(38,47,35,.26);
+  --p-shade:linear-gradient(180deg,rgba(38,47,35,0) 0,rgba(38,47,35,.14) 100%);--shadow:0 4px 16px rgba(38,47,35,.16);
+  --plate:rgba(255,255,255,.94);--plate-2:rgba(245,245,245,.92);
+  --ring-in:#F5F5F5;--ring-out:#404E3B;
+  --good:#15803D;--maint:#F0B323;--out:#B3261E;--on-good:#FFFFFF;
+  --e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--i-bg:#DFE3E2;
+  --logo-l:inline;--logo-d:none;
+}
+
+/* ===== Dark: explicit choice ===== */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#151B14;--surface:#1E261C;--surface-2:#27311F;--surface-3:#2F3A2C;--field:#27311F;
+  --text:#E6E6E6;--text-2:#B8C4B4;--text-accent:#BAC8B1;
+  --line:#34413A;--line-strong:#6C8480;
+  --hover:rgba(255,255,255,.08);--hover-g:rgba(255,255,255,.1);--press:rgba(0,0,0,.28);
+  --primary:rgba(186,200,177,.9);--primary-h:rgba(204,216,196,.96);--primary-a:#A3B398;--on-primary:#262F23;
+  --primary-solid:#BAC8B1;--primary-solid-h:#CCD8C4;--primary-solid-a:#A3B398;
+  --secondary:rgba(186,200,177,.16);--secondary-h:rgba(186,200,177,.22);--secondary-a:#3B4A37;--on-secondary:#E6E6E6;
+  --inv:#BAC8B1;--on-inv:#262F23;
+  --track:rgba(21,27,20,.45);--thumb:#BAC8B1;--on-thumb:#262F23;--track-hover:rgba(255,255,255,.1);--track-press:rgba(0,0,0,.28);
+  --disabled-bg:rgba(186,200,177,.1);--disabled-text:rgba(230,230,230,.5);
+  --glass-1:rgba(21,27,20,.72);--glass-2:rgba(21,27,20,.8);--chip:rgba(21,27,20,.84);
+  --bar:rgba(30,38,28,.86);--on-bar:#E6E6E6;
+  --g-edge:rgba(255,255,255,.14);--g-hi:inset 0 1px 0 rgba(255,255,255,.12);
+  --g-spec:linear-gradient(180deg,rgba(255,255,255,.08) 0,rgba(255,255,255,0) 48px);
+  --hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.12);--hi-press:inset 0 2px 4px rgba(0,0,0,.4);
+  --p-shade:linear-gradient(180deg,rgba(38,47,35,0) 0,rgba(38,47,35,.14) 100%);--shadow:0 4px 16px rgba(0,0,0,.45);
+  --plate:rgba(30,38,28,.94);--plate-2:rgba(30,38,28,.92);
+  --ring-in:#151B14;--ring-out:#BAC8B1;
+  --good:#22C55E;--maint:#F0B323;--out:#E5564B;--on-good:#151B14;
+  --e-bg:#3A1F1C;--e-ink:#F5B5AE;--w-bg:#3A2F12;--w-ink:#F2D58A;--i-bg:#26322F;
+  --logo-l:none;--logo-d:inline;
+}
+
+/* ===== Dark: follows the device when no data-theme is set (D-075). Same values as [data-theme="dark"]. ===== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg:#151B14;--surface:#1E261C;--surface-2:#27311F;--surface-3:#2F3A2C;--field:#27311F;
+    --text:#E6E6E6;--text-2:#B8C4B4;--text-accent:#BAC8B1;
+    --line:#34413A;--line-strong:#6C8480;
+    --hover:rgba(255,255,255,.08);--hover-g:rgba(255,255,255,.1);--press:rgba(0,0,0,.28);
+    --primary:rgba(186,200,177,.9);--primary-h:rgba(204,216,196,.96);--primary-a:#A3B398;--on-primary:#262F23;
+    --primary-solid:#BAC8B1;--primary-solid-h:#CCD8C4;--primary-solid-a:#A3B398;
+    --secondary:rgba(186,200,177,.16);--secondary-h:rgba(186,200,177,.22);--secondary-a:#3B4A37;--on-secondary:#E6E6E6;
+    --inv:#BAC8B1;--on-inv:#262F23;
+    --track:rgba(21,27,20,.45);--thumb:#BAC8B1;--on-thumb:#262F23;--track-hover:rgba(255,255,255,.1);--track-press:rgba(0,0,0,.28);
+    --disabled-bg:rgba(186,200,177,.1);--disabled-text:rgba(230,230,230,.5);
+    --glass-1:rgba(21,27,20,.72);--glass-2:rgba(21,27,20,.8);--chip:rgba(21,27,20,.84);
+    --bar:rgba(30,38,28,.86);--on-bar:#E6E6E6;
+    --g-edge:rgba(255,255,255,.14);--g-hi:inset 0 1px 0 rgba(255,255,255,.12);
+    --g-spec:linear-gradient(180deg,rgba(255,255,255,.08) 0,rgba(255,255,255,0) 48px);
+    --hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.12);--hi-press:inset 0 2px 4px rgba(0,0,0,.4);
+    --p-shade:linear-gradient(180deg,rgba(38,47,35,0) 0,rgba(38,47,35,.14) 100%);--shadow:0 4px 16px rgba(0,0,0,.45);
+    --plate:rgba(30,38,28,.94);--plate-2:rgba(30,38,28,.92);
+    --ring-in:#151B14;--ring-out:#BAC8B1;
+    --good:#22C55E;--maint:#F0B323;--out:#E5564B;--on-good:#151B14;
+    --e-bg:#3A1F1C;--e-ink:#F5B5AE;--w-bg:#3A2F12;--w-ink:#F2D58A;--i-bg:#26322F;
+    --logo-l:none;--logo-d:inline;
+  }
+}

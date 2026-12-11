@@ -1,0 +1,42 @@
+# GeoAssets stack (D-017: one docker compose up on the BO's machine).
+# Secrets come from app/.env (git-ignored); see app/.env.example.
+name: geoassets
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    env_file:
+      - ../.env
+    ports:
+      # Host port 5433 (not 5432). Bound to localhost only.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  # TASK-014 completes the stubs below.
+  # app:
+  #   build: ..
+  #   env_file: ../.env
+  #   ports: ["3000:3000"]
+  #   depends_on: { db: { condition: service_healthy } }
+  #
+  # caddy:
+  #   image: caddy:2
+  #   ports: ["443:443"]
+  #   volumes: [caddy-data:/data]
+  #
+  # backup:
+  #   build: ./backup
+  #   depends_on: { db: { condition: service_healthy } }
+
+volumes:
+  pgdata:
+  # photos:
+  # backups:
+  # caddy-data:
