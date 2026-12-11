@@ -1,0 +1,71 @@
+/* Screen 05 add / edit asset (05-asset-form.html). The form, its fields and the dialog lists are solid; glass is the
+   footer bar, the picker's header, tip, tool stack and bar, and the dialogs. Semantic tokens and logical CSS only. */
+/* No z-index and no fixed position here: the page must not become a stacking context, or the picker and the dialogs
+   (z-index 15 and 20) would sit under the shell's header and tab bar (z-index 6). */
+.fm { position: absolute; inset: 0; --ab: 104px; }
+.fm-lay { height: 100%; display: block; overflow: auto; padding-block: var(--t) var(--ab); }
+.fm-col { display: grid; gap: 16px; padding: 16px; align-content: start; max-width: 560px; margin-inline: auto; }
+.fm-card { background: var(--surface); border-radius: 24px; padding: 16px; color: var(--text); display: grid; gap: 16px; min-width: 0; }
+.fm-card .fld { margin-block-end: 0; }
+.fm-h { font-weight: 600; color: var(--text); display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-size: 1em; }
+.opt-l { color: var(--text-2); font-weight: 400; font-size: .85em; }
+.ltr { direction: ltr; text-align: start; }
+.fm-ro { margin: 0; display: grid; gap: 8px; }
+.fm-ro div { display: flex; justify-content: space-between; gap: 16px; }
+.fm-ro dt { color: var(--text-2); font-size: .85em; font-weight: 600; }
+.fm-ro dd { margin: 0; text-align: end; overflow-wrap: anywhere; }
+.fm-locbtns { display: grid; gap: 8px; }
+.fm-coords { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fm-acc { display: flex; align-items: center; gap: 8px; margin: 0; font-size: .85em; color: var(--text); font-weight: 600; min-height: 24px; }
+.fm-acc .ph { width: 20px; height: 20px; }
+
+.fm-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.fm-slot { position: relative; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, var(--ph-1), var(--ph-2)); }
+.fm-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fm-slot .fm-rm { position: absolute; inset-block-start: 4px; inset-inline-end: 4px; border-radius: 50%; background: var(--plate); }
+.fm-slot.add { border: 2px dashed var(--line-strong); background: var(--field); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--text-accent); font: inherit; font-weight: 600; font-size: .85em; cursor: pointer; text-align: center; padding: 4px; outline: 2px solid transparent; }
+.fm-slot.add:focus-visible { box-shadow: 0 0 0 2px var(--ring-in), 0 0 0 5px var(--ring-out); }
+@media (hover: hover) { .fm-slot.add:hover { background: var(--sel-soft); } }
+
+.fm-sts { display: grid; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.fm-sts legend { padding: 0; }
+.fm-so { display: flex; align-items: center; gap: 12px; min-height: 52px; padding-inline: 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--field); cursor: pointer; font-weight: 600; color: var(--text); }
+.fm-so input { width: 22px; height: 22px; accent-color: var(--primary-solid); flex: none; }
+.fm-so:has(input:checked) { border: 2px solid var(--primary-solid); background: var(--sel-soft); }
+.fm-so:has(input:focus-visible) { box-shadow: 0 0 0 2px var(--ring-in), 0 0 0 5px var(--ring-out); }
+
+/* footer bar (glass): Save first on the start side (D-076) */
+.fm-foot { display: grid; gap: 8px; z-index: 6; }
+.fm-foot .fm-r { display: flex; gap: 12px; align-items: center; }
+.fm-foot .btn.pri { flex: 1; }
+.fm-foot .ban { margin-block: 0; }
+
+/* the full-screen picker on a phone (D-079) */
+.fm-picker { position: fixed; inset: 0; z-index: 15; --t: 56px; background: var(--bg); }
+.fm-picker .pmap { position: absolute; inset: 0; }
+.fm-pkh { position: absolute; inset-inline: 0; inset-block-start: 0; z-index: 6; min-height: var(--t); display: flex; align-items: center; gap: 8px; padding-inline: 8px; background: var(--g-spec), var(--glass-1); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); border-block-end: 1px solid var(--g-edge); box-shadow: var(--g-hi); }
+.fm-pkh h1 { flex: 1; font-size: 1.1em; color: var(--text); line-height: 1.25; }
+.fm-lgt { font-size: .85em; font-weight: 700; }
+.fm-pbar { position: absolute; inset-inline: 0; inset-block-end: 0; z-index: 6; display: grid; gap: 8px; padding: 12px 16px 16px; height: 196px; align-content: start; border-block-start: 1px solid var(--g-edge); background: var(--g-spec), var(--glass-1); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); box-shadow: var(--g-hi); }
+.fm-pbar .in { min-height: 44px; padding-block: 4px; }
+.fm-pbar .lb { margin-block-end: 0; font-size: .85em; }
+.fm-pbar .fld { margin-block-end: 0; }
+
+/* nearby list inside the dialog: solid */
+.fm-near { list-style: none; margin: 0; padding: 0 16px; background: var(--surface); border-radius: 16px; }
+.fm-near li { display: flex; gap: 12px; align-items: center; min-height: 56px; padding-block: 8px; border-block-end: 1px solid var(--line); }
+.fm-near li:last-child { border-block-end: 0; }
+.fm-near .g { flex: 1; min-width: 0; }
+.fm-near b { display: block; overflow-wrap: anywhere; }
+.fm-near small { display: flex; gap: 8px; flex-wrap: wrap; color: var(--text-2); font-size: .85em; }
+.fm-near .dist { font-weight: 700; white-space: nowrap; color: var(--text); }
+
+@media (min-width: 1024px) {
+  .fm { --ab: 0px; }
+  .fm-lay { display: grid; grid-template-columns: 560px minmax(0, 1fr); padding-block: 0; overflow: hidden; }
+  .fm-col { max-width: none; margin: 0; height: 100%; overflow: auto; padding: calc(var(--t) + 24px) 32px 112px; border-inline-end: 1px solid var(--line); }
+  .fm-foot { inset-inline-end: auto; width: 560px; padding-inline: 32px; }
+  .fm-map { position: relative; min-height: 0; padding-block-start: var(--t); }
+  .fm-map .pmap { inset-block-start: var(--t); }
+}
+@media (max-width: 1023px) { .fm-foot .btn:not(.pri) { display: none; } }

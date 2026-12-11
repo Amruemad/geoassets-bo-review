@@ -1,0 +1,32 @@
+/* Map objects shared by the map page (screen 06) and the location picker (screen 05).
+   The map-only colour tokens come from design-system.md section 2 (they are the same in light and dark, because
+   they sit on satellite imagery). Everything else is a semantic token from tokens.css. The map is never mirrored. */
+:root {
+  --map-bg: #9C9479; --map-mk: #FFFFFF; --map-mk-fg: #404E3B; --map-mk-line: rgba(38,47,35,.55); --map-mk-sel: #404E3B;
+  --map-ink: #262F23; --map-line: #FFFFFF; --ph-1: #9BAA8C; --ph-2: #5E7252;
+}
+.mapview { position: absolute; inset: 0; direction: ltr; background: var(--map-bg); }
+.mapview .esri-view-surface, .mapview .esri-view-root { outline: none; }
+.mapview .esri-ui .esri-attribution { font-size: .85em; }
+.pmap { position: absolute; inset: 0; direction: ltr; background: var(--map-bg); overflow: hidden; }
+
+/* D-079 fixed centre pin: the head sits above the exact point; the dot is the point. Muted until a location is set. */
+.pinbox { position: absolute; inset-inline: 0; inset-block: var(--pt, 0) var(--pb, 0); pointer-events: none; z-index: 4; }
+.pin { position: absolute; inset-inline-start: 50%; inset-block-start: 50%; width: 0; height: 0; }
+.pin .hd { position: absolute; inset-block-end: 12px; inset-inline-start: -20px; width: 40px; height: 40px; border-radius: 50%; background: var(--map-mk-sel); color: var(--map-mk); display: grid; place-items: center; box-shadow: 0 0 0 3px var(--map-mk), 0 2px 8px var(--map-mk-line); }
+.pin .hd .ph { width: 22px; height: 22px; }
+.pin .stem { position: absolute; inset-block-end: 2px; inset-inline-start: -1.5px; width: 3px; height: 11px; background: var(--map-mk-sel); }
+.pin .dot { position: absolute; inset-block-start: -5px; inset-inline-start: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--map-mk); box-shadow: 0 0 0 2px var(--map-mk-sel); }
+.pin.unset .hd { background: var(--surface); color: var(--text-2); }
+.pin.unset .stem { background: var(--map-mk); }
+.pin.unset .dot { display: none; }
+.accr { position: absolute; inset-inline-start: 50%; inset-block-start: 50%; width: 72px; height: 72px; margin: -36px; border-radius: 50%; border: 2px solid var(--map-mk); background: var(--map-mk); opacity: .28; }
+
+/* the tool stack: one glass shape on the start side (D-066, D-077): 38 px buttons with a 44 px tap area */
+.mctl { position: absolute; z-index: 5; inset-inline-start: 16px; display: flex; flex-direction: column; align-items: center; padding: 4px; border-radius: 24px; background: var(--g-spec), var(--chip); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); border: 1px solid var(--g-edge); box-shadow: var(--shadow), var(--g-hi); }
+.mctl hr { width: 24px; height: 1px; border: 0; margin: 4px 0; background: var(--line-g, var(--line)); }
+.mctl .btn.ic { width: 38px; height: 38px; margin: 3px 0; --bg-h: var(--hover-g); --bg-a: var(--press); }
+.mctl .btn.ic .ph { width: 18px; height: 18px; }
+.mctl .btn.ic::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; }
+.mctl .btn.ic[aria-expanded="true"] { --bg: var(--primary); --bg-h: var(--primary-h); --bg-a: var(--primary-a); --hi: var(--hi-pri); background-image: var(--p-shade); color: var(--on-primary); }
+.tip { position: absolute; z-index: 5; inset-inline: 16px; padding: 8px 16px; border-radius: 20px; color: var(--text); font-weight: 600; text-align: center; background: var(--g-spec), var(--glass-2); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); border: 1px solid var(--g-edge); box-shadow: var(--shadow), var(--g-hi); }
