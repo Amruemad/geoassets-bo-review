@@ -4,194 +4,367 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GeoAssets wireframe: 12 Change history</title>
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<script>/* theme before first paint: saved choice, else the device setting (D-075). In the product this is the same 3 lines in the page head. */(function(){try{var p=localStorage.getItem('ga-theme')||'system';document.documentElement.dataset.theme=p=='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):p}catch(e){document.documentElement.dataset.theme='light'}})()</script>
 <style>
-:root{--gulf:#0D5C7A;--gulf-d:#0A4760;--gulf-l:#E4F0F4;--ink:#1D2B33;--slate:#3D4C55;--mist:#F3F6F7;--line:#CCD6DB;--edge:#7B8C95;--paper:#fff;--good:#00805E;--maint:#F0B323;--out:#B3261E;--e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--s-bg:#E3F3EE;--s-ink:#0B5641;--r:8px;--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+/* IBM Plex Sans Arabic, self-hosted (D-017, D-071). Files go in brand/fonts/ (see README there); until then the system fallback is used. No network calls. */
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:local("IBM Plex Sans Arabic"),local("IBMPlexSansArabic-Regular"),url("../brand/fonts/IBMPlexSansArabic-Regular-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:local("IBM Plex Sans Arabic"),local("IBMPlexSansArabic-Regular"),url("../brand/fonts/IBMPlexSansArabic-Regular-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:local("IBM Plex Sans Arabic SemiBold"),local("IBMPlexSansArabic-SemiBold"),url("../brand/fonts/IBMPlexSansArabic-SemiBold-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:local("IBM Plex Sans Arabic SemiBold"),local("IBMPlexSansArabic-SemiBold"),url("../brand/fonts/IBMPlexSansArabic-SemiBold-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:local("IBM Plex Sans Arabic Bold"),local("IBMPlexSansArabic-Bold"),url("../brand/fonts/IBMPlexSansArabic-Bold-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:local("IBM Plex Sans Arabic Bold"),local("IBMPlexSansArabic-Bold"),url("../brand/fonts/IBMPlexSansArabic-Bold-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Jade pebble morning (D-071), minimalist pass (D-072). Tokens: brand/brand-board.html, design-system.md */
+/* ===== Semantic colour tokens (D-075). Components use ONLY these. Light = default; dark = [data-theme=dark] on <html>. Palette hexes live here and nowhere else. ===== */
+:root,[data-theme=light]{color-scheme:light;
+--bg:#E6E6E6;--surface:#F5F5F5;--surface-2:#E6E6E6;--surface-3:#F7F7F7;--field:#FFFFFF;
+--text:#262F23;--text-2:#465653;--text-accent:#404E3B;
+--line:#D0D7CC;--line-strong:#6C8480;--line-g:rgba(108,132,128,.5);
+--sel:#BAC8B1;--sel-soft:rgba(186,200,177,.5);--hover:rgba(64,78,59,.08);--hover-g:rgba(255,255,255,.6);--press:rgba(64,78,59,.16);
+--primary:rgba(64,78,59,.8);--primary-h:rgba(64,78,59,.9);--primary-a:rgba(38,47,35,.96);--on-primary:#FFFFFF;
+--primary-solid:#404E3B;--primary-solid-h:#303B2C;--primary-solid-a:#262F23;
+--secondary:rgba(186,200,177,.72);--secondary-h:rgba(208,218,201,.92);--secondary-a:#BAC8B1;--on-secondary:#404E3B;
+--inv:#F5F5F5;--inv-h:#FFFFFF;--inv-a:#E6E6E6;--on-inv:#404E3B;
+--track:rgba(186,200,177,.85);--thumb:#404E3B;--on-thumb:#FFFFFF;--track-hover:rgba(255,255,255,.4);--track-press:rgba(64,78,59,.14);
+--disabled-bg:rgba(64,78,59,.1);--disabled-text:rgba(64,78,59,.58);
+--glass-1:rgba(245,245,245,.62);--glass-2:rgba(245,245,245,.76);--chip:rgba(245,245,245,.8);
+--bar:rgba(64,78,59,.8);--on-bar:#FFFFFF;--bar-active:rgba(38,47,35,.34);--bar-hover:rgba(255,255,255,.16);
+--bar-track:rgba(38,47,35,.4);--bar-thumb:#F5F5F5;--on-bar-thumb:#404E3B;--ring-in-bar:#303B2C;--ring-out-bar:#FFFFFF;
+--g-edge:rgba(255,255,255,.3);--g-edge-t:rgba(255,255,255,.22);--g-hi:inset 0 1px 0 rgba(255,255,255,.5);
+--g-spec:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,0) 48px);
+--hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.5);--hi-press:inset 0 2px 4px rgba(38,47,35,.26);
+--p-shade:linear-gradient(180deg,rgba(38,47,35,0) 0,rgba(38,47,35,.14) 100%);--shadow:0 4px 16px rgba(38,47,35,.16);--scrim:rgba(38,47,35,.5);
+--plate:rgba(255,255,255,.94);--plate-2:rgba(245,245,245,.92);
+--ring-in:#F5F5F5;--ring-out:#404E3B;
+--good:#15803D;--on-good:#FFFFFF;--maint:#F0B323;--out:#B3261E;--st-ring:#FFFFFF;--maint-line:#5C4200;--maint-mark:#3D2C00;
+--e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--i-bg:#DFE3E2;
+--bar-solid:#404E3B;--logo-l:inline;--logo-d:none}
+[data-theme=dark]{color-scheme:dark;
+--bg:#151B14;--surface:#1E261C;--surface-2:#27311F;--surface-3:#2F3A2C;--field:#27311F;
+--text:#E6E6E6;--text-2:#B8C4B4;--text-accent:#BAC8B1;
+--line:#34413A;--line-strong:#6C8480;--line-g:rgba(255,255,255,.14);
+--sel:rgba(186,200,177,.2);--sel-soft:rgba(186,200,177,.12);--hover:rgba(255,255,255,.08);--hover-g:rgba(255,255,255,.1);--press:rgba(0,0,0,.28);
+--primary:rgba(186,200,177,.9);--primary-h:rgba(204,216,196,.96);--primary-a:#A3B398;--on-primary:#262F23;
+--primary-solid:#BAC8B1;--primary-solid-h:#CCD8C4;--primary-solid-a:#A3B398;
+--secondary:rgba(186,200,177,.16);--secondary-h:rgba(186,200,177,.22);--secondary-a:#3B4A37;--on-secondary:#E6E6E6;
+--inv:#BAC8B1;--inv-h:#CCD8C4;--inv-a:#A3B398;--on-inv:#262F23;
+--track:rgba(21,27,20,.45);--thumb:#BAC8B1;--on-thumb:#262F23;--track-hover:rgba(255,255,255,.1);--track-press:rgba(0,0,0,.28);
+--disabled-bg:rgba(186,200,177,.1);--disabled-text:rgba(230,230,230,.5);
+--glass-1:rgba(21,27,20,.72);--glass-2:rgba(21,27,20,.8);--chip:rgba(21,27,20,.84);
+--bar:rgba(30,38,28,.86);--on-bar:#E6E6E6;--bar-active:rgba(186,200,177,.22);--bar-hover:rgba(255,255,255,.1);
+--bar-track:rgba(21,27,20,.45);--bar-thumb:#BAC8B1;--on-bar-thumb:#262F23;--ring-in-bar:#151B14;--ring-out-bar:#BAC8B1;
+--g-edge:rgba(255,255,255,.14);--g-edge-t:rgba(255,255,255,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.12);
+--g-spec:linear-gradient(180deg,rgba(255,255,255,.08) 0,rgba(255,255,255,0) 48px);
+--hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.12);--hi-press:inset 0 2px 4px rgba(0,0,0,.4);
+--shadow:0 4px 16px rgba(0,0,0,.45);--scrim:rgba(0,0,0,.6);
+--plate:rgba(30,38,28,.94);--plate-2:rgba(30,38,28,.92);
+--ring-in:#151B14;--ring-out:#BAC8B1;
+--good:#22C55E;--on-good:#151B14;--maint:#F0B323;--out:#E5564B;
+--e-bg:#3A1F1C;--e-ink:#F5B5AE;--w-bg:#3A2F12;--w-ink:#F2D58A;--i-bg:#26322F;
+--bar-solid:#1E261C;--logo-l:none;--logo-d:inline}
+:root{--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--dur:.3s;
+/* wireframe tooling only (state bar), not product UI */--wf-bg:#262F23;--wf-btn:#404E3B;--wf-line:#6C8480;--wf-on:#FFFFFF;--wf-page:#CFD3D0;--wf-edge:#93A19A}
+[data-theme=dark]{--wf-page:#0C100B;--wf-edge:#34413A}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:#D5DDE1;color:var(--ink)}
-.wf{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:#26343B;color:#fff;font:13px/1.4 system-ui,sans-serif}
-.wf button,.wf select{font:inherit;min-height:30px;padding-inline:10px;border-radius:6px;border:1px solid #6F8089;background:#34444C;color:#fff;cursor:pointer}
-.wf button[aria-pressed=true]{background:#fff;color:#26343B}.wf label{display:inline-flex;gap:6px;align-items:center}
+body{margin:0;background:var(--wf-page);color:var(--text)}
+.wf{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:var(--wf-bg);color:var(--wf-on);font:13px/1.4 system-ui,sans-serif}
+.wf button,.wf select{font:inherit;min-height:30px;padding-inline:10px;border-radius:6px;border:1px solid var(--wf-line);background:var(--wf-btn);color:var(--wf-on);cursor:pointer}
+.wf button[aria-pressed=true]{background:var(--wf-on);color:var(--wf-bg)}.wf label{display:inline-flex;gap:6px;align-items:center}
 .stage{padding:20px;overflow:auto}
-.device{position:relative;margin-inline:auto;width:var(--w,375px);height:var(--h,720px);background:var(--paper);overflow:hidden;outline:1px solid #93A1A8;container-type:inline-size;font-family:var(--f)}
+.device{position:relative;margin-inline:auto;width:var(--w,375px);height:var(--h,720px);background:var(--bg);overflow:hidden;outline:1px solid var(--wf-edge);container-type:inline-size;font-family:var(--f)}
 html[lang=ar] .device{font-size:17px;line-height:1.7}html[lang=en] .device{font-size:16px;line-height:1.5}
-.note{max-width:980px;margin:0 auto 40px;padding:16px 24px;background:#fff;font:14px/1.6 system-ui,sans-serif;color:#26343B;text-align:start}
+.note{max-width:980px;margin:0 auto 40px;padding:16px 24px;background:var(--surface);font:14px/1.6 system-ui,sans-serif;color:var(--text);text-align:start}
 .note h2{font-size:16px;margin:12px 0 4px}.note ul{margin:4px 0;padding-inline-start:20px}
-.keys [data-k]{outline:1px dashed var(--gulf)}.keys [data-k]::after{content:" [" attr(data-k) "]";font:11px/1 monospace;color:var(--gulf)}.keys .prop::after{content:" [+" attr(data-k) "]";color:var(--out)}
-@container (max-width:1023px){.dk{display:none!important}}@container (min-width:1024px){.ph{display:none!important}}
-.app{height:100%;display:flex;flex-direction:column;overflow:auto;position:relative}
-h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
-.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.keys [data-k]{outline:1px dashed var(--text-accent)}.keys [data-k]::after{content:" [" attr(data-k) "]";font:11px/1 monospace;color:var(--text-accent)}.keys .prop::after{content:" [+" attr(data-k) "]";color:var(--out)}
+/* viewport helpers. NOTE: .ph is the ICON class only; the phone and desktop helpers are .on-phone and .on-desk */
+@container (max-width:1023px){.on-desk{display:none!important}}@container (min-width:1024px){.on-phone{display:none!important}}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.3;font-size:1em}
+.sm{font-size:.85em}
+.ph{width:24px;height:24px;flex:none;fill:currentColor}
 .sy{width:20px;height:20px;flex:none}
 [dir=rtl] .flip{transform:scaleX(-1)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:var(--r);border:1px solid var(--edge);background:var(--paper);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
-.btn.gh{border-color:transparent;background:none}.btn.ic{padding:0}
-:focus-visible{outline:3px solid var(--gulf);outline-offset:2px}
-.hdr{display:flex;align-items:center;gap:4px;min-height:56px;padding-inline:4px 8px;background:var(--paper);border-block-end:1px solid var(--line);position:sticky;top:0;z-index:6}
-.hdr h1{flex:1;font-size:1.1em;padding-inline:4px;line-height:1.2}.hdr h1 small{display:block;font-size:.72em;font-weight:400;color:var(--slate)}
-.ban{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r);margin-block:0 16px;border-inline-start:4px solid}
+/* ===== Button kit, minimalist (D-072). Same block in every screen ===== */
+.btn{--bg:transparent;--bg-h:var(--hover);--bg-a:var(--press);--fx:0 0 0 0 transparent;--hi:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 24px;border:0;border-radius:999px;background-color:var(--bg);color:var(--text-accent);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--fx),var(--hi);outline:2px solid transparent;outline-offset:3px;transition:background-color .15s var(--ease),box-shadow .15s var(--ease);-webkit-tap-highlight-color:transparent}
+.btn.pri{min-height:48px;color:var(--on-primary);--bg:var(--primary);--bg-h:var(--primary-h);--bg-a:var(--primary-a);--hi:var(--hi-pri);background-image:var(--p-shade)}
+.btn.sec{color:var(--on-secondary);--bg:var(--secondary);--bg-h:var(--secondary-h);--bg-a:var(--secondary-a);--hi:var(--hi-sec)}
+.btn.inv{color:var(--on-inv);--bg:var(--inv);--bg-h:var(--inv-h);--bg-a:var(--inv-a);--hi:0 0 0 0 transparent;background-image:none}
+.btn.ic{width:44px;height:44px;padding:0}
+.btn.bk{width:100%}
+.btn.is-focus,.btn:focus-visible{--fx:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+@media (hover:hover){.btn:hover{background-color:var(--bg-h)}}
+.btn:active{background-color:var(--bg-a);--hi:var(--hi-press)}
+.btn.btn[disabled],.btn.btn[aria-disabled=true]{--bg:var(--disabled-bg);--bg-h:var(--disabled-bg);--bg-a:var(--disabled-bg);--hi:0 0 0 0 transparent;background-image:none;color:var(--disabled-text);cursor:not-allowed}
+.btn[aria-busy=true]{pointer-events:none}
+.btn[aria-busy=true]::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:2px solid currentColor;border-inline-end-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Language switch = one glass container (D-074): one track, one sliding thumb */
+.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border-radius:999px;background:var(--seg-bg,var(--track));box-shadow:var(--g-hi);isolation:isolate}
+.seg::before{content:"";position:absolute;z-index:0;inset-block:3px;inset-inline-start:3px;inline-size:calc(50% - 3px);border-radius:999px;background:var(--seg-th,var(--thumb));box-shadow:var(--g-hi)}
+.seg:has(button:nth-child(2)[aria-pressed=true])::before{inset-inline-start:50%}
+.seg.s3::before{inline-size:calc((100% - 6px)/3)}
+.seg.s3:has(button:nth-child(2)[aria-pressed=true])::before{inset-inline-start:calc(3px + (100% - 6px)/3)}
+.seg.s3:has(button:nth-child(3)[aria-pressed=true])::before{inset-inline-start:calc(3px + (100% - 6px)*2/3)}
+.seg button{position:relative;z-index:1;min-height:32px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--seg-ink,var(--text-accent));font:inherit;font-size:.85em;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:color .2s,background-color .15s;display:inline-flex;align-items:center;justify-content:center}
+.seg button .ph{width:20px;height:20px}
+.seg button::after{content:"";position:absolute;inset-block:-6px;inset-inline:0}
+.seg button[aria-pressed=true]{color:var(--seg-on,var(--on-thumb))}
+@media (hover:hover){.seg button[aria-pressed=false]:hover{background:var(--track-hover)}}
+.seg button[aria-pressed=false]:active{background:var(--track-press)}
+.seg button:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.on-dark{--ring-in:var(--ring-in-bar);--ring-out:var(--ring-out-bar);--seg-bg:var(--bar-track);--seg-th:var(--bar-thumb);--seg-ink:var(--on-bar);--seg-on:var(--on-bar-thumb)}
+.ready .seg::before{transition:inset-inline-start .3s var(--ease)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.btn[aria-busy=true]::before{border-inline-end-color:currentColor;opacity:.6}}
+body.still *,body.still *::before,body.still *::after{transition:none!important;animation:none!important}
+/* ===== Liquid Glass layer (D-067, D-074): chrome only (header, desktop bar, account popover). Every entry is a solid card (long text). ===== */
+:root{--g-blur:blur(18px) saturate(170%)}
+.hdr{background:var(--g-spec),var(--glass-1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi)}
+.acc{background:var(--g-spec),var(--glass-2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi)}
+.tnav{background:var(--bar);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-block-end:1px solid var(--g-edge-t);box-shadow:var(--g-hi)}
+/* Fallback 1: no backdrop-filter. Fallback 2: reduced transparency. Same result in both themes: opaque surfaces, solid bar, solid primary, no wash, no highlight. */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root,[data-theme]{--glass-1:var(--surface);--glass-2:var(--surface);--chip:var(--surface);--bar:var(--bar-solid);--primary:var(--primary-solid);--primary-h:var(--primary-solid-h);--primary-a:var(--primary-solid-a);--secondary:var(--secondary-a);--secondary-h:var(--secondary-a);--g-spec:none;--p-shade:none;--g-hi:0 0 0 0 transparent;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-edge:var(--line);--g-edge-t:var(--line)}}
+@media (prefers-reduced-transparency:reduce){:root,[data-theme]{--glass-1:var(--surface);--glass-2:var(--surface);--chip:var(--surface);--bar:var(--bar-solid);--primary:var(--primary-solid);--primary-h:var(--primary-solid-h);--primary-a:var(--primary-solid-a);--secondary:var(--secondary-a);--secondary-h:var(--secondary-a);--g-spec:none;--p-shade:none;--g-hi:0 0 0 0 transparent;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-blur:none;--g-edge:var(--line);--g-edge-t:var(--line)}}
+.gc .btn.ic{--bg-h:var(--hover-g);--bg-a:var(--press)}
+/* ===== page shell: pushed page on every width, so no tab bar ===== */
+.app{--t:56px;height:100%;position:relative;overflow:hidden;background:var(--bg);color:var(--text)}
+@container (min-width:1024px){.app{--t:64px}}
+.pg{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}
+.hdr,.tnav{position:absolute;inset-inline:0;inset-block-start:0;z-index:6}
+.hdr{display:flex;align-items:center;gap:8px;min-height:var(--t);padding-inline:8px;border-block-end:1px solid var(--g-edge)}
+.hdr .sp{flex:1}.hdr .seg,.hdr .btn{flex:none}
+.tnav{display:flex;align-items:center;gap:8px;min-height:var(--t);padding-inline:24px;color:var(--on-bar);--ring-in:var(--ring-in-bar);--ring-out:var(--ring-out-bar)}
+.tnav .brand{display:flex;align-items:center;gap:8px;font-weight:700;margin-inline-end:16px}
+.tnav a.n{color:var(--on-bar);text-decoration:none;padding-inline:16px;min-height:44px;display:flex;align-items:center;border-radius:999px;white-space:nowrap;font-weight:600}
+.tnav a.n[aria-current]{background:var(--bar-active)}
+.tnav a.n:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.tnav .sp{flex:1}.tnav .btn.ic{color:var(--on-bar)}
+@media (hover:hover){.tnav .btn.ic:hover{--bg-h:var(--bar-hover)}}
+.bm.l{display:var(--logo-l)}.bm.d{display:var(--logo-d)}.tnav .bm.l{display:none}.tnav .bm.d{display:inline}
+.acc{position:absolute;z-index:7;inset-inline-end:8px;inset-block-start:calc(var(--t) + 8px);width:min(280px,calc(100% - 16px));padding:16px;border-radius:24px;color:var(--text);display:grid;gap:16px}
+.acc h2{color:var(--text)}.acc .seg{justify-self:stretch}
+.main{padding:calc(var(--t) + 16px) 16px 32px}
+@container (min-width:1024px){.main{max-width:960px;margin-inline:auto;padding:calc(var(--t) + 32px) 32px 48px}}
+.ttl{font-size:1.25em;margin-block-end:4px}
+.sub{margin:0 0 16px;color:var(--text-2);font-size:.85em}
+/* ===== shared components ===== */
+.hint{color:var(--text-2);font-size:.85em;margin:4px 0 0}
+.ban{display:flex;gap:8px;align-items:flex-start;padding:8px 16px;border-radius:16px;margin-block:8px}
 .ban.e{background:var(--e-bg);color:var(--e-ink)}.ban p{margin:0}
-.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
-.sk{display:block;height:12px;border-radius:6px;background:#E3E9EC;margin-block:8px}
-/* screen */
-.main{padding:16px;flex:1}
-.ptitle{display:none}
-.log{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.ent{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.eh{display:flex;gap:10px;align-items:flex-start}
-.eh .ic2{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--gulf-l);color:var(--gulf-d)}
-.eh .ic2 .i{width:20px;height:20px}
-.eh .ic2.del{background:var(--e-bg);color:var(--e-ink)}
-.eh b{display:block}.eh small{display:block;color:var(--slate);font-size:.86em}
-.chg{list-style:none;margin:10px 0 0;padding:10px 0 0;border-block-start:1px solid var(--line);display:grid;gap:8px}
-.chg li{display:grid;gap:2px}
-.chg .f{color:var(--slate);font-size:.86em}
-.ov{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
-.ov .old{text-decoration:line-through;text-decoration-color:var(--edge);color:var(--slate)}
-.ov .ar{width:18px;height:18px;color:var(--slate)}
-.tag{display:inline-flex;gap:6px;align-items:center;font-weight:600}
-.tag .i{width:18px;height:18px}
-.warn{display:flex;gap:8px;align-items:flex-start;background:var(--w-bg);color:var(--w-ink);border-radius:var(--r);padding:6px 10px;font-size:.92em}
-.warn .i{width:18px;height:18px;margin-block-start:3px}
-@container (min-width:1024px){.main{padding:24px 32px;max-width:960px;margin-inline:auto;width:100%;flex:none;margin-block:24px;background:var(--paper);border-radius:16px;box-shadow:0 1px 3px rgba(10,40,55,.08),0 8px 24px rgba(10,40,55,.06)}.ptitle{display:block;font-size:1.5em;margin-block-end:16px}.ptitle small{font-size:.6em;font-weight:400;color:var(--slate);margin-inline-start:8px}.ent{display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:start}.chg{margin:0;padding:0;border:0}.app{background:linear-gradient(180deg,#E3EEF2,#F3F6F7 420px)}}
-/* ===== Glass layer (D-067). Same block in every screen; tokens and recipes: design-system.md section 4 ===== */
-:root{--g-l1:rgba(255,255,255,.78);--g-l2:rgba(255,255,255,.9);--g-chip:rgba(255,255,255,.94);--g-tint:rgba(10,71,96,.84);--g-blur:blur(20px) saturate(160%);--g-edge:rgba(255,255,255,.7);--g-edge-t:rgba(255,255,255,.22);--g-sheen:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%);--g-shadow:0 8px 24px rgba(10,40,55,.14),0 1px 3px rgba(10,40,55,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.8);--g-solid:#F7F9FA;--g-solid-t:#0A4760;--scrim:rgba(13,30,38,.55)}
-.hdr,.bnav,.gl{background:var(--g-sheen),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi)}
-.gl{border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
-.sheet,.gl2{background:var(--g-sheen),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--g-shadow),var(--g-hi)}
-.tnav,.glt{background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-block-end:1px solid var(--g-edge-t);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-.gchip{background:var(--g-chip);border:1px solid var(--g-edge);box-shadow:0 1px 4px rgba(10,40,55,.3)}
-.bnav a[aria-current]{color:var(--gulf-d)}
-.scrim{background:var(--scrim)}
-@container (max-width:1023px){.app:has(>.scrim:not([hidden])) :is(.hdr,.bnav,.gl,.tnav){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--g-solid)}}
-@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.hdr,.bnav,.gl,.sheet,.gl2{background:var(--g-solid)}.tnav,.glt{background:var(--g-solid-t)}}
-@media (prefers-reduced-transparency:reduce){.hdr,.bnav,.gl,.sheet,.gl2,.gchip{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}.gl,.sheet,.gl2,.gchip{border-color:var(--line)}.tnav,.glt{background:var(--g-solid-t);-webkit-backdrop-filter:none;backdrop-filter:none}}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.sk{display:block;height:12px;border-radius:6px;background:var(--surface-2);margin-block:8px}
+/* ===== 12 change history ===== */
+.back{margin-block-end:8px}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ent{padding:16px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);display:grid;gap:16px}
+.eh{display:flex;align-items:flex-start;gap:16px}
+.eh .tile{width:40px;height:40px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;color:var(--text-accent);flex:none}
+.eh .tile.dl{background:var(--e-bg);color:var(--e-ink)}
+.eh b{display:block;font-weight:600}.eh small{display:block;color:var(--text-2);font-size:.85em}
+.chg{list-style:none;margin:0;padding:16px 0 0;border-block-start:1px solid var(--line);display:grid;gap:16px}
+.chh{display:none;gap:16px;color:var(--text-2);font-size:.85em;font-weight:600}
+.fr{display:grid;gap:8px}
+.fr .f{color:var(--text-2);font-size:.85em;font-weight:600}
+.pair{display:grid;gap:8px}
+.cell{display:grid;gap:0;padding:8px 16px;border-radius:12px;background:var(--surface-2);overflow-wrap:anywhere}
+.cell .cl{color:var(--text-2);font-size:.85em;font-weight:600}
+.cell.old .v{text-decoration:line-through;text-decoration-color:var(--line-strong);color:var(--text-2)}
+.cell.new{background:var(--sel-soft);border:1px solid var(--line-strong)}
+.cell.new .v{font-weight:600}
+.v{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{display:inline-flex;gap:8px;align-items:center;font-weight:600}
+.tag .ph{width:20px;height:20px}
+.warn{display:flex;gap:8px;align-items:flex-start;background:var(--w-bg);color:var(--w-ink);border-radius:12px;padding:8px 16px;font-size:.85em}
+.warn .ph{width:20px;height:20px;margin-block-start:2px}
+@container (min-width:1024px){
+ .chh,.fr.d3{grid-template-columns:200px minmax(0,1fr) minmax(0,1fr)}
+ .chh.on{display:grid}
+ .fr.d3{align-items:start;gap:16px}
+ .fr.d3 .pair{display:contents}
+ .fr.d3 .cl{display:none}
+ .fr.d3 .cell{padding-block:8px}
+ .fr.one{grid-template-columns:200px minmax(0,1fr);gap:16px}
+}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></symbol>
-<symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-<symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></symbol>
-<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
-<symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
-<symbol id="undo" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10h-3"/></symbol>
-<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
-<symbol id="img" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></symbol>
-<symbol id="s-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#00805E" stroke="#fff" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="s-maint" viewBox="0 0 24 24"><path d="M12 2.5 22.5 21h-21z" fill="#F0B323" stroke="#5C4200" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5M12 17.6v.2" stroke="#3D2C00" stroke-width="2.4" stroke-linecap="round"/></symbol>
-<symbol id="s-out" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="#B3261E" stroke="#fff" stroke-width="2"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<!-- Icon sprite: Phosphor Icons, Regular weight (MIT), the official SVGs from brand/icons/sprite.svg. Filled paths: fill is currentColor, no stroke. Only the icons this screen uses. -->
+<symbol id="ph-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
+<symbol id="ph-user" viewBox="0 0 256 256"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></symbol>
+<symbol id="ph-arrow-left" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol>
+<symbol id="ph-pencil-simple" viewBox="0 0 256 256"><path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"/></symbol>
+<symbol id="ph-trash" viewBox="0 0 256 256"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></symbol>
+<symbol id="ph-arrow-counter-clockwise" viewBox="0 0 256 256"><path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"/></symbol>
+<symbol id="ph-upload-simple" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z"/></symbol>
+<symbol id="ph-image" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z"/></symbol>
+<symbol id="ph-warning-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></symbol>
+<symbol id="ph-sun" viewBox="0 0 256 256"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
+<symbol id="ph-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+<symbol id="ph-desktop" viewBox="0 0 256 256"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24h72v16H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V200h72a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40ZM48,56H208a8,8,0,0,1,8,8v80H40V64A8,8,0,0,1,48,56ZM208,184H48a8,8,0,0,1-8-8V160H216v16A8,8,0,0,1,208,184Z"/></symbol>
+<!-- status shapes: shape + label always; colours come from the status tokens -->
+<symbol id="s-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" style="fill:var(--good);stroke:var(--st-ring,#fff)" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" style="stroke:var(--on-good,#fff)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-maint" viewBox="0 0 24 24"><path d="M12 2.5 22.5 21h-21z" style="fill:var(--maint);stroke:var(--maint-line,#5C4200)" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5M12 17.6v.2" style="stroke:var(--maint-mark,#3D2C00)" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="s-out" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="2.5" style="fill:var(--out);stroke:var(--st-ring,#fff)" stroke-width="2"/><path d="M8 8l8 8M16 8l-8 8" style="stroke:var(--st-ring,#fff)" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="mark-d" viewBox="0 0 64 64"><defs><linearGradient id="ga-t6d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5F5F5"/><stop offset="1" stop-color="#E6E6E6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ga-t6d)"/><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z" fill="#262F23"/><g fill="#F5F5F5"><rect x="23" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="33.5" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="23" y="28" width="7.5" height="7.5" rx="2"/></g><rect x="33.5" y="28" width="7.5" height="7.5" rx="2" fill="#7B9669"/></symbol>
 </svg>
 
 <div class="wf" dir="ltr"><b>12 Change history</b>
 <button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
 <button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
-<label>Role <select data-sel="role"><option value="admin">System Administrator only</option></select></label>
+<label>Role <select data-sel="role"><option value="admin">System Administrator</option><option value="de">Data Entry (no permission)</option><option value="de2">Data Entry, geofenced (no permission)</option><option value="viewer">Viewer (no permission)</option></select></label>
 <label>State <select data-sel="state"><option value="default">GA-000040: 3 entries (US-043 AC1)</option><option value="delres">Deleted then restored (US-042 AC6)</option><option value="import">Created by import</option><option value="literal">Name with markup shown as text (AC3)</option><option value="loading">Loading</option><option value="error">Load failed</option></select></label>
-<label><input type="checkbox" id="keys"> Show text keys</label></div>
+<button type="button" data-go="acct" data-acct aria-expanded="false">Account menu (theme switch)</button>
+<label>Theme <select data-sel="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label><input type="checkbox" id="keys"> Show text keys</label>
+<label><input type="checkbox" id="mo" checked> Play transitions</label></div>
 
-<div class="stage"><div class="device"><div class="app">
+<div class="stage"><div class="device"><div class="app" id="app">
 
-<!-- pushed page on every width: Back returns to the asset details -->
-<header class="hdr">
- <a class="btn gh ic" href="04-asset-details.html" data-al="action.back"><svg class="i flip" aria-hidden="true"><use href="#back"/></svg></a>
- <h1><span data-k="history"></span><small><bdi dir="ltr" data-d="GA-000040"></bdi> · <bdi data-st="!literal">Tree 01</bdi><bdi data-st="literal">&lt;b&gt;x&lt;/b&gt;</bdi></small></h1>
- <button class="btn gh" data-s="lang:toggle" data-k="lang.switch"></button>
- <a class="btn gh ic" href="02-home-navigation.html#state=account" data-al="nav.account"><svg class="i" aria-hidden="true"><use href="#user"/></svg></a>
+<!-- desktop: top bar with Assets current (this is a pushed page of an asset) -->
+<nav class="tnav on-desk on-dark" data-al="nav.main">
+ <span class="brand"><svg class="bm d" style="width:32px;height:32px" aria-hidden="true"><use href="#mark-d"/></svg><span data-k="app.name"></span></span>
+ <a class="n" href="06-map.html" data-k="nav.map"></a>
+ <a class="n" href="03-asset-list.html" aria-current="page" data-k="nav.assets"></a>
+ <a class="n" href="09-import.html" data-k="action.import"></a>
+ <a class="n" href="07-categories.html" data-k="nav.categories"></a>
+ <a class="n" href="08-dashboard.html" data-k="dashboard"></a>
+ <a class="n" href="10-users.html" data-k="users"></a>
+ <a class="n" href="11-deleted-assets.html" data-k="deleted_assets"></a>
+ <span class="sp"></span>
+ <a class="btn pri inv" href="05-asset-form.html"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
+ <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
+ <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
+</nav>
+<!-- phone: pushed page, Back returns to the asset details -->
+<header class="hdr on-phone">
+ <a class="btn ic" href="04-asset-details.html" data-al="action.back"><svg class="ph flip" aria-hidden="true"><use href="#ph-arrow-left"/></svg></a>
+ <span class="sp"></span>
+ <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
+ <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
 </header>
+<div class="acc" id="acc" role="dialog" aria-labelledby="acch" hidden>
+ <h2 id="acch" data-k="theme.label"></h2>
+ <div class="seg s3" role="group" data-al="theme.label">
+  <button type="button" data-s="theme:system" data-al="theme.system"><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg></button>
+  <button type="button" data-s="theme:light" data-al="theme.light"><svg class="ph" aria-hidden="true"><use href="#ph-sun"/></svg></button>
+  <button type="button" data-s="theme:dark" data-al="theme.dark"><svg class="ph" aria-hidden="true"><use href="#ph-moon"/></svg></button>
+ </div>
+ <a class="btn sec" href="02-home-navigation.html#state=account"><span data-k="nav.account"></span></a>
+</div>
 
-<main class="main">
- <div class="ban e" role="alert" data-st="error"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><div><p data-k="msg.load_failed"></p><button class="btn" data-go="default" style="margin-block-start:8px"><span data-k="action.retry"></span></button></div></div>
+<div class="pg"><main class="main" data-ro="viewer de de2" data-test="no-permission"><h1 class="ttl" data-k="msg.forbidden"></h1><a class="btn sec" href="13-no-permission.html"><span data-k="nav.assets"></span></a></main><main class="main" data-ro="admin">
+ <a class="btn back on-desk" href="04-asset-details.html" data-test="back"><svg class="ph flip" aria-hidden="true"><use href="#ph-arrow-left"/></svg><span data-k="action.back"></span></a>
+ <h1 class="ttl" data-k="history"></h1>
+ <p class="sub"><bdi dir="ltr" data-d="GA-000040"></bdi> · <bdi data-st="!literal">Tree 01</bdi><bdi data-st="literal">&lt;b&gt;x&lt;/b&gt;</bdi></p>
+
+ <div class="ban e" role="alert" data-st="error"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><div><p data-k="msg.load_failed"></p><button class="btn sec" data-go="default" style="margin-block-start:8px"><span data-k="action.retry"></span></button></div></div>
 
  <ul class="log" data-st="loading" aria-busy="true" data-al="loading">
   <li class="ent"><span class="sk" style="width:55%"></span><span class="sk" style="width:35%"></span><span class="sk" style="width:80%"></span></li>
   <li class="ent"><span class="sk" style="width:50%"></span><span class="sk" style="width:40%"></span><span class="sk" style="width:70%"></span></li>
  </ul>
 
- <ol class="log" data-st="!loading !error">
+ <ol class="log" data-st="!loading !error" data-test="history-log">
   <!-- Restored / Deleted (US-042 AC6) -->
-  <li class="ent" data-st="delres"><div class="eh"><span class="ic2"><svg class="i" aria-hidden="true"><use href="#undo"/></svg></span><div><b data-k="hist.restored"></b><small><bdi>نورة العتيبي</bdi></small><small data-t="2026-12-10T11:00:00+03:00" data-m="time"></small></div></div></li>
-  <li class="ent" data-st="delres"><div class="eh"><span class="ic2 del"><svg class="i" aria-hidden="true"><use href="#trash"/></svg></span><div><b data-k="hist.deleted"></b><small><bdi>نورة العتيبي</bdi></small><small data-t="2026-12-10T09:30:00+03:00" data-m="time"></small></div></div></li>
+  <li class="ent" data-st="delres" data-test="history-entry"><div class="eh"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-arrow-counter-clockwise"/></svg></span><div><b data-k="hist.restored"></b><small><bdi>نورة العتيبي</bdi></small><small data-t="2026-12-10T11:00:00+03:00" data-m="time"></small></div></div></li>
+  <li class="ent" data-st="delres" data-test="history-entry"><div class="eh"><span class="tile dl"><svg class="ph" aria-hidden="true"><use href="#ph-trash"/></svg></span><div><b data-k="hist.deleted"></b><small><bdi>نورة العتيبي</bdi></small><small data-t="2026-12-10T09:30:00+03:00" data-m="time"></small></div></div></li>
 
   <!-- Edited: several fields in one save (US-042 AC2, AC3) -->
-  <li class="ent" data-st="!import"><div class="eh"><span class="ic2"><svg class="i" aria-hidden="true"><use href="#pen"/></svg></span><div><b data-k="hist.edited"></b><small><bdi>خالد الدوسري</bdi></small><small data-t="2026-12-09T16:20:00+03:00" data-m="time"></small></div></div>
-   <ul class="chg">
-    <li><span class="f" data-k="asset.name"></span><span class="ov"><bdi class="old">Tree 1</bdi><svg class="i ar flip" aria-hidden="true"><use href="#arrow"/></svg><bdi data-st="!literal">Tree 01</bdi><bdi data-st="literal">&lt;b&gt;x&lt;/b&gt;</bdi></span></li>
-    <li><span class="f" data-k="asset.status"></span><span class="ov"><span class="st old"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></span><svg class="i ar flip" aria-hidden="true"><use href="#arrow"/></svg><span class="st"><svg class="sy" aria-hidden="true"><use href="#s-out"/></svg><span data-k="status.out_of_service"></span></span></span></li>
-    <li><span class="tag"><svg class="i" aria-hidden="true"><use href="#img"/></svg><span data-k="hist.photo_added"></span></span></li>
-    <li><span class="tag"><svg class="i" aria-hidden="true"><use href="#img"/></svg><span data-k="hist.photo_removed"></span></span></li>
+  <li class="ent" data-st="!import" data-test="history-entry"><div class="eh"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-pencil-simple"/></svg></span><div><b data-k="hist.edited"></b><small><bdi>خالد الدوسري</bdi></small><small data-t="2026-12-09T16:20:00+03:00" data-m="time"></small></div></div>
+   <ul class="chg" data-test="before-after">
+    <li class="chh on" aria-hidden="true"><span></span><span data-k="hist.before"></span><span data-k="hist.after"></span></li>
+    <li class="fr d3"><span class="f" data-k="asset.name"></span><span class="pair"><span class="cell old"><span class="cl" data-k="hist.before"></span><bdi class="v">Tree 1</bdi></span><span class="cell new"><span class="cl" data-k="hist.after"></span><span class="v"><bdi data-st="!literal">Tree 01</bdi><bdi data-st="literal">&lt;b&gt;x&lt;/b&gt;</bdi></span></span></span></li>
+    <li class="fr d3"><span class="f" data-k="asset.status"></span><span class="pair"><span class="cell old"><span class="cl" data-k="hist.before"></span><span class="st v"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></span></span><span class="cell new"><span class="cl" data-k="hist.after"></span><span class="st v"><svg class="sy" aria-hidden="true"><use href="#s-out"/></svg><span data-k="status.out_of_service"></span></span></span></span></li>
+    <li><span class="tag"><svg class="ph" aria-hidden="true"><use href="#ph-image"/></svg><span data-k="hist.photo_added"></span></span></li>
+    <li><span class="tag"><svg class="ph" aria-hidden="true"><use href="#ph-image"/></svg><span data-k="hist.photo_removed"></span></span></li>
    </ul></li>
 
   <!-- Edited: location moved after a nearby warning (US-042 AC5) -->
-  <li class="ent" data-st="!import"><div class="eh"><span class="ic2"><svg class="i" aria-hidden="true"><use href="#pen"/></svg></span><div><b data-k="hist.edited"></b><small><bdi>خالد الدوسري</bdi></small><small data-t="2026-12-08T10:05:00+03:00" data-m="time"></small></div></div>
-   <ul class="chg">
-    <li><span class="f" data-k="asset.location"></span><span class="ov"><bdi class="old" dir="ltr"><span data-d="26.420971"></span>, <span data-d="50.088800"></span></bdi><svg class="i ar flip" aria-hidden="true"><use href="#arrow"/></svg><bdi dir="ltr"><span data-d="26.420700"></span>, <span data-d="50.088800"></span></bdi></span></li>
-    <li class="warn"><svg class="i" aria-hidden="true"><use href="#alert"/></svg><span data-k="hist.nearby_confirmed" data-a='{"numbers":"GA-000010"}'></span></li>
+  <li class="ent" data-st="!import" data-test="history-entry"><div class="eh"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-pencil-simple"/></svg></span><div><b data-k="hist.edited"></b><small><bdi>خالد الدوسري</bdi></small><small data-t="2026-12-08T10:05:00+03:00" data-m="time"></small></div></div>
+   <ul class="chg" data-test="before-after">
+    <li class="chh on" aria-hidden="true"><span></span><span data-k="hist.before"></span><span data-k="hist.after"></span></li>
+    <li class="fr d3"><span class="f" data-k="asset.location"></span><span class="pair"><span class="cell old"><span class="cl" data-k="hist.before"></span><bdi class="v" dir="ltr"><span data-d="26.420971"></span>, <span data-d="50.088800"></span></bdi></span><span class="cell new"><span class="cl" data-k="hist.after"></span><bdi class="v" dir="ltr"><span data-d="26.420700"></span>, <span data-d="50.088800"></span></bdi></span></span></li>
+    <li class="warn"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="hist.nearby_confirmed" data-a='{"numbers":"GA-000010"}'></span></li>
    </ul></li>
 
   <!-- Created (US-042 AC1): all initial values -->
-  <li class="ent"><div class="eh"><span class="ic2"><svg class="i" aria-hidden="true"><use href="#plus" data-st="!import"/><use href="#upload" data-st="import"/></svg></span><div><b data-k="hist.created" data-st="!import"></b><b data-k="hist.created_import" data-st="import"></b><small><bdi>خالد الدوسري</bdi></small><small data-t="2026-12-07T08:40:00+03:00" data-m="time"></small></div></div>
+  <li class="ent" data-test="history-entry"><div class="eh"><span class="tile"><span data-st="!import"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg></span><span data-st="import"><svg class="ph" aria-hidden="true"><use href="#ph-upload-simple"/></svg></span></span><div><b data-k="hist.created" data-st="!import"></b><b data-k="hist.created_import" data-st="import"></b><small><bdi>خالد الدوسري</bdi></small><small data-t="2026-12-07T08:40:00+03:00" data-m="time"></small></div></div>
    <ul class="chg">
-    <li><span class="f" data-k="asset.name"></span><bdi>Tree 1</bdi></li>
-    <li><span class="f" data-k="asset.category"></span><span data-k="data:cat.trees"></span></li>
-    <li><span class="f" data-k="asset.status"></span><span class="st"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></span></li>
-    <li><span class="f" data-k="asset.location"></span><bdi dir="ltr"><span data-d="26.420971"></span>, <span data-d="50.088800"></span></bdi></li>
-    <li><span class="f" data-k="asset.photos"></span><span data-st="!import" data-k="hist.photo_count" data-a='{"n":2}'></span><span data-st="import" data-k="import.no_photo"></span></li>
+    <li class="fr one"><span class="f" data-k="asset.name"></span><bdi>Tree 1</bdi></li>
+    <li class="fr one"><span class="f" data-k="asset.category"></span><span data-k="data:cat.trees"></span></li>
+    <li class="fr one"><span class="f" data-k="asset.status"></span><span class="st"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></span></li>
+    <li class="fr one"><span class="f" data-k="asset.location"></span><bdi dir="ltr"><span data-d="26.420971"></span>, <span data-d="50.088800"></span></bdi></li>
+    <li class="fr one"><span class="f" data-k="asset.photos"></span><span data-st="!import" data-k="hist.photo_count" data-a='{"n":2}'></span><span data-st="import" data-k="import.no_photo"></span></li>
    </ul></li>
  </ol>
-</main>
+</main></div>
 
 </div></div></div>
 
 <section class="note" dir="ltr">
-<h2>Screen note: 12 Change history</h2>
+<h2>Screen note: 12 Change history (Step B2: Liquid Glass identity, light and dark)</h2>
 <ul>
-<li><b>Stories:</b> US-043 (entries newest first; date and time in Hijri and Gregorian, Riyadh time; the user's full name; the action; changed fields old → new; status and category as labels in the UI language; names as literal text; entries stack on a phone), US-042 (what an entry contains: Created with initial values, several fields in one entry, Photo added / Photo removed, "Nearby warning confirmed: GA-000010", Deleted, Restored), US-048.</li>
-<li><b>Roles:</b> System Administrator only (D-028). Only the admin sees the History action on the details page (04); the URL for anyone else shows the no-permission page (13). The screen is read-only: there is no edit or delete of entries (US-042 AC8).</li>
-<li><b>Old → new:</b> the old value is struck through and muted; the arrow is an icon that mirrors in Arabic, so it always points from old to new in reading order. Coordinates and asset numbers are LTR isolates. Status values keep their filled symbol and label.</li>
+<li><b>Stories:</b> US-043 (entries newest first; date and time in Hijri and Gregorian, Riyadh time; the user's full name; the action; changed fields with their old and new values; status and category as labels in the UI language; names as literal text; entries stack on a phone), US-042 (what an entry contains: Created with initial values, several fields in one entry, Photo added / Photo removed, "Nearby warning confirmed: GA-000010", Deleted, Restored), US-048.</li>
+<li><b>Roles:</b> System Administrator only (D-028). Only the admin sees the History action on the details page (04); the URL for anyone else shows the no-permission page (13). The screen is read-only: no edit or delete of entries (US-042 AC8). It has no action buttons, so there is no primary action; the header Back button is the only way out.</li>
+<li><b>Before / after view:</b> every edited field is shown as two cells, "Before" and "After", never as a one-line arrow. Desktop: three columns (field, Before, After) with one column header per entry. Phone: the field label, then two stacked cells, each carrying its own "Before" or "After" label. The old value is struck through and muted; the new value is bold on a tinted background with a border. Meaning is carried by the labels and the strike-through, not by the tint. Coordinates and asset numbers are LTR isolates; status values keep their shape and label.</li>
 <li><b>Name with markup (AC3):</b> shown as the literal characters <code>&lt;b&gt;x&lt;/b&gt;</code>; the build renders text, never HTML.</li>
-<li><b>Created by import:</b> the action reads "Created by import" (proposed key) so admins can tell bulk rows from manual ones; the importer's name is shown as usual.</li>
+<li><b>Created by import:</b> the action reads "Created by import" (proposed key) so admins can tell bulk rows from manual ones.</li>
 <li><b>Length:</b> all entries load on one page, newest first; an asset rarely has more than a few dozen. If it grows past 25 entries, the same Previous / Next paging as the asset list applies.</li>
-<li><b>Glass (D-067):</b> only the header is glass (light, sticky); every entry is a solid white card because this is long text. Desktop: one solid white card on a calm static canvas; each entry becomes two columns (who/when, then the changes). Fallback: opaque <code>#F7F9FA</code>.</li>
-<li><b>States:</b> loading skeleton cards; error = message + Try again. An asset always has at least its Created entry, so there is no empty state.</li>
+<li><b>Pushed page:</b> on a phone, a glass header with Back, language and account, and no tab bar. On desktop, the Forest glass bar with Assets current, a text Back button above the title, and a 960 px column.</li>
+<li><b>States:</b> default (three entries), deleted then restored, created by import, markup as literal text, loading (skeleton cards), error (message with Try again). An asset always has at least its Created entry, so there is no empty state.</li>
+<li><b>Test hooks:</b> <code>data-test</code> = <code>history-log</code>, <code>history-entry</code>, <code>before-after</code>, <code>back</code>. Layout helpers: <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
+<li><b>Glass (D-067, D-074):</b> only the header, desktop bar and account popover are glass. Every entry is a solid card because this is long text. No dialogs. Fallback: opaque surfaces and a solid Forest bar.</li>
+<li><b>Light and dark (D-075):</b> semantic tokens only (same block as 06-map). The tinted "After" cell uses <code>--sel-soft</code> with a <code>--line-strong</code> border; the deleted tile uses <code>--e-bg</code> / <code>--e-ink</code>.</li>
+<li><b>Icons:</b> Phosphor Regular from <code>brand/icons/sprite.svg</code> (<code>plus</code>, <code>pencil-simple</code>, <code>trash</code>, <code>arrow-counter-clockwise</code>, <code>upload-simple</code>, <code>image</code>, <code>warning-circle</code>, <code>arrow-left</code>, plus the shell icons). No emoji. The old arrow icon is gone because the before/after cells replace it.</li>
 </ul>
 </section>
 
 <script>
 const K={
-'lang.switch':['English','العربية'],'+nav.account':['الحساب','Account'],'+action.back':['رجوع','Back'],
+'+lang.switch':['اللغة','Language'],'+theme.label':['المظهر','Theme'],'+theme.system':['تلقائي','System'],'msg.forbidden':['ليست لديك صلاحية لتنفيذ هذا الإجراء.','You don\'t have permission to do this.'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
+'+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],'+action.back':['رجوع','Back'],
+'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],
 'history':['سجل التغييرات','Change history'],
 'asset.name':['اسم الأصل','Asset name'],'asset.category':['التصنيف','Category'],'asset.status':['الحالة','Status'],'asset.location':['الموقع الجغرافي','Location'],'asset.photos':['صور الأصل','Asset photos'],
 'status.good':['بحالة جيدة','Good condition'],'status.needs_maintenance':['يحتاج إلى صيانة','Needs maintenance'],'status.out_of_service':['خارج الخدمة','Out of service'],
 'data:cat.trees':['الأشجار','Trees'],'import.no_photo':['لا توجد صورة','No photo'],
 '+hist.created':['إنشاء','Created'],'+hist.created_import':['إنشاء بالاستيراد','Created by import'],'+hist.edited':['تعديل','Edited'],'+hist.deleted':['حذف','Deleted'],'+hist.restored':['استعادة','Restored'],
+'+hist.before':['قبل','Before'],'+hist.after':['بعد','After'],
 '+hist.photo_added':['إضافة صورة','Photo added'],'+hist.photo_removed':['إزالة صورة','Photo removed'],'+hist.photo_count':['{n} صورة','{n} photos'],
 '+hist.nearby_confirmed':['تم تأكيد تحذير الأصل القريب: {numbers}','Nearby warning confirmed: {numbers}'],
 '+action.retry':['إعادة المحاولة','Try again'],'+loading':['جارٍ التحميل','Loading'],
 '+msg.load_failed':['تعذّر تحميل البيانات. تحقق من الاتصال ثم حاول مرة أخرى.','The data couldn’t load. Check your connection and try again.']
 };
 const P=new Set();for(const k of Object.keys(K))if(k[0]=='+'){K[k.slice(1)]=K[k];P.add(k.slice(1));delete K[k]}
-const S={lang:'ar',w:375,state:'',role:''},L=()=>S.lang=='ar',$$=q=>document.querySelectorAll(q);
+const S={lang:'ar',w:375,state:'',role:'',theme:(()=>{try{return localStorage.getItem('ga-theme')||'system'}catch(e){return 'system'}})()},L=()=>S.lang=='ar',$$=q=>document.querySelectorAll(q),$=q=>document.querySelector(q);
 const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
 const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
 function df(iso,m){const d=new Date(iso),z={timeZone:'Asia/Riyadh',dateStyle:'long'},h=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-islamic-umalqura-nu-arab':'en-GB-u-ca-islamic-umalqura',z).format(d),g=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-gregory-nu-arab':'en-GB',z).format(d),t=new Intl.DateTimeFormat(L()?'ar-SA-u-nu-arab':'en-GB',{timeZone:'Asia/Riyadh',timeStyle:'short'}).format(d);return m=='short'?[g,h]:[h+' — '+g+(m=='time'?(L()?'، ':', ')+t:''),'']}
 function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x in a){let r=a[x];r=Array.isArray(r)?r[L()?0:1]:typeof r=='number'?nf(r):'⁦'+dg(r)+'⁩';s=s.split('{'+x+'}').join(r)}return s}
 const ok=(l,v)=>{const a=l.split(' ');return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
-function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';const dv=document.querySelector('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
-$$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(e.dataset.a));e.classList.toggle('prop',P.has(e.dataset.k))});
-$$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al)));
-$$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));$$('[data-n]').forEach(e=>e.textContent=nf(+e.dataset.n));
-$$('[data-t]').forEach(e=>{const[a,b]=df(e.dataset.t,e.dataset.m);e.textContent=a;if(b)e.title=b});
-$$('[data-st],[data-ro]').forEach(e=>{const on=(!e.dataset.st||ok(e.dataset.st,S.state))&&(!e.dataset.ro||ok(e.dataset.ro,S.role));if(e instanceof SVGElement)e.style.display=on?'':'none';else e.hidden=!on});
-$$('.wf [data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
-$$('.wf [data-sel]').forEach(s=>S[s.dataset.sel]=s.value);
-{const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state']){const v=q.get(k);if(v==null)continue;if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');if(v=='toggle')v=L()?'en':'ar';S[k]=k=='w'?+v:v;R();return}
-const g=e.target.closest('[data-go]');if(g){e.preventDefault();S.state=g.dataset.go;R();return}
+const MQ=matchMedia('(prefers-color-scheme:dark)');
+/* theme (D-075): System follows the device and keeps following it; Light and Dark override. Saved on the device only. */
+function applyTheme(){const h=document.documentElement;h.dataset.theme=S.theme=='system'?(MQ.matches?'dark':'light'):S.theme;h.dataset.pref=S.theme;try{localStorage.setItem('ga-theme',S.theme)}catch(e){}}
+MQ.addEventListener&&MQ.addEventListener('change',()=>{if(S.theme=='system')applyTheme()});
+function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';applyTheme();
+ $('#acc').hidden=!S.acct;$$('[data-acct]').forEach(b=>b.setAttribute('aria-expanded',String(!!S.acct)));
+ const dv=$('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
+ $$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(e.dataset.a));e.classList.toggle('prop',P.has(e.dataset.k))});
+ $$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al)));
+ $$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));$$('[data-n]').forEach(e=>e.textContent=nf(+e.dataset.n));
+ $$('[data-t]').forEach(e=>{const[a,b]=df(e.dataset.t,e.dataset.m);e.textContent=a;if(b)e.title=b});
+ $$('[data-st],[data-ro]').forEach(e=>{e.hidden=!((!e.dataset.st||ok(e.dataset.st,S.state))&&(!e.dataset.ro||ok(e.dataset.ro,S.role)))});
+ $$('[data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&S.acct){S.acct=false;R()}});
+$$('.wf [data-sel]').forEach(s=>{if(s.dataset.sel!='theme')S[s.dataset.sel]=s.value});
+{const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state','theme']){let v=q.get(k);if(v==null)continue;if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');S[k]=k=='w'?+v:v;R();return}
+const g=e.target.closest('[data-go]');if(g&&g.dataset.go=='acct'){S.acct=!S.acct;R();return}
+if(g){e.preventDefault();S.acct=false;S.state=g.dataset.go;R();return}
 const a=e.target.closest('a[href*=".html"]');if(a){const[f,hs]=a.getAttribute('href').split('#');const p=new URLSearchParams(hs||'');p.set('lang',S.lang);p.set('w',S.w);if(S.role&&!p.has('role'))p.set('role',S.role);a.href=f+'#'+p;return}});
-document.addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(s){S[s.dataset.sel]=s.value;R()}if(e.target.id=='keys')document.body.classList.toggle('keys',e.target.checked)});
+document.addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(s){S[s.dataset.sel]=s.value;R()}if(e.target.id=='keys')document.body.classList.toggle('keys',e.target.checked);if(e.target.id=='mo')document.body.classList.toggle('still',!e.target.checked)});
 R();
+/* transitions are switched on after the first paint so the page does not animate on load */
+requestAnimationFrame(()=>requestAnimationFrame(()=>$('#app').classList.add('ready')));
 </script>
 </body>
 </html>
