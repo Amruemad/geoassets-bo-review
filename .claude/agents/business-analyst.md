@@ -2,7 +2,7 @@
 name: business-analyst
 description: Business Analyst for GeoAssets. Use for Phase 01 requirements analysis — user stories, acceptance criteria, business rules, assumptions, scope, and questions for the Business Owner — and later for checking designs and builds against requirements and writing the user guide.
 tools: Read, Write, Edit, Glob, Grep, WebSearch
-model: sonnet
+model: haiku
 skills:
   - user-stories-ac
   - role-permissions
