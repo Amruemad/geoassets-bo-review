@@ -174,6 +174,11 @@ textarea.in{min-height:96px;resize:vertical}
 .in.bad{border:2px solid var(--out)}.in:disabled{background:var(--surface-2);color:var(--text-2)}
 .ltr{direction:ltr;text-align:start}
 .hint{display:block;font-size:.85em;color:var(--text-2)}
+/* D-081: live counter beside the field label (no hard maxlength); over the limit it turns red */
+.cnt{font-size:.85em;font-weight:400;color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}.cnt.over{color:var(--e-ink);font-weight:600}
+/* D-081: compact language toggle in the phone header and picker: one 44 px button, "EN" in Arabic, "ع" in English */
+.lgt{font-size:.85em;font-weight:700}
+.picker .hdr h1{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
 .ferr{display:flex;gap:8px;align-items:flex-start;color:var(--e-ink);font-weight:600;font-size:.85em;margin:4px 0 0}.ferr .ph{width:18px;height:18px;margin-block-start:2px}
 .ban{display:flex;gap:8px;align-items:flex-start;padding:8px 16px;border-radius:16px}
 .ban.e{background:var(--e-bg);color:var(--e-ink)}.ban.w{background:var(--w-bg);color:var(--w-ink)}.ban.i{background:var(--i-bg);color:var(--text)}.ban p{margin:0}
@@ -298,7 +303,7 @@ textarea.in{min-height:96px;resize:vertical}
 <button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
 <label>Role <select data-sel="role"><option value="de">Data Entry (de1)</option><option value="de2">Data Entry, geofenced (de2)</option><option value="admin">System Administrator</option><option value="viewer">Viewer (page refused)</option></select></label>
 <label>State <select data-sel="state">
-<optgroup label="Add"><option value="add">1 Empty form</option><option value="picker">2 Location picker (phone), nothing set</option><option value="pickerset">2b Picker: pin placed by panning</option><option value="pickergps">2c Picker: from GPS, with accuracy</option><option value="locating">Finding my location</option><option value="gps">GPS found (accuracy shown)</option><option value="denied">Location permission refused</option><option value="timeout">No position in 15 s</option><option value="filled">3 Filled, ready to save</option><option value="photos3">3 photos (Add photo hidden)</option><option value="photoerr">Photo refused (type)</option><option value="invalid">Save with missing fields</option><option value="outside">Outside the Eastern Province</option><option value="geofence">Outside my districts (de2)</option><option value="nobound">Boundaries unavailable (de2)</option><option value="nearby">Nearby-asset warning</option><option value="saving">Saving</option><option value="failed">Save failed (network)</option><option value="nocat">No categories</option><option value="discard">Cancel with unsaved input</option></optgroup>
+<optgroup label="Add"><option value="add">1 Empty form</option><option value="picker">2 Location picker (phone), nothing set</option><option value="pickerset">2b Picker: pin placed by panning</option><option value="pickergps">2c Picker: from GPS, with accuracy</option><option value="locating">Finding my location</option><option value="gps">GPS found (accuracy shown)</option><option value="denied">Location permission refused</option><option value="timeout">No position in 15 s</option><option value="filled">3 Filled, ready to save</option><option value="photos3">3 photos (Add photo hidden)</option><option value="photoerr">Photo refused (type)</option><option value="photosize">Photo too large (over 10 MB)</option><option value="coordsinv">Coordinates invalid (95, 181)</option><option value="toolong">Name too long (151 of 150)</option><option value="invalid">Save with missing fields</option><option value="outside">Outside the Eastern Province</option><option value="geofence">Outside my districts (de2)</option><option value="nobound">Boundaries unavailable (de2)</option><option value="nearby">Nearby-asset warning</option><option value="saving">Saving</option><option value="failed">Save failed (network)</option><option value="nocat">No categories</option><option value="discard">Cancel with unsaved input</option></optgroup>
 <optgroup label="Edit"><option value="edit">Edit GA-000010</option><option value="nophoto">Edit imported asset with no photo</option><option value="conflict">Edit conflict (409)</option></optgroup>
 </select></label>
 <button type="button" data-go="acct" data-acct aria-expanded="false">Account menu (theme switch)</button>
@@ -324,6 +329,7 @@ textarea.in{min-height:96px;resize:vertical}
 <header class="hdr on-phone">
  <button type="button" class="btn ic" data-go="discard" data-al="action.cancel" data-test="close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button>
  <h1 class="full"><span data-if="!edit" data-k="action.add_asset"></span><span data-if="edit" data-k="asset.edit_title"></span></h1>
+ <button type="button" class="btn ic lgt" data-langtoggle data-al="lang.switch" data-test="lang-switch"></button>
  <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
 </header>
 
@@ -347,7 +353,7 @@ textarea.in{min-height:96px;resize:vertical}
 <form class="lay" onsubmit="return false" novalidate data-ro="admin de de2" data-test="asset-form">
 <div class="fcol">
 
- <div class="ban e" role="alert" data-if="conflict" data-test="conflict"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><div><p data-k="msg.edit_conflict"></p><button type="button" class="btn sec" data-go="edit" data-test="reload"><span data-k="action.reload"></span></button></div></div>
+ <div class="ban e" role="alert" data-if="conflict" data-test="conflict"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><div><p data-k="msg.edit_conflict" data-test="state-error"></p><button type="button" class="btn sec" data-go="edit" data-test="reload"><span data-k="action.reload"></span></button></div></div>
  <div class="ban e" role="alert" data-if="invalid" data-test="summary"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.check_fields"></p></div>
 
  <!-- read-only facts on edit (US-014 AC2) -->
@@ -360,23 +366,23 @@ textarea.in{min-height:96px;resize:vertical}
  <!-- LOCATION (D-079): fixed centre pin; phone opens the picker, desktop uses the map beside the form -->
  <section class="card" aria-labelledby="lh" data-test="location">
   <h2 class="h"><span id="lh" class="req" data-k="asset.location"></span></h2>
-  <div class="ban e" role="alert" data-if="outside" data-test="outside"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.outside_province"></p></div>
-  <div class="ban e" role="alert" data-if="geofence" data-test="geofence"><svg class="ph" aria-hidden="true"><use href="#ph-lock-key"/></svg><p data-k="msg.geofence_blocked" data-a='{"districts":["العليا، الملز","Al Olaya, Al Malaz"]}'></p></div>
-  <div class="ban e" role="alert" data-if="nobound"><svg class="ph" aria-hidden="true"><use href="#ph-lock-key"/></svg><p data-k="msg.boundaries_unavailable"></p></div>
-  <div class="ban w" role="status" data-if="denied"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><p data-k="msg.location_denied"></p></div>
-  <div class="ban w" role="status" data-if="timeout"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><p data-k="msg.location_timeout"></p></div>
+  <div class="ban e" role="alert" data-if="outside" data-test="outside"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.outside_province" data-test="state-error"></p></div>
+  <div class="ban e" role="alert" data-if="geofence" data-test="geofence"><svg class="ph" aria-hidden="true"><use href="#ph-lock-key"/></svg><p data-k="msg.geofence_blocked" data-a='{"districts":["العليا، الملز","Al Olaya, Al Malaz"]}' data-test="state-error"></p></div>
+  <div class="ban e" role="alert" data-if="nobound"><svg class="ph" aria-hidden="true"><use href="#ph-lock-key"/></svg><p data-k="msg.boundaries_unavailable" data-test="state-error"></p></div>
+  <div class="ban w" role="status" data-if="denied"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><p data-k="msg.location_denied" data-test="state-error"></p></div>
+  <div class="ban w" role="status" data-if="timeout"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><p data-k="msg.location_timeout" data-test="state-error"></p></div>
   <button type="button" class="prev none on-phone" data-if="!loc" data-go="picker" data-test="preview"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg><span data-k="loc.none"></span></button>
   <button type="button" class="prev on-phone" data-if="loc" data-go="picker" data-al="loc.set_on_map" data-test="preview"><svg class="pmap full" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#img-bg" width="1000" height="800"/></svg><span class="pinbox"><span class="pin"><span class="hd"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg></span><span class="stem"></span><span class="dot"></span></span></span></button>
   <p class="ferr" data-if="invalid"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.location_required"></span></p>
   <div class="locbtns">
    <button type="button" class="btn sec bk" data-if="!locating" data-go="gps" data-test="use-my-location"><svg class="ph" aria-hidden="true"><use href="#ph-crosshair"/></svg><span data-k="action.use_my_location"></span></button>
-   <button type="button" class="btn sec bk" data-if="locating" aria-busy="true" data-test="use-my-location"><span data-k="loc.finding"></span></button>
+   <button type="button" class="btn sec bk" data-if="locating" aria-busy="true" data-test="use-my-location"><span data-k="loc.finding" data-test="state-loading"></span></button>
    <button type="button" class="btn bk on-phone" data-go="picker" data-test="set-on-map"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg><span data-k="loc.set_on_map"></span></button>
   </div>
   <p class="accl" data-if="gps" data-test="accuracy"><svg class="sy" aria-hidden="true"><use href="#ph-crosshair"/></svg><span data-k="loc.accuracy" data-a='{"m":8}'></span></p>
   <div class="coords">
-   <label class="fld"><span class="lb"><span data-k="latitude"></span></span><input class="in ltr lat" inputmode="decimal" autocomplete="off" data-test="latitude"></label>
-   <label class="fld"><span class="lb"><span data-k="longitude"></span></span><input class="in ltr lon" inputmode="decimal" autocomplete="off" data-test="longitude"></label>
+   <label class="fld"><span class="lb"><span data-k="latitude"></span></span><input class="in ltr lat" inputmode="decimal" autocomplete="off" data-test="latitude"><span class="ferr" data-if="coordsinv" data-test="state-error"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.latitude_invalid"></span></span></label>
+   <label class="fld"><span class="lb"><span data-k="longitude"></span></span><input class="in ltr lon" inputmode="decimal" autocomplete="off" data-test="longitude"><span class="ferr" data-if="coordsinv" data-test="state-error"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.longitude_invalid"></span></span></label>
   </div>
   <p class="hint" data-k="loc.coords_hint"></p>
  </section>
@@ -392,31 +398,32 @@ textarea.in{min-height:96px;resize:vertical}
 
  <!-- DETAILS -->
  <section class="card" aria-label="" data-al="asset.details">
-  <label class="fld"><span class="lb"><span class="req" data-k="asset.name"></span></span><input class="in" id="f-name" dir="auto" maxlength="150" data-test="name">
-   <span class="ferr" data-if="invalid"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.required"></span></span></label>
-  <label class="fld"><span class="lb"><span class="req" data-k="asset.category"></span></span>
-   <select class="in" id="f-cat" data-test="category"><option value="" data-k="cat.choose"></option><option value="lights" data-k="data:cat.lights"></option><option value="trees" data-k="data:cat.trees"></option><option value="signs" data-k="data:cat.signs"></option></select>
+  <label class="fld"><span class="lb"><span class="req" data-k="asset.name"></span><span class="cnt" data-cnt-for="f-name" aria-hidden="true"></span></span><input class="in" id="f-name" dir="auto" data-max="150" data-test="name">
    <span class="ferr" data-if="invalid"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.required"></span></span>
-   <span class="ban w" data-if="nocat" style="margin-block-start:8px"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><span><span data-k="msg.no_categories"></span> <a href="07-categories.html" data-k="nav.categories"></a></span></span></label>
+   <span class="ferr" data-if="toolong" data-test="state-error"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.max_length" data-a='{"n":150}'></span></span></label>
+  <label class="fld"><span class="lb"><span class="req" data-k="asset.category"></span></span>
+   <select class="in" id="f-cat" data-test="category"><option value="" data-k="cat.choose"></option><option value="lights" data-k="data:cat.lights"></option><option value="trees" data-k="data:cat.trees"></option><option value="signs" data-k="data:cat.signs"></option><option value="bins" data-k="data:cat.bins"></option></select>
+   <span class="ferr" data-if="invalid"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.required"></span></span>
+   <span class="ban w" data-if="nocat" style="margin-block-start:8px" data-test="state-empty"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><span><span data-k="msg.no_categories"></span> <a href="07-categories.html" data-k="nav.categories"></a></span></span></label>
   <fieldset class="sts" data-test="status"><legend class="lb"><span class="req" data-k="asset.status"></span></legend>
    <label class="so"><input type="radio" name="st" value="good"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></label>
    <label class="so"><input type="radio" name="st" value="maint"><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><span data-k="status.needs_maintenance"></span></label>
    <label class="so"><input type="radio" name="st" value="out"><svg class="sy" aria-hidden="true"><use href="#s-out"/></svg><span data-k="status.out_of_service"></span></label>
    <span class="ferr" data-if="invalid"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.required"></span></span>
   </fieldset>
-  <label class="fld"><span class="lb"><span data-k="asset.notes"></span><span class="opt-l" data-k="field.optional"></span></span><textarea class="in" dir="auto" maxlength="1000" data-test="notes"></textarea></label>
+  <label class="fld"><span class="lb"><span data-k="asset.notes"></span><span class="opt-l" data-k="field.optional"></span><span class="cnt" data-cnt-for="f-notes" aria-hidden="true"></span></span><textarea class="in" id="f-notes" dir="auto" data-max="1000" data-test="notes"></textarea></label>
  </section>
 </div>
 
 <!-- DESKTOP: the map column is the picker (same fixed centre pin), live beside the form -->
 <div class="mapcol on-desk">
- <div class="pmap"><svg class="full" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#img-bg" width="1000" height="800"/></svg>
+ <div class="pmap" data-test="picker-map"><svg class="full" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#img-bg" width="1000" height="800"/></svg>
   <svg class="full" viewBox="0 0 100 100" preserveAspectRatio="none" data-ro="de2" aria-hidden="true"><g fill="none" style="stroke:var(--map-line)" stroke-width="2.5" stroke-dasharray="8 5"><path vector-effect="non-scaling-stroke" d="M8 10 46 6 50 46 12 52z"/><path vector-effect="non-scaling-stroke" d="M50 46 78 40 76 86 46 90z"/></g></svg>
   <span class="dlabel" data-ro="de2" style="inset-inline-start:28%;inset-block-start:28%" data-k="data:d.olaya"></span><span class="dlabel" data-ro="de2" style="inset-inline-start:62%;inset-block-start:66%" data-k="data:d.malaz"></span>
   <span class="mk" style="inset-inline-start:36%;inset-block-start:44%"><svg class="ph" aria-hidden="true"><use href="#ph-lightbulb"/></svg><svg class="sb" aria-hidden="true"><use href="#s-good"/></svg></span>
   <span class="mk" style="inset-inline-start:58%;inset-block-start:72%"><svg class="ph" aria-hidden="true"><use href="#ph-lightbulb"/></svg><svg class="sb" aria-hidden="true"><use href="#s-maint"/></svg></span>
   <span class="accr" data-if="gps"></span>
-  <span class="pinbox"><span class="pin" data-pin><span class="hd"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg></span><span class="stem"></span><span class="dot"></span></span></span>
+  <span class="pinbox"><span class="pin" data-pin data-test="picker-pin"><span class="hd"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg></span><span class="stem"></span><span class="dot"></span></span></span>
  </div>
  <p class="tip gl2" data-k="loc.tip"></p>
  <div class="mctl gc" role="group" data-al="map.controls">
@@ -430,27 +437,29 @@ textarea.in{min-height:96px;resize:vertical}
 
 <!-- footer bar (glass): Save first on the start side; Cancel after it (desktop; the phone has the close button) -->
 <div class="foot" data-ro="admin de de2" data-test="footer">
- <div class="ban e" role="alert" data-if="failed" data-test="save-failed"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.save_failed"></p></div>
+ <div class="ban e" role="alert" data-if="failed" data-test="save-failed"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.save_failed" data-test="state-error"></p></div>
+ <div class="ban e" data-if="toolong" data-test="state-error"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.max_length" data-a='{"n":150}'></p></div>
  <div class="r">
-  <button type="button" class="btn pri" data-if="!saving !nocat" data-go="nearby" data-test="save"><span data-k="action.save"></span></button>
-  <button type="button" class="btn pri" data-if="saving" aria-busy="true" data-test="save"><span data-k="action.saving"></span></button>
-  <button type="button" class="btn pri" data-if="nocat" disabled data-test="save"><span data-k="action.save"></span></button>
+  <button type="button" class="btn pri" data-if="!saving !nocat !toolong" data-go="nearby" data-test="save"><span data-k="action.save"></span></button>
+  <button type="button" class="btn pri" data-if="saving" aria-busy="true" data-test="save"><span data-k="action.saving" data-test="state-loading"></span></button>
+  <button type="button" class="btn pri" data-if="nocat toolong" disabled data-test="save"><span data-k="action.save"></span></button>
   <button type="button" class="btn on-desk" data-go="discard" data-test="cancel"><span data-k="action.cancel"></span></button>
  </div>
 </div>
 
 <!-- PHONE: full-screen location picker (D-079): fixed centre pin, tap to recentre, coordinates typeable, Use my location with accuracy -->
 <div class="picker on-phone" data-if="picker pickerset pickergps" role="dialog" aria-modal="true" aria-labelledby="pk" data-test="picker">
- <div class="pmap"><svg class="full" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#img-bg" width="1000" height="800"/></svg>
+ <div class="pmap" data-test="picker-map"><svg class="full" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#img-bg" width="1000" height="800"/></svg>
   <svg class="full" viewBox="0 0 100 100" preserveAspectRatio="none" data-ro="de2" aria-hidden="true"><g fill="none" style="stroke:var(--map-line)" stroke-width="2.5" stroke-dasharray="8 5"><path vector-effect="non-scaling-stroke" d="M4 8 52 4 56 50 8 56z"/></g></svg>
   <span class="dlabel" data-ro="de2" style="inset-inline-start:26%;inset-block-start:28%" data-k="data:d.olaya"></span>
   <span class="mk" style="inset-inline-start:30%;inset-block-start:38%"><svg class="ph" aria-hidden="true"><use href="#ph-lightbulb"/></svg><svg class="sb" aria-hidden="true"><use href="#s-good"/></svg></span>
   <span class="mk" style="inset-inline-start:70%;inset-block-start:30%"><svg class="ph" aria-hidden="true"><use href="#ph-lightbulb"/></svg><svg class="sb" aria-hidden="true"><use href="#s-maint"/></svg></span>
-  <span class="pinbox"><span class="accr" data-if="pickergps" style="inset-block-start:50%"></span><span class="pin" data-pin-pk><span class="hd"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg></span><span class="stem"></span><span class="dot"></span></span></span>
+  <span class="pinbox"><span class="accr" data-if="pickergps" style="inset-block-start:50%"></span><span class="pin" data-pin-pk data-test="picker-pin"><span class="hd"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg></span><span class="stem"></span><span class="dot"></span></span></span>
  </div>
  <header class="hdr">
   <button type="button" class="btn ic" data-go="add" data-al="action.cancel" data-test="picker-close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button>
   <h1 id="pk" data-k="loc.set_on_map"></h1>
+  <button type="button" class="btn ic lgt" data-langtoggle data-al="lang.switch" data-test="lang-switch"></button>
  </header>
  <p class="tip gl2" data-k="loc.tip"></p>
  <div class="mctl gc" role="group" data-al="map.controls">
@@ -497,7 +506,9 @@ textarea.in{min-height:96px;resize:vertical}
 <li><b>Stories:</b> US-009 (fields, no status preselected, <code>msg.no_categories</code>), US-010 (location on the map or typed; decimal input; Arabic-Indic digits and <code>٫</code> accepted), US-011 (outside the Eastern Province refused, <code>msg.outside_province</code>), US-012 (1 to 3 photos, remove, Add photo hidden at 3, camera or gallery), US-013 (nearby dialog), US-014 (edit: read-only number, date, Created by; <code>msg.edit_conflict</code>; a photo is required on an imported asset), US-016 (Use my current location, accuracy, <code>msg.location_denied</code>, 15 s <code>msg.location_timeout</code>), US-017 (the whole flow on a phone; Save anyway and Cancel visible without scrolling; <code>msg.save_failed</code> keeps the input; double-tap guard), US-038 and US-039 (geofence block, no Save anyway), US-041 Could (a geofenced user's own districts outlined and named on the map), US-046 AC2 (the language switch keeps the input), US-052.</li>
 <li><b>Location picker (D-079): a fixed centre pin.</b> The pin never moves; the user pans the map under it. <b>Tap</b> on the map recentres on the tapped point. <b>Use my location</b> (Phosphor <code>crosshair</code>) recentres on the GPS position and shows its accuracy ("Accuracy ±8 m": a line under the buttons and a translucent circle on the map). The <b>coordinates</b> (6 decimals, always LTR, Arabic-Indic digits in the Arabic interface) are shown under the map and can be typed; typing moves the map. Until a location is set the pin is muted (grey head, no dot), the coordinate fields are empty and "Use this location" is disabled. Same interaction on the phone picker, the desktop map column and Edit (moving an asset). No marker dragging, so it works one-handed.</li>
 <li><b>Roles in the state bar:</b> Data Entry, Data Entry geofenced (district outlines, geofence messages), Admin, and Viewer. A Viewer never gets this form: a typed URL shows the refusal (same as screen 13) with one action, Back to home (US-003 AC4).</li>
-<li><b>Phone header:</b> close, the full title ("Add asset" / "Edit asset", never truncated, checked at 360 and 375 px) and the account button. The language switch is not in this header (it is in the account menu), because a form must not lose room for its title; the desktop bar keeps it.</li>
+<li><b>Phone header:</b> close, the full title ("Add asset" / "Edit asset", never truncated, checked at 360 and 375 px), a compact language toggle and the account button. The toggle is one 44 px button (FR-052, D-081): it shows "EN" in Arabic and "ع" in English. The title takes the room left over (about 164 px at 360 px) and is set to its full width, so it does not clip. The picker header has the same toggle, and its title wraps to two lines if it needs to.</li>
+<li><b>Text limits (D-081, US-009 AC4 and AC6):</b> no hard <code>maxlength</code>. Each text field shows a live counter (for example "١٤٥ / ١٥٠") beside its label, and it turns red over the limit. The state <b>Name too long</b> shows <code>msg.max_length</code> under the name, the name field gets the red border, and Save is disabled with the same message above it as the reason. Notes are limited to 1,000 characters with the same counter.</li>
+<li><b>Coordinates invalid (US-010 AC5):</b> latitude 95 and longitude 181 show <code>msg.latitude_invalid</code> and <code>msg.longitude_invalid</code> under their fields, with a red border. Photo too large (US-012 AC4) shows <code>msg.photo_size</code> in the refused slot, beside the file name.</li>
 <li><b>Phone structure:</b> one scrolling form of three solid cards: Location (first, because field staff stand next to the asset), Photos, Details (name, category, status, notes). The location card holds a static map preview (so it never fights page scrolling), "Use my current location" (secondary), "Set location on map" (tertiary) and the typeable coordinates. The preview or "Set location on map" opens the full-screen picker: a glass header (close, title), a glass tip, the tool stack on the start side (zoom, my location), the existing assets as markers for reference, and a glass bottom bar with the coordinate fields, the accuracy line and the primary <b>Use this location</b>. Close keeps the previous location. The pin sits at the centre of the visible map between the header and the bar (in the build: ArcGIS <code>view.padding</code>).</li>
 <li><b>One primary action: Save.</b> In the footer bar, first on the start side (right in Arabic, D-076); on desktop Cancel follows it as a tertiary button, and on a phone Cancel is the close button in the header (asks "Discard?" when there is unsaved input). The footer is level-1 glass over the scrolling form; an error line inside it is a solid banner so its text keeps contrast.</li>
 <li><b>Desktop (1366 px):</b> the form is a 560 px column on the start side; the live map with the same centre pin fills the rest, with the glass tip and tool stack on the map. No separate picker.</li>
@@ -507,7 +518,7 @@ textarea.in{min-height:96px;resize:vertical}
 <li><b>Busy and failure:</b> Save shows "Saving…" with a spinner and ignores taps (one asset on a double tap). On a network error the message sits right above Save and every entry stays.</li>
 <li><b>Edit:</b> the same form, prefilled, with a solid read-only card on top (number, registration date, Created by). The nearby check runs only if the location or category changed (D-038). Conflict (409): a banner at the top with Reload (<code>msg.edit_conflict</code>).</li>
 <li><b>Glass (D-067):</b> glass only on the header, footer bar, the picker's header, tip, tool stack and bottom bar, the desktop tip and stack, the dialogs and the account menu. Every field, the status choices, the photo grid, the read-only card and the nearby list are solid. While a dialog is open on a phone, the header and footer under the scrim turn solid. Fallback: opaque Paper surfaces.</li>
-<li><b>Test hooks:</b> <code>data-test</code> = <code>asset-form</code>, <code>location</code>, <code>preview</code>, <code>use-my-location</code>, <code>set-on-map</code>, <code>latitude</code>, <code>longitude</code>, <code>accuracy</code>, <code>picker</code>, <code>use-this-location</code>, <code>photos</code>, <code>name</code>, <code>category</code>, <code>status</code>, <code>notes</code>, <code>save</code>, <code>cancel</code>, <code>save-failed</code>, <code>summary</code>, <code>outside</code>, <code>geofence</code>, <code>conflict</code>, <code>nearby-dialog</code>, <code>nearby-list</code>, <code>save-anyway</code>, <code>cancel-nearby</code>, <code>discard-dialog</code>, <code>keep-editing</code>, <code>discard</code>, <code>account-menu</code>, <code>theme-switch</code>, <code>logout</code>. Helpers: <code>.on-phone</code>, <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
+<li><b>Test hooks:</b> <code>data-test</code> = <code>asset-form</code>, <code>location</code>, <code>preview</code>, <code>use-my-location</code>, <code>set-on-map</code>, <code>latitude</code>, <code>longitude</code>, <code>accuracy</code>, <code>picker</code>, <code>use-this-location</code>, <code>photos</code>, <code>name</code>, <code>category</code>, <code>status</code>, <code>notes</code>, <code>save</code>, <code>cancel</code>, <code>save-failed</code>, <code>summary</code>, <code>outside</code>, <code>geofence</code>, <code>conflict</code>, <code>nearby-dialog</code>, <code>nearby-list</code>, <code>save-anyway</code>, <code>cancel-nearby</code>, <code>discard-dialog</code>, <code>keep-editing</code>, <code>discard</code>, <code>account-menu</code>, <code>theme-switch</code>, <code>logout</code>, <code>lang-switch</code>, <code>picker-map</code> (the pan and tap surface, phone and desktop), <code>picker-pin</code>, <code>state-loading</code> (the Finding-location text and the Saving text), <code>state-empty</code> (no categories), <code>state-error</code> (every error message: save failed, conflict, location refused, timeout, outside the province, geofence, boundaries, name too long, coordinates, photo refused). Helpers: <code>.on-phone</code>, <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
 <li><b>Test point:</b> the sample asset P is Dammam, 26.420700, 50.088800; the outside example is 26.228500, 50.586000 (Manama).</li>
 <li><b>Pre-delivery checklist:</b> Phosphor only, no emoji; tokens only in both themes; status shape plus label in the choices, nearby list and map markers; targets at least 44 px (map tools 38 px with a 44 px area); double focus ring; reduced motion and transparency; logical CSS only; coordinates, numbers and the picker's map are LTR and never mirrored, the close, arrows and sign-out follow the rules.</li>
 </ul>
@@ -525,7 +536,7 @@ const K={
 'asset.location':['الموقع الجغرافي','Location'],'latitude':['خط العرض','Latitude'],'longitude':['خط الطول','Longitude'],
 'asset.photos':['صور الأصل','Asset photos'],'asset.name':['اسم الأصل','Asset name'],'asset.category':['التصنيف','Category'],'asset.status':['الحالة','Status'],'asset.notes':['الملاحظات','Notes'],
 'status.good':['بحالة جيدة','Good condition'],'status.needs_maintenance':['يحتاج إلى صيانة','Needs maintenance'],'status.out_of_service':['خارج الخدمة','Out of service'],
-'data:cat.lights':['أعمدة الإنارة','Street lights'],'data:cat.trees':['الأشجار','Trees'],'data:cat.signs':['اللوحات الإرشادية','Guide signs'],
+'data:cat.lights':['أعمدة الإنارة','Street lights'],'data:cat.trees':['الأشجار','Trees'],'data:cat.signs':['اللوحات الإرشادية','Guide signs'],'data:cat.bins':['حاويات النفايات','Waste bins'],
 'data:d.olaya':['العليا','Al Olaya'],'data:d.malaz':['الملز','Al Malaz'],
 '+cat.choose':['اختر التصنيف','Choose a category'],'+field.optional':['اختياري','Optional'],
 '+loc.none':['لم يُحدَّد الموقع بعد','No location set yet'],'+loc.set_on_map':['تحديد الموقع على الخريطة','Set location on map'],'+loc.finding':['جارٍ تحديد موقعك…','Finding your location…'],
@@ -537,7 +548,8 @@ const K={
 '+nearby.title':['يوجد أصل قريب من التصنيف نفسه','A nearby asset has the same category'],'+nearby.m':['{d} م','{d} m'],
 '+form.discard_title':['تجاهل ما أدخلته؟','Discard your changes?'],'+form.discard_body':['ستُفقد البيانات والصور التي أضفتها.','The details and photos you added will be lost.'],'+form.discard':['تجاهل','Discard'],'+form.keep_editing':['متابعة التعديل','Keep editing'],
 '+msg.check_fields':['راجع الحقول المشار إليها أدناه.','Check the fields marked below.'],
-'msg.required':['هذا الحقل مطلوب.','This field is required.'],'msg.location_required':['الموقع مطلوب.','Location is required.'],
+'msg.required':['هذا الحقل مطلوب.','This field is required.'],
+'msg.max_length':['الحد الأقصى {n} حرف.','Maximum {n} characters.'],'msg.latitude_invalid':['أدخل خط عرض صحيحًا بين -٩٠ و٩٠.','Enter a valid latitude between -90 and 90.'],'msg.longitude_invalid':['أدخل خط طول صحيحًا بين -١٨٠ و١٨٠.','Enter a valid longitude between -180 and 180.'],'msg.photo_size':['يجب ألا يتجاوز حجم الصورة ١٠ ميجابايت.','Each photo must be 10 MB or less.'],'msg.location_required':['الموقع مطلوب.','Location is required.'],
 'msg.outside_province':['الموقع خارج المنطقة الشرقية. اختر موقعًا داخل المنطقة الشرقية.','This location is outside the Eastern Province. Choose a location inside the Eastern Province.'],
 'msg.geofence_blocked':['لا يمكنك حفظ أصل خارج الأحياء المسندة إليك: {districts}.','You can only save assets inside your assigned districts: {districts}.'],
 'msg.boundaries_unavailable':['حدود الأحياء والبلديات غير متاحة حاليًا.','District and municipality boundaries are not available.'],
@@ -561,6 +573,10 @@ function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x 
 const ok=(l,v)=>{const a=l.split(' ');return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
 /* data-if: flags of the current state; "!x" = flag x is not set; several tokens = any one of them (or none of the listed "!x") */
 const okF=(l,fl)=>{const a=l.split(' ');return a[0][0]=='!'?!a.some(x=>fl.includes(x.slice(1))):a.some(x=>fl.includes(x))};
+/* D-081 live counters: count code points, show "n / max" beside the label; over the limit the counter and the field turn red. Typing updates it at once. */
+const LONG='عمود إنارة على الطريق الدائري الشمالي، المدخل الشرقي '.repeat(4).slice(0,151);
+function cnt(){$$('[data-max]').forEach(e=>{const m=+e.dataset.max,n=[...e.value].length,c=$('[data-cnt-for="'+e.id+'"]');if(c){c.textContent=dg(n)+' / '+dg(m);c.classList.toggle('over',n>m)}if(e.id=='f-name')e.classList.toggle('bad',n>m||e.dataset.need=='1')})}
+document.addEventListener('input',e=>{if(e.target.hasAttribute('data-max'))cnt()});
 const MQ=matchMedia('(prefers-color-scheme:dark)');
 /* theme (D-075): System follows the device and keeps following it; Light and Dark override. Saved on the device only. */
 function applyTheme(){const h=document.documentElement;h.dataset.theme=S.theme=='system'?(MQ.matches?'dark':'light'):S.theme;try{localStorage.setItem('ga-theme',S.theme)}catch(e){}}
@@ -568,34 +584,36 @@ MQ.addEventListener&&MQ.addEventListener('change',()=>{if(S.theme=='system')appl
 /* which states have a location, an edit asset, photos */
 const EMPTY=['add','invalid','nocat','locating','denied','timeout','picker','pickerset','pickergps'],EDIT=['edit','nophoto','conflict'];
 function photosHTML(n,err,show){let h='';for(let i=1;i<=n;i++)h+='<div class="slot"><button type="button" class="btn ic gl rm" data-test="photo-remove" data-al="photo.remove" data-i="'+i+'"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>';
- if(err)h+='<div class="slot bad" role="alert"><span><bdi dir="ltr">IMG_2231.heic</bdi><br><span data-k="msg.photo_type"></span></span></div>';
+ if(err)h+='<div class="slot bad" role="alert" data-test="state-error"><span><bdi dir="ltr">'+(err=='size'?'IMG_2240.jpg':'IMG_2231.heic')+'</bdi><br><span data-k="'+(err=='size'?'msg.photo_size':'msg.photo_type')+'"></span></span></div>';
  if(n<3&&!err)h+='<button type="button" class="slot add" data-test="add-photo"><svg class="ph" aria-hidden="true"><use href="#ph-camera"/></svg><span data-k="action.add_photo"></span></button>';
  if(n<3&&err)h+='<button type="button" class="slot add" data-test="add-photo"><svg class="ph" aria-hidden="true"><use href="#ph-camera"/></svg><span data-k="action.add_photo"></span></button>';return h}
 function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';applyTheme();
  const dv=$('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
  $('#acc').hidden=!S.acct;$$('[data-acct]').forEach(b=>b.setAttribute('aria-expanded',String(!!S.acct)));
- const V=S.state,loc=!EMPTY.includes(V),edit=EDIT.includes(V),ploc=['pickerset','pickergps'].includes(V);
+ const V=S.state,filled=!EMPTY.includes(V),loc=filled&&V!='coordsinv',edit=EDIT.includes(V),ploc=['pickerset','pickergps'].includes(V);
  const pn=V=='photos3'?3:(EMPTY.includes(V)||V=='nophoto')?0:2;
  const fl=[V,loc?'loc':'noloc',edit?'edit':'add'];if(['gps','pickergps'].includes(V))fl.push('gps');
  /* photos */
- $('#photos').innerHTML=photosHTML(pn,V=='photoerr');$('#pcount').textContent=tx('photo.count',{i:pn,n:3});
+ $('#photos').innerHTML=photosHTML(pn,V=='photoerr'?'type':V=='photosize'?'size':'');$('#pcount').textContent=tx('photo.count',{i:pn,n:3});
  /* values */
- const lat=V=='outside'?'26.228500':'26.420700',lon=V=='outside'?'50.586000':'50.088800';
- $$('.lat').forEach(e=>{e.value=loc?dg(lat):'';e.classList.toggle('bad',V=='outside'||V=='invalid');e.toggleAttribute('aria-invalid',V=='outside')});$$('.lon').forEach(e=>{e.value=loc?dg(lon):'';e.classList.toggle('bad',V=='outside'||V=='invalid')});
+ /* the picker states show the sample point in the form fields too (they sit under the picker); coordsinv types 95 and 181 */
+ const lat=V=='outside'?'26.228500':'26.420700',lon=V=='outside'?'50.586000':'50.088800',cs=loc||ploc,ci=V=='coordsinv';
+ $$('.lat').forEach(e=>{e.value=ci?dg('95'):cs?dg(lat):'';e.classList.toggle('bad',V=='outside'||V=='invalid'||ci);e.toggleAttribute('aria-invalid',V=='outside'||ci)});$$('.lon').forEach(e=>{e.value=ci?dg('181'):cs?dg(lon):'';e.classList.toggle('bad',V=='outside'||V=='invalid'||ci);e.toggleAttribute('aria-invalid',V=='outside'||ci)});
  $$('.lat-pk').forEach(e=>e.value=ploc?dg('26.420700'):'');$$('.lon-pk').forEach(e=>e.value=ploc?dg('50.088800'):'');
- const nm=$('#f-name');nm.value=edit?'Street light A':(loc?'عمود ١٢ - شارع العليا':'');nm.classList.toggle('bad',V=='invalid');
- const ct=$('#f-cat');ct.value=loc?'lights':'';ct.disabled=V=='nocat';ct.classList.toggle('bad',V=='invalid');
- $$('input[name=st]').forEach((r,i)=>r.checked=loc&&i==(edit?1:0));
+ const nm=$('#f-name');nm.value=edit?'Street light A':V=='toolong'?LONG:(filled?'عمود ١٢ - شارع العليا':'');nm.dataset.need=V=='invalid'?'1':'';
+ const ct=$('#f-cat');ct.value=filled?'lights':'';ct.disabled=V=='nocat';ct.classList.toggle('bad',V=='invalid');
+ $$('input[name=st]').forEach((r,i)=>r.checked=filled&&i==(edit?1:0));
  $$('[data-pin]').forEach(p=>p.classList.toggle('unset',!loc));$$('[data-pin-pk]').forEach(p=>p.classList.toggle('unset',!ploc));
  $$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(e.dataset.a));e.classList.toggle('prop',P.has(e.dataset.k))});
  $$('[data-ph]').forEach(e=>e.placeholder=tx(e.dataset.ph));$$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al,e.dataset.i&&{i:+e.dataset.i})));
  $$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));$$('[data-t]').forEach(e=>e.textContent=df(e.dataset.t));
  $$('[data-if],[data-ro]').forEach(e=>{e.hidden=!((!e.dataset.if||okF(e.dataset.if,fl))&&(!e.dataset.ro||ok(e.dataset.ro,S.role)))});
+ cnt();$$('.wf option[value=geofence],.wf option[value=nobound]').forEach(o=>o.disabled=S.role!='de2');$$('[data-langtoggle]').forEach(b=>b.textContent=L()?'EN':'ع');
  $$('[data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){if(S.acct){S.acct=false;R()}else if(['nearby','discard'].includes(S.state)){S.state='filled';R()}}});
 $$('.wf [data-sel]').forEach(s=>{if(s.dataset.sel!='theme')S[s.dataset.sel]=s.value});
 {const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state','theme']){let v=q.get(k);if(v==null)continue;if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');S[k]=k=='w'?+v:v;R();return}
+document.addEventListener('click',e=>{if(e.target.closest('[data-langtoggle]')){S.lang=L()?'en':'ar';R();return}const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');S[k]=k=='w'?+v:v;R();return}
 const g=e.target.closest('[data-go]');if(g&&g.dataset.go=='acct'){S.acct=!S.acct;R();return}
 if(S.acct&&!e.target.closest('.acc')){S.acct=false;R()}
 if(g){e.preventDefault();let t=g.dataset.go;if(t=='gps')t=S.state=='picker'||S.state=='pickerset'?'pickergps':'gps';S.state=t;R();return}

@@ -232,7 +232,8 @@ html[dir=rtl] .pop .card{direction:rtl}
 .lgw{position:relative;width:32px;height:32px}
 .lgd{position:absolute;inset-block-end:0;inset-inline-start:0;z-index:2;width:32px;height:32px;padding:0;border:1px solid var(--g-edge);border-radius:50%;display:grid;place-items:center;color:var(--text-accent);cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:background-color .15s}
 .lgd .ph{width:18px;height:18px}
-.lgd::before{content:"";position:absolute;inset:-6px;border-radius:50%}
+/* tap area 44 px: the padding box is 30 px inside the 1 px border, so -7 px per side (was -6 px = 42 px, TF-08) */
+.lgd::before{content:"";position:absolute;inset:-7px;border-radius:50%}
 @media (hover:hover){.lgd:hover{background-color:var(--hover-g)}}.lgd:active{background-color:var(--press);box-shadow:var(--hi-press)}
 .lgd:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
 /* open: the button's glass merges into the card (no glass on glass) */
@@ -364,24 +365,24 @@ html[dir=rtl] .pop .card{direction:rtl}
  <a class="n" href="10-users.html" data-ro="admin" data-k="users"></a>
  <a class="n" href="11-deleted-assets.html" data-ro="admin" data-k="deleted_assets"></a>
  <span class="sp"></span>
- <a class="btn pri inv" href="05-asset-form.html" data-ro="admin de"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
+ <a class="btn pri inv" href="05-asset-form.html" data-ro="admin de" data-test="add-asset"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
  <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
- <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
+ <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account" data-test="account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
 </nav>
 <header class="hdr on-phone">
  <svg class="bm l" role="img" data-al="app.name"><use href="#mark"/></svg>
  <svg class="bm d" role="img" data-al="app.name"><use href="#mark-d"/></svg>
  <h1 data-k="nav.map"></h1>
  <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
- <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
+ <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account" data-test="account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
 </header>
 <!-- account menu: holds the theme switch (D-075). The full account menu belongs to screen 02 (Step B); this is the minimum to show the switch in place. Glass level 2, one layer. -->
-<div class="acc" id="acc" role="dialog" aria-labelledby="acch" hidden>
+<div class="acc" id="acc" role="dialog" aria-labelledby="acch" data-test="account-menu" hidden>
  <div class="who"><span class="av"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><div>
   <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="de">خالد الدوسري</bdi><bdi data-ro="de2">فهد الغامدي</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
   <small><bdi dir="ltr" data-ro="admin">admin1</bdi><bdi dir="ltr" data-ro="de">de1</bdi><bdi dir="ltr" data-ro="de2">de2</bdi><bdi dir="ltr" data-ro="viewer">viewer1</bdi> <span data-ro="admin" data-k="role.admin"></span><span data-ro="de de2" data-k="role.data_entry"></span><span data-ro="viewer" data-k="role.viewer"></span></small></div></div>
  <div class="fl"><span class="lbl" data-k="theme.label"></span>
-  <div class="seg s3" role="group" data-al="theme.label" data-theme-seg>
+  <div class="seg s3" role="group" data-al="theme.label" data-test="theme-switch">
    <button type="button" data-s="theme:system"><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg><span data-k="theme.system"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
    <button type="button" data-s="theme:light"><svg class="ph" aria-hidden="true"><use href="#ph-sun"/></svg><span data-k="theme.light"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
    <button type="button" data-s="theme:dark"><svg class="ph" aria-hidden="true"><use href="#ph-moon"/></svg><span data-k="theme.dark"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
@@ -399,9 +400,9 @@ html[dir=rtl] .pop .card{direction:rtl}
  </div>
  <p class="count" data-st="default zoomed popup nophoto layers nobound filtered search list" data-count></p>
  <ul class="rows" data-rows data-st="default zoomed popup nophoto layers nobound filtered search list"></ul>
- <div data-st="loading"><p class="count" role="status" data-k="map.loading"></p><div class="sk skrow"></div><div class="sk skrow"></div><div class="sk skrow"></div></div>
- <div class="pmsg" data-st="empty" role="status"><p style="font-weight:600" data-k="msg.no_assets"></p><button class="btn sec" data-go="default"><span data-k="action.clear_filters"></span></button></div>
- <div class="pmsg" data-st="error" role="alert"><div class="ban e"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><p data-k="msg.load_failed"></p></div><button class="btn sec" data-go="default"><span data-k="action.retry"></span></button></div>
+ <div data-st="loading" data-test="state-loading"><p class="count" role="status" data-k="map.loading"></p><div class="sk skrow"></div><div class="sk skrow"></div><div class="sk skrow"></div></div>
+ <div class="pmsg" data-st="empty" role="status" data-test="state-empty"><p style="font-weight:600" data-k="msg.no_assets"></p><button class="btn sec" data-go="default"><span data-k="action.clear_filters"></span></button></div>
+ <div class="pmsg" data-st="error" role="alert" data-test="state-error"><div class="ban e"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><p data-k="msg.load_failed"></p></div><button class="btn sec" data-go="default"><span data-k="action.retry"></span></button></div>
 </aside>
 
 <div class="mapw">
@@ -446,12 +447,12 @@ html[dir=rtl] .pop .card{direction:rtl}
   <button class="cl" id="cf" data-st="filtered" style="inset-inline-start:30%;inset-block-start:46%"></button>
   <div id="mk"></div>
   <!-- desktop popover anchored to the selected marker -->
-  <div class="pop on-desk" id="pop" data-st="popup nophoto search">
+  <div class="pop on-desk" id="pop" data-st="popup nophoto search" data-test="popup">
    <div class="card gl2 acard" role="dialog" aria-labelledby="pp">
     <div class="top"><span class="thumb" aria-hidden="true" data-st="!nophoto"></span><span class="thumb none" data-st="nophoto" data-k="import.no_photo"></span>
      <span class="grow"><b id="pp" data-f="nm"></b><small data-f="no"></small><small data-f="cat"></small><span class="st" data-f="st"></span></span>
      <button class="btn ic" data-go="zoomed" data-al="action.close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
-    <a class="btn sec bk" href="04-asset-details.html"><span data-k="action.view_details"></span></a>
+    <a class="btn sec bk" href="04-asset-details.html" data-test="view-details"><span data-k="action.view_details"></span></a>
    </div>
   </div>
  </div>
@@ -464,17 +465,17 @@ html[dir=rtl] .pop .card{direction:rtl}
 
  <!-- controls: one glass stack on the start side (D-066, bilingual-rtl) -->
  <div class="mctl gc" role="group" data-al="map.controls" data-test="ctrl-stack">
-  <button class="btn ic" data-al="map.zoom_in"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg></button>
-  <button class="btn ic" data-al="map.zoom_out"><svg class="ph" aria-hidden="true"><use href="#ph-minus"/></svg></button>
+  <button class="btn ic" data-test="zoom-in" data-al="map.zoom_in"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg></button>
+  <button class="btn ic" data-test="zoom-out" data-al="map.zoom_out"><svg class="ph" aria-hidden="true"><use href="#ph-minus"/></svg></button>
   <hr aria-hidden="true">
-  <button class="btn ic" data-al="map.locate"><svg class="ph" aria-hidden="true"><use href="#ph-crosshair"/></svg></button>
-  <button class="btn ic" id="lybtn" data-go="layers" data-al="boundary_layers" aria-expanded="false"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button>
+  <button class="btn ic" data-test="locate" data-al="map.locate"><svg class="ph" aria-hidden="true"><use href="#ph-crosshair"/></svg></button>
+  <button class="btn ic" id="lybtn" data-test="layers-button" data-go="layers" data-al="boundary_layers" aria-expanded="false"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button>
  </div>
 
  <!-- small legend chip (opens the layers panel) and the Esri attribution with a scale bar -->
  <div class="mapfoot">
   <div class="lgw" data-test="legend">
-   <div class="lgcard" id="lgcard" role="dialog" aria-labelledby="lgh"><div class="lgi" id="lgi">
+   <div class="lgcard" id="lgcard" role="dialog" aria-labelledby="lgh" data-test="legend-card"><div class="lgi" id="lgi">
     <h2 id="lgh" data-k="map.legend"></h2>
     <div class="st"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></div>
     <div class="st"><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><span data-k="status.needs_maintenance"></span></div>
@@ -482,18 +483,25 @@ html[dir=rtl] .pop .card{direction:rtl}
     <div class="lr"><span class="mkm" aria-hidden="true"><svg class="ph" aria-hidden="true"><use href="#ph-lightbulb"/></svg><svg class="sb" aria-hidden="true"><use href="#s-good"/></svg></span><span class="t" data-k="legend.marker"></span></div>
     <div class="lr"><span class="clm" aria-hidden="true"></span><span class="t" data-k="legend.cluster"></span></div>
    </div></div>
-   <button class="lgd" id="lgbtn" type="button" data-go="legend" aria-expanded="false" aria-controls="lgcard" data-al="map.legend"><svg class="ph" aria-hidden="true"><use href="#ph-list-bullets"/></svg></button>
+   <button class="lgd" id="lgbtn" type="button" data-test="legend-button" data-go="legend" aria-expanded="false" aria-controls="lgcard" data-al="map.legend"><svg class="ph" aria-hidden="true"><use href="#ph-list-bullets"/></svg></button>
   </div>
   <div class="mapinfo"><span class="scale" aria-hidden="true"></span><span data-k="map.scale"></span><bdi dir="ltr">Esri, Maxar</bdi></div>
  </div>
 
  <!-- layers and legend: bottom sheet on a phone, popover on desktop -->
- <section class="lyr gl2 gc" id="lyr" role="dialog" aria-labelledby="lyh">
+ <section class="lyr gl2 gc" id="lyr" role="dialog" aria-labelledby="lyh" data-test="layers-panel">
   <div class="li" id="li">
   <button class="grab on-phone" data-go="default" data-al="sheet.toggle"></button>
   <div class="lh"><h2 id="lyh" data-k="boundary_layers"></h2><button class="btn ic" data-go="default" data-al="action.close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
-  <div data-st="layers"><label class="sw"><span data-k="layer.districts"></span><input type="checkbox" role="switch" checked></label><label class="sw"><span data-k="layer.municipalities"></span><input type="checkbox" role="switch"></label></div>
-  <div data-st="nobound"><div class="ban w" role="status"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><p data-k="msg.boundaries_unavailable"></p></div><label class="sw"><span data-k="layer.districts"></span><input type="checkbox" role="switch" disabled></label><label class="sw"><span data-k="layer.municipalities"></span><input type="checkbox" role="switch" disabled></label></div>  </div>
+  <div class="ban w" role="status" data-st="nobound"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><p data-k="msg.boundaries_unavailable"></p></div>
+  <!-- one set of four switches for phone and desktop, all off at start; the unavailable state disables them (JS in R()) -->
+  <div class="lyr-sw">
+   <label class="sw"><span data-k="layer.provinces"></span><input type="checkbox" role="switch" data-test="layer-province"></label>
+   <label class="sw"><span data-k="layer.municipalities"></span><input type="checkbox" role="switch" data-test="layer-municipality"></label>
+   <label class="sw"><span data-k="layer.sub_municipalities"></span><input type="checkbox" role="switch" data-test="layer-submunicipality"></label>
+   <label class="sw"><span data-k="layer.districts"></span><input type="checkbox" role="switch" data-test="layer-district"></label>
+  </div>
+  </div>
  </section>
 
  <!-- phone bottom sheet: ONE glass shape (D-074). Peek, results list and asset card are contents of the same sheet; its height morphs between them. -->
@@ -502,19 +510,19 @@ html[dir=rtl] .pop .card{direction:rtl}
   <button class="grab" type="button" data-go="default" data-st="list" data-al="sheet.toggle" aria-expanded="true"></button>
   <button class="grab" type="button" data-go="zoomed" data-st="popup nophoto search" data-al="sheet.toggle"></button>
   <div class="peek" data-st="default zoomed filtered list">
-   <a class="btn pri" href="05-asset-form.html" data-ro="admin de"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
+   <a class="btn pri" href="05-asset-form.html" data-ro="admin de" data-test="add-asset"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
    <p data-count></p>
   </div>
   <ul class="rows" data-rows data-st="list"></ul>
-  <div class="peek" data-st="loading"><p role="status" data-k="map.loading"></p><div class="sk" style="flex:1;min-width:96px"></div></div>
-  <div class="peek" data-st="empty" role="status"><button class="btn sec" data-go="default"><span data-k="action.clear_filters"></span></button><p data-k="msg.no_assets"></p></div>
-  <div class="peek" data-st="error" role="alert"><button class="btn sec" data-go="default"><span data-k="action.retry"></span></button><p data-k="msg.load_failed"></p></div>
+  <div class="peek" data-st="loading" data-test="state-loading"><p role="status" data-k="map.loading"></p><div class="sk" style="flex:1;min-width:96px"></div></div>
+  <div class="peek" data-st="empty" role="status" data-test="state-empty"><button class="btn sec" data-go="default"><span data-k="action.clear_filters"></span></button><p data-k="msg.no_assets"></p></div>
+  <div class="peek" data-st="error" role="alert" data-test="state-error"><button class="btn sec" data-go="default"><span data-k="action.retry"></span></button><p data-k="msg.load_failed"></p></div>
  <!-- same sheet, marker selected: the asset card -->
- <div class="acard" data-st="popup nophoto search" role="dialog" aria-labelledby="pc">
+ <div class="acard" data-st="popup nophoto search" role="dialog" aria-labelledby="pc" data-test="popup">
   <div class="top"><span class="thumb" aria-hidden="true" data-st="!nophoto"></span><span class="thumb none" data-st="nophoto" data-k="import.no_photo"></span>
    <span class="grow"><b id="pc" data-f="nm"></b><small data-f="no"></small><small data-f="cat"></small><span class="st" data-f="st"></span></span>
    <button class="btn ic" data-go="zoomed" data-al="action.close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
-  <a class="btn pri bk" href="04-asset-details.html"><span data-k="action.view_details"></span></a>
+  <a class="btn pri bk" href="04-asset-details.html" data-test="view-details"><span data-k="action.view_details"></span></a>
  </div>
  </div></div>
 </div>
@@ -530,19 +538,19 @@ html[dir=rtl] .pop .card{direction:rtl}
 <section class="note" dir="ltr">
 <h2>Screen note: 06 Map (Step A hero screen, revision 4: Liquid Glass, D-074, on the minimalist map UI, D-072)</h2>
 <ul>
-<li><b>Stories:</b> US-024 (all assets in clusters on the Esri hybrid base map; status by shape and label; legend in the UI language), US-025 (tap a marker: asset card with photo or <code>import.no_photo</code>, number, name, category, status, View details), US-026 (search and filters drive the map; result count; centre on a single result; <code>msg.no_assets</code>), US-027 (Districts and Municipalities layers, both off at start, names in the UI language, disabled with <code>msg.boundaries_unavailable</code>, no editing), US-020 AC4 (the filter button opens the same filters as the list), US-046 (language switch always visible).</li>
+<li><b>Stories:</b> US-024 (all assets in clusters on the Esri hybrid base map; status by shape and label; legend in the UI language), US-025 (tap a marker: asset card with photo or <code>import.no_photo</code>, number, name, category, status, View details), US-026 (search and filters drive the map; result count; centre on a single result; <code>msg.no_assets</code>), US-027 (four boundary layers: Provinces, Municipalities, Sub-municipalities and Districts, all off at start, names in the UI language, disabled with <code>msg.boundaries_unavailable</code>, no editing), US-020 AC4 (the filter button opens the same filters as the list), US-046 (language switch always visible).</li>
 <li><b>One primary action:</b> Add asset (Forest pill, Data Entry and Admin only). On a phone it sits in the bottom sheet's peek; when a marker is selected the sheet becomes the asset card and its View details is the primary instead. On desktop Add asset is the inverse pill in the top bar and View details in the popover is secondary. Viewers see neither.</li>
 <li><b>Phone (375 px):</b> slim glass header (mark, title, language switch, account), then one white search pill with the filter button inside it (a badge shows 1 when a status filter is on), then one scrollable row of status chips: All, Good condition, Needs maintenance, Out of service (shape and label, never colour alone; selected = Forest). Bottom: a level-2 sheet with a grab handle. Peek = result count and Add asset. Tapping or dragging the handle expands the sheet to a half-height results list (the same rows as the desktop panel; tap a row to select its marker); the handle collapses it again (state "Phone: sheet expanded to results"). The full list stays on the Assets tab. Tapping a marker turns the sheet into the asset card; close or the handle goes back to the peek. Tab bar below: Map, Assets, More (More only for Data Entry and Admin).</li>
 <li><b>Desktop (1366 px):</b> a solid start-side results panel (search, status chips, result count, rows). Rows show the category icon, name, status shape and label, and the number. Hovering or focusing a row rings its marker; clicking selects it, opens the popover on the map and marks the row current. The panel is solid because it is a list. The map fills the rest, with the popover on the selected marker.</li>
 <li><b>Map controls:</b> one glass stack on the <b>start</b> side at both widths (right in Arabic, left in English, as the <code>bilingual-rtl</code> skill says and as the spike verified with <code>top-leading</code>, D-066): zoom in, zoom out, a divider, my location (crosshair), layers. 44 px each, no other floating buttons. On a phone it sits below the chips; on desktop it sits at the top of the map, just past the results panel. The layers button opens the layers panel (bottom sheet on a phone, popover next to the stack on desktop) with the boundary switches and the legend. A small Legend chip shows the three status shapes and opens the same panel; with the scale bar and the Esri attribution it sits at the bottom start, and on a phone it is hidden while a tall sheet (asset card, results list, layers) is open. The map itself never mirrors.</li>
-<li><b>Test hooks</b> (for scripted checks): <code>data-test</code> = <code>search</code> (the search pill or field, one per layout), <code>chips</code> (the status chip row), <code>sheet</code> (the phone bottom sheet, peek and asset card), <code>ctrl-stack</code>, <code>result-row</code>, <code>cluster</code>, <code>marker</code>. The helper classes for the two layouts are <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> means "icon" only.</li>
-<li><b>Markers:</b> a white 28 px badge holding the category icon in Forest (street light = lightbulb, sign = signpost, bench = armchair, bin = trash), with a small filled status badge on the corner: green circle and check, amber triangle and "!", red square and X (D-078: Good is green; the check is white in light and Ink in dark). Selected: 36 px with a Forest ring and a white outer ring. The hit area is 44 px.</li>
+<li><b>Test hooks</b> (for scripted checks): <code>data-test</code> = <code>search</code> (the search pill or field, one per layout), <code>chips</code> (the status chip row), <code>sheet</code> (the phone bottom sheet, peek and asset card), <code>ctrl-stack</code>, <code>result-row</code>, <code>cluster</code>, <code>marker</code>, <code>legend-button</code>, <code>legend-card</code>, <code>layers-button</code>, <code>layers-panel</code>, <code>layer-province</code>, <code>layer-municipality</code>, <code>layer-submunicipality</code>, <code>layer-district</code>, <code>popup</code>, <code>view-details</code>, <code>add-asset</code>, <code>zoom-in</code>, <code>zoom-out</code>, <code>locate</code>, <code>account</code>, <code>account-menu</code>, <code>theme-switch</code>, <code>logout</code>, <code>state-loading</code>, <code>state-empty</code>, <code>state-error</code>. Each hook exists once per layout (the phone copy sits in the phone sheet, the desktop copy in the desktop panel or popover), so a visible match is unique. The helper classes for the two layouts are <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> means "icon" only.</li>
+<li><b>Markers:</b> a white 28 px badge holding the category icon in Forest (street light = lightbulb, sign = signpost, tree = map-pin placeholder, bin = trash; a category without its own icon gets map-pin), with a small filled status badge on the corner: green circle and check, amber triangle and "!", red square and X (D-078: Good is green; the check is white in light and Ink in dark). Selected: 36 px with a Forest ring and a white outer ring. The hit area is 44 px.</li>
 <li><b>Clusters:</b> a white disc with the count and an outer donut split by status mix (green, amber, red, with white gaps; a minimum visible slice of 8% so a tiny share still shows). Size steps by count: under 100 = 44 px, under 1,000 = 52 px, 1,000 or more = 60 px. The colours are only a quick read: each cluster has an accessible name with the numbers per status label, and the status shapes and labels are in the chips, legend and list.</li>
 <li><b>Imagery mock:</b> SVG with a sea gradient and shore, urban block texture, parks, arterial roads, grain and soft Arabic labels, with a near-black patch under the header so the worst case is visible. The real base map is the ArcGIS Maps SDK's (D-033, D-051, D-059).</li>
 <li><b>Boundary layers</b> are the BO's map-service layers shown live (D-061): white outlines, labels on a Paper plate (0.92) in Forest. In English a district without an English name shows its Arabic name (D-064), here "حي الاختبار". Fixture names (Al Olaya, Al Malaz) are sample data.</li>
 <li><b>States:</b> loading = skeleton in the sheet or panel, the map stays usable; error and no match = a message with one action in the sheet or panel (no floating cards); boundaries unavailable = warning in the layers panel with disabled switches. Wording uses the glossary keys.</li>
 <li><b>Icons:</b> one family, Phosphor Regular (MIT), as an inline <code>&lt;symbol id="ph-…"&gt;</code> sprite. The paths are the official Phosphor SVGs from <code>brand/icons/sprite.svg</code> (filled, <code>fill: currentColor</code>, no stroke), pasted into the hidden sprite. The full list and mapping is in HO-004a. No emoji. Decorative icons are hidden from screen readers; icon buttons have an accessible name.</li>
-<li><b>Revision 5, map tools (D-077):</b> (1) the layers panel holds only the boundary switches (Districts, Municipalities) and the "unavailable" warning; the legend is no longer in it. (2) The legend is a tiny glass icon button (Phosphor <code>list-bullets</code>, 32 px visible, 44 px tap area) at the bottom start; it morphs into a small legend card (three status shapes with labels, a marker row and a cluster row); the button's glass merges into the card while it is open (no glass on glass). Tap the button again, the card's own button, or press Esc to close. Accessible name: Legend / دليل الرموز. The scale bar and the Esri attribution are a separate small plate. (3) The tool stack is one glass container with 38 px buttons, 18 px icons and 44 px tap areas. (4) The status filter chips show names only (phone rail and desktop panel); markers, result rows and the legend card keep the status shapes (NFR-014). Where the older bullets below still mention the Legend chip, the legend inside the layers panel or shapes on the chips, this bullet wins.</li>
+<li><b>Revision 5, map tools (D-077):</b> (1) the layers panel holds only the four boundary switches (Provinces, Municipalities, Sub-municipalities, Districts; revision 6) and the "unavailable" warning; the legend is no longer in it. (2) The legend is a tiny glass icon button (Phosphor <code>list-bullets</code>, 32 px visible, 44 px tap area) at the bottom start; it morphs into a small legend card (three status shapes with labels, a marker row and a cluster row); the button's glass merges into the card while it is open (no glass on glass). Tap the button again, the card's own button, or press Esc to close. Accessible name: Legend / دليل الرموز. The scale bar and the Esri attribution are a separate small plate. (3) The tool stack is one glass container with 38 px buttons, 18 px icons and 44 px tap areas. (4) The status filter chips show names only (phone rail and desktop panel); markers, result rows and the legend card keep the status shapes (NFR-014). Where the older bullets below still mention the Legend chip, the legend inside the layers panel or shapes on the chips, this bullet wins.</li>
 <li><b>Revision 5, primary action on the start side (D-076):</b> in the phone sheet the primary button is the first item, so it sits on the right in Arabic and on the left in English, and the result count is pushed to the end side with <code>margin-inline-start:auto</code> (logical CSS, no left or right). Loading, empty and error rows follow the same rule (Retry or Clear filters first, message after). The asset card's View details is full width, so it spans from the start side. The desktop top bar keeps Add asset at the end after the navigation (the usual header pattern).</li>
 <li><b>Revision 5, light and dark mode (D-075):</b> every colour in this file is a semantic token (<code>--bg --surface --text --text-2 --text-accent --primary --on-primary --secondary --glass-1 --glass-2 --chip --bar --line --good --maint --out ...</code>) with a light and a dark value; <code>data-theme="light|dark"</code> on <code>&lt;html&gt;</code> picks the set. System follows <code>prefers-color-scheme</code> and keeps following it; the choice is saved on the device (<code>localStorage</code>). The state bar has a Theme selector; the account button opens a small account menu with the three-way switch (desktop = System, sun = Light, moon = Dark, official Phosphor icons). The base map imagery and the map objects (white markers, cluster discs) are the same in both themes; the status shapes use the status tokens (green, amber and red are lighter on dark; the Good check turns Ink on dark, D-078). The logo switches between the light and dark mark through a token. Contrast table: brand board and HO-004a.</li>
 <li><b>Liquid Glass (D-074), translated to CSS:</b>
@@ -553,6 +561,7 @@ html[dir=rtl] .pop .card{direction:rtl}
 <br>(5) <i>Morph.</i> The phone sheet is one shape whose height morphs between peek, asset card and results list (content cross-fades). The layers panel rises from the bottom on a phone and grows out of the layers button on desktop (size, radius, opacity). The search pill widens when focused while the chip rail fades out. The language thumb slides. 250 to 320 ms, ease-out; nothing moves under <code>prefers-reduced-motion</code>; the state bar has a "Play transitions" switch.
 <br>(6) <i>Look.</i> 1 px inner top highlight (white 0.5) and a 48 px specular wash (white 0.30 fading to 0) on level 1, level 2 and chip glass. Blur 18 px. One shadow level.
 <br>(7) <i>Readability (unchanged).</i> Levels 0.62, 0.76, 0.80 and the Forest bar; worst-case contrast over black imagery: level 1 Ink 4.8:1; level 2 Ink 7.1, Forest 4.6; chip Forest 5.1; plates keep search, district labels and the scale text safe. Fallback (no backdrop-filter, or reduced transparency): opaque Paper, solid Forest bar and solid Forest primary, no wash, no highlight. No ancestor of a glass element has <code>transform</code> or <code>filter</code> or opacity below 1.</li>
+<li><b>Revision 6, review fixes (HO-018 F-01, F-13, F-14, F-20; HO-019 TF-02, TF-05, TF-07, TF-08):</b> (1) <i>Layers:</i> four switches in this order: Provinces (المناطق, glossary <code>layer.provinces</code>), Municipalities (البلديات), Sub-municipalities (البلديات الفرعية, <code>layer.sub_municipalities</code>), Districts (الأحياء). All off at start. One set of switches serves both layouts, so each switch is in the page once. The "boundaries unavailable" state shows the warning and disables all four. (2) <i>Legend button:</i> 32 px visible, 44 px tap area (it was 42 px). (3) <i>Categories in the sample data:</i> lights, trees, signs and bins only; "bench" is gone. Trees use <code>map-pin</code> as a <b>placeholder</b> icon, because the Phosphor tree (or plant or leaf) SVG is not in <code>brand/icons/sprite.svg</code>; the official SVG replaces it once the BO approves the download (D-073). A category an admin creates without its own icon gets the default marker icon <code>map-pin</code>. (4) <i>Hooks</i> and state hooks: the list is in "Test hooks" above; the loading, empty and error states of the desktop panel and the phone sheet carry <code>state-loading</code>, <code>state-empty</code> and <code>state-error</code>. (5) Account menu and theme switch carry <code>account-menu</code> and <code>theme-switch</code>; the account buttons carry <code>account</code>.</li>
 <li><b>Type:</b> three sizes only: 1.1em (title), 1em, 0.85em. Spacing is on an 8 px grid.</li>
 </ul>
 </section>
@@ -565,10 +574,10 @@ const K={
 'interactive_map':['الخريطة التفاعلية','Interactive map'],'search':['البحث','Search'],'filter':['التصفية','Filter'],'+search.placeholder':['ابحث برقم الأصل أو اسمه','Search by asset number or name'],
 '+filter.all':['الكل','All'],'+list.count':['{n} أصل','{n} assets'],'+list.results':['نتائج الخريطة','Map results'],'+map.loading':['جارٍ تحميل الأصول…','Loading assets…'],
 '+map.zoom_in':['تكبير','Zoom in'],'+map.zoom_out':['تصغير','Zoom out'],'+map.locate':['موقعي','My location'],'+map.controls':['أدوات الخريطة','Map controls'],'+map.scale':['٢٠٠ م','200 m'],'+sheet.toggle':['توسيع اللوحة أو طيّها','Expand or collapse the panel'],
-'boundary_layers':['طبقات الحدود','Boundary layers'],'layer.districts':['الأحياء','Districts'],'layer.municipalities':['البلديات','Municipalities'],
+'boundary_layers':['طبقات الحدود','Boundary layers'],'layer.provinces':['المناطق','Provinces'],'layer.municipalities':['البلديات','Municipalities'],'layer.sub_municipalities':['البلديات الفرعية','Sub-municipalities'],'layer.districts':['الأحياء','Districts'],
 'map.legend':['دليل الرموز','Legend'],
 'status.good':['بحالة جيدة','Good condition'],'status.needs_maintenance':['يحتاج إلى صيانة','Needs maintenance'],'status.out_of_service':['خارج الخدمة','Out of service'],
-'data:cat.lights':['أعمدة الإنارة','Street lights'],'data:cat.signs':['اللوحات الإرشادية','Guide signs'],'data:cat.bench':['المقاعد','Benches'],'data:cat.bins':['حاويات النفايات','Waste bins'],
+'data:cat.lights':['أعمدة الإنارة','Street lights'],'data:cat.signs':['اللوحات الإرشادية','Guide signs'],'data:cat.trees':['الأشجار','Trees'],'data:cat.bins':['حاويات النفايات','Waste bins'],
 'data:d.olaya':['العليا','Al Olaya'],'data:d.malaz':['الملز','Al Malaz'],'data:d.rawdah':['حي الاختبار','حي الاختبار'],
 'import.no_photo':['لا توجد صورة','No photo'],'action.view_details':['عرض التفاصيل','View details'],'+action.close':['إغلاق','Close'],
 'action.clear_filters':['مسح عوامل التصفية','Clear filters'],'+action.retry':['إعادة المحاولة','Try again'],
@@ -586,19 +595,20 @@ const A=[
 {id:1,no:'GA-000010',nm:'Street light A',c:'lights',s:'good',x:50,y:52},
 {id:2,no:'GA-000011',nm:'عمود إنارة ب',c:'lights',s:'maint',x:24,y:62},
 {id:3,no:'GA-000012',nm:'Guide sign 4',c:'signs',s:'out',x:48,y:76},
-{id:4,no:'GA-000013',nm:'Bench 7',c:'bench',s:'good',x:30,y:36},
+{id:4,no:'GA-000013',nm:'Tree 7',c:'trees',s:'good',x:30,y:36},
 {id:5,no:'GA-000014',nm:'Bin 12',c:'bins',s:'good',x:62,y:42},
 {id:6,no:'GA-000015',nm:'Street light C',c:'lights',s:'good',x:58,y:68},
 {id:7,no:'GA-000016',nm:'لوحة إرشادية 9',c:'signs',s:'maint',x:38,y:48},
 {id:8,no:'GA-000017',nm:'Bin 3',c:'bins',s:'out',x:20,y:80},
-{id:9,no:'GA-000018',nm:'Bench 2',c:'bench',s:'out',x:44,y:28}];
-const ICON={lights:'lightbulb',signs:'signpost',bench:'armchair',bins:'trash'};
+{id:9,no:'GA-000018',nm:'Tree 2',c:'trees',s:'out',x:44,y:28}];
+/* icon per category id; a category without an entry (an admin-created one) gets the default map-pin. trees = map-pin placeholder: the Phosphor tree SVG is not in brand/icons/sprite.svg yet (see note, revision 6) */
+const ICON={lights:'lightbulb',signs:'signpost',trees:'map-pin',bins:'trash'};
 const SS={good:['s-good','status.good'],maint:['s-maint','status.needs_maintenance'],out:['s-out','status.out_of_service']};
 const CNT={all:10000,good:7800,maint:2188,out:12};
 const CH=[['all'],['good'],['maint'],['out']];
 /* donut ring from the status mix (min visible slice 8%, white gaps) */
 function ring(g,m,o){const seg=[[g,'var(--good)'],[m,'var(--maint)'],[o,'var(--out)']].filter(s=>s[0]>0);if(seg.length==1)return seg[0][1];const t=g+m+o;let w=seg.map(s=>Math.max(s[0]/t*100,8));const sum=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/sum*100);let p=0,out=[];seg.forEach((s,i)=>{out.push(s[1]+' '+p+'% '+(p+w[i]-2)+'%','var(--map-mk) '+(p+w[i]-2)+'% '+(p+w[i])+'%');p+=w[i]});return 'conic-gradient('+out.join(',')+')'}
-(function(){const box=$('#mk');A.forEach(a=>{const b=document.createElement('button');b.type='button';b.className='mk';b.id='m-'+a.id;b.dataset.id=a.id;b.dataset.test='marker';b.dataset.go='popup';b.dataset.status=a.s;b.style.insetInlineStart=a.x+'%';b.style.insetBlockStart=a.y+'%';b.innerHTML='<svg class="ph" aria-hidden="true"><use href="#ph-'+ICON[a.c]+'"/></svg><svg class="sb" aria-hidden="true"><use href="#'+SS[a.s][0]+'"/></svg>';box.appendChild(b)})})();
+(function(){const box=$('#mk');A.forEach(a=>{const b=document.createElement('button');b.type='button';b.className='mk';b.id='m-'+a.id;b.dataset.id=a.id;b.dataset.test='marker';b.dataset.go='popup';b.dataset.status=a.s;b.style.insetInlineStart=a.x+'%';b.style.insetBlockStart=a.y+'%';b.innerHTML='<svg class="ph" aria-hidden="true"><use href="#ph-'+(ICON[a.c]||'map-pin')+'"/></svg><svg class="sb" aria-hidden="true"><use href="#'+SS[a.s][0]+'"/></svg>';box.appendChild(b)})})();
 const MQ=matchMedia('(prefers-color-scheme:dark)');
 /* theme (D-075): System follows the device and keeps following it; Light and Dark override. Saved on the device only. */
 function applyTheme(){const h=document.documentElement;h.dataset.theme=S.theme=='system'?(MQ.matches?'dark':'light'):S.theme;h.dataset.pref=S.theme;try{localStorage.setItem('ga-theme',S.theme)}catch(e){}}
@@ -611,7 +621,7 @@ function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr
  const sel=['popup','nophoto','search'].includes(st),showAll=['zoomed','popup','nophoto','list'].includes(st);
  const cnt=st=='search'?1:st=='filtered'?CNT[S.chip]:st=='empty'?0:CNT.all;
  const app=$('#app');app.classList.toggle('lyr-open',st=='layers'||st=='nobound');app.classList.toggle('hide-foot',st=='layers'||st=='nobound'||st=='list');app.classList.toggle('hide-lgd',sel);
- const lo=st=='layers'||st=='nobound';$('#sheet').classList.toggle('off',lo);$('#lyr').classList.toggle('open',lo);const lb=$('#lybtn');lb.setAttribute('aria-expanded',String(lo));lb.dataset.go=lo?'default':'layers';
+ const lo=st=='layers'||st=='nobound';$$('#lyr input[role=switch]').forEach(i=>i.disabled=st=='nobound');$('#sheet').classList.toggle('off',lo);$('#lyr').classList.toggle('open',lo);const lb=$('#lybtn');lb.setAttribute('aria-expanded',String(lo));lb.dataset.go=lo?'default':'layers';
  /* markers */
  A.forEach(a=>{const e=$('#m-'+a.id);let v=showAll||(st=='filtered'&&a.s==S.chip)||(st=='search'&&a.id==1);e.hidden=!v;e.classList.toggle('sel',v&&sel&&a.id==S.sel);e.setAttribute('aria-label',a.nm+', '+dg(a.no)+', '+tx('data:cat.'+a.c)+', '+tx(SS[a.s][1]))});
  /* clusters */
@@ -621,7 +631,7 @@ function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr
  $$('[data-chips]').forEach(c=>{c.innerHTML='';CH.forEach(([k])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.chip=k;b.setAttribute('aria-pressed',String(S.chip==k));b.innerHTML='<span>'+tx(k=='all'?'filter.all':SS[k][1])+'</span>';c.appendChild(b)})});
  /* desktop rows */
  const vis=st=='filtered'?A.filter(a=>a.s==S.chip):st=='search'?[A[0]]:A;
- $$('[data-rows]').forEach(u=>{u.innerHTML='';vis.forEach(a=>{const li=document.createElement('li');li.innerHTML='<button class="row" type="button" data-test="result-row" data-go="popup" data-id="'+a.id+'"'+(sel&&a.id==S.sel?' aria-current="true"':'')+'><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-'+ICON[a.c]+'"/></svg></span><span class="rt"><b><bdi>'+a.nm+'</bdi></b><small><svg class="sy" aria-hidden="true"><use href="#'+SS[a.s][0]+'"/></svg>'+tx(SS[a.s][1])+'</small></span><span class="no"><bdi dir="ltr">'+dg(a.no)+'</bdi></span>';u.appendChild(li)})});
+ $$('[data-rows]').forEach(u=>{u.innerHTML='';vis.forEach(a=>{const li=document.createElement('li');li.innerHTML='<button class="row" type="button" data-test="result-row" data-go="popup" data-id="'+a.id+'"'+(sel&&a.id==S.sel?' aria-current="true"':'')+'><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-'+(ICON[a.c]||'map-pin')+'"/></svg></span><span class="rt"><b><bdi>'+a.nm+'</bdi></b><small><svg class="sy" aria-hidden="true"><use href="#'+SS[a.s][0]+'"/></svg>'+tx(SS[a.s][1])+'</small></span><span class="no"><bdi dir="ltr">'+dg(a.no)+'</bdi></span>';u.appendChild(li)})});
  /* selected asset: card, popover */
  const a=A.find(x=>x.id==S.sel)||A[0];
  $$('[data-f]').forEach(e=>{const f=e.dataset.f;if(f=='nm')e.innerHTML='<bdi>'+a.nm+'</bdi>';else if(f=='no')e.innerHTML='<bdi dir="ltr">'+dg(a.no)+'</bdi>';else if(f=='cat')e.textContent=tx('data:cat.'+a.c);else e.innerHTML='<svg class="sy" aria-hidden="true"><use href="#'+SS[a.s][0]+'"/></svg><span>'+tx(SS[a.s][1])+'</span>'});

@@ -211,6 +211,14 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 .rrows li{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);display:grid;gap:8px}
 .rrows .top{display:flex;justify-content:space-between;align-items:center;gap:8px}.rrows small{color:var(--text-2);font-size:.85em}
 .sec-h{margin-block:24px 8px}
+/* no-permission block (same as 13) */
+.center{min-height:100%;display:grid;place-items:center;padding:24px 16px}
+.nope{width:min(100%,480px);background:var(--surface);border-radius:24px;padding:32px 24px;display:grid;justify-items:center;gap:16px;text-align:center}
+.nope .badge{width:72px;height:72px;border-radius:50%;background:var(--surface-2);color:var(--text-accent);display:grid;place-items:center}
+.nope h1{font-size:1.25em;color:var(--text)}
+.nope p{margin:0;color:var(--text-2);max-width:32em}
+.nope .btn{margin-block-start:8px}
+@container (max-width:1023px){.nope .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -236,6 +244,8 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <symbol id="ph-sign-out" viewBox="0 0 256 256"><path d="M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z"/></symbol>
 <symbol id="ph-desktop" viewBox="0 0 256 256"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24h72v16H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V200h72a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40ZM48,56H208a8,8,0,0,1,8,8v80H40V64A8,8,0,0,1,48,56ZM208,184H48a8,8,0,0,1-8-8V160H216v16A8,8,0,0,1,208,184Z"/></symbol>
 <!-- brand mark and its dark-bar variant -->
+<symbol id="ph-house" viewBox="0 0 256 256"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></symbol>
+<symbol id="ph-lock-key" viewBox="0 0 256 256"><path d="M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol>
 <symbol id="mark" viewBox="0 0 64 64"><defs><linearGradient id="ga-t6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E7252"/><stop offset="1" stop-color="#404E3B"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ga-t6)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z" fill="#F5F5F5"/><g fill="#404E3B"><rect x="23" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="33.5" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="23" y="28" width="7.5" height="7.5" rx="2"/></g><rect x="33.5" y="28" width="7.5" height="7.5" rx="2" fill="#7B9669"/></symbol>
 <symbol id="mark-d" viewBox="0 0 64 64"><defs><linearGradient id="ga-t6d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5F5F5"/><stop offset="1" stop-color="#E6E6E6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ga-t6d)"/><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z" fill="#262F23"/><g fill="#F5F5F5"><rect x="23" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="33.5" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="23" y="28" width="7.5" height="7.5" rx="2"/></g><rect x="33.5" y="28" width="7.5" height="7.5" rx="2" fill="#7B9669"/></symbol>
 </svg>
@@ -288,7 +298,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
  <a class="btn sec bk" href="01-login.html" data-test="logout"><svg class="ph flip" aria-hidden="true"><use href="#ph-sign-out"/></svg><span data-k="action.logout"></span></a>
 </div>
 
-<div class="pg"><main class="main" data-ro="viewer" data-test="no-permission"><h1 class="ttl" data-k="msg.forbidden"></h1><a class="btn sec" href="13-no-permission.html"><span data-k="nav.assets"></span></a></main><main class="main" data-ro="admin de de2">
+<div class="pg"><main class="main" data-ro="viewer" data-test="no-permission"><div class="center"><section class="nope" data-test="forbidden" role="alert" aria-labelledby="fh"><span class="badge" aria-hidden="true"><svg class="ph" style="width:32px;height:32px" aria-hidden="true"><use href="#ph-lock-key"/></svg></span><h1 id="fh" data-k="forbidden.title"></h1><p data-k="msg.forbidden"></p><a class="btn pri" href="06-map.html" data-test="back-home"><svg class="ph" aria-hidden="true"><use href="#ph-house"/></svg><span data-k="action.go_home"></span></a></section></div></main><main class="main" data-ro="admin de de2">
  <h1 class="ttl" data-k="import_csv"></h1>
 
  <!-- progress of the whole flow: upload, check, report (a real sequence) -->
@@ -305,8 +315,8 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 
  <!-- STEP 1: choose and upload -->
  <section class="cd" data-st="default ready invalid failed" data-al="import.step_upload">
-  <div class="ban e" role="alert" data-st="invalid"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.import_file_invalid" data-a='{"reason":["العمود latitude غير موجود","missing column latitude"]}'></p></div>
-  <div class="ban e" role="alert" data-st="failed"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.upload_failed"></p></div>
+  <div class="ban e" role="alert" data-st="invalid"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.import_file_invalid" data-a='{"reason":["العمود latitude غير موجود","missing column latitude"]}' data-test="state-error"></p></div>
+  <div class="ban e" role="alert" data-st="failed"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.upload_failed" data-test="state-error"></p></div>
 
   <div class="tpl">
    <span class="tt"><b data-k="import.template"></b><span class="hint" style="display:block" data-k="import.template_hint"></span></span>
@@ -405,7 +415,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <li><b>Report:</b> five counts (Saved, Saved - nearby, Duplicate, Rejected, Unused photos) with one icon each, then only the rows that need a look: row number, result (icon plus label in a tinted pill, never colour alone), the reason in the UI language, and the asset number when one was created. Result icons are monochrome and deliberately different from the status shapes (check, map pin, stack, x-circle, image), so "Saved" is never confused with "Good condition". Reasons and file names are shown as plain text. Phone: stacked rows; desktop: a solid table.</li>
 <li><b>Labels:</b> the glossary keys <code>import.saved_nearby</code> and <code>import.duplicate</code> include the asset number, so the short result labels, the step names and the column names are proposed keys (marked +).</li>
 <li><b>Open question:</b> an admin may open any import report (A-01), but no story lists past imports. In this design a report is reached right after its import (or by its link). See HO-004b2.</li>
-<li><b>Test hooks:</b> <code>data-test</code> = <code>import-steps</code>, <code>download-template</code>, <code>choose-csv</code>, <code>choose-photos</code>, <code>file-csv</code>, <code>file-photos</code>, <code>import-start</code>, <code>import-progress</code>, <code>import-report</code>, <code>count-saved</code>, <code>count-nearby</code>, <code>count-duplicate</code>, <code>count-rejected</code>, <code>count-unused</code>, <code>report-row</code>, <code>view-assets</code>, <code>download-report</code>. Layout helpers: <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
+<li><b>Test hooks:</b> <code>data-test</code> = <code>import-steps</code>, <code>download-template</code>, <code>choose-csv</code>, <code>choose-photos</code>, <code>file-csv</code>, <code>file-photos</code>, <code>import-start</code>, <code>import-progress</code>, <code>import-report</code>, <code>count-saved</code>, <code>count-nearby</code>, <code>count-duplicate</code>, <code>count-rejected</code>, <code>count-unused</code>, <code>report-row</code>, <code>view-assets</code>, <code>download-report</code>, <code>state-error</code> (the message under the file slot for <code>msg.import_file_invalid</code> and for <code>msg.upload_failed</code>). The no-permission block for a Viewer URL is the same as page 13 (lock icon, <code>msg.forbidden</code>, one Back to home action). Layout helpers: <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
 <li><b>Glass (D-067, D-074):</b> only the header, tab bar, desktop bar and account popover are glass. The steps, file pickers, progress bars, counts and the report are on solid surfaces because they are working content. Nothing animates except the progress fill (a 0.4 s width change that stops under reduced motion). Fallback: opaque surfaces and a solid Forest bar and primary.</li>
 <li><b>Light and dark (D-075):</b> semantic tokens only (same block as 06-map). The account button opens the System / Light / Dark switch. The progress fill and the current step use <code>--primary-solid</code> (Forest in light, Pale jade in dark).</li>
 <li><b>Icons:</b> Phosphor Regular from <code>brand/icons/sprite.svg</code> (<code>file-xls</code>, <code>file-csv</code>, <code>upload-simple</code>, <code>download-simple</code>, <code>image</code>, <code>check</code>, <code>map-pin</code>, <code>stack</code>, <code>x-circle</code>, <code>warning-circle</code>, <code>x</code>, plus the shell icons). No emoji.</li>
@@ -414,7 +424,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 </section>
 
 <script>
-const K={
+const K={'+forbidden.title':['لا يمكنك فتح هذه الصفحة','You can’t open this page'],'+action.go_home':['العودة إلى الرئيسية','Back to home'],
 '+lang.switch':['اللغة','Language'],'+theme.label':['المظهر','Theme'],'+theme.system':['تلقائي','System'],'role.admin':['مدير النظام','System Administrator'],'role.data_entry':['مستخدم إدخال البيانات','Data Entry user'],'role.viewer':['مستخدم الاستعراض','Viewer'],'+action.logout':['تسجيل الخروج','Log out'],'msg.forbidden':['ليست لديك صلاحية لتنفيذ هذا الإجراء.','You don\'t have permission to do this.'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
 '+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.more':['المزيد','More'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],
 'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],

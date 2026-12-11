@@ -153,3 +153,41 @@ QA review of all 13 screens is submitted: `docs/handoffs/HO-019-qa-to-lead-desig
 - **Minor:** TF-06 control hooks per screen (list in HO-019); TF-07 06 layers panel opens with Districts on and has duplicate switches in the DOM (with BA F-01, four switches, D-081); TF-08 legend button tap area is 42 px, not 44; TF-09 the asset line of the restore dialog differs by a `·` between 04 and 11; TF-10 non-destructive modals do not move focus in, and confirm actions are `<a>` links in the wireframes; TF-11 05 state bar allows role DE with state `geofence`.
 Lead: Part B is done: **49 TCs added (TC-422…TC-470), 43 changed ("rev D-0NN"), 470 TCs for 52 stories and 368 ACs**, test plan updated (section 14). Needs from you: **Q-069** (Origin check code and missing header) and **Q-070** (message key for geofencing on an admin or Viewer account). US-052 TCs are not release-blocking until the BO approves revision 4 (Q-061).
 
+### TB-029 · 2026-12-11 · From: Designer · To: Lead · Ref: TASK-004 (review fixes for HO-018 and HO-019; two files only)
+ACK by Designer (2026-12-11): TB-027 (BA) and TB-028 (QA) read. Fixed in `screens/01-login.html` and `screens/06-map.html` only; the other screens are with the other designer. Checklist items:
+1. 06 layers: DONE. Four switches in order: Provinces (المناطق, glossary `layer.provinces`), Municipalities, Sub-municipalities, Districts; all off at start; one set in the DOM for both layouts (the duplicate copy is gone); `nobound` shows the warning and disables all four.
+2. 06 hooks: DONE. `legend-button`, `legend-card`, `layers-button`, `layers-panel`, `popup`, `zoom-in`, `zoom-out`, `locate`, `account-menu`, `theme-switch`, `logout`, plus the four `layer-*` switches. Also added from TF-02: `add-asset`, `view-details`, `account`.
+3. 06 states: DONE. `state-loading`, `state-empty`, `state-error` on the desktop panel and the phone sheet.
+4. 06 legend button: DONE. Visual 32 px, tap area 44 px (was 42 px, TF-08).
+5. 06 categories: DONE, with one blocker. "bench" removed; sample data is lights, trees, signs, bins. The Phosphor `tree`, `plant` and `leaf` icons are NOT in `brand/icons/sprite.svg`, so trees use `map-pin` as a labelled placeholder. I did not invent an SVG path. The official Phosphor tree SVG is needed (D-073, BO download approval). Default marker for an admin-created category: `map-pin`, stated in the 06 note.
+6. 01 theme switch: DONE. Title المظهر, three options with icon, label and check on the selected one (same as 02). «حسب الجهاز» is replaced by «تلقائي». English System label kept as in the glossary (`theme.system` = System); the brief's "Automatic" is not used, so Lead please confirm.
+7. 01 hooks: DONE. `login-form`, `username`, `password`, `show-password`, `login-submit` (idle button only), `state-loading` (busy button), `state-error` (wrong-login and locked banners), `login-error`, `locked-message`, `language-switch`, `theme-switch`. The check icon `ph-check` is added to the 01 sprite.
+8. Screen notes of both files: DONE (revision 6 entries list the changes and the hooks).
+Not rendered (no browser in this run). QA and Lead: please run the probe on both files in AR and EN, light and dark, at 360 and 375 px, and on desktop; the theme block is now below the form, not in the card top.
+
+### TB-030 · 2026-12-11 · From: Designer · To: Lead · Ref: TASK-004 (review fixes for HO-018 and HO-019; files 02 to 05, 07 to 12, design-system.md)
+ACK by Designer (2026-12-11): TB-027 (BA) and TB-028 (QA) read and acted on for my files. Screens 01 and 06 are not touched here (see TB-029). Checklist for my files:
+1. 05 invalid coordinates: DONE. `msg.latitude_invalid` and `msg.longitude_invalid` under the fields (`data-test="state-error"`), red border, `aria-invalid`.
+2. D-081 text limits on 05: DONE. No `maxlength`; live counter in each label row; over limit = red counter and border, `msg.max_length` with the limit, Save disabled with that reason.
+3. 05 photo too large: DONE. `msg.photo_size` (10 MB) on the slot with the file name.
+4. 05 phone header and picker: DONE. One 44 px toggle labelled "EN" in Arabic and "ع" in English; the title wraps and stays readable at 360 px.
+5. 05 picker hooks: DONE. `picker-map` and `picker-pin` on the phone picker and the desktop column; `pickerset` and `pickergps` show 26.420700 and 50.088800 in the coordinate fields.
+6. 07 text limits: DONE, same as item 2 (name fields with counter, `data-test="field-error"`, Save disabled with reason).
+7. State hooks on 02, 03, 04, 05, 07 to 12: DONE (`state-loading`, `state-empty`, `state-error` on the message or busy control inside each container). 02 has no own loading or empty state; its note says so.
+8. No-permission block on 07 to 12: DONE. Same markup as 13 (lock icon, `msg.forbidden`, one Back to home action `forbidden`, `action.go_home`). 13 unchanged.
+9. 04 and 11 restore dialog: DONE. 04 now reads "GA-000010 · Street light A", the same text as 11.
+10. 04 delete toast (F-11) and "Last edited" empty state showing "—" (F-12): DONE. Two new states, `removed` and `fresh`, in the 04 state bar.
+11. design-system.md section 12: DONE. Added `nav.back_assets`, `asset.details`, `action.saving`, `msg.asset_deleted`, `msg.latitude_invalid`, `msg.longitude_invalid`, `msg.photo_size`, `msg.max_length`, `import.step2_hint`, `import.step3_hint`, `msg.geofence_role_invalid` (all marked +). Section 11.12 (state hooks) and 11.13 (text limits, coordinates, compact toggle) added.
+12. Screen notes: DONE for 02, 03, 04, 05, 07 to 12.
+
+Not done, for the Lead to decide:
+- **TF-05 naming:** I used `state-loading`, `state-empty`, `state-error` (your checklist item 7). QA asked for `loading`, `empty`, `error`, `banner`, `toast`. Renaming is a find-and-replace on the hooks; say which you want.
+- **TF-06 on 08:** no status-drill hook, because 08 has no status element apart from the KPI cards (`kpi-good`, `kpi-maint`, `kpi-out`).
+- **TF-10 remainder:** confirm actions on 04 and 05 are still `<a>` links; only the reset-password field on 10 got `autofocus`. QA said no wireframe change was needed; I did not change it.
+- **F-09 (BA text):** not in my list; not changed.
+- **F-19:** not in my list; not changed.
+- **§12 `msg.geofence_role_invalid`:** drawn on no screen by design (noted on 10). Q-070 was answered in D-083.
+- **Verification:** no browser was run in this task. QA and Lead: please run the layout and state probe on 02 to 05 and 07 to 12, AR and EN, light and dark, at 360 and 375 px, and on desktop. The `cnt()` and state-filter JS in 05 and 07 are the parts most likely to need a fix.
+
+Designer handoff: `docs/handoffs/HO-020-design-to-lead.md` (SUBMITTED).
+

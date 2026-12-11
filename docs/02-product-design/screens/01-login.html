@@ -123,6 +123,11 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 .coast-land{fill:var(--coast-land)}.coast-sea{fill:var(--coast-sea)}.coast-line{stroke:var(--coast-line);stroke-opacity:var(--coast-line-o)}
 .pw{position:relative;display:block}.pw .in{padding-inline-end:56px}.pw .btn{position:absolute;inset-block-start:2px;inset-inline-end:2px}
 .go{margin-block-start:24px}
+.theme{margin-block-start:24px}
+/* three-way switch: icon, label and check on the selected option (same control as the account menu of 02) */
+.seg.s3 button{flex-direction:column;gap:0;min-height:56px;padding:6px 4px;line-height:1.3;white-space:nowrap}
+.seg.s3 button .ck{position:absolute;inset-block-start:4px;inset-inline-end:6px;width:14px;height:14px;display:none}
+.seg.s3 button[aria-pressed=true] .ck{display:block}
 @container (min-width:1024px){.lgn{justify-content:flex-start;padding-inline:112px}.card{max-width:432px;padding:16px 40px 40px}}
 /* ===== Liquid Glass layer (D-067, D-071, D-072, D-074): level 2 (0.76), blur 18 px, 1 px top highlight, 48 px specular wash, one shadow ===== */
 :root{--g-blur:blur(18px) saturate(170%)}
@@ -142,6 +147,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <symbol id="ph-sun" viewBox="0 0 256 256"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
 <symbol id="ph-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
 <symbol id="ph-desktop" viewBox="0 0 256 256"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24h72v16H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V200h72a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40ZM48,56H208a8,8,0,0,1,8,8v80H40V64A8,8,0,0,1,48,56ZM208,184H48a8,8,0,0,1-8-8V160H216v16A8,8,0,0,1,208,184Z"/></symbol>
+<symbol id="ph-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
 <!-- calm backdrop: Mist land, Pale jade sea, three Slate green contour lines. Decorative, static, never mirrored. -->
 <symbol id="coast" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
  <rect width="400" height="800" class="coast-land"/>
@@ -168,19 +174,26 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
  <svg class="bd" aria-hidden="true"><use href="#coast"/></svg>
  <div class="card gl2">
   <div class="top">
-   <div class="seg s3" role="group" data-al="theme.label"><button type="button" data-s="theme:system" data-al="theme.system"><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg></button><button type="button" data-s="theme:light" data-al="theme.light"><svg class="ph" aria-hidden="true"><use href="#ph-sun"/></svg></button><button type="button" data-s="theme:dark" data-al="theme.dark"><svg class="ph" aria-hidden="true"><use href="#ph-moon"/></svg></button></div>
-   <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div></div>
+   <div class="seg" role="group" data-al="lang.switch" data-test="language-switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div></div>
   <div class="brand"><svg class="mk l" aria-hidden="true"><use href="#mark"/></svg><svg class="mk d" aria-hidden="true"><use href="#mark-d"/></svg><div><h1 data-k="app.name"></h1><span data-k="app.name_other"></span></div></div>
   <div class="ban inf" role="status" data-st="session"><svg class="ph" aria-hidden="true"><use href="#ph-lock-key"/></svg><p data-k="msg.session_ended"></p></div>
-  <div class="ban e" role="alert" data-st="failed"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.login_failed"></p></div>
-  <div class="ban e" role="alert" data-st="locked"><svg class="ph" aria-hidden="true"><use href="#ph-lock-key"/></svg><p data-k="msg.account_locked"></p></div>
-  <form onsubmit="return false">
-   <label class="fld"><span class="lb" data-k="user.username"></span><input class="in" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" value="de1"></label>
-   <label class="fld"><span class="lb" data-k="user.password"></span><span class="pw"><input class="in" type="password" dir="ltr" autocomplete="current-password" value="Field2026"><button type="button" class="btn ic" data-al="login.show_password"><svg class="ph" aria-hidden="true"><use href="#ph-eye"/></svg></button></span></label>
-   <button class="btn pri bk go" data-st="!busy" data-go="failed"><span data-k="action.login"></span></button>
-   <button class="btn pri bk go" data-st="busy" aria-busy="true"><span data-k="login.busy"></span></button>
+  <div class="ban e" role="alert" data-st="failed" data-test="state-error"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.login_failed" data-test="login-error"></p></div>
+  <div class="ban e" role="alert" data-st="locked" data-test="state-error"><svg class="ph" aria-hidden="true"><use href="#ph-lock-key"/></svg><p data-k="msg.account_locked" data-test="locked-message"></p></div>
+  <form onsubmit="return false" data-test="login-form">
+   <label class="fld"><span class="lb" data-k="user.username"></span><input class="in" dir="ltr" data-test="username" autocomplete="username" autocapitalize="none" spellcheck="false" value="de1"></label>
+   <label class="fld"><span class="lb" data-k="user.password"></span><span class="pw"><input class="in" type="password" dir="ltr" data-test="password" autocomplete="current-password" value="Field2026"><button type="button" class="btn ic" data-test="show-password" data-al="login.show_password"><svg class="ph" aria-hidden="true"><use href="#ph-eye"/></svg></button></span></label>
+   <button class="btn pri bk go" data-st="!busy" data-go="failed" data-test="login-submit"><span data-k="action.login"></span></button>
+   <button class="btn pri bk go" data-st="busy" aria-busy="true" data-test="state-loading"><span data-k="login.busy"></span></button>
    <p class="hint" data-k="login.help"></p>
   </form>
+  <div class="theme">
+   <span class="lb" data-k="theme.label"></span>
+   <div class="seg s3" role="group" data-al="theme.label" data-test="theme-switch">
+    <button type="button" data-s="theme:system"><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg><span data-k="theme.system"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
+    <button type="button" data-s="theme:light"><svg class="ph" aria-hidden="true"><use href="#ph-sun"/></svg><span data-k="theme.light"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
+    <button type="button" data-s="theme:dark"><svg class="ph" aria-hidden="true"><use href="#ph-moon"/></svg><span data-k="theme.dark"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
+   </div>
+  </div>
  </div>
 </main>
 </div></div></div>
@@ -192,7 +205,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <li><b>Roles:</b> everyone, logged out. A deactivated account gets the same <code>msg.login_failed</code> (US-001 AC4), so there is no extra state for it.</li>
 <li><b>One primary action:</b> the full-width prominent-glass "Log in" pill. No arrow bubble, no drop shadow. The show-password button is a flat 44 px icon button (Phosphor <code>eye</code>).</li>
 <li><b>Calmer backdrop:</b> Mist land, a Pale jade sea and three Slate green contour lines. Removed from revision 2: the dashed Sage lines, the faint pins, the extra contour lines and the Paper patch. Static, decorative, hidden from screen readers, never mirrored. The darkest drawn colour is lighter than Slate green, so the contrast figures use solid Slate green as the worst case.</li>
-<li><b>Revision 5, light and dark (D-075) and start-side primary (D-076):</b> every colour is a semantic token with a light and a dark value (<code>data-theme="light|dark"</code> on <code>&lt;html&gt;</code>; System follows <code>prefers-color-scheme</code>; saved on the device). The card top has a three-way theme switch (desktop = System, sun = Light, moon = Dark, official Phosphor icons) next to the language switch; the state bar has a Theme selector. In dark the backdrop is a Night land with a Forest sea and Slate contours, the card is dark glass (Night 0.80, Mist text), the mark is the dark-surface mark, and "Log in" is a Pale jade prominent button with Ink text (Ink on jade 7.9:1). "Log in" is full width, so it already starts on the start side. Contrast table: brand board and HO-004a.</li>
+<li><b>Revision 5, light and dark (D-075) and start-side primary (D-076):</b> every colour is a semantic token with a light and a dark value (<code>data-theme="light|dark"</code> on <code>&lt;html&gt;</code>; System follows <code>prefers-color-scheme</code>; saved on the device). The theme switch sits below the form, under the title المظهر / Theme (revision 6 below); the language switch stays at the card top. The state bar has a Theme selector. In dark the backdrop is a Night land with a Forest sea and Slate contours, the card is dark glass (Night 0.80, Mist text), the mark is the dark-surface mark, and "Log in" is a Pale jade prominent button with Ink text (Ink on jade 7.9:1). "Log in" is full width, so it already starts on the start side. Contrast table: brand board and HO-004a.</li>
 <li><b>Liquid Glass (D-074):</b> the card is the only glass layer on this screen (floating card, never nested). It has a 1 px top highlight (white 0.5) and a 48 px specular wash. The language switch is one glass container (one track, one thumb that slides between the two options). "Log in" is prominent glass: Forest tint 0.80, white text, top highlight and soft bottom shade; it sits inside the card, so it has no blur of its own. White on the tint over the worst backdrop (white) is 5.1:1; a white wash on it would give 4.2:1, so it has none. Hover deepens the tint, press insets and darkens. Banners fade in. Transitions are 250 to 300 ms and stop under <code>prefers-reduced-motion</code>; the state bar has a "Play transitions" switch. Fallback: opaque card and solid Forest button.</li>
 <li><b>Card:</b> one level-2 glass card (Paper at 0.76, blur 18 px, saturate 170%), 24 px corners, one shadow. It holds fields, so the inputs are solid. Worst case over solid Slate green: Ink 9.8:1, Forest 6.3:1, Slate ink 5.5:1 (all pass AA; no plate needed). Fallback (reduced transparency or no <code>backdrop-filter</code>): opaque <code>#F5F5F5</code>.</li>
 <li><b>Identity:</b> the Forest mark (48 px) and the product name in the UI language as the page title, with the other language's name under it in small Slate ink. The mark is never mirrored. Three type sizes only: 1.25em (name), 1em, 0.85em (hint, other name, language switch).</li>
@@ -201,13 +214,14 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <li><b>Buttons:</b> hover darkens the fill, pressed is darker again, focus-visible is a double ring (Paper then Forest), busy shows a spinner and "Logging in…" and ignores taps (one request on a double tap). Motion stops under <code>prefers-reduced-motion</code>.</li>
 <li><b>Fields:</b> username is LTR and never auto-capitalised; password has show/hide; both accept password managers and paste. 48 px high, 12 px corners, Slate green border (4.0:1 on white). Spacing is on an 8 px grid.</li>
 <li><b>Layout:</b> phone: the card is centred. Desktop: the card sits on the start side (right in Arabic, left in English); the coast stays on the east because it is a map and is never mirrored.</li>
+<li><b>Revision 6, review fixes (HO-018 F-02, F-03; HO-019 TF-01):</b> the theme switch is the same three-option control as the account menu of 02: one title (المظهر / Theme) and three options, each with an icon, a label and a check on the selected one (US-052 AC3, not by colour alone). Labels: تلقائي (System, the glossary term; it replaces «حسب الجهاز»), فاتح (Light), داكن (Dark). The English System label stays as in the glossary. Test hooks (<code>data-test</code>): <code>login-form</code>, <code>username</code>, <code>password</code>, <code>show-password</code>, <code>login-submit</code> (idle button), <code>state-loading</code> (busy button, <code>aria-busy</code>), <code>state-error</code> (wrong-login and locked banners), <code>login-error</code> (wrong-login text), <code>locked-message</code> (locked text), <code>language-switch</code>, <code>theme-switch</code>. The check icon is Phosphor <code>check</code> from the same sprite.</li>
 <li><b>Icons:</b> Phosphor Regular (MIT), official SVGs pasted from <code>brand/icons/sprite.svg</code> (<code>eye</code>, <code>eye-slash</code> for the toggled state, <code>warning-circle</code>, <code>lock-key</code>). Text keys marked <b>+</b> (toggle "Show text keys") are proposed new keys; see <code>design-system.md</code> section 9.</li>
 </ul>
 </section>
 
 <script>
 const K={
-'+lang.switch':['اللغة','Language'],'+theme.label':['المظهر','Theme'],'+theme.system':['حسب الجهاز','System'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
+'+lang.switch':['اللغة','Language'],'+theme.label':['المظهر','Theme'],'+theme.system':['تلقائي','System'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
 '+app.name':['الأصول الجغرافية','GeoAssets'],
 '+app.name_other':['GeoAssets','الأصول الجغرافية'],
 'action.login':['تسجيل الدخول','Log in'],

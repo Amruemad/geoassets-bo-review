@@ -249,7 +249,7 @@ dt{font-size:.85em;font-weight:600;color:var(--text-2)}dd{margin:0;color:var(--t
 <button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
 <button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
 <label>Role <select data-sel="role"><option value="admin">System Administrator</option><option value="de">Data Entry</option><option value="de2">Data Entry, geofenced, asset outside districts</option><option value="viewer">Viewer</option></select></label>
-<label>State <select data-sel="state"><option value="default">Details</option><option value="saved">Just saved (toast)</option><option value="photo">Photo full size</option><option value="nophoto">Imported asset, no photo</option><option value="delete">Delete dialog (admin)</option><option value="deleted">Deleted asset (admin)</option><option value="restore">Restore dialog (admin)</option><option value="restored">Restored (toast)</option><option value="loading">Loading</option><option value="notfound">Not found</option></select></label>
+<label>State <select data-sel="state"><option value="default">Details</option><option value="saved">Just saved (toast)</option><option value="photo">Photo full size</option><option value="nophoto">Imported asset, no photo</option><option value="delete">Delete dialog (admin)</option><option value="deleted">Deleted asset (admin)</option><option value="restore">Restore dialog (admin)</option><option value="removed">Deleted (toast, then not found)</option><option value="fresh">Never edited (last edited: dash)</option><option value="restored">Restored (toast)</option><option value="loading">Loading</option><option value="notfound">Not found</option></select></label>
 <button type="button" data-go="acct" data-acct aria-expanded="false">Account menu (theme switch)</button>
 <label>Theme <select data-sel="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 <label><input type="checkbox" id="keys"> Show text keys</label>
@@ -306,9 +306,9 @@ dt{font-size:.85em;font-weight:600;color:var(--text-2)}dd{margin:0;color:var(--t
   </div>
  </div>
 
- <div class="msg" role="alert" data-st="notfound" data-test="not-found"><svg class="ph big" aria-hidden="true"><use href="#ph-magnifying-glass"/></svg><p data-k="msg.not_found"></p><a class="btn pri" href="03-asset-list.html"><span data-k="nav.back_assets"></span></a></div>
+ <div class="msg" role="alert" data-st="notfound" data-test="not-found"><svg class="ph big" aria-hidden="true"><use href="#ph-magnifying-glass"/></svg><p data-k="msg.not_found" data-test="state-error"></p><a class="btn pri" href="03-asset-list.html"><span data-k="nav.back_assets"></span></a></div>
 
- <div class="body" data-st="loading" aria-busy="true" data-al="loading"><div class="card"><span class="sk" style="height:200px;border-radius:16px"></span><span class="sk" style="width:60%;height:20px;margin-block-start:16px"></span><span class="sk" style="width:40%;margin-block-start:8px"></span><span class="sk" style="margin-block-start:16px"></span><span class="sk" style="width:80%;margin-block-start:8px"></span></div></div>
+ <div class="body" data-st="loading" aria-busy="true" data-al="loading" data-test="state-loading"><div class="card"><span class="sk" style="height:200px;border-radius:16px"></span><span class="sk" style="width:60%;height:20px;margin-block-start:16px"></span><span class="sk" style="width:40%;margin-block-start:8px"></span><span class="sk" style="margin-block-start:16px"></span><span class="sk" style="width:80%;margin-block-start:8px"></span></div></div>
 
  <div class="body" data-st="!notfound !loading">
   <div class="card" style="grid-column:1/-1;padding:8px 16px;background:none" data-st="deleted restore" data-ro="admin"><div class="ban i" role="status"><svg class="ph" aria-hidden="true"><use href="#ph-trash"/></svg><p><b data-k="asset.deleted"></b> <span data-k="asset.deleted_by_on" data-a='{"who":["نورة العتيبي","نورة العتيبي"]}'></span> <span data-t="2026-12-10T09:30:00+03:00" data-m="time"></span></p></div></div>
@@ -331,8 +331,11 @@ dt{font-size:.85em;font-weight:600;color:var(--text-2)}dd{margin:0;color:var(--t
     <div><dt data-k="asset.notes"></dt><dd><bdi dir="auto">بجانب المدخل الشمالي لحديقة الكورنيش.</bdi></dd></div>
     <div><dt data-k="asset.registered_at"></dt><dd data-t="2026-12-01T10:15:00+03:00" data-m="full"></dd></div>
     <div><dt data-k="asset.created_by"></dt><dd><bdi>خالد الدوسري</bdi></dd></div>
-    <div><dt data-k="asset.last_edited_by"></dt><dd><bdi>نورة العتيبي</bdi></dd></div>
-    <div><dt data-k="asset.last_edited_at"></dt><dd data-t="2026-12-09T14:20:00+03:00" data-m="time"></dd></div>
+    <div data-st="!fresh"><dt data-k="asset.last_edited_by"></dt><dd><bdi>نورة العتيبي</bdi></dd></div>
+    <div data-st="!fresh"><dt data-k="asset.last_edited_at"></dt><dd data-t="2026-12-09T14:20:00+03:00" data-m="time"></dd></div>
+    <!-- F-12: an asset that has never been edited shows a dash, not an empty value (state fresh) -->
+    <div data-st="fresh"><dt data-k="asset.last_edited_by"></dt><dd data-test="last-edited-empty">—</dd></div>
+    <div data-st="fresh"><dt data-k="asset.last_edited_at"></dt><dd data-test="last-edited-empty">—</dd></div>
    </dl>
   </section>
  </div>
@@ -364,13 +367,15 @@ dt{font-size:.85em;font-weight:600;color:var(--text-2)}dd{margin:0;color:var(--t
 <!-- restore dialog -->
 <div class="scrim" data-st="restore" data-ro="admin"><div class="sheet dlg" role="alertdialog" aria-modal="true" aria-labelledby="rh" aria-describedby="rd" data-test="restore-dialog">
  <h2 id="rh" data-k="asset.restore_title"></h2>
- <div class="what"><b><bdi dir="ltr" data-d="GA-000010"></bdi></b> <bdi>Street light A</bdi></div>
+ <div class="what"><b><bdi dir="ltr" data-d="GA-000010"></bdi></b> · <bdi>Street light A</bdi></div>
  <p id="rd" data-k="asset.restore_body"></p>
  <div class="acts2"><button class="btn pri" data-go="restored" data-test="confirm"><svg class="ph" aria-hidden="true"><use href="#ph-arrow-counter-clockwise"/></svg><span data-k="action.restore"></span></button><button class="btn sec" data-go="deleted" autofocus data-test="cancel"><span data-k="action.cancel"></span></button></div>
 </div></div>
 
 <div class="toast gl2" role="status" data-st="saved" data-test="toast"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="msg.asset_saved"></span></div>
 <div class="toast gl2" role="status" data-st="restored" data-test="toast"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="msg.asset_restored"></span></div>
+<!-- F-11: after Delete the asset leaves the lists; the toast confirms it (state removed; the page behind shows Asset not found) -->
+<div class="toast gl2" role="status" data-kind="removed" data-test="toast"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="msg.asset_deleted"></span></div>
 
 </div></div></div>
 
@@ -384,7 +389,7 @@ dt{font-size:.85em;font-weight:600;color:var(--text-2)}dd{margin:0;color:var(--t
 <li><b>Dialogs:</b> a glass level-2 sheet over a scrim (a bottom sheet on a phone, centred on desktop). Confirm first, Cancel second (D-076); Cancel has the initial focus because the confirm changes data. A destructive confirm stays Forest; the consequence is in the text ("the record is kept and can be restored"). Delete returns to the list with a toast; Restore stays on the asset and shows a toast; no nearby check runs on restore (A-03). While a dialog is open on a phone, the header and action bar under the scrim turn solid so glass never sits on glass.</li>
 <li><b>Photo viewer:</b> a solid dark stage with glass round buttons (close, previous, next) and the counter "1 of 3". Previous and next arrows mirror in Arabic. The small map is not interactive so it never fights the page scroll.</li>
 <li><b>Glass (D-067):</b> glass on the header, tab-less action bar, desktop bar, dialogs, toast and account menu only. The cards, facts, photos, map and dialog summary are solid.</li>
-<li><b>States:</b> default; just saved (toast); photo viewer; imported asset with no photo (dashed placeholder and <code>import.no_photo</code>); delete and restore dialogs; deleted asset; restored (toast); loading (skeleton on the same card); not found (<code>msg.not_found</code> and one action, Back to assets).</li>
+<li><b>States:</b> default; just saved (toast); photo viewer; imported asset with no photo (dashed placeholder and <code>import.no_photo</code>); delete and restore dialogs; deleted asset; restored (toast); loading (skeleton on the same card); not found (<code>msg.not_found</code> and one action, Back to assets). <b>Deleted (toast):</b> after Delete the toast <code>msg.asset_deleted</code> ("Asset deleted.") sits over the not-found page, which is what the list returns the user to (F-11). <b>Never edited:</b> Last edited by and Last edited on show a dash (F-12). The restore dialog's asset line uses the same separator as 11 ("GA-… · name"), so the two dialogs match word for word (TF-09). State hooks: <code>state-loading</code>, <code>state-error</code> (not found).</li>
 <li><b>Test hooks:</b> <code>data-test</code> = <code>details</code>, <code>photo</code>, <code>photo-viewer</code>, <code>no-photo</code>, <code>actions</code> (phone bar), <code>edit</code>, <code>history</code>, <code>delete</code>, <code>restore</code>, <code>delete-dialog</code>, <code>restore-dialog</code>, <code>confirm</code>, <code>cancel</code>, <code>toast</code>, <code>not-found</code>, <code>back</code>, <code>account-menu</code>, <code>theme-switch</code>, <code>logout</code>. Helpers are <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
 <li><b>Pre-delivery checklist:</b> Phosphor only, no emoji; tokens only, light and dark; status shape plus label; targets at least 44 px (thumbnails 64 px); focus rings; reduced motion and transparency; logical CSS; the back, previous and next arrows mirror, the lock, trash and pencil icons do not.</li>
 </ul>
@@ -409,7 +414,7 @@ const K={
 '+asset.delete_body':['سيختفي من القوائم والخريطة والبحث ولوحة المؤشرات، ويبقى سجله محفوظًا ويمكن استعادته.','It will disappear from lists, the map, search and the dashboard. Its record is kept and it can be restored.'],
 '+asset.restore_title':['استعادة هذا الأصل؟','Restore this asset?'],
 '+asset.restore_body':['سيعود الأصل إلى القائمة والخريطة برقمه وحالته وصوره السابقة.','The asset returns to the list and the map with its old number, status and photos.'],
-'+msg.asset_saved':['تم حفظ الأصل.','Asset saved.'],'+msg.asset_restored':['تمت استعادة الأصل.','Asset restored.'],
+'+msg.asset_saved':['تم حفظ الأصل.','Asset saved.'],'+msg.asset_restored':['تمت استعادة الأصل.','Asset restored.'],'+msg.asset_deleted':['تم حذف الأصل.','Asset deleted.'],
 'msg.not_found':['الأصل غير موجود.','Asset not found.'],'+loading':['جارٍ التحميل','Loading'],
 'role.admin':['مدير النظام','System Administrator'],'role.data_entry':['مستخدم إدخال البيانات','Data Entry user'],'role.viewer':['مستخدم الاستعراض','Viewer']
 };
@@ -429,13 +434,15 @@ function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr
  const dv=$('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
  $('#acc').hidden=!S.acct;$$('[data-acct]').forEach(b=>b.setAttribute('aria-expanded',String(!!S.acct)));
  /* a deleted asset is only visible to the Admin; everyone else gets "not found" */
- const V=(['deleted','restore'].includes(S.state)&&S.role!='admin')?'notfound':S.state;
+ /* state removed: the asset was just deleted, so the page shows "not found" and the toast says so (F-11) */
+ const V=((['deleted','restore'].includes(S.state)&&S.role!='admin')||S.state=='removed')?'notfound':S.state;
  const del=['deleted','restore'].includes(V),can=S.role=='admin'||S.role=='de';
  $('#app').classList.toggle('noacts',!(can&&!['notfound','loading'].includes(V)));
  $$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(e.dataset.a));e.classList.toggle('prop',P.has(e.dataset.k))});
  $$('[data-ph]').forEach(e=>e.placeholder=tx(e.dataset.ph));$$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al)));
  $$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));$$('[data-t]').forEach(e=>e.textContent=df(e.dataset.t,e.dataset.m));
  $$('[data-st],[data-ro]').forEach(e=>{e.hidden=!((!e.dataset.st||ok(e.dataset.st,V))&&(!e.dataset.ro||ok(e.dataset.ro,S.role)))});
+ $$('[data-kind=removed]').forEach(e=>e.hidden=S.state!='removed');
  /* the phone action bar is shown only if at least one action is visible */
  const ac=$('#acts');if(!ac.hidden&&![...ac.children].some(c=>!c.hidden))ac.hidden=true;
  $$('[data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}

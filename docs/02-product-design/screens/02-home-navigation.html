@@ -227,13 +227,13 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 
 <nav class="tnav on-desk on-dark" data-al="nav.main" data-test="nav-desktop">
  <span class="brand"><svg class="bm d" style="width:32px;height:32px" aria-hidden="true"><use href="#mark-d"/></svg><span data-k="app.name"></span></span>
- <a class="n" href="06-map.html" aria-current="page" data-k="nav.map"></a>
- <a class="n" href="03-asset-list.html" data-k="nav.assets"></a>
- <a class="n" href="09-import.html" data-ro="admin de" data-k="action.import"></a>
- <a class="n" href="07-categories.html" data-ro="admin de" data-k="nav.categories"></a>
- <a class="n" href="08-dashboard.html" data-ro="admin" data-k="dashboard"></a>
- <a class="n" href="10-users.html" data-ro="admin" data-k="users"></a>
- <a class="n" href="11-deleted-assets.html" data-ro="admin" data-k="deleted_assets"></a>
+ <a class="n" href="06-map.html" aria-current="page" data-test="menu-item" data-k="nav.map"></a>
+ <a class="n" href="03-asset-list.html" data-test="menu-item" data-k="nav.assets"></a>
+ <a class="n" href="09-import.html" data-ro="admin de" data-test="menu-item" data-k="action.import"></a>
+ <a class="n" href="07-categories.html" data-ro="admin de" data-test="menu-item" data-k="nav.categories"></a>
+ <a class="n" href="08-dashboard.html" data-ro="admin" data-test="menu-item" data-k="dashboard"></a>
+ <a class="n" href="10-users.html" data-ro="admin" data-test="menu-item" data-k="users"></a>
+ <a class="n" href="11-deleted-assets.html" data-ro="admin" data-test="menu-item" data-k="deleted_assets"></a>
  <span class="sp"></span>
  <a class="btn pri inv" href="05-asset-form.html" data-ro="admin de" data-test="add-asset"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
  <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
@@ -298,11 +298,11 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <section class="more gl2 on-phone" id="more" role="dialog" aria-labelledby="mh" data-test="more-menu" data-st="more" data-ro="admin de">
  <div class="mh"><h2 id="mh" data-k="nav.more"></h2><button class="btn ic" data-go="default" data-al="action.close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
  <ul class="mlist">
-  <li><a class="mrow" href="09-import.html"><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-upload-simple"/></svg></span><span class="g" data-k="action.import"></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></a></li>
-  <li><a class="mrow" href="07-categories.html"><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-tag"/></svg></span><span class="g" data-k="nav.categories"></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></a></li>
-  <li data-ro="admin"><a class="mrow" href="08-dashboard.html"><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-squares-four"/></svg></span><span class="g" data-k="dashboard"></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></a></li>
-  <li data-ro="admin"><a class="mrow" href="10-users.html"><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-users"/></svg></span><span class="g" data-k="users"></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></a></li>
-  <li data-ro="admin"><a class="mrow" href="11-deleted-assets.html"><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-trash"/></svg></span><span class="g" data-k="deleted_assets"></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></a></li>
+  <li><a class="mrow" href="09-import.html" data-test="menu-item"><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-upload-simple"/></svg></span><span class="g" data-k="action.import"></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></a></li>
+  <li><a class="mrow" href="07-categories.html" data-test="menu-item"><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-tag"/></svg></span><span class="g" data-k="nav.categories"></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></a></li>
+  <li data-ro="admin"><a class="mrow" href="08-dashboard.html" data-test="menu-item"><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-squares-four"/></svg></span><span class="g" data-k="dashboard"></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></a></li>
+  <li data-ro="admin"><a class="mrow" href="10-users.html" data-test="menu-item"><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-users"/></svg></span><span class="g" data-k="users"></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></a></li>
+  <li data-ro="admin"><a class="mrow" href="11-deleted-assets.html" data-test="menu-item"><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-trash"/></svg></span><span class="g" data-k="deleted_assets"></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></a></li>
  </ul>
 </section>
 
@@ -325,7 +325,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <li><b>Account menu</b> (the account button on every screen; one glass level-2 popover): who (name, username in an LTR isolate, role label), <b>Theme</b> as a three-way switch System / Light / Dark with Phosphor <code>desktop</code>, <code>sun</code>, <code>moon</code>, an icon and a label on each option and a check on the selected one (US-052 AC3: not by colour alone), <b>Language</b> (the same two-option switch as the bar), and <b>Log out</b> (secondary button; its arrow mirrors in Arabic). Esc or a tap outside closes it. The theme is kept on the device only and no other screen shows a theme control.</li>
 <li><b>Glass (D-067, D-074):</b> glass only on the header, tab bar, desktop bar, peek sheet, More panel and account menu; each is one container. The map under them is imagery. No list, row or form is glass. Fallback (no backdrop-filter or reduced transparency): opaque Paper surfaces, solid Forest bar and primary.</li>
 <li><b>Tap count from home:</b> Add asset 1, Assets 1, map 0, Import 2 (More, Import), Categories 2, Dashboard 2, Users 2, Deleted assets 2, Log out 2 (Account, Log out), theme 2. On desktop every section is 1 click.</li>
-<li><b>Test hooks:</b> <code>data-test</code> = <code>nav-phone</code>, <code>nav-desktop</code>, <code>more</code> (the tab), <code>more-menu</code>, <code>add-asset</code>, <code>account</code>, <code>account-menu</code>, <code>theme-switch</code>, <code>logout</code>, <code>sheet</code>. <code>.ph</code> means icon only; layout helpers are <code>.on-phone</code> and <code>.on-desk</code>.</li>
+<li><b>Test hooks:</b> <code>data-test</code> = <code>nav-phone</code>, <code>nav-desktop</code>, <code>menu-item</code> (one per section link, desktop and More panel; the role gating hides them, so a test can count them per role), <code>more</code> (the tab), <code>more-menu</code>, <code>add-asset</code>, <code>account</code>, <code>account-menu</code>, <code>theme-switch</code>, <code>logout</code>, <code>sheet</code>. <code>.ph</code> means icon only; layout helpers are <code>.on-phone</code> and <code>.on-desk</code>.</li>
 <li><b>States:</b> default, More open, account open (the state bar and the account button also toggle it). Loading, empty and error belong to the pages behind each item (screens 03 to 12). Proposed keys (red with "Show text keys"): <code>lang.switch</code> now names the group "Language", <code>theme.*</code>.</li>
 </ul>
 <table><tr><th>Menu item</th><th>admin</th><th>data entry</th><th>viewer</th></tr>

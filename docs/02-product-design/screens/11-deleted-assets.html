@@ -199,11 +199,21 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 .empty{padding:48px 24px;text-align:center;display:grid;gap:16px;justify-items:center;color:var(--text)}
 .empty .ph{width:40px;height:40px;color:var(--text-2)}.empty p{margin:0}
 .rest{min-height:44px}
+/* no-permission block (same as 13) */
+.center{min-height:100%;display:grid;place-items:center;padding:24px 16px}
+.nope{width:min(100%,480px);background:var(--surface);border-radius:24px;padding:32px 24px;display:grid;justify-items:center;gap:16px;text-align:center}
+.nope .badge{width:72px;height:72px;border-radius:50%;background:var(--surface-2);color:var(--text-accent);display:grid;place-items:center}
+.nope h1{font-size:1.25em;color:var(--text)}
+.nope p{margin:0;color:var(--text-2);max-width:32em}
+.nope .btn{margin-block-start:8px}
+@container (max-width:1023px){.nope .btn{width:100%}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <!-- Icon sprite: Phosphor Icons, Regular weight (MIT), the official SVGs from brand/icons/sprite.svg. Filled paths: fill is currentColor, no stroke. Only the icons this screen uses. -->
+<symbol id="ph-house" viewBox="0 0 256 256"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></symbol>
+<symbol id="ph-lock-key" viewBox="0 0 256 256"><path d="M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol>
 <symbol id="ph-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
 <symbol id="ph-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
 <symbol id="ph-magnifying-glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
@@ -258,7 +268,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
  <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
  <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
 </header>
-<div class="sband on-phone" data-st="!empty"><label class="sbox"><svg class="ph" aria-hidden="true"><use href="#ph-magnifying-glass"/></svg><input type="search" data-ph="search.placeholder" data-al="search" data-st="!search !nomatch"><input type="search" dir="ltr" value="GA-000011" data-al="search" data-st="search"><input type="search" dir="ltr" value="GA-000099" data-al="search" data-st="nomatch"></label></div>
+<div class="sband on-phone" data-st="!empty"><label class="sbox" data-test="search"><svg class="ph" aria-hidden="true"><use href="#ph-magnifying-glass"/></svg><input type="search" data-ph="search.placeholder" data-al="search" data-st="!search !nomatch"><input type="search" dir="ltr" value="GA-000011" data-al="search" data-st="search"><input type="search" dir="ltr" value="GA-000099" data-al="search" data-st="nomatch"></label></div>
 <div class="acc" id="acc" role="dialog" aria-labelledby="acch" hidden>
  <div class="who"><span class="av"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><div>
   <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="de">خالد الدوسري</bdi><bdi data-ro="de2">فهد الغامدي</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
@@ -274,18 +284,18 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
  <a class="btn sec bk" href="01-login.html" data-test="logout"><svg class="ph flip" aria-hidden="true"><use href="#ph-sign-out"/></svg><span data-k="action.logout"></span></a>
 </div>
 
-<div class="pg"><main class="main" data-ro="viewer de de2" data-test="no-permission"><h1 class="ttl" data-k="msg.forbidden"></h1><a class="btn sec" href="13-no-permission.html"><span data-k="nav.assets"></span></a></main><main class="main" data-ro="admin">
+<div class="pg"><main class="main" data-ro="viewer de de2" data-test="no-permission"><div class="center"><section class="nope" data-test="forbidden" role="alert" aria-labelledby="fh"><span class="badge" aria-hidden="true"><svg class="ph" style="width:32px;height:32px" aria-hidden="true"><use href="#ph-lock-key"/></svg></span><h1 id="fh" data-k="forbidden.title"></h1><p data-k="msg.forbidden"></p><a class="btn pri" href="06-map.html" data-test="back-home"><svg class="ph" aria-hidden="true"><use href="#ph-house"/></svg><span data-k="action.go_home"></span></a></section></div></main><main class="main" data-ro="admin">
  <h1 class="ttl" data-k="deleted_assets"></h1>
  <div class="mq">
-  <label class="sbox deskq on-desk" data-st="!empty"><svg class="ph" aria-hidden="true"><use href="#ph-magnifying-glass"/></svg><input type="search" data-ph="search.placeholder" data-al="search" data-st="!search !nomatch"><input type="search" dir="ltr" value="GA-000011" data-al="search" data-st="search"><input type="search" dir="ltr" value="GA-000099" data-al="search" data-st="nomatch"></label>
+  <label class="sbox deskq on-desk" data-st="!empty" data-test="search"><svg class="ph" aria-hidden="true"><use href="#ph-magnifying-glass"/></svg><input type="search" data-ph="search.placeholder" data-al="search" data-st="!search !nomatch"><input type="search" dir="ltr" value="GA-000011" data-al="search" data-st="search"><input type="search" dir="ltr" value="GA-000099" data-al="search" data-st="nomatch"></label>
   <p class="count" data-st="default restore" data-k="list.count" data-a='{"n":2}'></p>
   <p class="count" data-st="search restored" data-k="list.count" data-a='{"n":1}'></p>
 
-  <div class="ban e" role="alert" data-st="error"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><div><p data-k="msg.load_failed"></p><button class="btn sec" data-go="default" style="margin-block-start:8px"><span data-k="action.retry"></span></button></div></div>
-  <div class="empty" data-st="empty" role="status" data-test="empty"><svg class="ph" aria-hidden="true"><use href="#ph-trash"/></svg><p data-k="msg.no_deleted_assets"></p></div>
+  <div class="ban e" role="alert" data-st="error"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><div><p data-k="msg.load_failed" data-test="state-error"></p><button class="btn sec" data-go="default" style="margin-block-start:8px"><span data-k="action.retry"></span></button></div></div>
+  <div class="empty" data-st="empty" role="status" data-test="empty"><svg class="ph" aria-hidden="true"><use href="#ph-trash"/></svg><p data-k="msg.no_deleted_assets" data-test="state-empty"></p></div>
   <div class="empty" data-st="nomatch" role="status"><svg class="ph" aria-hidden="true"><use href="#ph-magnifying-glass"/></svg><p data-k="msg.no_assets"></p></div>
 
-  <ul class="rows" data-st="loading" aria-busy="true" data-al="loading">
+  <ul class="rows" data-st="loading" aria-busy="true" data-al="loading" data-test="state-loading">
    <li class="row"><span class="sk" style="width:70%"></span><span class="sk" style="width:45%"></span><span class="sk" style="width:55%"></span></li>
    <li class="row"><span class="sk" style="width:60%"></span><span class="sk" style="width:50%"></span><span class="sk" style="width:40%"></span></li>
   </ul>
@@ -319,7 +329,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <div class="scrim" data-st="restore"><div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="rt" data-test="restore-dialog">
  <div class="dh"><h2 id="rt" data-k="asset.restore_title"></h2></div>
  <div class="db"><p><bdi dir="ltr" data-d="GA-000010"></bdi> · <bdi>Street light A</bdi></p><p data-k="asset.restore_body"></p></div>
- <div class="df"><button class="btn pri" data-go="restored" data-test="confirm-restore"><svg class="ph" aria-hidden="true"><use href="#ph-arrow-counter-clockwise"/></svg><span data-k="action.restore"></span></button><button class="btn" data-go="default" autofocus><span data-k="action.cancel"></span></button></div>
+ <div class="df"><button class="btn pri" data-go="restored" data-test="confirm-restore"><svg class="ph" aria-hidden="true"><use href="#ph-arrow-counter-clockwise"/></svg><span data-k="action.restore"></span></button><button class="btn" data-go="default" autofocus data-test="cancel"><span data-k="action.cancel"></span></button></div>
 </div></div>
 
 <div class="toast" role="status" data-st="restored"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="msg.asset_restored"></span></div>
@@ -338,7 +348,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <li><b>Status:</b> each row shows the status shape and its label (check circle, triangle, square with a cross), never colour alone.</li>
 <li><b>Phone (375 px):</b> pushed page: glass header with Back, language and account (no tab bar); a glass search band under it; solid cards with name, status, number, category, "Deleted by ... on ..." and the Restore button. <b>Desktop (1366 px):</b> Forest glass bar with Deleted assets current, a 480 px search box and a solid table with a Restore column.</li>
 <li><b>States:</b> default (2 deleted), search with one match, restore dialog, restored toast, empty (<code>msg.no_deleted_assets</code>, no search box), no match (<code>msg.no_assets</code>), loading (skeleton cards), error (message with Try again).</li>
-<li><b>Test hooks:</b> <code>data-test</code> = <code>deleted-row</code>, <code>restore</code>, <code>restore-dialog</code>, <code>confirm-restore</code>, <code>empty</code>. Layout helpers: <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
+<li><b>Test hooks:</b> <code>data-test</code> = <code>deleted-row</code>, <code>restore</code>, <code>restore-dialog</code>, <code>confirm-restore</code>, <code>empty</code>, <code>search</code>, <code>cancel</code>, <code>state-loading</code> (skeleton rows), <code>state-empty</code> (<code>msg.no_deleted_assets</code>), <code>state-error</code> (<code>msg.load_failed</code>). The no-permission block for a Data Entry or Viewer URL is the same as page 13 (lock icon, <code>msg.forbidden</code>, one Back to home action). Layout helpers: <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
 <li><b>Glass (D-067, D-074):</b> only the header, search band, desktop bar, dialog and account popover are glass. Cards and the table are solid. While the dialog is open the bars turn solid (one blurred layer at a time). Fallback: opaque surfaces and a solid Forest bar and primary.</li>
 <li><b>Light and dark (D-075):</b> semantic tokens only (same block as 06-map); status shapes take their colours from the status tokens in both themes.</li>
 <li><b>Icons:</b> Phosphor Regular from <code>brand/icons/sprite.svg</code> (<code>trash</code>, <code>arrow-counter-clockwise</code>, <code>magnifying-glass</code>, <code>arrow-left</code>, <code>check-circle</code>, <code>warning-circle</code>, plus the shell icons). No emoji.</li>
@@ -346,7 +356,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 </section>
 
 <script>
-const K={
+const K={'+forbidden.title':['لا يمكنك فتح هذه الصفحة','You can’t open this page'],'+action.go_home':['العودة إلى الرئيسية','Back to home'],
 '+lang.switch':['اللغة','Language'],'+theme.label':['المظهر','Theme'],'+theme.system':['تلقائي','System'],'role.admin':['مدير النظام','System Administrator'],'role.data_entry':['مستخدم إدخال البيانات','Data Entry user'],'role.viewer':['مستخدم الاستعراض','Viewer'],'+action.logout':['تسجيل الخروج','Log out'],'msg.forbidden':['ليست لديك صلاحية لتنفيذ هذا الإجراء.','You don\'t have permission to do this.'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
 '+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],'+action.back':['رجوع','Back'],
 'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],'action.cancel':['إلغاء','Cancel'],
