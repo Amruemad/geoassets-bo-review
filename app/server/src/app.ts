@@ -5,7 +5,10 @@ import { DEFAULT_LIMITS, type Limits } from './config';
 import { installErrorHandling } from './core/errors';
 import { installOriginCheck } from './core/origin';
 import { createGuards, SessionStore } from './core/session';
+import { registerAssets } from './modules/assets/routes';
 import { registerAuth } from './modules/auth/routes';
+import { registerBoundaries } from './modules/boundaries/routes';
+import { registerCategories } from './modules/categories/routes';
 import { registerHealth } from './modules/health';
 import { registerUsers } from './modules/users/routes';
 
@@ -30,5 +33,8 @@ export function buildApp({ pool, config = { limits: DEFAULT_LIMITS }, logger = f
   registerHealth(app, pool);
   registerAuth(app, { pool, sessions, guards, limits: config.limits });
   registerUsers(app, { pool, guards });
+  registerCategories(app, { pool, guards });
+  registerBoundaries(app, { pool, guards });
+  registerAssets(app, { pool, guards });
   return app;
 }

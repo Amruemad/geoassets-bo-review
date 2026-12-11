@@ -99,7 +99,7 @@ All JSON, under `/api`. Errors are `{ code, message }`, with the message in the 
 | Auth | `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `PUT /auth/me/language` |
 | Users (admin) | `GET/POST /users`, `PUT /users/:id` (role, active, geofence, districts), `POST /users/:id/password` |
 | Categories | `GET/POST /categories`, `PUT/DELETE /categories/:id` |
-| Assets | `GET /assets?q&category&status&district&municipality&from&to&page` (list), `GET /assets/map` (all matching, minimal fields), `GET /assets/:id`, `POST /assets`, `PUT /assets/:id` (with `version` and optional `confirmNearby`), `DELETE /assets/:id`, `POST /assets/:id/restore`, `GET /assets/deleted`, `GET /assets/:id/history` |
+| Assets | `GET /assets?q&category&status&district&municipality&from&to&page` (list), `GET /assets/map` (all matching, minimal fields), `GET /assets/:id`, `POST /assets`, `PUT /assets/:id` (with `version` and optional `confirm_nearby`), `DELETE /assets/:id`, `POST /assets/:id/restore`, `GET /assets/deleted`, `GET /assets/:id/history` |
 | Photos | Sent **inside** the `POST /assets` and `PUT /assets/:id` multipart request (asset fields + 1–3 images in one request; on edit, the photos to keep are listed by id), so the 1-photo minimum is checked in one transaction. `GET /photos/:file` serves them. No separate photo routes (D-070). |
 | Import | `GET /imports/template.xlsx`, `POST /imports` (CSV + images/ZIP), `GET /imports/:id`, `GET /imports/:id/report.csv` |
 | Boundaries | `GET /boundaries?layer=district` (names for pickers and filters), `POST /boundaries/refresh` (admin) |
@@ -112,7 +112,7 @@ All JSON, under `/api`. Errors are `{ code, message }`, with the message in the 
 | Rule | Implementation |
 |---|---|
 | Permissions (`role-permissions`) | One `requireRole(...)` guard on every route, plus row-level checks in the module. The permission matrix is tested route by route. |
-| Check order (D-032) | One `validateAssetWrite()` used by the form API and the CSV import: fields → Eastern Province (`ST_Covers`) → geofence → photos → nearby (409 unless `confirmNearby`). |
+| Check order (D-032) | One `validateAssetWrite()` used by the form API and the CSV import: fields → Eastern Province (`ST_Covers`) → geofence → photos → nearby (409 unless `confirm_nearby`). |
 | Nearby / duplicates | The SQL from `geo-postgis`, on `geography`, using stored coordinates. |
 | Optimistic lock | `UPDATE … WHERE id=$1 AND version=$2`; zero rows updated → 409. |
 | Output safety | React escapes all text by default; `dangerouslySetInnerHTML` is banned by lint; map popups use text-only content; downloaded CSV cells starting with `= + - @` get a `'` prefix. |
