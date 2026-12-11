@@ -7,7 +7,7 @@ export type Lang = 'ar' | 'en';
 
 // Arabic is the default language (bilingual-rtl). The choice is remembered on the device.
 export const DEFAULT_LANG: Lang = 'ar';
-const STORAGE_KEY = 'ga-lang';
+export const LANG_KEY = 'ga-lang';
 
 export function dirOf(lang: string): 'rtl' | 'ltr' {
   return lang === 'ar' ? 'rtl' : 'ltr';
@@ -15,7 +15,7 @@ export function dirOf(lang: string): 'rtl' | 'ltr' {
 
 function savedLang(): Lang {
   if (typeof window === 'undefined') return DEFAULT_LANG;
-  const value = window.localStorage.getItem(STORAGE_KEY);
+  const value = window.localStorage.getItem(LANG_KEY);
   return value === 'en' || value === 'ar' ? value : DEFAULT_LANG;
 }
 
@@ -25,6 +25,8 @@ function applyToDocument(lang: string): void {
   document.documentElement.dir = dirOf(lang);
 }
 
+// Flat keys ("msg.login_failed") and {name} placeholders, the same as the server message files, so the
+// msg.* keys are copied unchanged.
 void i18n.use(initReactI18next).init({
   resources: {
     ar: { translation: ar },
@@ -32,12 +34,14 @@ void i18n.use(initReactI18next).init({
   },
   lng: savedLang(),
   fallbackLng: DEFAULT_LANG,
-  interpolation: { escapeValue: false }, // React escapes the text
+  keySeparator: false,
+  nsSeparator: false,
+  interpolation: { escapeValue: false, prefix: '{', suffix: '}' }, // React escapes the text
 });
 
 i18n.on('languageChanged', (lang) => {
   applyToDocument(lang);
-  if (typeof window !== 'undefined') window.localStorage.setItem(STORAGE_KEY, lang);
+  if (typeof window !== 'undefined') window.localStorage.setItem(LANG_KEY, lang);
 });
 applyToDocument(i18n.language);
 

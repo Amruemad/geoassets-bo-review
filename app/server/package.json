@@ -18,11 +18,16 @@
     "@fastify/multipart": "^10.1.9",
     "@geoassets/shared": "*",
     "argon2": "^0.45.2",
+    "csv-parse": "^7.0.3",
+    "exceljs": "^4.4.0",
     "fastify": "^5.6.0",
+    "iconv-lite": "^0.7.3",
     "pg": "^8.16.0",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "yauzl": "^3.4.0"
   },
   "devDependencies": {
-    "@types/pg": "^8.15.0"
+    "@types/pg": "^8.15.0",
+    "@types/yauzl": "^3.4.0"
   }
 }

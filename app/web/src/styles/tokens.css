@@ -44,6 +44,10 @@
   --ring-in:#F5F5F5;--ring-out:#404E3B;
   --good:#15803D;--maint:#F0B323;--out:#B3261E;--on-good:#FFFFFF;
   --e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--i-bg:#DFE3E2;
+  --line-g:rgba(108,132,128,.5);--sel:#BAC8B1;--sel-soft:rgba(186,200,177,.5);--inv-h:#FFFFFF;--inv-a:#E6E6E6;
+  --bar-active:rgba(38,47,35,.34);--bar-hover:rgba(255,255,255,.16);--bar-track:rgba(38,47,35,.4);--bar-thumb:#F5F5F5;--on-bar-thumb:#404E3B;--ring-in-bar:#303B2C;--ring-out-bar:#FFFFFF;
+  --g-edge-t:rgba(255,255,255,.22);--scrim:rgba(38,47,35,.5);--bar-solid:#404E3B;
+  --coast-land:#E6E6E6;--coast-sea:#BAC8B1;--coast-line:#6C8480;--coast-line-o:.28;
   --logo-l:inline;--logo-d:none;
 }
 
@@ -70,6 +74,10 @@
   --ring-in:#151B14;--ring-out:#BAC8B1;
   --good:#22C55E;--maint:#F0B323;--out:#E5564B;--on-good:#151B14;
   --e-bg:#3A1F1C;--e-ink:#F5B5AE;--w-bg:#3A2F12;--w-ink:#F2D58A;--i-bg:#26322F;
+  --line-g:rgba(255,255,255,.14);--sel:rgba(186,200,177,.2);--sel-soft:rgba(186,200,177,.12);--inv-h:#CCD8C4;--inv-a:#A3B398;
+  --bar-active:rgba(186,200,177,.22);--bar-hover:rgba(255,255,255,.1);--bar-track:rgba(21,27,20,.45);--bar-thumb:#BAC8B1;--on-bar-thumb:#262F23;--ring-in-bar:#151B14;--ring-out-bar:#BAC8B1;
+  --g-edge-t:rgba(255,255,255,.1);--scrim:rgba(0,0,0,.6);--bar-solid:#1E261C;
+  --coast-land:#151B14;--coast-sea:#1E261C;--coast-line:#6C8480;--coast-line-o:.4;
   --logo-l:none;--logo-d:inline;
 }
 
@@ -97,6 +105,10 @@
     --ring-in:#151B14;--ring-out:#BAC8B1;
     --good:#22C55E;--maint:#F0B323;--out:#E5564B;--on-good:#151B14;
     --e-bg:#3A1F1C;--e-ink:#F5B5AE;--w-bg:#3A2F12;--w-ink:#F2D58A;--i-bg:#26322F;
+    --line-g:rgba(255,255,255,.14);--sel:rgba(186,200,177,.2);--sel-soft:rgba(186,200,177,.12);--inv-h:#CCD8C4;--inv-a:#A3B398;
+    --bar-active:rgba(186,200,177,.22);--bar-hover:rgba(255,255,255,.1);--bar-track:rgba(21,27,20,.45);--bar-thumb:#BAC8B1;--on-bar-thumb:#262F23;--ring-in-bar:#151B14;--ring-out-bar:#BAC8B1;
+    --g-edge-t:rgba(255,255,255,.1);--scrim:rgba(0,0,0,.6);--bar-solid:#1E261C;
+    --coast-land:#151B14;--coast-sea:#1E261C;--coast-line:#6C8480;--coast-line-o:.4;
     --logo-l:none;--logo-d:inline;
   }
 }
