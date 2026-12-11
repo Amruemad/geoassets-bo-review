@@ -6,5 +6,5 @@ if (!url) {
   process.exit(1);
 }
 
-const applied = await migrate(url);
+const applied = await migrate(url, undefined, { appDbPassword: process.env.APP_DB_PASSWORD });
 console.log(applied.length ? `Applied: ${applied.join(', ')}` : 'Database is up to date');

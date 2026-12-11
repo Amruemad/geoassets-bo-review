@@ -28,5 +28,5 @@ export async function resetTestDatabase(env: NodeJS.ProcessEnv): Promise<string[
   } finally {
     await admin.end();
   }
-  return migrate(env.DATABASE_URL!);
+  return migrate(env.DATABASE_URL!, undefined, { appDbPassword: env.APP_DB_PASSWORD });
 }

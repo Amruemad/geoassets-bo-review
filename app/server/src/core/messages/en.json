@@ -1,0 +1,19 @@
+{
+  "msg.login_failed": "Incorrect username or password.",
+  "msg.account_locked": "Too many failed attempts. Try again in 15 minutes.",
+  "msg.forbidden": "You don't have permission to do this.",
+  "msg.unauthorized": "Your session has ended or you're not logged in. Log in to continue.",
+  "msg.username_taken": "This username is already used.",
+  "msg.username_rule": "Username: 3–30 characters, a–z, 0–9, . or _",
+  "msg.password_rule": "Password: at least 8 characters, with a letter and a digit.",
+  "msg.last_admin": "The last active System Administrator can't change role or be deactivated.",
+  "msg.required": "This field is required.",
+  "msg.max_length": "Maximum {n} characters.",
+  "msg.select_district": "Select at least one district.",
+  "msg.geofence_role_invalid": "Geofencing applies to Data Entry users only",
+  "msg.user_not_found": "User not found.",
+  "msg.bad_request": "The request is not valid.",
+  "msg.method_not_allowed": "This action is not supported.",
+  "msg.route_not_found": "The requested address was not found.",
+  "msg.server_error": "An unexpected error occurred. Try again."
+}

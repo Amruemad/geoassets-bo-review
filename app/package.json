@@ -18,7 +18,9 @@
     "dev:server": "npm run dev -w @geoassets/server",
     "dev:web": "npm run dev -w @geoassets/web",
     "db:migrate": "npm run db:migrate -w @geoassets/server",
-    "db:reset:test": "npm run db:reset:test -w @geoassets/server"
+    "db:load-boundaries": "npm run db:load-boundaries -w @geoassets/server",
+    "db:reset:test": "npm run db:reset:test -w @geoassets/server",
+    "user:create-admin": "npm run user:create-admin -w @geoassets/server --"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",

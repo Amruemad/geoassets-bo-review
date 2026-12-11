@@ -1,12 +1,23 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
+import { APP_DB_ROLE } from './config';
 
 export const MIGRATIONS_DIR = fileURLToPath(new URL('../migrations/', import.meta.url));
 
+export interface MigrateOptions {
+  /** When set, the app role geo_app gets LOGIN and this password (D-086). Never logged. */
+  appDbPassword?: string;
+}
+
 // Applies every migrations/NNN_*.sql file that is not yet recorded, in file-name order.
 // Each file runs in its own transaction. Returns the names applied in this run.
-export async function migrate(connectionString: string, dir: string = MIGRATIONS_DIR): Promise<string[]> {
+// Runs as the database owner. Then, if appDbPassword is given, lets geo_app log in with it.
+export async function migrate(
+  connectionString: string,
+  dir: string = MIGRATIONS_DIR,
+  options: MigrateOptions = {},
+): Promise<string[]> {
   const client = new pg.Client({ connectionString });
   await client.connect();
   try {
@@ -29,6 +40,14 @@ export async function migrate(connectionString: string, dir: string = MIGRATIONS
         throw new Error(`Migration ${file} failed: ${(err as Error).message}`);
       }
       applied.push(file);
+    }
+    if (options.appDbPassword) {
+      // ALTER ROLE cannot take a bind parameter, so the server quotes the literal (%L).
+      const { rows } = await client.query<{ stmt: string }>(
+        "SELECT format('ALTER ROLE %I LOGIN PASSWORD %L', $1::text, $2::text) AS stmt",
+        [APP_DB_ROLE, options.appDbPassword],
+      );
+      await client.query(rows[0]!.stmt);
     }
     return applied;
   } finally {

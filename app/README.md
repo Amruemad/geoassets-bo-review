@@ -24,6 +24,8 @@ Set one long random password in both files, the same value in `POSTGRES_PASSWORD
 - `app/.env`: the development database, `DATABASE_URL=postgres://geo:<password>@127.0.0.1:5433/geoassets`.
 - `app/.env.test`: the **test** database only. Change the database name to `geoassets_test`, and keep only `DATABASE_URL` and the password in it. Tests refuse to run against any other database.
 
+Both files also need `APP_DB_PASSWORD` (another long random value, the same in both files). It is the password of the database role `geo_app`, the role the running app connects as (D-086). `npm run db:migrate` and `db:reset:test` set it on the role.
+
 Never commit `.env`, `.env.test` or any real password. `.env.example` is the only env file in Git.
 
 ## 2. Database
@@ -49,6 +51,15 @@ npm run build                                      # typecheck all packages and 
 ```
 
 `npm run db:reset:test` refuses to run unless `NODE_ENV=test` is set in the shell, and it only ever resets `geoassets_test`. The test suite applies pending migrations itself, so after a reset it needs no extra step.
+
+## 3b. First administrator
+
+After `npm run db:migrate`, create the first admin (the password is never stored in a file in Git):
+
+```bash
+ADMIN_USERNAME=admin ADMIN_PASSWORD='<8+ characters, a letter and a digit>' npm run user:create-admin
+# or: npm run user:create-admin -- --username admin --password '...' --full-name 'System Administrator'
+```
 
 ## 4. Run the app (development)
 
