@@ -6,7 +6,7 @@
 | Assignee | business-analyst |
 | Depends on | D-075 (BO, 2026-12-10) |
 | Can run in parallel with | TASK-004 revision 5 (Designer) |
-| Status | IN PROGRESS |
+| Status | APPROVED by Lead; BO approval of revision 4 pending |
 | Time spent | Started 2026-12-10 |
 
 ## Goal

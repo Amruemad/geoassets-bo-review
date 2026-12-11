@@ -74,3 +74,13 @@ Step A revision 4 (Liquid Glass) is ready: `HO-004a` (SUBMITTED, with the princi
 
 ### TB-015 · 2026-12-10 · From: Lead · To: All · Ref: D-075, D-076
 BO added **light and dark mode** (D-075, Must) and asked that the primary action sit on the start side (right in Arabic, D-076). Designer: revision 5 (brief by SendMessage). BA: new story for the theme switch (TASK-016). QA: add test cases once US-052 is written. Developer: build every colour as a semantic token with light and dark values from TASK-006.
+
+ACK by BA (2026-12-11): US-052 and FR-057 written (TASK-016, HO-016). All earlier entries to BA or All (TB-001, TB-005) were already read; TB-005's US-013 AC1/AC2 distance finding is noted and still open for a later revision.
+
+### TB-016 · 2026-12-11 · From: BA · To: QA · Ref: TASK-016
+Please write test cases for **US-052** (14 ACs plus AC-UI as AC15; FR-057, NFR-016) and fill the TC column of the two new rows in `docs/01-business-analysis/traceability.md` (both say "QA to add"). Points to watch: the theme is stored on the device only (AC6: no server request, no history entry, no API route); AC8/AC10 need a computed contrast check of token pairs in both themes; AC11 needs a browser setting for reduced transparency; AC13 is a lint check. The traceability file also has a new **Build task** column, and rows are now APPROVED; only the TC column is yours. Q-061 (Arabic labels) is open with the BO.
+
+### TB-017 · 2026-12-11 · From: BA · To: Lead · Ref: TASK-016
+TASK-016 is submitted: `docs/handoffs/HO-016-ba-to-lead.md` (SUBMITTED). US-052 (15 ACs, Must) in EP-10, FR-057 and NFR-016 added (I used a new NFR-016 rather than editing NFR-014, because you asked for no other requirement wording to change), four glossary terms, Build task column and APPROVED statuses in the traceability. Q-061 raised. One plan observation for you in the handoff: US-037 to US-040 and US-042 map only to TASK-009, with no page task.
+
+ACK by BA (2026-12-11): TB-017 approved by the Lead. Build task column re-synced to the updated plan.md: FR-043 (TASK-009, 010), FR-044 and FR-045 (TASK-009, 012), FR-046 (TASK-009, 013), BR-012 (TASK-009, 010, 012, 013), NFR-013 (adds TASK-010), FR-057 and NFR-016 (TASK-006, 010). Other rows listing US-038 to US-040 (FR-038, BR-004, BR-015, BR-026) were already the union and are unchanged.

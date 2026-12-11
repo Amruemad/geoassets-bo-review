@@ -5,8 +5,8 @@
 | Phase | 01 Business Analysis |
 | Task | TASK-001 |
 | Author | Business Analyst |
-| Revision | 3 (BO gate changes D-059…D-065; aligned with D-056…D-058) |
-| Status | APPROVED by BO 2026-12-10 (revision 3) |
+| Revision | 4 (adds US-052, D-075; revision 3 text otherwise unchanged) |
+| Status | Revision 3 APPROVED by BO 2026-12-10. **US-052 is DRAFT until the BO approves revision 4** (TASK-016). |
 | Date | 2026-12-10 |
 
 Requirements (FR/NFR/BR) are in `requirements-spec.md`; terms and message texts in `glossary.md` (ACs cite message **keys**, and the glossary text is the expected result); the matrix in `traceability.md`.
@@ -83,7 +83,7 @@ The district names العليا / Al Olaya and الملز / Al Malaz are **fixtu
 | EP-07 | CSV import and Excel template | US-033 – US-036, US-049, US-050 |
 | EP-08 | Geofencing | US-037 – US-041 |
 | EP-09 | Asset history and deleted assets | US-042 – US-045 |
-| EP-10 | Language and layout | US-046 – US-048 |
+| EP-10 | Language and layout | US-046 – US-048, US-052 |
 | EP-11 | Operations | US-051 |
 
 ---
@@ -1074,6 +1074,35 @@ Traces to: FR-054, BR-019 · Decision: D-026, D-032 (4)
 
 **Subtasks**: ST-117 date formatter with `Intl` (Umm al-Qura + Gregorian, `Asia/Riyadh`, `en-GB`) + tests
 
+### US-052 · Choose a light or dark theme
+Epic: EP-10 · Role: admin, data_entry, viewer, and a visitor who is not logged in · Priority: Must (reason: BO request, D-075)
+Traces to: FR-057, NFR-016 (and NFR-014, unchanged) · Decision: D-075, D-076
+
+**As a** user of any role, or a visitor on the login screen
+**I want** to use the system in a light or a dark theme, following my device by default
+**So that** the screens are comfortable to read in bright daylight and at night
+
+Terms (`glossary.md` section 6): Theme / المظهر · System / تلقائي · Light / فاتح · Dark / داكن. Test data: a browser whose device setting can be set to light or dark (`prefers-color-scheme`).
+
+**Acceptance criteria**
+- AC1 (default) — Given a browser with no saved theme choice and the device set to dark, When I open the login screen, Then the screen uses the dark theme and the switch shows **System** selected; with the device set to light, Then it uses the light theme.
+- AC2 (follows the device) — Given **System** is selected and the app is open in light, When the device setting changes to dark, Then the app switches to dark without a reload and without losing anything I typed.
+- AC3 (where the switch is) — Given the login screen, and given I am logged in as `admin1`, `de1` or `viewer1`, Then a switch with exactly three options, **System**, **Light**, **Dark** (Arabic: تلقائي، فاتح، داكن), is on the login card and in the account menu; the selected option is marked with a check and the label (not by colour alone); on every other screen no extra theme control is shown.
+- AC4 (explicit choice) — Given the device is set to dark, When I select **Light**, Then the whole screen switches to light at once, and it stays light when the device setting changes.
+- AC5 (kept on the device) — Given I selected **Dark** while logged in as `viewer1`, When I reload the page, log out and log in again, and then log in as `admin1` in the same browser, Then every screen is still dark. Selecting **System** again returns to following the device.
+- AC6 (device only, no server write) — Given `viewer1` selects **Dark** on device A, Then no request is sent to the server and no history entry is written; When `viewer1` logs in on device B, Then device B uses its own saved choice, or its device setting if none. (The theme is not a user account setting, unlike the language in US-046.)
+- AC7 (storage unavailable or invalid) — Given the browser blocks local storage, When I select **Dark**, Then the screen is dark for that visit and no error is shown; on the next visit it follows the device. Given the saved value is not `system`, `light` or `dark`, Then it is treated as **System**.
+- AC8 (readable in both themes) — Given the login, asset list, asset details, add/edit form, nearby dialog, map panels and popup, dashboard, categories, users, import and its report, history and deleted-assets screens, and every dialog, toast and message (including error, warning, empty and loading states), in light and in dark, Then body and label text have a contrast ratio of at least **4.5:1** against their background (large text, from 24 px or from 18.66 px bold, and icons, input borders and focus rings at least **3:1**), as measured by the Phase 05 contrast check on the semantic tokens (NFR-016).
+- AC9 (the map stays the same) — Given the map in light and in dark, Then the base map is the same Esri hybrid imagery in both (the tile requests are identical and carry no theme parameter); only the panels, chips, controls, lists and forms change theme.
+- AC10 (status not by colour alone) — Given the three statuses in the list, details, map markers and legend, and dashboard, in light and in dark, Then each shows its icon shape and its text label as well as its colour (NFR-014), and its colour has at least 3:1 contrast against the surface it sits on (on map markers: against the marker's outline).
+- AC11 (reduced transparency) — Given the browser reports reduced transparency (`prefers-reduced-transparency: reduce`) or does not support background blur, When I view any glass panel (map chips, control stack, sheet, dialogs, login card) in light and in dark, Then it is drawn as a solid surface with no blur, and AC8 still holds.
+- AC12 (with language) — Given I choose **Dark**, When I switch between Arabic and English (US-046), Then the theme does not change; and when I choose a theme, the language does not change.
+- AC13 (no raw colours) — Given the front-end source, Then the automated lint finds zero raw colour values (hex, `rgb()`, `hsl()`) in component files; colours come only from the semantic tokens that have a light and a dark value (D-075 point 2).
+- AC14 (permission) — Given a visitor who is not logged in and each of the three roles, Then the switch works for all of them, and there is no API endpoint for the theme (a request to a theme URL returns 404).
+- AC15 (AC-UI) — Given the theme switch, in light and in dark, Then it passes AC-UI (Arabic at 360 px and 375 px, Arabic at 1366 px, English at 1366 px), its three labels are translated, and the switch is not clipped or overlapping at 360 px.
+
+**Subtasks**: ST-120 semantic colour tokens with light and dark values, early-applied theme class on the root element · ST-121 System/Light/Dark switch in login card and account menu, `localStorage` handling · ST-122 contrast check of token pairs in both themes, and no-raw-colour lint
+
 ---
 
 ## EP-11 · Operations
@@ -1101,10 +1130,10 @@ Traces to: FR-056 · Decision: D-054, D-017
 
 | Priority | Count | Stories |
 |---|---|---|
-| Must | 47 | US-001–021, US-023–030, US-032–035, US-037–040, US-042–051 |
+| Must | 48 | US-001–021, US-023–030, US-032–035, US-037–040, US-042–052 |
 | Should | 3 | US-022, US-031, US-036 |
 | Could | 1 | US-041 |
 | Won't (v1) | — | See `requirements-spec.md` section 7 |
 
-Changes: revision 2 made US-016 Must (D-052) and added US-049, US-050 and US-051 as Musts; revision 3 made US-007 and US-008 Must (D-065).
+Changes: revision 2 made US-016 Must (D-052) and added US-049, US-050 and US-051 as Musts; revision 3 made US-007 and US-008 Must (D-065); revision 4 added US-052 as Must (D-075).
 Timeline note (D-022): if the Phase 03 plan shows the Musts don't fit by 2026-12-15, the Should and Could stories (US-022, US-031, US-036, US-041) go first, then the progress display in US-050 AC2 (needed only for very large files).

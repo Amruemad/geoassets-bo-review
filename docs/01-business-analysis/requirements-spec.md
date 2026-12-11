@@ -5,8 +5,8 @@
 | Phase | 01 Business Analysis |
 | Task | TASK-001 |
 | Author | Business Analyst |
-| Revision | 3 (BO gate changes D-059…D-065; aligned with D-056…D-058) |
-| Status | APPROVED by BO 2026-12-10 (revision 3) |
+| Revision | 4 (revision 3 plus FR-057 and NFR-016, D-075; no other requirement text changed) |
+| Status | Revision 3 APPROVED by BO 2026-12-10. **FR-057 and NFR-016 are DRAFT until the BO approves revision 4** (TASK-016). |
 | Date | 2026-12-10 |
 | Sources | `docs/00-inputs/business-requirements.md` (the brief), `docs/decisions/decision-log.md` D-001…D-055, `docs/questions/open-questions.md`, `docs/05-testing/testability-review.md` |
 
@@ -188,6 +188,7 @@ Geofencing never limits what any user can view (D-010 limits add and edit only).
 | FR-052 | A language switch (العربية / English) is visible on every screen, including login. Arabic is the default; the choice is saved for the user and used at their next login on any device. This is the only write a Viewer can make, and it changes only their own language. | brief, D-050 |
 | FR-053 | The Arabic UI shows every number (counts, dates, asset numbers, coordinates, distances) in Arabic-Indic digits; the English UI in Western digits. Inputs (coordinates, nearby distance, search, date filter, CSV values) accept both forms and `٫`, normalized to Western before validation, search and saving (BR-018). | D-025 |
 | FR-054 | Every displayed date shows **Hijri (Umm al-Qura)** and **Gregorian** together, in **Asia/Riyadh** time, e.g. `١ رجب ١٤٤٨ هـ — ١٠ ديسمبر ٢٠٢٦` / `1 Rajab 1448 AH — 10 December 2026` (English uses the `en-GB` locale). Narrow table cells chosen in the Phase 02 design may show the Gregorian date with the Hijri date in a tooltip. | D-026, D-032 |
+| FR-057 | **Light and dark theme** (revision 4). The app has a light and a dark theme. By default it follows the device setting (`prefers-color-scheme`). A three-option switch **System / Light / Dark** is on the login card and in the account menu, for every role and for logged-out visitors; the choice overrides the device setting, is saved on the device only (browser storage, no server write, no account setting) and survives reload, logout and login. The base map stays the same Esri hybrid in both themes; only the app's own surfaces change. Every colour comes from a semantic token that has a light and a dark value (no raw colour values in components). Glass surfaces become solid when the browser reports reduced transparency or has no background blur. Status stays icon shape plus text in both themes (NFR-014). Not in scope: a per-user server-side theme, scheduled (time-of-day) switching, or a dark base map. | D-075, D-076 |
 
 ### 4.11 Operations (EP-11)
 
@@ -216,6 +217,7 @@ Geofencing never limits what any user can view (D-010 limits add and edit only).
 | NFR-013 | **Boundaries.** The BO's ArcGIS map service (D-060) is the only source of boundaries. The map shows them **live** from the service. The copy in the app's database (province, municipality, sub-municipality, district), which is used for the Eastern Province check, the filters and geofencing, is loaded **only from the service** by one loader module (D-061), so these checks keep working if the service is down. Al-Baha is added to the province data from a public-domain source, for display only (D-063). Tests use a fixture with known vertices, not the live service (D-032 point 5). If no boundaries have been loaded: filters and the district picker disabled with a reason; geofenced saves blocked. | Tests with the fixture and with the boundary table empty. | D-016, D-020, D-032, D-060, D-061, D-062, D-063 |
 | NFR-014 | **Status not by colour alone.** Status is always shown with text or an icon shape as well as colour (map, list, details, dashboard). | Design and RTL review. | brief |
 | NFR-015 | **Simple to use.** Every main task (add asset, search, open map, import, dashboard) is reachable in at most **2 taps/clicks** from the home screen. Adding an asset is one task whose steps follow the approved Phase 02 flow (plus the nearby dialog when it appears). | Taps counted in Phase 02 design review and Phase 05. | brief, D-051, D-032 (6) |
+| NFR-016 | **Contrast in both themes** (revision 4). In the light and in the dark theme, text has a contrast ratio of at least **4.5:1** against its background (WCAG 2.1 AA), large text (from 24 px, or 18.66 px bold) and icons, input borders and focus rings at least **3:1**; status colours are re-checked on the dark surfaces. Applies to every screen, dialog and message, including error, empty and loading states, and to glass surfaces in their solid fallback. | Contrast of every semantic token pair computed in Phase 02 and re-checked in Phase 05, in both themes. | D-075 |
 
 ---
 

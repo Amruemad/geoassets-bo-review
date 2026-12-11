@@ -5,8 +5,8 @@
 | Phase | 01 Business Analysis |
 | Task | TASK-001 |
 | Owner | Business Analyst |
-| Revision | 3 |
-| Status | APPROVED by BO 2026-12-10 (revision 3) |
+| Revision | 4 (adds the four theme terms in section 6, D-075) |
+| Status | Revision 3 APPROVED by BO 2026-12-10. The theme terms are DRAFT until the BO approves revision 4. |
 
 Use these terms **exactly** in the UI (`ar.json` / `en.json`), in the documents and in tests. Seeded from the `bilingual-rtl` skill; status and role terms come verbatim from the brief.
 Arabic is Modern Standard Arabic in a professional register. Rows marked *proposed* need a native-speaker check by the BO before release. Boundary names (provinces, municipalities, sub-municipalities, districts) come from the BO's map service. When an English name is missing there, the English UI shows the Arabic name (D-064).
@@ -141,6 +141,10 @@ Keys are the translation-file keys. **Acceptance criteria cite message keys; the
 | map.legend | دليل الرموز | Legend |
 | lang.ar | العربية | العربية |
 | lang.en | English | English |
+| theme.label *(proposed, rev 4)* | المظهر | Theme |
+| theme.system *(proposed)* | تلقائي | System |
+| theme.light *(proposed)* | فاتح | Light |
+| theme.dark *(proposed)* | داكن | Dark |
 
 ## 7. Import results and row reasons
 
