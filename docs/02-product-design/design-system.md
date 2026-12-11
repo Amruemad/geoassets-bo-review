@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Phase | 02 Product Design |
-| Task | TASK-004 (Step A revision 4: Liquid Glass, D-074; revision 3 minimalist, D-072; "Jade pebble morning", D-071; glass D-067; identity D-068) |
+| Task | TASK-004 (Step A revision 5: light and dark mode D-075, start-side primary D-076, map tools D-077; revision 4: Liquid Glass, D-074; revision 3 minimalist, D-072; "Jade pebble morning", D-071; glass D-067; identity D-068) |
 | Author | Product Designer |
 | Status | DRAFT (revision 3 submitted for the Step A checkpoint, HO-004a) |
 | Date | 2026-12-10 |
@@ -234,6 +234,70 @@ White on the tinted bar (Forest .80) over a white backdrop (`#667162`): 5.1:1; t
 
 **Brand backdrop (calmer in revision 3).** Static coast: Mist land, Pale jade sea and three Slate green contour lines (`#coast` symbol in `01-login.html`). Removed: the Paper patch, the dashed Sage lines, the faint pins and the extra contours. Use it on login and, in Step B, behind the dashboard cards. It is never animated and never mirrored.
 
+## 4b. Light and dark mode (D-075, Must)
+
+**Rule.** Every colour a component uses is a semantic token; each token has a light value and a dark value. Components never use a hex or a palette name. The set is chosen by `data-theme="light|dark"` on `<html>`. Default = device setting (`prefers-color-scheme`); a three-way control (System / Light / Dark) overrides it; the choice is saved on the device in `localStorage` (`ga-theme`), no server change. A three-line script in the page `<head>` sets the attribute before first paint (no flash). While System is selected the page keeps listening to the device setting.
+
+**Switch.** One segmented control, three options, Phosphor icons `desktop` (System), `sun` (Light), `moon` (Dark), each with an accessible name (`theme.system`, `theme.light`, `theme.dark`) and a sliding thumb. It lives in the account menu (shown in `06-map.html` as the small account popover; the full account menu is screen 02, Step B) and on the login card next to the language switch. `circle-half` is also in the sprite and is not used.
+
+**Dark palette, derived from the Jade colours.** Night surfaces are Forest-based, not black; text is soft Mist, not white; the primary action is Pale jade with Ink text.
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--bg` | `#E6E6E6` Mist | `#151B14` Night | Page and device background |
+| `--surface` | `#F5F5F5` Paper | `#1E261C` | Panels, lists, cards, tables (solid) |
+| `--surface-2` | `#E6E6E6` | `#27311F` | Chips, avatars, field fill in dark (`--field`) |
+| `--surface-3` | `#F7F7F7` | `#2F3A2C` | Skeleton highlight |
+| `--text` | `#262F23` Ink | `#E6E6E6` Mist | Body text; the only text on level-1 glass over imagery |
+| `--text-2` | `#465653` Slate ink | `#B8C4B4` | Secondary text on solid surfaces and level-2 glass |
+| `--text-accent` | `#404E3B` Forest | `#BAC8B1` Pale jade | Icons, links, text on level 2 and chip glass, titles |
+| `--line` / `--line-strong` | `#D0D7CC` / `#6C8480` | `#34413A` / `#6C8480` | Dividers (decorative) / input borders (3:1) |
+| `--primary` (prominent glass) | Forest 0.80 | Pale jade 0.90 | Primary fill; hover 0.90 / 0.96; pressed Ink 0.96 / `#A3B398` |
+| `--on-primary` | `#FFFFFF` | `#262F23` Ink | Text on the primary |
+| `--primary-solid` | `#404E3B` | `#BAC8B1` | Selected chip on solid panels, badge, switch accent, opaque fallback |
+| `--secondary`, `--on-secondary` | Pale jade 0.72, Forest | Pale jade 0.16, Mist | Plain glass buttons |
+| `--inv`, `--on-inv` | Paper, Forest | Pale jade, Ink | Primary on the dark top bar |
+| `--track`, `--thumb`, `--on-thumb` | Pale jade 0.85, Forest, white | Night 0.45, Pale jade, Ink | Segmented controls |
+| `--glass-1` / `--glass-2` / `--chip` | Paper 0.62 / 0.76 / 0.80 | Night 0.72 / 0.80 / 0.84 | Glass levels |
+| `--bar`, `--on-bar` | Forest 0.80, white | `#1E261C` 0.86, Mist | Desktop top bar |
+| `--g-hi`, `--g-spec`, `--g-edge` | white .5 / .3 / .3 | white .12 / .08 / .14 | Top highlight, specular wash, rim (fainter in dark) |
+| `--shadow` | Ink .16 | black .45 | The one shadow level |
+| `--plate`, `--plate-2` | white .94, Paper .92 | `#1E261C` .94 / .92 | Search pill, district labels, scale plate |
+| `--ring-in` / `--ring-out` | Paper / Forest | Night / Pale jade | Focus double ring |
+| `--good` `--maint` `--out` | `#1A62B5` `#F0B323` `#B3261E` | `#3D8BE0` `#F0B323` `#E5564B` | Status shapes (white outline on all three) |
+| `--e-bg/--e-ink`, `--w-bg/--w-ink`, `--i-bg` | tints as in section 2 | `#3A1F1C/#F5B5AE`, `#3A2F12/#F2D58A`, `#26322F` | Banners |
+
+**What does not change:** the base map (Esri hybrid, or the imagery stand-in) and the map objects (white marker badges, cluster discs), the brand colours as brand, and the status shapes. Glass in dark is the same recipe with a Night tint: same blur 18 px, same levels logic, fainter highlight, and the same opaque fallback (the fallback maps to `--surface` and `--bar-solid` of the active theme). The logo uses the dark-surface mark (`mark-d`, `logo-dark.svg`) in dark and on the Forest bar, switched by tokens `--logo-l` / `--logo-d`.
+
+**Dark contrast (WCAG 2.2, text at least 4.5:1, UI parts at least 3:1, worst-case backdrop for each glass: white imagery).**
+
+| Pair | Ratio | Result |
+|---|---|---|
+| Text Mist on `--bg` / `--surface` / `--surface-2` / `--surface-3` | 14.0 / 12.5 / 10.9 / 9.5 | AAA |
+| Text 2 `#B8C4B4` on `--surface` / `--surface-2` / `--surface-3` | 8.6 / 7.5 / 6.6 | AAA to AA |
+| Text accent jade on `--surface` / `--surface-2` | 8.9 / 7.8 | AAA |
+| Mist on glass 1 (Night 0.72) over white imagery | 5.6 | AA (text only on level 1) |
+| Text 2 on glass 1 over white imagery | 3.8 | **Fails, never used there** (same rule as light) |
+| Mist / Text 2 / jade on glass 2 (0.80) over white imagery | 7.4 / 5.1 / 5.3 | AA |
+| Mist / jade on chip glass (0.84) over white imagery | 8.6 / 6.1 | AA |
+| Mist on the bar (0.86) over white; on the active item | 8.1; 5.3 | AA |
+| Ink on the Pale jade primary: default / hover / pressed | 7.9 / 9.4 / 6.3 | AA |
+| Ink on the prominent tint (jade 0.90) over black, worst point with the bottom shade | 5.1 | AA |
+| Mist on plain secondary (jade 0.16 over glass 2 over white / hover 0.22) | 5.5 / 4.8 | AA |
+| Mist on secondary pressed `#3B4A37` | 7.6 | AAA |
+| Jade text on the segmented track (Night 0.45) | 6.2 | AA |
+| Ink on the Pale jade thumb | 7.9 | AAA |
+| Mist on plates (Night .94 over white) / placeholder | 11 / 7.5 | AAA |
+| Status shapes, fill against `--surface-2`: good / needs maintenance / out | 3.9 / 7.2 / 3.7 | UI 3:1, pass |
+| Status glyph: white on `#3D8BE0` / white on `#E5564B` / `#3D2C00` on amber | 3.5 / 3.6 / 7.2 | UI 3:1, pass |
+| Banner text: error / warning / info | 8.7 / 9.2 / 10.7 | AAA |
+| Input border `#6C8480` on `--field` | 3.4 | UI 3:1, pass |
+| Focus ring jade on Night | 10.0 | pass |
+
+**Pairs that had to change from the first draft.** (1) Level 1 dark was Night 0.62, which gives Mist only 3.9:1 over white imagery; it is **0.72** (5.6). Level 2 is 0.80 and the chip 0.84 for the same reason. (2) Pale jade text on the jade-tinted secondary fails (3.9), so plain glass text is Mist in dark. (3) A jade track under unselected segment text gave 4.2; the dark track is Night 0.45 instead. (4) Pressed on a tint of 0.30 gave 4.2; pressed is a solid `#3B4A37`. (5) The three status colours darken too much against Night with the light-theme values (blue 2.6, red 2.4 against `--surface`), so blue and red are lighter in dark; the white outline stays.
+
+The brand board shows these pairs and recomputes them in the browser (rounded down).
+
 ## 5. Typography
 
 - **Family:** IBM Plex Sans Arabic (SIL OFL) for both Arabic and Latin, self-hosted as WOFF2 (D-017, D-071). Its Arabic and Latin are designed together.
@@ -299,7 +363,23 @@ The **language switch** is a segmented control (a glass container, not a fifth b
 
 Motion: fill transitions of 0.15 s; the only continuous motion is the spinner. Under `prefers-reduced-motion` everything stops (the spinner becomes a static ring). Disabled buttons are exempt from contrast rules. White on Ink is 13.9:1. Forest hover `#4F6046` is no longer used by buttons; it stays a token.
 
-**Chips** (map status filter, list quick filters): 40 px pill (44 px tap area), Ink on Mist; selected = white on Forest. A status chip carries the status shape and the label. Over the map (revision 4) the chips live together in **one level-1 glass rail**: unselected chips are transparent with Ink text, the selected chip is prominent glass (Forest tint, white text). On the solid desktop panel they stay solid (Mist and Forest).
+### Primary action placement (D-076)
+
+The primary action sits on the **start** side of its container (right in Arabic, left in English), and secondary information such as a count goes to the end side. Built with logical CSS only: the primary is the first child, the count has `margin-inline-start:auto`; never `left` or `right`.
+
+| Container | Rule |
+|---|---|
+| Phone map sheet, peek | Add asset first (start), result count at the end. Loading, empty and error rows: the action first, the message after. |
+| Asset card (phone sheet, desktop popover) | View details is full width, so it spans from the start; the close button is at the end. |
+| Login card | Full width, so it starts on the start side. |
+| Dialogs and form footers (Step B) | Buttons in this order from the start side: primary, then secondary, then tertiary (Save, Cancel). The DOM order is the same, so Tab reaches the primary first. Confirm dialogs: Confirm first, Cancel after; a destructive confirm is still a Forest button with the consequence in the text, not a red one. |
+| Desktop top bar | Exception: Add asset stays at the **end**, after the navigation (the standard header pattern), because the bar reads as a row of destinations followed by one action. |
+
+### Map tools (D-077)
+
+The control stack is one glass container: zoom in, zoom out, divider, my location, layers. Buttons are 38 px visible with 18 px icons and a 44 px tap area (a 3 px extension on each side). The **layers panel** holds only the boundary switches (Districts, Municipalities) and the "unavailable" warning. The **legend** is a separate tiny glass icon button (`list-bullets`, 32 px visible, 44 px tap area, accessible name "Legend / دليل الرموز") that morphs into a small legend card: the three status shapes with labels, a marker row and a cluster row. Tapping the button again, its close, or Esc collapses it; while open the button's glass merges into the card. The scale bar and the Esri attribution are their own small plate. Sizes and timings use the morph rules of section 4a.
+
+**Chips** (map status filter, list quick filters): 40 px pill (44 px tap area), Ink on Mist; selected = white on Forest. **Revision 5 (D-077): the status filter chips carry the name only** (All, Good condition, Needs maintenance, Out of service), no shape, on the phone rail and in the desktop panel; the shapes stay on markers, result rows and the legend card (NFR-014: status is never colour alone, and the chip's label already says it). Over the map (revision 4) the chips live together in **one level-1 glass rail**: unselected chips are transparent with Ink text, the selected chip is prominent glass (Forest tint, white text). On the solid desktop panel they stay solid (Mist and Forest).
 
 ### 7a. Icons (D-072 follow-up)
 
@@ -316,7 +396,9 @@ One family: **Phosphor Icons, Regular weight** (MIT, `brand/icons/LICENSE`). The
 | Zoom in, Add asset | `plus` |
 | Zoom out | `minus` |
 | My location | `crosshair` |
-| Layers and legend | `stack` |
+| Layers | `stack` |
+| Legend (D-077) | `list-bullets` |
+| Theme: System / Light / Dark (D-075) | `desktop` / `sun` / `moon` |
 | Close | `x` |
 | Warning banner | `warning` |
 | Error and nearby banners | `warning-circle` |

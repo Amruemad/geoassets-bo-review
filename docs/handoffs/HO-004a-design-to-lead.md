@@ -1,11 +1,61 @@
-# HO-004a · Designer → Lead · TASK-004 Step A, revision 4 (Liquid Glass on the minimalist map)
+# HO-004a · Designer → Lead · TASK-004 Step A, revision 5 (light and dark mode, start-side primary, map tools)
 
 ```
-From: Product Designer   To: Lead (then BO checkpoint)   Ref: TASK-004 (D-067, D-068, D-071, D-072, D-074)
+From: Product Designer   To: Lead (then BO checkpoint)   Ref: TASK-004 (D-067, D-068, D-071, D-072, D-074, D-075, D-076, D-077)
 Type: Handoff
 Status: SUBMITTED
-Revision: 4 (adds the Liquid Glass pass of D-074 to revision 3; revision 3 sections below are kept as the base)
+Revision: 5 (adds D-075, D-076, D-077 to revision 4; revisions 4 and 3 below are kept as the base)
 ```
+
+## Revision 5
+
+Files changed: `screens/06-map.html`, `screens/01-login.html`, `design-system.md` (new section 4b; buttons, chips, icons updated; new "Primary action placement" and "Map tools"), `brand/brand-board.html` (new Dark mode section, dark-ready button and segmented rules, markers note). Screens 02–05 and 07–12 untouched.
+
+### D-076 Primary action on the start side
+- Phone map sheet: the primary (Add asset) is the first item, so it is on the right in Arabic and on the left in English; the count is pushed to the end with `margin-inline-start:auto`. Loading, empty and error rows follow the same order (action, then message). Logical CSS only.
+- Asset card: View details is full width (spans from the start); close at the end. Login: full width. Dialog and form-footer rule written into design-system.md (primary, secondary, tertiary from the start side; DOM order the same).
+- Exception, noted in design-system.md: the desktop top bar keeps Add asset at the end after the nav.
+
+### D-075 Light and dark mode
+- **Tokens.** Both screens now use one set of semantic tokens (`--bg --surface --surface-2 --text --text-2 --text-accent --line --primary --on-primary --secondary --inv --track --thumb --glass-1 --glass-2 --chip --bar --g-hi --g-spec --shadow --plate --ring-* --good --maint --out --e-* --w-* --i-bg`, logo and coast tokens) with a light and a dark value, set by `data-theme="light|dark"` on `<html>`. No component uses a raw colour. The only raw hexes left are the token definitions, the wireframe state bar (tooling), and the mock satellite imagery (a stand-in for the Esri tiles). Status shapes inside the sprite read the status tokens.
+- **Dark palette.** Night `#151B14`; surfaces `#1E261C`, `#27311F`, `#2F3A2C`; text Mist `#E6E6E6`, text 2 `#B8C4B4`; accent and primary Pale jade `#BAC8B1` (Ink text); line `#34413A`; input border Slate `#6C8480`; blue `#3D8BE0`, amber `#F0B323`, red `#E5564B` with the white outline kept. Glass in dark: Night 0.72 / 0.80 / chip 0.84, bar `#1E261C` 0.86, same 18 px blur, highlight white 0.12, wash white 0.08, shadow black 0.45; same opaque fallback (swapped by variable).
+- **Switch.** Three-way segmented control, System / Light / Dark, official Phosphor `desktop`, `sun`, `moon` (pasted from `brand/icons/sprite.svg`), each with an accessible name and the sliding thumb. In `06-map.html` it is in the account menu (a small glass popover opened by the account button; the full account menu is screen 02, Step B); in `01-login.html` it sits next to the language switch. Default follows `prefers-color-scheme` and keeps following it while System is selected; the choice is saved in `localStorage` (`ga-theme`); the `<head>` script sets the attribute before first paint.
+- **State bar.** Both screens have a Theme selector (System / Light / Dark); `06-map.html` also has buttons to open the account menu and the legend card.
+- **Base map.** The imagery and map objects are identical in both themes. Logo: light mark in light, dark mark in dark and on the Forest bar (tokens `--logo-l`, `--logo-d`). District labels and the search pill are plates with dark values.
+- **Brand board.** New "Dark mode" section: dark palette, the theme switch, buttons in dark with states, glass in dark, and a live contrast table (rounded down).
+
+### Dark contrast table (summary; the full live table is on the brand board)
+
+| Pair | Ratio |
+|---|---|
+| Mist on Night / surface / surface 2 / surface 3 | 14.0 / 12.5 / 10.9 / 9.5 |
+| Text 2 on surface / surface 2 / surface 3 | 8.6 / 7.5 / 6.6 |
+| Pale jade on surface / surface 2 | 8.9 / 7.8 |
+| Mist on glass 1 (0.72), glass 2 (0.80), chip (0.84), bar (0.86), each over white imagery | 5.6 / 7.4 / 8.6 / 8.1 |
+| Text 2 on glass 2 over white imagery | 5.1 (not allowed on glass 1: 3.8) |
+| Ink on the Pale jade primary: default, hover, pressed | 7.9 / 9.4 / 6.3 |
+| Ink on the prominent tint (0.90) over black, worst point | 5.1 |
+| Mist on plain glass (0.16, hover 0.22, pressed solid) | 5.5 / 4.8 / 7.6 |
+| Plate (Night 0.94) | 11 |
+| Status fills against surface 2: good, maintenance, out | 3.9 / 7.2 / 3.7 (UI 3:1) |
+| Status glyphs: white on blue, white on red, dark on amber | 3.5 / 3.6 / 7.2 (UI 3:1) |
+| Banners: error, warning, info | 8.7 / 9.2 / 10.7 |
+| Input border on field; focus ring on Night | 3.4; 10.0 |
+
+**Pairs that needed adjusting:** glass level 1 from Night 0.62 to 0.72 (Mist was 3.9 over white imagery), level 2 to 0.80 and chip to 0.84 with it; plain-glass text is Mist, not jade (jade on the jade tint was 3.9); the dark segmented track is Night 0.45, not a jade tint (4.2); pressed plain glass is a solid `#3B4A37` (a 0.30 tint gave 4.2); blue and red status colours are lighter in dark (the light values gave 2.6 and 2.4 against the surface). Text 2 stays off level-1 glass over imagery, the same rule as in light.
+
+### D-077 Map tools (screen 06 and the brand board)
+1. The layers panel holds only the boundary switches and the "unavailable" warning; the legend is gone from it.
+2. The legend is a tiny glass icon button (Phosphor `list-bullets`, 32 px visible, 44 px tap area, name "Legend / دليل الرموز") that morphs into a small legend card (three status shapes with labels, a marker row, a cluster row); tap again, the card's own button or Esc closes it; while open the button's glass merges into the card (no glass on glass). The scale bar and Esri attribution are their own plate.
+3. Control stack: 38 px buttons, 18 px icons, 44 px tap area, still one glass container; the desktop layers panel anchor moved 3 px to match.
+4. Status filter chips show names only (phone rail and desktop panel). Markers, result rows and the legend card keep the shapes (NFR-014).
+New text keys (proposed): `legend.marker`, `legend.cluster`, `theme.label`, `theme.system`, `theme.light`, `theme.dark`.
+
+### Icons needed
+None missing: `desktop`, `sun`, `moon` and `list-bullets` are in the sprite and used. `circle-half` is in the sprite and unused.
+
+### Limits
+Nothing was rendered here; please re-run the Playwright probe in both themes (map phone and desktop, login) and check the legend morph, the theme switch and Esc. The new contrast figures are by hand and the brand board recomputes them; if a figure there differs, the board is right.
 
 ## Revision 4: Liquid Glass (D-074)
 

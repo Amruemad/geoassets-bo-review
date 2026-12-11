@@ -5,24 +5,75 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GeoAssets wireframe: 06 Map</title>
 <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<script>/* theme before first paint: saved choice, else the device setting (D-075). In the product this is the same 3 lines in the page head. */(function(){try{var p=localStorage.getItem('ga-theme')||'system';document.documentElement.dataset.theme=p=='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):p}catch(e){document.documentElement.dataset.theme='light'}})()</script>
 <style>
 /* IBM Plex Sans Arabic, self-hosted (D-017, D-071). Files go in brand/fonts/ (see README there); until then the system fallback is used. No network calls. */
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:local("IBM Plex Sans Arabic"),local("IBMPlexSansArabic-Regular"),url("../brand/fonts/IBMPlexSansArabic-Regular.woff2") format("woff2")}
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:local("IBM Plex Sans Arabic SemiBold"),local("IBMPlexSansArabic-SemiBold"),url("../brand/fonts/IBMPlexSansArabic-SemiBold.woff2") format("woff2")}
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:local("IBM Plex Sans Arabic Bold"),local("IBMPlexSansArabic-Bold"),url("../brand/fonts/IBMPlexSansArabic-Bold.woff2") format("woff2")}
 /* Jade pebble morning (D-071), minimalist pass (D-072). Tokens: brand/brand-board.html, design-system.md */
-:root{--sage:#7B9669;--mist:#E6E6E6;--forest:#404E3B;--slate:#6C8480;--jade:#BAC8B1;--paper:#F5F5F5;--ink:#262F23;--ink2:#465653;--forest-h:#4F6046;--forest-p:#303B2C;--forest-l:#5E7252;--line:#D0D7CC;--good:#1A62B5;--maint:#F0B323;--out:#B3261E;--e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--s-bg:#DAE1D6;--i-bg:#DFE3E2;--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;--ring-in:var(--paper);--ring-out:var(--forest);--ease:cubic-bezier(.2,.8,.2,1)}
+/* ===== Semantic colour tokens (D-075). Components use ONLY these. Light = default; dark = [data-theme=dark] on <html>. Palette hexes live here and nowhere else. ===== */
+:root,[data-theme=light]{color-scheme:light;
+--bg:#E6E6E6;--surface:#F5F5F5;--surface-2:#E6E6E6;--surface-3:#F7F7F7;--field:#FFFFFF;
+--text:#262F23;--text-2:#465653;--text-accent:#404E3B;
+--line:#D0D7CC;--line-strong:#6C8480;--line-g:rgba(108,132,128,.5);
+--sel:#BAC8B1;--sel-soft:rgba(186,200,177,.5);--hover:rgba(64,78,59,.08);--hover-g:rgba(255,255,255,.6);--press:rgba(64,78,59,.16);
+--primary:rgba(64,78,59,.8);--primary-h:rgba(64,78,59,.9);--primary-a:rgba(38,47,35,.96);--on-primary:#FFFFFF;
+--primary-solid:#404E3B;--primary-solid-h:#303B2C;--primary-solid-a:#262F23;
+--secondary:rgba(186,200,177,.72);--secondary-h:rgba(208,218,201,.92);--secondary-a:#BAC8B1;--on-secondary:#404E3B;
+--inv:#F5F5F5;--inv-h:#FFFFFF;--inv-a:#E6E6E6;--on-inv:#404E3B;
+--track:rgba(186,200,177,.85);--thumb:#404E3B;--on-thumb:#FFFFFF;--track-hover:rgba(255,255,255,.4);--track-press:rgba(64,78,59,.14);
+--disabled-bg:rgba(64,78,59,.1);--disabled-text:rgba(64,78,59,.58);
+--glass-1:rgba(245,245,245,.62);--glass-2:rgba(245,245,245,.76);--chip:rgba(245,245,245,.8);
+--bar:rgba(64,78,59,.8);--on-bar:#FFFFFF;--bar-active:rgba(38,47,35,.34);--bar-hover:rgba(255,255,255,.16);
+--bar-track:rgba(38,47,35,.4);--bar-thumb:#F5F5F5;--on-bar-thumb:#404E3B;--ring-in-bar:#303B2C;--ring-out-bar:#FFFFFF;
+--g-edge:rgba(255,255,255,.3);--g-edge-t:rgba(255,255,255,.22);--g-hi:inset 0 1px 0 rgba(255,255,255,.5);
+--g-spec:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,0) 48px);
+--hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.5);--hi-press:inset 0 2px 4px rgba(38,47,35,.26);
+--p-shade:linear-gradient(180deg,rgba(38,47,35,0) 0,rgba(38,47,35,.14) 100%);--shadow:0 4px 16px rgba(38,47,35,.16);--scrim:rgba(38,47,35,.5);
+--plate:rgba(255,255,255,.94);--plate-2:rgba(245,245,245,.92);
+--ring-in:#F5F5F5;--ring-out:#404E3B;
+--good:#1A62B5;--maint:#F0B323;--out:#B3261E;--st-ring:#FFFFFF;--maint-line:#5C4200;--maint-mark:#3D2C00;
+--e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--i-bg:#DFE3E2;
+--bar-solid:#404E3B;--logo-l:inline;--logo-d:none}
+[data-theme=dark]{color-scheme:dark;
+--bg:#151B14;--surface:#1E261C;--surface-2:#27311F;--surface-3:#2F3A2C;--field:#27311F;
+--text:#E6E6E6;--text-2:#B8C4B4;--text-accent:#BAC8B1;
+--line:#34413A;--line-strong:#6C8480;--line-g:rgba(255,255,255,.14);
+--sel:rgba(186,200,177,.2);--sel-soft:rgba(186,200,177,.12);--hover:rgba(255,255,255,.08);--hover-g:rgba(255,255,255,.1);--press:rgba(0,0,0,.28);
+--primary:rgba(186,200,177,.9);--primary-h:rgba(204,216,196,.96);--primary-a:#A3B398;--on-primary:#262F23;
+--primary-solid:#BAC8B1;--primary-solid-h:#CCD8C4;--primary-solid-a:#A3B398;
+--secondary:rgba(186,200,177,.16);--secondary-h:rgba(186,200,177,.22);--secondary-a:#3B4A37;--on-secondary:#E6E6E6;
+--inv:#BAC8B1;--inv-h:#CCD8C4;--inv-a:#A3B398;--on-inv:#262F23;
+--track:rgba(21,27,20,.45);--thumb:#BAC8B1;--on-thumb:#262F23;--track-hover:rgba(255,255,255,.1);--track-press:rgba(0,0,0,.28);
+--disabled-bg:rgba(186,200,177,.1);--disabled-text:rgba(230,230,230,.5);
+--glass-1:rgba(21,27,20,.72);--glass-2:rgba(21,27,20,.8);--chip:rgba(21,27,20,.84);
+--bar:rgba(30,38,28,.86);--on-bar:#E6E6E6;--bar-active:rgba(186,200,177,.22);--bar-hover:rgba(255,255,255,.1);
+--bar-track:rgba(21,27,20,.45);--bar-thumb:#BAC8B1;--on-bar-thumb:#262F23;--ring-in-bar:#151B14;--ring-out-bar:#BAC8B1;
+--g-edge:rgba(255,255,255,.14);--g-edge-t:rgba(255,255,255,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.12);
+--g-spec:linear-gradient(180deg,rgba(255,255,255,.08) 0,rgba(255,255,255,0) 48px);
+--hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.12);--hi-press:inset 0 2px 4px rgba(0,0,0,.4);
+--shadow:0 4px 16px rgba(0,0,0,.45);--scrim:rgba(0,0,0,.6);
+--plate:rgba(30,38,28,.94);--plate-2:rgba(30,38,28,.92);
+--ring-in:#151B14;--ring-out:#BAC8B1;
+--good:#3D8BE0;--maint:#F0B323;--out:#E5564B;
+--e-bg:#3A1F1C;--e-ink:#F5B5AE;--w-bg:#3A2F12;--w-ink:#F2D58A;--i-bg:#26322F;
+--bar-solid:#1E261C;--logo-l:none;--logo-d:inline}
+/* map objects and the imagery stand-in are the same in both themes (the base map stays Esri hybrid, D-075) */
+:root{--map-bg:#9C9479;--map-mk:#FFFFFF;--map-mk-fg:#404E3B;--map-mk-line:rgba(38,47,35,.55);--map-mk-sel:#404E3B;--map-ink:#262F23;--map-line:#FFFFFF;--map-label:rgba(255,255,255,.82);--map-label-stroke:rgba(18,26,20,.5);--ph-1:#9BAA8C;--ph-2:#5E7252;--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--dur:.3s;
+/* wireframe tooling only (state bar), not product UI */--wf-bg:#262F23;--wf-btn:#404E3B;--wf-line:#6C8480;--wf-on:#FFFFFF;--wf-page:#CFD3D0;--wf-edge:#93A19A}
+[data-theme=dark]{--wf-page:#0C100B;--wf-edge:#34413A}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:#CFD3D0;color:var(--ink)}
-.wf{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:var(--ink);color:#fff;font:13px/1.4 system-ui,sans-serif}
-.wf button,.wf select{font:inherit;min-height:30px;padding-inline:10px;border-radius:6px;border:1px solid var(--slate);background:var(--forest);color:#fff;cursor:pointer}
-.wf button[aria-pressed=true]{background:#fff;color:var(--ink)}.wf label{display:inline-flex;gap:6px;align-items:center}
+body{margin:0;background:var(--wf-page);color:var(--text)}
+.wf{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:var(--wf-bg);color:var(--wf-on);font:13px/1.4 system-ui,sans-serif}
+.wf button,.wf select{font:inherit;min-height:30px;padding-inline:10px;border-radius:6px;border:1px solid var(--wf-line);background:var(--wf-btn);color:var(--wf-on);cursor:pointer}
+.wf button[aria-pressed=true]{background:var(--wf-on);color:var(--wf-bg)}.wf label{display:inline-flex;gap:6px;align-items:center}
 .stage{padding:20px;overflow:auto}
-.device{position:relative;margin-inline:auto;width:var(--w,375px);height:var(--h,720px);background:var(--mist);overflow:hidden;outline:1px solid #93A19A;container-type:inline-size;font-family:var(--f)}
+.device{position:relative;margin-inline:auto;width:var(--w,375px);height:var(--h,720px);background:var(--bg);overflow:hidden;outline:1px solid var(--wf-edge);container-type:inline-size;font-family:var(--f)}
 html[lang=ar] .device{font-size:17px;line-height:1.7}html[lang=en] .device{font-size:16px;line-height:1.5}
-.note{max-width:980px;margin:0 auto 40px;padding:16px 24px;background:#fff;font:14px/1.6 system-ui,sans-serif;color:var(--ink);text-align:start}
+.note{max-width:980px;margin:0 auto 40px;padding:16px 24px;background:var(--surface);font:14px/1.6 system-ui,sans-serif;color:var(--text);text-align:start}
 .note h2{font-size:16px;margin:12px 0 4px}.note ul{margin:4px 0;padding-inline-start:20px}
-.keys [data-k]{outline:1px dashed var(--forest)}.keys [data-k]::after{content:" [" attr(data-k) "]";font:11px/1 monospace;color:var(--forest)}.keys .prop::after{content:" [+" attr(data-k) "]";color:var(--out)}
+.keys [data-k]{outline:1px dashed var(--text-accent)}.keys [data-k]::after{content:" [" attr(data-k) "]";font:11px/1 monospace;color:var(--text-accent)}.keys .prop::after{content:" [+" attr(data-k) "]";color:var(--out)}
 /* viewport helpers. NOTE: .ph is the ICON class only; the phone and desktop helpers are .on-phone and .on-desk (a shared name once collapsed the phone layout and hid every icon on desktop) */
 @container (max-width:1023px){.on-desk{display:none!important}}@container (min-width:1024px){.on-phone{display:none!important}}
 /* three type sizes on this screen: 1.1em (page title), 1em (body), .85em (small) */
@@ -32,50 +83,53 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3;font-size:1em}
 .ph{width:24px;height:24px;flex:none;fill:currentColor}
 .sy{width:20px;height:20px;flex:none}
 /* ===== Button kit, minimalist (D-072). Same block in every screen ===== */
-.btn{--bg:transparent;--bg-h:rgba(64,78,59,.08);--bg-a:rgba(64,78,59,.16);--fx:0 0 0 0 transparent;--hi:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 24px;border:0;border-radius:999px;background-color:var(--bg);color:var(--forest);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--fx),var(--hi);outline:2px solid transparent;outline-offset:3px;transition:background-color .15s var(--ease),box-shadow .15s var(--ease);-webkit-tap-highlight-color:transparent}
+.btn{--bg:transparent;--bg-h:var(--hover);--bg-a:var(--press);--fx:0 0 0 0 transparent;--hi:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 24px;border:0;border-radius:999px;background-color:var(--bg);color:var(--text-accent);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--fx),var(--hi);outline:2px solid transparent;outline-offset:3px;transition:background-color .15s var(--ease),box-shadow .15s var(--ease);-webkit-tap-highlight-color:transparent}
 /* Liquid Glass buttons (D-074): primary = prominent glass (Forest tint, white text), secondary = plain glass (jade tint, Forest text). Both sit inside a glass surface here, so they carry tint, edge highlight and shade but no second blur. */
-.btn.pri{min-height:48px;color:#fff;--bg:var(--g-ptint);--bg-h:var(--g-ptint-h);--bg-a:var(--g-ptint-a);--hi:var(--hi-pri);background-image:var(--p-shade)}
-.btn.sec{--bg:var(--g-sec);--bg-h:var(--g-sec-h);--bg-a:#BAC8B1;--hi:var(--hi-sec)}
-.btn.inv{color:var(--forest);--bg:var(--paper);--bg-h:#fff;--bg-a:var(--mist);--hi:0 0 0 0 transparent;background-image:none}
+.btn.pri{min-height:48px;color:var(--on-primary);--bg:var(--primary);--bg-h:var(--primary-h);--bg-a:var(--primary-a);--hi:var(--hi-pri);background-image:var(--p-shade)}
+.btn.sec{color:var(--on-secondary);--bg:var(--secondary);--bg-h:var(--secondary-h);--bg-a:var(--secondary-a);--hi:var(--hi-sec)}
+.btn.inv{color:var(--on-inv);--bg:var(--inv);--bg-h:var(--inv-h);--bg-a:var(--inv-a);--hi:0 0 0 0 transparent;background-image:none}
 .btn.ic{width:44px;height:44px;padding:0}
 .btn.bk{width:100%}
 .btn.is-focus,.btn:focus-visible{--fx:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
 @media (hover:hover){.btn:hover{background-color:var(--bg-h)}}
 .btn:active{background-color:var(--bg-a);--hi:var(--hi-press)}
-.btn.btn[disabled],.btn.btn[aria-disabled=true]{--bg:rgba(64,78,59,.1);--bg-h:rgba(64,78,59,.1);--bg-a:rgba(64,78,59,.1);--hi:0 0 0 0 transparent;background-image:none;color:rgba(64,78,59,.58);cursor:not-allowed}
+.btn.btn[disabled],.btn.btn[aria-disabled=true]{--bg:var(--disabled-bg);--bg-h:var(--disabled-bg);--bg-a:var(--disabled-bg);--hi:0 0 0 0 transparent;background-image:none;color:var(--disabled-text);cursor:not-allowed}
 .btn[aria-busy=true]{pointer-events:none}
 .btn[aria-busy=true]::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:2px solid currentColor;border-inline-end-color:transparent;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* Language switch = one glass container (D-074): one track, one sliding thumb (the shape morphs between the two options). The track is a flat tint on the bar's glass, with no blur of its own. */
-.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border-radius:999px;background:var(--seg-bg,rgba(186,200,177,.85));box-shadow:var(--g-hi);isolation:isolate}
-.seg::before{content:"";position:absolute;z-index:0;inset-block:3px;inset-inline-start:3px;inline-size:calc(50% - 3px);border-radius:999px;background:var(--seg-th,var(--forest));box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border-radius:999px;background:var(--seg-bg,var(--track));box-shadow:var(--g-hi);isolation:isolate}
+.seg::before{content:"";position:absolute;z-index:0;inset-block:3px;inset-inline-start:3px;inline-size:calc(50% - 3px);border-radius:999px;background:var(--seg-th,var(--thumb));box-shadow:var(--g-hi)}
 .seg:has(button:nth-child(2)[aria-pressed=true])::before{inset-inline-start:50%}
-.seg button{position:relative;z-index:1;min-height:32px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--forest);font:inherit;font-size:.85em;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:color .2s,background-color .15s}
+/* three-way switch (theme): thumb is one third wide */
+.seg.s3::before{inline-size:calc((100% - 6px)/3)}
+.seg.s3:has(button:nth-child(2)[aria-pressed=true])::before{inset-inline-start:calc(3px + (100% - 6px)/3)}
+.seg.s3:has(button:nth-child(3)[aria-pressed=true])::before{inset-inline-start:calc(3px + (100% - 6px)*2/3)}
+.seg button{position:relative;z-index:1;min-height:32px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--seg-ink,var(--text-accent));font:inherit;font-size:.85em;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:color .2s,background-color .15s;display:inline-flex;align-items:center;justify-content:center}
+.seg button .ph{width:20px;height:20px}
 .seg button::after{content:"";position:absolute;inset-block:-6px;inset-inline:0}
-.seg button[aria-pressed=true]{color:#fff}
-@media (hover:hover){.seg button[aria-pressed=false]:hover{background:rgba(255,255,255,.4)}}
-.seg button[aria-pressed=false]:active{background:rgba(64,78,59,.14)}
+.seg button[aria-pressed=true]{color:var(--seg-on,var(--on-thumb))}
+@media (hover:hover){.seg button[aria-pressed=false]:hover{background:var(--track-hover)}}
+.seg button[aria-pressed=false]:active{background:var(--track-press)}
 .seg button:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
-.on-dark{--ring-in:var(--forest-p);--ring-out:#fff;--seg-bg:rgba(38,47,35,.4);--seg-th:var(--paper)}
-.on-dark .seg button{color:#fff}.on-dark .seg button[aria-pressed=true]{color:var(--forest)}
-@media (hover:hover){.on-dark .seg button[aria-pressed=false]:hover{background:rgba(255,255,255,.16)}}
+.on-dark{--ring-in:var(--ring-in-bar);--ring-out:var(--ring-out-bar);--seg-bg:var(--bar-track);--seg-th:var(--bar-thumb);--seg-ink:var(--on-bar);--seg-on:var(--on-bar-thumb)}
 .ready .seg::before{transition:inset-inline-start .3s var(--ease)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.btn[aria-busy=true]::before{border-inline-end-color:currentColor;opacity:.6}}
 body.still *,body.still *::before,body.still *::after{transition:none!important;animation:none!important}
 /* ===== Liquid Glass layer (D-067, D-071, D-072, D-074). Opacity levels unchanged; added: thin top edge highlight, soft specular wash (48 px band), glass containers, prominent and plain glass. Blur 18 px. One shadow level. Fallbacks are variable swaps (see the two blocks below the rules). ===== */
-:root{--g-l1:rgba(245,245,245,.62);--g-l2:rgba(245,245,245,.76);--g-chip:rgba(245,245,245,.8);--g-tint:rgba(64,78,59,.8);--g-blur:blur(18px) saturate(170%);--g-edge:rgba(255,255,255,.3);--g-edge-t:rgba(255,255,255,.22);--shadow:0 4px 16px rgba(38,47,35,.16);--g-hi:inset 0 1px 0 rgba(255,255,255,.5);--g-spec:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,0) 48px);--g-ptint:rgba(64,78,59,.8);--g-ptint-h:rgba(64,78,59,.9);--g-ptint-a:rgba(38,47,35,.96);--p-shade:linear-gradient(180deg,rgba(38,47,35,0) 0,rgba(38,47,35,.14) 100%);--g-sec:rgba(186,200,177,.72);--g-sec-h:rgba(208,218,201,.92);--hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.5);--hi-press:inset 0 2px 4px rgba(38,47,35,.26);--g-solid:#F5F5F5;--g-solid-t:#404E3B;--scrim:rgba(38,47,35,.5);--dur:.3s}
-.hdr,.bnav,.gl{background:var(--g-spec),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi)}
+:root{--g-blur:blur(18px) saturate(170%)}
+.hdr,.bnav,.gl{background:var(--g-spec),var(--glass-1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi)}
 .gl{border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi)}
-.sheet,.gl2,.lyr{background:var(--g-spec),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi)}
-.mctl,.mapfoot,.on-map .chips{background:var(--g-spec),var(--g-chip);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi)}
-.on-map .chips{background:var(--g-spec),var(--g-l1)}
-.tnav,.glt{background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-block-end:1px solid var(--g-edge-t);box-shadow:var(--g-hi)}
-/* Fallback 1: no backdrop-filter. Fallback 2: the user asks for reduced transparency. Same result: opaque Paper and a solid Forest bar and button, no wash, no highlight. */
-@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root{--g-l1:#F5F5F5;--g-l2:#F5F5F5;--g-chip:#F5F5F5;--g-tint:#404E3B;--g-ptint:#404E3B;--g-ptint-h:#303B2C;--g-ptint-a:#262F23;--g-sec:#BAC8B1;--g-sec-h:#D0DAC9;--g-spec:none;--p-shade:none;--g-hi:0 0 0 0 transparent;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-edge:#D0D7CC}}
-@media (prefers-reduced-transparency:reduce){:root{--g-l1:#F5F5F5;--g-l2:#F5F5F5;--g-chip:#F5F5F5;--g-tint:#404E3B;--g-ptint:#404E3B;--g-ptint-h:#303B2C;--g-ptint-a:#262F23;--g-sec:#BAC8B1;--g-sec-h:#D0DAC9;--g-spec:none;--p-shade:none;--g-hi:0 0 0 0 transparent;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-blur:none;--g-edge:#D0D7CC}}
+.sheet,.gl2,.lyr,.acc{background:var(--g-spec),var(--glass-2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi)}
+.mctl,.lgd,.lgcard,.on-map .chips{background:var(--g-spec),var(--chip);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi)}
+.on-map .chips{background:var(--g-spec),var(--glass-1)}
+.tnav,.glt{background:var(--bar);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-block-end:1px solid var(--g-edge-t);box-shadow:var(--g-hi)}
+/* Fallback 1: no backdrop-filter. Fallback 2: reduced transparency. Same result in both themes: opaque surfaces, solid bar, solid primary, no wash, no highlight. A variable swap, placed after the theme blocks. */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root,[data-theme]{--glass-1:var(--surface);--glass-2:var(--surface);--chip:var(--surface);--bar:var(--bar-solid);--primary:var(--primary-solid);--primary-h:var(--primary-solid-h);--primary-a:var(--primary-solid-a);--secondary:var(--secondary-a);--secondary-h:var(--secondary-a);--g-spec:none;--p-shade:none;--g-hi:0 0 0 0 transparent;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-edge:var(--line);--g-edge-t:var(--line)}}
+@media (prefers-reduced-transparency:reduce){:root,[data-theme]{--glass-1:var(--surface);--glass-2:var(--surface);--chip:var(--surface);--bar:var(--bar-solid);--primary:var(--primary-solid);--primary-h:var(--primary-solid-h);--primary-a:var(--primary-solid-a);--secondary:var(--secondary-a);--secondary-h:var(--secondary-a);--g-spec:none;--p-shade:none;--g-hi:0 0 0 0 transparent;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-blur:none;--g-edge:var(--line);--g-edge-t:var(--line)}}
 /* interactive glass (D-074): feedback only on controls. Hover brightens, press insets and darkens, focus keeps the double ring. */
-.gc .btn.ic{--bg-h:rgba(255,255,255,.6);--bg-a:rgba(64,78,59,.16)}
-.gc .btn.ic[aria-expanded=true]{--bg:var(--g-ptint);--bg-h:var(--g-ptint-h);--bg-a:var(--g-ptint-a);--hi:var(--hi-pri);background-image:var(--p-shade);color:#fff}
+.gc .btn.ic{--bg-h:var(--hover-g);--bg-a:var(--press)}
+.gc .btn.ic[aria-expanded=true]{--bg:var(--primary);--bg-h:var(--primary-h);--bg-a:var(--primary-a);--hi:var(--hi-pri);background-image:var(--p-shade);color:var(--on-primary)}
 .gc .btn.ic[aria-expanded=true]:active{--hi:var(--hi-press)}
 @keyframes gin{from{opacity:0}}
 /* ===== layout ===== */
@@ -85,83 +139,108 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 @container (min-width:1024px){.app{--t:64px;--b:0px;--sh:0px}.mapw{inset-inline-start:360px}}
 .hdr{display:flex;align-items:center;gap:8px;min-height:var(--t);padding-inline:16px 8px;border-block-end:1px solid var(--g-edge)}
 .hdr .bm{width:32px;height:32px;flex:none}
-.hdr h1{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.1em;color:var(--ink);padding-inline:8px}
+.hdr h1{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.1em;color:var(--text);padding-inline:8px}
 .hdr .seg,.hdr .btn{flex:none}
-.tnav{display:flex;align-items:center;gap:8px;min-height:var(--t);padding-inline:24px;color:#fff}
+.tnav{display:flex;align-items:center;gap:8px;min-height:var(--t);padding-inline:24px;color:var(--on-bar);--ring-in:var(--ring-in-bar);--ring-out:var(--ring-out-bar)}
 .tnav .brand{display:flex;align-items:center;gap:8px;font-weight:700;margin-inline-end:16px}
 .tnav .brand .bm{width:32px;height:32px}
-.tnav a.n{color:#fff;text-decoration:none;padding-inline:16px;min-height:44px;display:flex;align-items:center;border-radius:999px;white-space:nowrap;font-weight:600}
-.tnav a.n[aria-current]{background:rgba(38,47,35,.34)}
+.tnav a.n{color:var(--on-bar);text-decoration:none;padding-inline:16px;min-height:44px;display:flex;align-items:center;border-radius:999px;white-space:nowrap;font-weight:600}
+.tnav a.n[aria-current]{background:var(--bar-active)}
 .tnav a.n:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
-.tnav .sp{flex:1}.tnav .btn.ic{color:#fff}
-@media (hover:hover){.tnav .btn.ic:hover{--bg-h:rgba(255,255,255,.16)}}
+.tnav .sp{flex:1}.tnav .btn.ic{color:var(--on-bar)}
+@media (hover:hover){.tnav .btn.ic:hover{--bg-h:var(--bar-hover)}}
 .bnav{display:flex;border-block-start:1px solid var(--g-edge)}
-.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--b);color:var(--ink);text-decoration:none;font-size:.85em;font-weight:600}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--b);color:var(--text);text-decoration:none;font-size:.85em;font-weight:600}
 .bnav a .ph{box-sizing:content-box;width:24px;height:24px;padding:4px 16px;border-radius:999px}
-.bnav a[aria-current] .ph{background:rgba(186,200,177,.85);color:var(--forest);box-shadow:var(--g-hi)}
+.bnav a[aria-current] .ph{background:var(--track);color:var(--text-accent);box-shadow:var(--g-hi)}
 .bnav a .ph{transition:background-color .15s}
-@media (hover:hover){.bnav a:not([aria-current]):hover .ph{background:rgba(255,255,255,.55)}}
-.bnav a:active .ph{background:rgba(64,78,59,.16)}
+@media (hover:hover){.bnav a:not([aria-current]):hover .ph{background:var(--track-hover)}}
+.bnav a:active .ph{background:var(--track-press)}
+/* logo: the light mark on light surfaces, the dark-surface mark on dark (token-driven, works for System too) */
+.bm.l{display:var(--logo-l)}.bm.d{display:var(--logo-d)}.tnav .bm.l{display:none}.tnav .bm.d{display:inline}
+/* account menu with the theme switch (D-075) */
+.acc{position:absolute;z-index:7;inset-inline-end:8px;inset-block-start:calc(var(--t) + 8px);width:min(280px,calc(100% - 16px));padding:16px;border-radius:24px;color:var(--text);display:grid;gap:16px}
+.acc h2{font-size:1em;color:var(--text)}.acc .seg{justify-self:stretch}
+.ready .acc{transition:opacity .25s,visibility 0s}
+.acc[hidden]{display:none!important}
 .bnav a:focus-visible{outline:2px solid transparent;box-shadow:inset 0 0 0 2px var(--ring-in),inset 0 0 0 4px var(--ring-out)}
 .st{display:inline-flex;align-items:center;gap:8px;font-weight:600}
 /* ===== imagery and map objects (the map never mirrors) ===== */
-.map{position:absolute;inset:0;direction:ltr;background:#9C9479}
+.map{position:absolute;inset:0;direction:ltr;background:var(--map-bg)}
 .map svg.full{position:absolute;inset:0;width:100%;height:100%;display:block}
-.img text{font-family:var(--f);font-size:22px;fill:rgba(255,255,255,.82);stroke:rgba(18,26,20,.5);stroke-width:3;paint-order:stroke}
-.dlabel{position:absolute;transform:translate(-50%,-50%);padding:0 8px;border-radius:8px;background:rgba(245,245,245,.92);color:var(--forest);font-weight:700;font-size:.85em;white-space:nowrap}
-.mk{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--forest);display:grid;place-items:center;box-shadow:0 0 0 1.5px rgba(38,47,35,.55);cursor:pointer}
+.img text{font-family:var(--f);font-size:22px;fill:var(--map-label);stroke:var(--map-label-stroke);stroke-width:3;paint-order:stroke}
+.dlabel{position:absolute;transform:translate(-50%,-50%);padding:0 8px;border-radius:8px;background:var(--plate-2);color:var(--text-accent);font-weight:700;font-size:.85em;white-space:nowrap}
+.mk{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;padding:0;border:0;border-radius:50%;background:var(--map-mk);color:var(--map-mk-fg);display:grid;place-items:center;box-shadow:0 0 0 1.5px var(--map-mk-line);cursor:pointer}
 .mk .ph{width:16px;height:16px}.mk .sb{position:absolute;inset-block-end:-5px;inset-inline-end:-5px;width:16px;height:16px}
 .mk::after{content:"";position:absolute;inset:-8px;border-radius:50%}
-.mk.sel,.mk.hl{box-shadow:0 0 0 3px var(--forest),0 0 0 5px #fff}
+.mk.sel,.mk.hl{box-shadow:0 0 0 3px var(--map-mk-sel),0 0 0 5px var(--map-mk)}
 .mk.sel{width:36px;height:36px;z-index:2}.mk.sel .ph{width:20px;height:20px}
-.mk:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 3px var(--forest),0 0 0 5px #fff}
-.cl{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;border:0;border-radius:50%;color:var(--ink);font:inherit;font-size:.85em;font-weight:700;box-shadow:0 0 0 2px #fff;cursor:pointer}
-.cl::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}.cl span{position:relative}
+.mk:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 3px var(--map-mk-sel),0 0 0 5px var(--map-mk)}
+.cl{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;border:0;border-radius:50%;color:var(--map-ink);font:inherit;font-size:.85em;font-weight:700;box-shadow:0 0 0 2px var(--map-mk);cursor:pointer}
+.cl::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--map-mk)}.cl span{position:relative}
 .cl.s1{width:44px;height:44px}.cl.s2{width:52px;height:52px}.cl.s3{width:60px;height:60px}
-.cl:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 2px #fff,0 0 0 5px var(--forest)}
+.cl:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 2px var(--map-mk),0 0 0 5px var(--map-mk-sel)}
 .pop{position:absolute;width:320px;z-index:4}
 html[dir=rtl] .pop .card{direction:rtl}
 .pop:not([hidden]) .card{animation:gin .25s var(--ease)}
 /* phone: search pill + status chips */
 .topph{position:absolute;inset-inline:0;inset-block-start:calc(var(--t) + 8px);z-index:3}
-.sbox{display:flex;align-items:center;gap:8px;min-height:48px;margin-inline:16px;padding-inline:16px 2px;background:rgba(255,255,255,.94);color:var(--forest);border-radius:999px;box-shadow:var(--shadow)}
-.sbox input{flex:1;min-width:0;border:0;font:inherit;background:none;color:var(--ink);min-height:44px;outline:none}.sbox input::placeholder{color:var(--ink2);opacity:1}
-.sbox:focus-within{box-shadow:var(--shadow),0 0 0 2px var(--paper),0 0 0 5px var(--forest)}
-.sbox.f{margin:0;background:#fff;box-shadow:none;border:1px solid var(--slate)}.sbox.f:focus-within{box-shadow:0 0 0 2px var(--paper),0 0 0 5px var(--forest)}
-.badge{position:absolute;inset-block-start:2px;inset-inline-end:2px;min-width:20px;height:20px;border-radius:10px;background:var(--forest);color:#fff;font-size:.85em;line-height:1;display:grid;place-items:center;padding-inline:4px}
+.sbox{display:flex;align-items:center;gap:8px;min-height:48px;margin-inline:16px;padding-inline:16px 2px;background:var(--plate);color:var(--text-accent);border-radius:999px;box-shadow:var(--shadow)}
+.sbox input{flex:1;min-width:0;border:0;font:inherit;background:none;color:var(--text);min-height:44px;outline:none}.sbox input::placeholder{color:var(--text-2);opacity:1}
+.sbox:focus-within{box-shadow:var(--shadow),0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.sbox.f{margin:0;background:var(--field);box-shadow:none;border:1px solid var(--line-strong)}.sbox.f:focus-within{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.badge{position:absolute;inset-block-start:2px;inset-inline-end:2px;min-width:20px;height:20px;border-radius:10px;background:var(--primary-solid);color:var(--on-primary);font-size:.85em;line-height:1;display:grid;place-items:center;padding-inline:4px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 16px}
-.chip{position:relative;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--mist);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:background-color .15s}
+.chip{position:relative;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--surface-2);color:var(--text);font:inherit;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:background-color .15s}
 .chip::after{content:"";position:absolute;inset-block:-2px;inset-inline:0}
-.chip[aria-pressed=true]{background:var(--forest);color:#fff}
+.chip[aria-pressed=true]{background:var(--primary-solid);color:var(--on-primary)}
 .chip:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
-@media (hover:hover){.chip[aria-pressed=false]:hover{background:var(--jade)}}
+@media (hover:hover){.chip[aria-pressed=false]:hover{background:var(--sel)}}
 /* status chips floating over the map = ONE glass container (level 1, Ink text); the selected chip is prominent glass */
 .on-map .chips{margin:8px 16px 0;padding:4px;border-radius:999px;gap:4px}
-.on-map .chip{background:transparent;color:var(--ink)}
-.on-map .chip[aria-pressed=true]{background:var(--p-shade),var(--g-ptint);color:#fff;box-shadow:var(--hi-pri)}
-@media (hover:hover){.on-map .chip[aria-pressed=false]:hover{background:rgba(255,255,255,.55)}.on-map .chip[aria-pressed=true]:hover{background:var(--p-shade),var(--g-ptint-h)}}
-.on-map .chip:active{background:rgba(64,78,59,.16);box-shadow:var(--hi-press)}.on-map .chip[aria-pressed=true]:active{background:var(--p-shade),var(--g-ptint-a)}
+.on-map .chip{background:transparent;color:var(--text)}
+.on-map .chip[aria-pressed=true]{background:var(--p-shade),var(--primary);color:var(--on-primary);box-shadow:var(--hi-pri)}
+@media (hover:hover){.on-map .chip[aria-pressed=false]:hover{background:var(--hover-g)}.on-map .chip[aria-pressed=true]:hover{background:var(--p-shade),var(--primary-h)}}
+.on-map .chip:active{background:var(--press);box-shadow:var(--hi-press)}.on-map .chip[aria-pressed=true]:active{background:var(--p-shade),var(--primary-a)}
 /* search pill expands on focus (morph: margin, height) while the chip container fades out */
 .ready .sbox{transition:margin-inline var(--dur) var(--ease),min-height var(--dur) var(--ease),box-shadow .2s}
 .ready .on-map .chips{transition:opacity .2s,visibility 0s}
 .on-map:has(.sbox input:focus) .sbox{margin-inline:8px;min-height:56px}
 .on-map:has(.sbox input:focus) .chips{opacity:0;visibility:hidden}
 /* map controls: one glass stack on the start side (right in Arabic, left in English; D-066) */
-.mctl{position:absolute;inset-inline-start:16px;inset-block-start:calc(var(--t) + 120px);z-index:3;display:flex;flex-direction:column;align-items:center;padding:4px;border-radius:26px}
-.mctl hr{width:24px;height:1px;border:0;margin:4px 0;background:var(--slate)}
+.mctl{position:absolute;inset-inline-start:16px;inset-block-start:calc(var(--t) + 120px);z-index:3;display:flex;flex-direction:column;align-items:center;padding:4px;border-radius:24px}
+.mctl hr{width:24px;height:1px;border:0;margin:4px 0;background:var(--line-g)}
+/* D-077: tools are a little smaller: 38 px visual, 18 px icon, 44 px tap area (the ::after extends it by 3 px each side) */
+.mctl .btn.ic{width:38px;height:38px;margin:3px 0}.mctl .btn.ic .ph{width:18px;height:18px}
+.mctl .btn.ic::after{content:"";position:absolute;inset:-3px;border-radius:50%}
 .ready .mctl{transition:opacity .25s,visibility 0s}
 @container (min-width:1024px){.mctl{inset-block-start:calc(var(--t) + 16px)}}
-/* legend chip + scale + attribution = ONE glass container (chip level, no second pill) */
-.mapfoot{position:absolute;inset-inline-start:16px;inset-block-end:calc(var(--b) + var(--sh) + 16px);z-index:3;display:grid;justify-items:stretch;padding:4px;border-radius:24px}
-.lgd{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:20px 20px 8px 8px;background:transparent;color:var(--forest);font:inherit;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;border-block-end:1px solid rgba(108,132,128,.5);transition:background-color .15s}
-.lgd::after{content:"";position:absolute;inset-block:-2px;inset-inline:0}
-.lgd .sy{width:16px;height:16px;margin-inline-end:-4px}.lgd .sy+.sy{margin-inline-start:0}
-@media (hover:hover){.lgd:hover{background:rgba(255,255,255,.6)}}.lgd:active{background:rgba(64,78,59,.16);box-shadow:var(--hi-press)}
+/* D-077: the legend is a tiny glass icon button (32 px visual, 44 px tap area) that morphs into a small legend card; the scale and attribution are their own plate */
+.mapfoot{position:absolute;inset-inline-start:16px;inset-block-end:calc(var(--b) + var(--sh) + 16px);z-index:3;display:grid;justify-items:start;gap:8px}
+.lgw{position:relative;width:32px;height:32px}
+.lgd{position:absolute;inset-block-end:0;inset-inline-start:0;z-index:2;width:32px;height:32px;padding:0;border:1px solid var(--g-edge);border-radius:50%;display:grid;place-items:center;color:var(--text-accent);cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:background-color .15s}
+.lgd .ph{width:18px;height:18px}
+.lgd::before{content:"";position:absolute;inset:-6px;border-radius:50%}
+@media (hover:hover){.lgd:hover{background-color:var(--hover-g)}}.lgd:active{background-color:var(--press);box-shadow:var(--hi-press)}
 .lgd:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
-.mapinfo{display:flex;align-items:center;gap:8px;min-height:28px;padding:0 12px;color:var(--ink);font-size:.85em}
-.scale{display:inline-block;width:48px;height:8px;border:2px solid var(--ink);border-block-start:0}
+/* open: the button's glass merges into the card (no glass on glass) */
+.lgd[aria-expanded=true]{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent;box-shadow:none}
+.lgcard{position:absolute;inset-block-end:0;inset-inline-start:0;z-index:1;width:32px;height:32px;border-radius:16px;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;color:var(--text)}
+.lgcard.open{width:280px;height:var(--gh,220px);border-radius:20px;opacity:1;visibility:visible;pointer-events:auto}
+.ready .lgcard{transition:width var(--dur) var(--ease),height var(--dur) var(--ease),border-radius var(--dur) var(--ease),opacity .25s,visibility 0s linear var(--dur)}
+.ready .lgcard.open{transition:width var(--dur) var(--ease),height var(--dur) var(--ease),border-radius var(--dur) var(--ease),opacity .25s,visibility 0s}
+.lgi{inline-size:278px;padding:12px 16px 48px;opacity:0}.lgcard.open .lgi{opacity:1}.ready .lgi{transition:opacity .2s}.ready .lgcard.open .lgi{transition:opacity .2s .1s}
+.lgi h2{margin-block-end:4px;color:var(--text)}
+.lgi .st,.lgi .lr{min-height:32px;display:flex;align-items:center;gap:8px;color:var(--text);font-size:.85em}
+.lgi .lr{font-weight:400;align-items:flex-start;padding-block:4px}.lgi .lr span.t{flex:1;min-width:0}
+.mkm{position:relative;flex:none;width:28px;height:28px;border-radius:50%;background:var(--map-mk);color:var(--map-mk-fg);display:grid;place-items:center;box-shadow:0 0 0 1.5px var(--map-mk-line)}
+.mkm .ph{width:16px;height:16px}.mkm .sb{position:absolute;inset-block-end:-5px;inset-inline-end:-5px;width:16px;height:16px}
+.clm{position:relative;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--good) 0 45%,var(--map-mk) 45% 48%,var(--maint) 48% 78%,var(--map-mk) 78% 81%,var(--out) 81% 97%,var(--map-mk) 97% 100%);box-shadow:0 0 0 1.5px var(--map-mk)}
+.clm::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--map-mk)}
+.mapinfo{display:flex;align-items:center;gap:8px;min-height:28px;padding:0 12px;border-radius:8px;background:var(--plate-2);color:var(--text);font-size:.85em}
+.scale{display:inline-block;width:48px;height:8px;border:2px solid var(--text);border-block-start:0}
 /* phone: while a tall sheet is open, keep the start side clear of the stack */
-@container (max-width:1023px){.app.lyr-open .mctl{opacity:0;visibility:hidden;pointer-events:none}.app.hide-foot .mapfoot{display:none}.app.hide-lgd .lgd{display:none}}
+@container (max-width:1023px){.app.lyr-open .mctl{opacity:0;visibility:hidden;pointer-events:none}.app.hide-foot .mapfoot{display:none}.app.hide-lgd .lgw{display:none}}
 /* phone bottom sheet: ONE glass shape. Its height morphs between peek, asset card and results list (JS sets --sh to the content height); content cross-fades in. */
 .sheet{position:absolute;inset-inline:0;inset-block-end:var(--b);z-index:5;height:var(--sh);overflow:hidden;border-radius:24px 24px 0 0;border-block-end:0;padding:0}
 .si{padding:0 16px 16px}
@@ -170,44 +249,46 @@ html[dir=rtl] .pop .card{direction:rtl}
 .ready .sheet.off{transition:height var(--dur) var(--ease),opacity .25s,visibility 0s linear .25s}
 .si>:not([hidden]),.lyr .li div:not([hidden]){animation:gin .25s var(--ease)}
 .grab{position:relative;display:flex;justify-content:center;align-items:center;width:100%;height:24px;padding:0;border:0;background:none;cursor:pointer;outline:2px solid transparent}
-.grab::before{content:"";width:40px;height:4px;border-radius:2px;background:var(--ink2)}
+.grab::before{content:"";width:40px;height:4px;border-radius:2px;background:var(--text-2)}
 .grab::after{content:"";position:absolute;inset-block:-10px;inset-inline:0}
 .grab:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out);border-radius:12px}
-.peek{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:48px}
-.peek p{margin:0;font-weight:600;color:var(--ink)}
-.sk{height:16px;border-radius:8px;background:linear-gradient(90deg,var(--mist),#F7F7F7,var(--mist));background-size:200% 100%;animation:sh 1.4s linear infinite}
+/* D-076: the primary action is the FIRST child, so it sits on the start side (right in Arabic, left in English); the count goes to the end side with margin-inline-start:auto */
+.peek{display:flex;align-items:center;justify-content:flex-start;gap:16px;flex-wrap:wrap;min-height:48px}
+.peek p{margin:0;font-weight:600;color:var(--text);margin-inline-start:auto}
+.peek p:first-child{margin-inline-start:0}.peek[role] p{margin-inline-start:0;flex:1 1 12em}
+.sk{height:16px;border-radius:8px;background:linear-gradient(90deg,var(--surface-2),var(--surface-3),var(--surface-2));background-size:200% 100%;animation:sh 1.4s linear infinite}
 @keyframes sh{to{background-position:-200% 0}}
-.thumb{width:72px;height:72px;border-radius:16px;flex:none;background:linear-gradient(135deg,#9BAA8C,#5E7252)}
-.thumb.none{background:var(--paper);border:1px dashed var(--slate);color:var(--ink2);font-size:.85em;line-height:1.3;display:grid;place-items:center;text-align:center;padding:4px}
+.thumb{width:72px;height:72px;border-radius:16px;flex:none;background:linear-gradient(135deg,var(--ph-1),var(--ph-2))}
+.thumb.none{background:var(--surface);border:1px dashed var(--line-strong);color:var(--text-2);font-size:.85em;line-height:1.3;display:grid;place-items:center;text-align:center;padding:4px}
 .acard .top{display:flex;gap:16px;align-items:flex-start;margin-block-end:16px}
-.acard .grow{flex:1;min-width:0}.acard b{display:block;overflow-wrap:anywhere;color:var(--ink)}.acard small{display:block;color:var(--forest);font-size:.85em;font-weight:600}
-.card{border-radius:24px;padding:16px;color:var(--ink)}
+.acard .grow{flex:1;min-width:0}.acard b{display:block;overflow-wrap:anywhere;color:var(--text)}.acard small{display:block;color:var(--text-accent);font-size:.85em;font-weight:600}
+.card{border-radius:24px;padding:16px;color:var(--text)}
 /* layers panel: phone = rises from the bottom as a sheet; desktop = grows out of the layers button (size and radius morph) */
-.lyr{position:absolute;inset-inline:0;inset-block-end:var(--b);z-index:5;height:0;overflow:hidden;border-radius:24px 24px 0 0;border-block-end:0;padding:0;color:var(--ink);opacity:0;visibility:hidden;pointer-events:none}
+.lyr{position:absolute;inset-inline:0;inset-block-end:var(--b);z-index:5;height:0;overflow:hidden;border-radius:24px 24px 0 0;border-block-end:0;padding:0;color:var(--text);opacity:0;visibility:hidden;pointer-events:none}
 .lyr.open{height:var(--lh,320px);opacity:1;visibility:visible;pointer-events:auto}
 .li{padding:0 16px 16px}
 .ready .lyr{transition:height var(--dur) var(--ease),width var(--dur) var(--ease),border-radius var(--dur) var(--ease),opacity .25s,visibility 0s linear var(--dur)}
 .ready .lyr.open{transition:height var(--dur) var(--ease),width var(--dur) var(--ease),border-radius var(--dur) var(--ease),opacity .25s,visibility 0s}
 .li{opacity:0}.lyr.open .li{opacity:1}.ready .li{transition:opacity .2s}.ready .lyr.open .li{transition:opacity .2s .1s}
 .lyr .lh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-inline-end:-8px}
-.lyr h2{color:var(--ink)}.lyr h3{margin-block:8px 0;color:var(--ink)}
-.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;color:var(--ink)}
-.sw input{width:44px;height:24px;accent-color:var(--forest)}
+.lyr h2{color:var(--text)}.lyr h3{margin-block:8px 0;color:var(--text)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;color:var(--text)}
+.sw input{width:44px;height:24px;accent-color:var(--primary-solid)}
 .lg{list-style:none;margin:0;padding:0}.lg li{min-height:40px}.lg .st{min-height:40px}
 .ban{display:flex;gap:8px;align-items:flex-start;padding:8px 16px;border-radius:16px;margin-block:8px}
 .ban.w{background:var(--w-bg);color:var(--w-ink)}.ban.e{background:var(--e-bg);color:var(--e-ink)}.ban p{margin:0}
-@container (min-width:1024px){.lyr{inset-inline:72px auto;inset-block:calc(var(--t) + 161px) auto;width:44px;height:44px;border-radius:22px;border-block-end:1px solid var(--g-edge)}.lyr.open{width:304px;height:var(--lh,320px);border-radius:24px}.li{inline-size:302px}.lyr .grab{display:none}}
+@container (min-width:1024px){.lyr{inset-inline:72px auto;inset-block:calc(var(--t) + 164px) auto;width:44px;height:44px;border-radius:22px;border-block-end:1px solid var(--g-edge)}.lyr.open{width:304px;height:var(--lh,320px);border-radius:24px}.li{inline-size:302px}.lyr .grab{display:none}}
 /* desktop: results panel (solid) */
-.panel{position:absolute;inset-block:var(--t) 0;inset-inline-start:0;width:360px;z-index:4;display:flex;flex-direction:column;background:var(--paper);border-inline-end:1px solid var(--line)}
+.panel{position:absolute;inset-block:var(--t) 0;inset-inline-start:0;width:360px;z-index:4;display:flex;flex-direction:column;background:var(--surface);color:var(--text);border-inline-end:1px solid var(--line)}
 .panel .pt{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 16px 0}
 .panel .chips{flex-wrap:wrap;overflow:visible;padding:0}.panel .count{margin:0;padding:8px 16px;font-weight:600}
 .rows{list-style:none;margin:0;padding:0 8px 16px;overflow:auto;flex:1}
-.row{display:flex;align-items:center;gap:16px;width:100%;min-height:64px;padding:8px;border:0;border-radius:16px;background:none;text-align:start;font:inherit;color:var(--ink);cursor:pointer;outline:2px solid transparent}
-.row:hover,.row.hl{background:rgba(186,200,177,.5)}.row[aria-current=true]{background:var(--jade)}
+.row{display:flex;align-items:center;gap:16px;width:100%;min-height:64px;padding:8px;border:0;border-radius:16px;background:none;text-align:start;font:inherit;color:var(--text);cursor:pointer;outline:2px solid transparent}
+.row:hover,.row.hl{background:var(--sel-soft)}.row[aria-current=true]{background:var(--sel)}
 .row:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
-.row .cb{width:40px;height:40px;border-radius:50%;background:var(--mist);display:grid;place-items:center;color:var(--forest);flex:none}
-.row .rt{flex:1;min-width:0}.row b{display:block;overflow-wrap:anywhere}.row .no{color:var(--ink2);font-size:.85em}.row[aria-current=true] .no{color:var(--ink)}
-.row small{display:flex;align-items:center;gap:8px;font-size:.85em;color:var(--ink)}
+.row .cb{width:40px;height:40px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;color:var(--text-accent);flex:none}
+.row .rt{flex:1;min-width:0}.row b{display:block;overflow-wrap:anywhere}.row .no{color:var(--text-2);font-size:.85em}.row[aria-current=true] .no{color:var(--text)}
+.row small{display:flex;align-items:center;gap:8px;font-size:.85em;color:var(--text)}
 .sheet .rows{max-height:216px;margin-inline:-8px;padding-inline:0}
 .skrow{height:64px;margin:0 8px 8px;border-radius:16px}
 .pmsg{padding:16px;display:grid;gap:16px;justify-items:start}.pmsg p{margin:0}
@@ -236,9 +317,14 @@ html[dir=rtl] .pop .card{direction:rtl}
 <symbol id="mark" viewBox="0 0 64 64"><defs><linearGradient id="ga-t6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E7252"/><stop offset="1" stop-color="#404E3B"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ga-t6)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z" fill="#F5F5F5"/><g fill="#404E3B"><rect x="23" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="33.5" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="23" y="28" width="7.5" height="7.5" rx="2"/></g><rect x="33.5" y="28" width="7.5" height="7.5" rx="2" fill="#7B9669"/></symbol>
 <symbol id="mark-d" viewBox="0 0 64 64"><defs><linearGradient id="ga-t6d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5F5F5"/><stop offset="1" stop-color="#E6E6E6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ga-t6d)"/><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z" fill="#262F23"/><g fill="#F5F5F5"><rect x="23" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="33.5" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="23" y="28" width="7.5" height="7.5" rx="2"/></g><rect x="33.5" y="28" width="7.5" height="7.5" rx="2" fill="#7B9669"/></symbol>
 <!-- status shapes: Good = blue circle + check; Needs maintenance = amber triangle + "!"; Out of service = red square + X (D-066, D-071) -->
-<symbol id="s-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1A62B5" stroke="#fff" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="s-maint" viewBox="0 0 24 24"><path d="M12 2.5 22.5 21h-21z" fill="#F0B323" stroke="#5C4200" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5M12 17.6v.2" stroke="#3D2C00" stroke-width="2.4" stroke-linecap="round"/></symbol>
-<symbol id="s-out" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="#B3261E" stroke="#fff" stroke-width="2"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<!-- colours come from the status tokens (CSS variables inherit into <use>), so the three shapes re-colour per theme -->
+<symbol id="s-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" style="fill:var(--good);stroke:var(--st-ring,#fff)" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" style="stroke:var(--st-ring,#fff)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-maint" viewBox="0 0 24 24"><path d="M12 2.5 22.5 21h-21z" style="fill:var(--maint);stroke:var(--maint-line,#5C4200)" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5M12 17.6v.2" style="stroke:var(--maint-mark,#3D2C00)" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="s-out" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="2.5" style="fill:var(--out);stroke:var(--st-ring,#fff)" stroke-width="2"/><path d="M8 8l8 8M16 8l-8 8" style="stroke:var(--st-ring,#fff)" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="ph-list-bullets" viewBox="0 0 256 256"><path d="M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z"/></symbol>
+<symbol id="ph-sun"viewBox="0 0 256 256"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
+<symbol id="ph-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+<symbol id="ph-desktop" viewBox="0 0 256 256"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24h72v16H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V200h72a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40ZM48,56H208a8,8,0,0,1,8,8v80H40V64A8,8,0,0,1,48,56ZM208,184H48a8,8,0,0,1-8-8V160H216v16A8,8,0,0,1,208,184Z"/></symbol>
 </svg>
 
 <div class="wf" dir="ltr"><b>06 Map</b>
@@ -246,13 +332,16 @@ html[dir=rtl] .pop .card{direction:rtl}
 <button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
 <label>Role <select data-sel="role"><option value="viewer">Viewer</option><option value="de">Data Entry</option><option value="admin">System Administrator</option></select></label>
 <label>State <select data-sel="state"><option value="default">Province view: clusters</option><option value="zoomed">Street level: markers</option><option value="popup">Marker selected</option><option value="nophoto">Selected: imported, no photo</option><option value="list">Phone: sheet expanded to results</option><option value="layers">Layers and legend open</option><option value="nobound">Boundary layers unavailable</option><option value="filtered">Filtered by status chip</option><option value="search">Search GA-000010</option><option value="empty">No match</option><option value="loading">Loading assets</option><option value="error">Assets failed to load</option></select></label>
+<button type="button" data-go="acct" data-acct aria-expanded="false">Account menu (theme switch)</button>
+<button type="button" data-go="legend">Legend card</button>
+<label>Theme <select data-sel="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 <label><input type="checkbox" id="keys"> Show text keys</label>
 <label><input type="checkbox" id="mo" checked> Play transitions</label></div>
 
 <div class="stage"><div class="device"><div class="app" id="app">
 
 <nav class="tnav on-desk on-dark" data-al="nav.main">
- <span class="brand"><svg class="bm" style="width:32px;height:32px" aria-hidden="true"><use href="#mark-d"/></svg><span data-k="app.name"></span></span>
+ <span class="brand"><svg class="bm d" style="width:32px;height:32px" aria-hidden="true"><use href="#mark-d"/></svg><span data-k="app.name"></span></span>
  <a class="n" href="06-map.html" aria-current="page" data-k="nav.map"></a>
  <a class="n" href="03-asset-list.html" data-k="nav.assets"></a>
  <a class="n" href="09-import.html" data-ro="admin de" data-k="action.import"></a>
@@ -263,14 +352,25 @@ html[dir=rtl] .pop .card{direction:rtl}
  <span class="sp"></span>
  <a class="btn pri inv" href="05-asset-form.html" data-ro="admin de"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
  <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
- <a class="btn ic" href="02-home-navigation.html#state=account" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></a>
+ <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
 </nav>
 <header class="hdr on-phone">
- <svg class="bm" role="img" data-al="app.name"><use href="#mark"/></svg>
+ <svg class="bm l" role="img" data-al="app.name"><use href="#mark"/></svg>
+ <svg class="bm d" role="img" data-al="app.name"><use href="#mark-d"/></svg>
  <h1 data-k="nav.map"></h1>
  <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
- <a class="btn ic" href="02-home-navigation.html#state=account" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></a>
+ <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
 </header>
+<!-- account menu: holds the theme switch (D-075). The full account menu belongs to screen 02 (Step B); this is the minimum to show the switch in place. Glass level 2, one layer. -->
+<div class="acc" id="acc" role="dialog" aria-labelledby="acch" hidden>
+ <h2 id="acch" data-k="theme.label"></h2>
+ <div class="seg s3" role="group" data-al="theme.label" data-theme-seg>
+  <button type="button" data-s="theme:system" data-al="theme.system" title=""><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg></button>
+  <button type="button" data-s="theme:light" data-al="theme.light"><svg class="ph" aria-hidden="true"><use href="#ph-sun"/></svg></button>
+  <button type="button" data-s="theme:dark" data-al="theme.dark"><svg class="ph" aria-hidden="true"><use href="#ph-moon"/></svg></button>
+ </div>
+ <a class="btn sec" href="02-home-navigation.html#state=account"><span data-k="nav.account"></span></a>
+</div>
 
 <!-- desktop: results panel, solid, synced with the map -->
 <aside class="panel on-desk" data-al="list.results">
@@ -316,7 +416,7 @@ html[dir=rtl] .pop .card{direction:rtl}
    <text x="790" y="440" lang="ar" opacity=".6" style="font-size:26px">الخليج العربي</text>
   </svg>
   <!-- live district layer from the map service -->
-  <svg class="full" viewBox="0 0 100 100" preserveAspectRatio="none" data-st="layers" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.5"><path vector-effect="non-scaling-stroke" d="M4 22 40 18 44 52 6 58z"/><path vector-effect="non-scaling-stroke" d="M40 18 62 14 62 50 44 52z"/><path vector-effect="non-scaling-stroke" d="M6 58 44 52 48 90 8 94z"/></g></svg>
+  <svg class="full" viewBox="0 0 100 100" preserveAspectRatio="none" data-st="layers" aria-hidden="true"><g fill="none" style="stroke:var(--map-line)" stroke-width="2.5"><path vector-effect="non-scaling-stroke" d="M4 22 40 18 44 52 6 58z"/><path vector-effect="non-scaling-stroke" d="M40 18 62 14 62 50 44 52z"/><path vector-effect="non-scaling-stroke" d="M6 58 44 52 48 90 8 94z"/></g></svg>
   <span class="dlabel" data-st="layers" style="inset-inline-start:24%;inset-block-start:38%" data-k="data:d.olaya"></span>
   <span class="dlabel" data-st="layers" style="inset-inline-start:52%;inset-block-start:34%" data-k="data:d.rawdah"></span>
   <span class="dlabel" data-st="layers" style="inset-inline-start:27%;inset-block-start:74%" data-k="data:d.malaz"></span>
@@ -353,8 +453,18 @@ html[dir=rtl] .pop .card{direction:rtl}
  </div>
 
  <!-- small legend chip (opens the layers panel) and the Esri attribution with a scale bar -->
- <div class="mapfoot gc">
-  <button class="lgd" data-go="layers"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><svg class="sy" aria-hidden="true"><use href="#s-out"/></svg><span data-k="map.legend"></span></button>
+ <div class="mapfoot">
+  <div class="lgw" data-test="legend">
+   <div class="lgcard" id="lgcard" role="dialog" aria-labelledby="lgh"><div class="lgi" id="lgi">
+    <h2 id="lgh" data-k="map.legend"></h2>
+    <div class="st"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></div>
+    <div class="st"><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><span data-k="status.needs_maintenance"></span></div>
+    <div class="st"><svg class="sy" aria-hidden="true"><use href="#s-out"/></svg><span data-k="status.out_of_service"></span></div>
+    <div class="lr"><span class="mkm" aria-hidden="true"><svg class="ph" aria-hidden="true"><use href="#ph-lightbulb"/></svg><svg class="sb" aria-hidden="true"><use href="#s-good"/></svg></span><span class="t" data-k="legend.marker"></span></div>
+    <div class="lr"><span class="clm" aria-hidden="true"></span><span class="t" data-k="legend.cluster"></span></div>
+   </div></div>
+   <button class="lgd" id="lgbtn" type="button" data-go="legend" aria-expanded="false" aria-controls="lgcard" data-al="map.legend"><svg class="ph" aria-hidden="true"><use href="#ph-list-bullets"/></svg></button>
+  </div>
   <div class="mapinfo"><span class="scale" aria-hidden="true"></span><span data-k="map.scale"></span><bdi dir="ltr">Esri, Maxar</bdi></div>
  </div>
 
@@ -364,10 +474,7 @@ html[dir=rtl] .pop .card{direction:rtl}
   <button class="grab on-phone" data-go="default" data-al="sheet.toggle"></button>
   <div class="lh"><h2 id="lyh" data-k="boundary_layers"></h2><button class="btn ic" data-go="default" data-al="action.close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
   <div data-st="layers"><label class="sw"><span data-k="layer.districts"></span><input type="checkbox" role="switch" checked></label><label class="sw"><span data-k="layer.municipalities"></span><input type="checkbox" role="switch"></label></div>
-  <div data-st="nobound"><div class="ban w" role="status"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><p data-k="msg.boundaries_unavailable"></p></div><label class="sw"><span data-k="layer.districts"></span><input type="checkbox" role="switch" disabled></label><label class="sw"><span data-k="layer.municipalities"></span><input type="checkbox" role="switch" disabled></label></div>
-  <h3 data-k="map.legend"></h3>
-  <ul class="lg"><li class="st"><svg class="sy" aria-hidden="true"><use href="#s-good"/></svg><span data-k="status.good"></span></li><li class="st"><svg class="sy" aria-hidden="true"><use href="#s-maint"/></svg><span data-k="status.needs_maintenance"></span></li><li class="st"><svg class="sy" aria-hidden="true"><use href="#s-out"/></svg><span data-k="status.out_of_service"></span></li></ul>
-  </div>
+  <div data-st="nobound"><div class="ban w" role="status"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><p data-k="msg.boundaries_unavailable"></p></div><label class="sw"><span data-k="layer.districts"></span><input type="checkbox" role="switch" disabled></label><label class="sw"><span data-k="layer.municipalities"></span><input type="checkbox" role="switch" disabled></label></div>  </div>
  </section>
 
  <!-- phone bottom sheet: ONE glass shape (D-074). Peek, results list and asset card are contents of the same sheet; its height morphs between them. -->
@@ -376,13 +483,13 @@ html[dir=rtl] .pop .card{direction:rtl}
   <button class="grab" type="button" data-go="default" data-st="list" data-al="sheet.toggle" aria-expanded="true"></button>
   <button class="grab" type="button" data-go="zoomed" data-st="popup nophoto search" data-al="sheet.toggle"></button>
   <div class="peek" data-st="default zoomed filtered list">
-   <p data-count></p>
    <a class="btn pri" href="05-asset-form.html" data-ro="admin de"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
+   <p data-count></p>
   </div>
   <ul class="rows" data-rows data-st="list"></ul>
   <div class="peek" data-st="loading"><p role="status" data-k="map.loading"></p><div class="sk" style="flex:1;min-width:96px"></div></div>
-  <div class="peek" data-st="empty" role="status"><p data-k="msg.no_assets"></p><button class="btn sec" data-go="default"><span data-k="action.clear_filters"></span></button></div>
-  <div class="peek" data-st="error" role="alert"><p data-k="msg.load_failed"></p><button class="btn sec" data-go="default"><span data-k="action.retry"></span></button></div>
+  <div class="peek" data-st="empty" role="status"><button class="btn sec" data-go="default"><span data-k="action.clear_filters"></span></button><p data-k="msg.no_assets"></p></div>
+  <div class="peek" data-st="error" role="alert"><button class="btn sec" data-go="default"><span data-k="action.retry"></span></button><p data-k="msg.load_failed"></p></div>
  <!-- same sheet, marker selected: the asset card -->
  <div class="acard" data-st="popup nophoto search" role="dialog" aria-labelledby="pc">
   <div class="top"><span class="thumb" aria-hidden="true" data-st="!nophoto"></span><span class="thumb none" data-st="nophoto" data-k="import.no_photo"></span>
@@ -416,6 +523,9 @@ html[dir=rtl] .pop .card{direction:rtl}
 <li><b>Boundary layers</b> are the BO's map-service layers shown live (D-061): white outlines, labels on a Paper plate (0.92) in Forest. In English a district without an English name shows its Arabic name (D-064), here "حي الاختبار". Fixture names (Al Olaya, Al Malaz) are sample data.</li>
 <li><b>States:</b> loading = skeleton in the sheet or panel, the map stays usable; error and no match = a message with one action in the sheet or panel (no floating cards); boundaries unavailable = warning in the layers panel with disabled switches. Wording uses the glossary keys.</li>
 <li><b>Icons:</b> one family, Phosphor Regular (MIT), as an inline <code>&lt;symbol id="ph-…"&gt;</code> sprite. The paths are the official Phosphor SVGs from <code>brand/icons/sprite.svg</code> (filled, <code>fill: currentColor</code>, no stroke), pasted into the hidden sprite. The full list and mapping is in HO-004a. No emoji. Decorative icons are hidden from screen readers; icon buttons have an accessible name.</li>
+<li><b>Revision 5, map tools (D-077):</b> (1) the layers panel holds only the boundary switches (Districts, Municipalities) and the "unavailable" warning; the legend is no longer in it. (2) The legend is a tiny glass icon button (Phosphor <code>list-bullets</code>, 32 px visible, 44 px tap area) at the bottom start; it morphs into a small legend card (three status shapes with labels, a marker row and a cluster row); the button's glass merges into the card while it is open (no glass on glass). Tap the button again, the card's own button, or press Esc to close. Accessible name: Legend / دليل الرموز. The scale bar and the Esri attribution are a separate small plate. (3) The tool stack is one glass container with 38 px buttons, 18 px icons and 44 px tap areas. (4) The status filter chips show names only (phone rail and desktop panel); markers, result rows and the legend card keep the status shapes (NFR-014). Where the older bullets below still mention the Legend chip, the legend inside the layers panel or shapes on the chips, this bullet wins.</li>
+<li><b>Revision 5, primary action on the start side (D-076):</b> in the phone sheet the primary button is the first item, so it sits on the right in Arabic and on the left in English, and the result count is pushed to the end side with <code>margin-inline-start:auto</code> (logical CSS, no left or right). Loading, empty and error rows follow the same rule (Retry or Clear filters first, message after). The asset card's View details is full width, so it spans from the start side. The desktop top bar keeps Add asset at the end after the navigation (the usual header pattern).</li>
+<li><b>Revision 5, light and dark mode (D-075):</b> every colour in this file is a semantic token (<code>--bg --surface --text --text-2 --text-accent --primary --on-primary --secondary --glass-1 --glass-2 --chip --bar --line --good --maint --out ...</code>) with a light and a dark value; <code>data-theme="light|dark"</code> on <code>&lt;html&gt;</code> picks the set. System follows <code>prefers-color-scheme</code> and keeps following it; the choice is saved on the device (<code>localStorage</code>). The state bar has a Theme selector; the account button opens a small account menu with the three-way switch (desktop = System, sun = Light, moon = Dark, official Phosphor icons). The base map imagery and the map objects (white markers, cluster discs) are the same in both themes; the status shapes use the status tokens (blue, amber and red are lighter on dark). The logo switches between the light and dark mark through a token. Contrast table: brand board and HO-004a.</li>
 <li><b>Liquid Glass (D-074), translated to CSS:</b>
 <br>(1) <i>Containers.</i> Sibling glass controls are one shape: the control stack (zoom, my location, layers, inner dividers), the status chips floating over the map (one level-1 rail, Ink text), the Legend chip with the scale and Esri attribution (one chip-level shape), the language switch (one track, one thumb that slides) and the phone tab bar.
 <br>(2) <i>Where.</i> Glass only on the bars, the floating stack, the rail, the legend container, the sheet, the layers panel and the popover. Not on lists, rows, forms or the results panel (solid). Never nested: the buttons inside a glass surface are tints with an edge highlight and no blur of their own, and the search pill is a white plate. No two blurred layers overlap at any point.
@@ -430,7 +540,7 @@ html[dir=rtl] .pop .card{direction:rtl}
 
 <script>
 const K={
-'+lang.switch':['اللغة','Language'],
+'+lang.switch':['اللغة','Language'],'+legend.marker':['أصل: الرمز يبيّن التصنيف والشكل يبيّن الحالة.','Asset: the icon shows the category, the shape shows the status.'],'+legend.cluster':['مجموعة أصول: الرقم هو العدد والحلقة توزّع الحالات.','Group of assets: the number is the count, the ring splits the statuses.'],'+theme.label':['المظهر','Theme'],'+theme.system':['حسب الجهاز','System'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
 '+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.more':['المزيد','More'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],
 'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],
 'interactive_map':['الخريطة التفاعلية','Interactive map'],'search':['البحث','Search'],'filter':['التصفية','Filter'],'+search.placeholder':['ابحث برقم الأصل أو اسمه','Search by asset number or name'],
@@ -447,7 +557,7 @@ const K={
 '+msg.load_failed':['تعذّر تحميل البيانات. تحقق من الاتصال ثم حاول مرة أخرى.','The data couldn’t load. Check your connection and try again.']
 };
 const P=new Set();for(const k of Object.keys(K))if(k[0]=='+'){K[k.slice(1)]=K[k];P.add(k.slice(1));delete K[k]}
-const S={lang:'ar',w:375,state:'',role:'',chip:'all',sel:1},L=()=>S.lang=='ar',$$=q=>document.querySelectorAll(q),$=q=>document.querySelector(q);
+const S={lang:'ar',w:375,state:'',role:'',chip:'all',sel:1,theme:(()=>{try{return localStorage.getItem('ga-theme')||'system'}catch(e){return 'system'}})()},L=()=>S.lang=='ar',$$=q=>document.querySelectorAll(q),$=q=>document.querySelector(q);
 const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
 const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
 function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x in a){let r=a[x];r=Array.isArray(r)?r[L()?0:1]:typeof r=='number'?nf(r):'⁦'+dg(r)+'⁩';s=s.split('{'+x+'}').join(r)}return s}
@@ -468,9 +578,15 @@ const SS={good:['s-good','status.good'],maint:['s-maint','status.needs_maintenan
 const CNT={all:10000,good:7800,maint:2188,out:12};
 const CH=[['all'],['good'],['maint'],['out']];
 /* donut ring from the status mix (min visible slice 8%, white gaps) */
-function ring(g,m,o){const seg=[[g,'#1A62B5'],[m,'#F0B323'],[o,'#B3261E']].filter(s=>s[0]>0);if(seg.length==1)return seg[0][1];const t=g+m+o;let w=seg.map(s=>Math.max(s[0]/t*100,8));const sum=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/sum*100);let p=0,out=[];seg.forEach((s,i)=>{out.push(s[1]+' '+p+'% '+(p+w[i]-2)+'%','#fff '+(p+w[i]-2)+'% '+(p+w[i])+'%');p+=w[i]});return 'conic-gradient('+out.join(',')+')'}
+function ring(g,m,o){const seg=[[g,'var(--good)'],[m,'var(--maint)'],[o,'var(--out)']].filter(s=>s[0]>0);if(seg.length==1)return seg[0][1];const t=g+m+o;let w=seg.map(s=>Math.max(s[0]/t*100,8));const sum=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/sum*100);let p=0,out=[];seg.forEach((s,i)=>{out.push(s[1]+' '+p+'% '+(p+w[i]-2)+'%','var(--map-mk) '+(p+w[i]-2)+'% '+(p+w[i])+'%');p+=w[i]});return 'conic-gradient('+out.join(',')+')'}
 (function(){const box=$('#mk');A.forEach(a=>{const b=document.createElement('button');b.type='button';b.className='mk';b.id='m-'+a.id;b.dataset.id=a.id;b.dataset.test='marker';b.dataset.go='popup';b.dataset.status=a.s;b.style.insetInlineStart=a.x+'%';b.style.insetBlockStart=a.y+'%';b.innerHTML='<svg class="ph" aria-hidden="true"><use href="#ph-'+ICON[a.c]+'"/></svg><svg class="sb" aria-hidden="true"><use href="#'+SS[a.s][0]+'"/></svg>';box.appendChild(b)})})();
-function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';const dv=$('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
+const MQ=matchMedia('(prefers-color-scheme:dark)');
+/* theme (D-075): System follows the device and keeps following it; Light and Dark override. Saved on the device only. */
+function applyTheme(){const h=document.documentElement;h.dataset.theme=S.theme=='system'?(MQ.matches?'dark':'light'):S.theme;h.dataset.pref=S.theme;try{localStorage.setItem('ga-theme',S.theme)}catch(e){}}
+MQ.addEventListener&&MQ.addEventListener('change',()=>{if(S.theme=='system')applyTheme()});
+function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';applyTheme();
+ const lgo=!!S.legend;$('#lgcard').classList.toggle('open',lgo);$('#lgbtn').setAttribute('aria-expanded',String(lgo));
+ $('#acc').hidden=!S.acct;$$('[data-acct]').forEach(b=>b.setAttribute('aria-expanded',String(!!S.acct)));const dv=$('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
  const st=S.state;if(st!='filtered')S.chip='all';else if(S.chip=='all')S.chip='out';
  if(st=='search'||st=='nophoto')S.sel=1;
  const sel=['popup','nophoto','search'].includes(st),showAll=['zoomed','popup','nophoto','list'].includes(st);
@@ -483,7 +599,7 @@ function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr
  const cf=$('#cf');const left=CNT[S.chip]-A.filter(a=>a.s==S.chip).length;cf.dataset.g=S.chip=='good'?left:0;cf.dataset.m=S.chip=='maint'?left:0;cf.dataset.o=S.chip=='out'?left:0;
  $$('.cl').forEach(e=>{const g=+e.dataset.g,m=+e.dataset.m,o=+e.dataset.o,n=g+m+o;e.style.background=ring(g,m,o);e.className='cl '+(n<100?'s1':n<1000?'s2':'s3');e.dataset.test='cluster';e.innerHTML='<span>'+nf(n)+'</span>';e.setAttribute('aria-label',nf(n)+': '+(g?nf(g)+' '+tx('status.good')+', ':'')+(m?nf(m)+' '+tx('status.needs_maintenance')+', ':'')+(o?nf(o)+' '+tx('status.out_of_service'):''))});
  /* chips */
- $$('[data-chips]').forEach(c=>{c.innerHTML='';CH.forEach(([k])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.chip=k;b.setAttribute('aria-pressed',String(S.chip==k));b.innerHTML=(k=='all'?'':'<svg class="sy" aria-hidden="true"><use href="#'+SS[k][0]+'"/></svg>')+'<span>'+tx(k=='all'?'filter.all':SS[k][1])+'</span>';c.appendChild(b)})});
+ $$('[data-chips]').forEach(c=>{c.innerHTML='';CH.forEach(([k])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.chip=k;b.setAttribute('aria-pressed',String(S.chip==k));b.innerHTML='<span>'+tx(k=='all'?'filter.all':SS[k][1])+'</span>';c.appendChild(b)})});
  /* desktop rows */
  const vis=st=='filtered'?A.filter(a=>a.s==S.chip):st=='search'?[A[0]]:A;
  $$('[data-rows]').forEach(u=>{u.innerHTML='';vis.forEach(a=>{const li=document.createElement('li');li.innerHTML='<button class="row" type="button" data-test="result-row" data-go="popup" data-id="'+a.id+'"'+(sel&&a.id==S.sel?' aria-current="true"':'')+'><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-'+ICON[a.c]+'"/></svg></span><span class="rt"><b><bdi>'+a.nm+'</bdi></b><small><svg class="sy" aria-hidden="true"><use href="#'+SS[a.s][0]+'"/></svg>'+tx(SS[a.s][1])+'</small></span><span class="no"><bdi dir="ltr">'+dg(a.no)+'</bdi></span>';u.appendChild(li)})});
@@ -498,13 +614,17 @@ function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr
  $$('[data-st],[data-ro]').forEach(e=>{if(e.classList.contains('mk'))return;e.hidden=!((!e.dataset.st||ok(e.dataset.st,S.state))&&(!e.dataset.ro||ok(e.dataset.ro,S.role)))});
  $$('[data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel]);fit()}
 /* glass shapes size to their content: the sheet and the layers panel get an explicit height so the CSS can morph it */
-function fit(){const app=$('#app'),si=$('#si'),li=$('#li');app.style.setProperty('--sh',(si.offsetHeight||0)+'px');app.style.setProperty('--lh',(li.offsetHeight||320)+'px')}
-if(window.ResizeObserver){const ro=new ResizeObserver(fit);ro.observe($('#si'));ro.observe($('#li'))}
-$$('.wf [data-sel]').forEach(s=>S[s.dataset.sel]=s.value);
-{const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state']){let v=q.get(k);if(v==null)continue;if(k=='role'&&v=='de2')v='de';if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
+/* Esc closes the legend card and the account menu */
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&(S.legend||S.acct)){S.legend=false;S.acct=false;R()}});
+function fit(){const app=$('#app'),si=$('#si'),li=$('#li');app.style.setProperty('--gh',($('#lgi').offsetHeight||220)+'px');app.style.setProperty('--sh',(si.offsetHeight||0)+'px');app.style.setProperty('--lh',(li.offsetHeight||320)+'px')}
+if(window.ResizeObserver){const ro=new ResizeObserver(fit);ro.observe($('#si'));ro.observe($('#li'));ro.observe($('#lgi'))}
+$$('.wf [data-sel]').forEach(s=>{if(s.dataset.sel!='theme')S[s.dataset.sel]=s.value});
+{const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state','theme']){let v=q.get(k);if(v==null)continue;if(k=='role'&&v=='de2')v='de';if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');S[k]=k=='w'?+v:v;R();return}
 const c=e.target.closest('[data-chip]');if(c){S.chip=c.dataset.chip;S.state=S.chip=='all'?'default':'filtered';R();return}
-const g=e.target.closest('[data-go]');if(g){e.preventDefault();if(g.dataset.id)S.sel=+g.dataset.id;S.state=g.dataset.go;R();return}
+const g=e.target.closest('[data-go]');if(g&&g.dataset.go=='acct'){S.acct=!S.acct;R();return}
+if(g&&g.dataset.go=='legend'){S.legend=!S.legend;R();return}
+if(g){e.preventDefault();S.acct=false;S.legend=false;if(g.dataset.id)S.sel=+g.dataset.id;S.state=g.dataset.go;R();return}
 const a=e.target.closest('a[href*=".html"]');if(a){const[f,hs]=a.getAttribute('href').split('#');const p=new URLSearchParams(hs||'');p.set('lang',S.lang);p.set('w',S.w);if(S.role&&!p.has('role'))p.set('role',S.role);a.href=f+'#'+p;return}});
 /* hovering or focusing a result row rings its marker */
 function hl(e){$$('.mk.hl').forEach(m=>m.classList.remove('hl'));const r=e.target.closest&&e.target.closest('.row');if(r){const m=document.getElementById('m-'+r.dataset.id);if(m&&!m.hidden)m.classList.add('hl')}}

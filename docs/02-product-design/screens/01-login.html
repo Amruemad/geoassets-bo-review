@@ -5,80 +5,128 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GeoAssets wireframe: 01 Login</title>
 <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<script>/* theme before first paint: saved choice, else the device setting (D-075) */(function(){try{var p=localStorage.getItem('ga-theme')||'system';document.documentElement.dataset.theme=p=='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):p}catch(e){document.documentElement.dataset.theme='light'}})()</script>
 <style>
 /* IBM Plex Sans Arabic, self-hosted (D-017, D-071). Files go in brand/fonts/ (see README there); until then the system fallback is used. No network calls. */
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:local("IBM Plex Sans Arabic"),local("IBMPlexSansArabic-Regular"),url("../brand/fonts/IBMPlexSansArabic-Regular.woff2") format("woff2")}
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:local("IBM Plex Sans Arabic SemiBold"),local("IBMPlexSansArabic-SemiBold"),url("../brand/fonts/IBMPlexSansArabic-SemiBold.woff2") format("woff2")}
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:local("IBM Plex Sans Arabic Bold"),local("IBMPlexSansArabic-Bold"),url("../brand/fonts/IBMPlexSansArabic-Bold.woff2") format("woff2")}
 /* Jade pebble morning (D-071), minimalist pass (D-072). Tokens: brand/brand-board.html, design-system.md */
-:root{--sage:#7B9669;--mist:#E6E6E6;--forest:#404E3B;--slate:#6C8480;--jade:#BAC8B1;--paper:#F5F5F5;--ink:#262F23;--ink2:#465653;--forest-h:#4F6046;--forest-p:#303B2C;--forest-l:#5E7252;--line:#D0D7CC;--good:#1A62B5;--maint:#F0B323;--out:#B3261E;--e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--s-bg:#DAE1D6;--i-bg:#DFE3E2;--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;--ring-in:var(--paper);--ring-out:var(--forest);--ease:cubic-bezier(.2,.8,.2,1)}
+/* ===== Semantic colour tokens (D-075). Components use ONLY these. Light = default; dark = [data-theme=dark] on <html>. Same values as 06-map.html and the brand board. ===== */
+:root,[data-theme=light]{color-scheme:light;
+--bg:#E6E6E6;--surface:#F5F5F5;--surface-2:#E6E6E6;--field:#FFFFFF;
+--text:#262F23;--text-2:#465653;--text-accent:#404E3B;
+--line:#D0D7CC;--line-strong:#6C8480;
+--hover:rgba(64,78,59,.08);--hover-g:rgba(255,255,255,.6);--press:rgba(64,78,59,.16);
+--primary:rgba(64,78,59,.8);--primary-h:rgba(64,78,59,.9);--primary-a:rgba(38,47,35,.96);--on-primary:#FFFFFF;
+--primary-solid:#404E3B;--primary-solid-h:#303B2C;--primary-solid-a:#262F23;
+--secondary:rgba(186,200,177,.72);--secondary-h:rgba(208,218,201,.92);--secondary-a:#BAC8B1;--on-secondary:#404E3B;
+--track:rgba(186,200,177,.85);--thumb:#404E3B;--on-thumb:#FFFFFF;--track-hover:rgba(255,255,255,.4);--track-press:rgba(64,78,59,.14);
+--disabled-bg:rgba(64,78,59,.1);--disabled-text:rgba(64,78,59,.58);
+--glass-2:rgba(245,245,245,.76);
+--g-edge:rgba(255,255,255,.3);--g-hi:inset 0 1px 0 rgba(255,255,255,.5);
+--g-spec:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,0) 48px);
+--hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.5);--hi-press:inset 0 2px 4px rgba(38,47,35,.26);
+--p-shade:linear-gradient(180deg,rgba(38,47,35,0) 0,rgba(38,47,35,.14) 100%);--shadow:0 4px 16px rgba(38,47,35,.16);
+--ring-in:#F5F5F5;--ring-out:#404E3B;
+--e-bg:#FBEAE8;--e-ink:#8A1C15;--i-bg:#DFE3E2;--out:#B3261E;
+--coast-land:#E6E6E6;--coast-sea:#BAC8B1;--coast-line:#6C8480;--coast-line-o:.28;
+--logo-l:inline;--logo-d:none}
+[data-theme=dark]{color-scheme:dark;
+--bg:#151B14;--surface:#1E261C;--surface-2:#27311F;--field:#27311F;
+--text:#E6E6E6;--text-2:#B8C4B4;--text-accent:#BAC8B1;
+--line:#34413A;--line-strong:#6C8480;
+--hover:rgba(255,255,255,.08);--hover-g:rgba(255,255,255,.1);--press:rgba(0,0,0,.28);
+--primary:rgba(186,200,177,.9);--primary-h:rgba(204,216,196,.96);--primary-a:#A3B398;--on-primary:#262F23;
+--primary-solid:#BAC8B1;--primary-solid-h:#CCD8C4;--primary-solid-a:#A3B398;
+--secondary:rgba(186,200,177,.16);--secondary-h:rgba(186,200,177,.22);--secondary-a:#3B4A37;--on-secondary:#E6E6E6;
+--track:rgba(21,27,20,.45);--thumb:#BAC8B1;--on-thumb:#262F23;--track-hover:rgba(255,255,255,.1);--track-press:rgba(0,0,0,.28);
+--disabled-bg:rgba(186,200,177,.1);--disabled-text:rgba(230,230,230,.5);
+--glass-2:rgba(21,27,20,.8);
+--g-edge:rgba(255,255,255,.14);--g-hi:inset 0 1px 0 rgba(255,255,255,.12);
+--g-spec:linear-gradient(180deg,rgba(255,255,255,.08) 0,rgba(255,255,255,0) 48px);
+--hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.12);--hi-press:inset 0 2px 4px rgba(0,0,0,.4);
+--shadow:0 4px 16px rgba(0,0,0,.45);
+--ring-in:#151B14;--ring-out:#BAC8B1;
+--e-bg:#3A1F1C;--e-ink:#F5B5AE;--i-bg:#26322F;--out:#E5564B;
+--coast-land:#151B14;--coast-sea:#1E261C;--coast-line:#6C8480;--coast-line-o:.4;
+--logo-l:none;--logo-d:inline}
+:root{--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--dur:.3s;
+/* wireframe tooling only (state bar), not product UI */--wf-bg:#262F23;--wf-btn:#404E3B;--wf-line:#6C8480;--wf-on:#FFFFFF;--wf-page:#CFD3D0;--wf-edge:#93A19A}
+[data-theme=dark]{--wf-page:#0C100B;--wf-edge:#34413A}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:#CFD3D0;color:var(--ink)}
-.wf{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:var(--ink);color:#fff;font:13px/1.4 system-ui,sans-serif}
-.wf button,.wf select{font:inherit;min-height:30px;padding-inline:10px;border-radius:6px;border:1px solid var(--slate);background:var(--forest);color:#fff;cursor:pointer}
-.wf button[aria-pressed=true]{background:#fff;color:var(--ink)}.wf label{display:inline-flex;gap:6px;align-items:center}
+body{margin:0;background:var(--wf-page);color:var(--text)}
+.wf{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:var(--wf-bg);color:var(--wf-on);font:13px/1.4 system-ui,sans-serif}
+.wf button,.wf select{font:inherit;min-height:30px;padding-inline:10px;border-radius:6px;border:1px solid var(--wf-line);background:var(--wf-btn);color:var(--wf-on);cursor:pointer}
+.wf button[aria-pressed=true]{background:var(--wf-on);color:var(--wf-bg)}.wf label{display:inline-flex;gap:6px;align-items:center}
 .stage{padding:20px;overflow:auto}
-.device{position:relative;margin-inline:auto;width:var(--w,375px);height:var(--h,720px);background:var(--mist);overflow:hidden;outline:1px solid #93A19A;container-type:inline-size;font-family:var(--f)}
+.device{position:relative;margin-inline:auto;width:var(--w,375px);height:var(--h,720px);background:var(--bg);overflow:hidden;outline:1px solid var(--wf-edge);container-type:inline-size;font-family:var(--f)}
 html[lang=ar] .device{font-size:17px;line-height:1.7}html[lang=en] .device{font-size:16px;line-height:1.5}
-.note{max-width:980px;margin:0 auto 40px;padding:16px 24px;background:#fff;font:14px/1.6 system-ui,sans-serif;color:var(--ink);text-align:start}
+.note{max-width:980px;margin:0 auto 40px;padding:16px 24px;background:var(--surface);font:14px/1.6 system-ui,sans-serif;color:var(--text);text-align:start}
 .note h2{font-size:16px;margin:12px 0 4px}.note ul{margin:4px 0;padding-inline-start:20px}
-.keys [data-k]{outline:1px dashed var(--forest)}.keys [data-k]::after{content:" [" attr(data-k) "]";font:11px/1 monospace;color:var(--forest)}.keys .prop::after{content:" [+" attr(data-k) "]";color:var(--out)}
+.keys [data-k]{outline:1px dashed var(--text-accent)}.keys [data-k]::after{content:" [" attr(data-k) "]";font:11px/1 monospace;color:var(--text-accent)}.keys .prop::after{content:" [+" attr(data-k) "]";color:var(--out)}
 .app{height:100%;display:flex;flex-direction:column;overflow:auto;position:relative}
 h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
 /* icons: official Phosphor Regular, filled paths (sprite below) */
 .ph{width:24px;height:24px;flex:none;fill:currentColor}
 /* ===== Button kit, minimalist (D-072). Same block in every screen ===== */
-.btn{--bg:transparent;--bg-h:rgba(64,78,59,.08);--bg-a:rgba(64,78,59,.16);--fx:0 0 0 0 transparent;--hi:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 24px;border:0;border-radius:999px;background-color:var(--bg);color:var(--forest);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--fx),var(--hi);outline:2px solid transparent;outline-offset:3px;transition:background-color .15s var(--ease),box-shadow .15s var(--ease);-webkit-tap-highlight-color:transparent}
+.btn{--bg:transparent;--bg-h:var(--hover);--bg-a:var(--press);--fx:0 0 0 0 transparent;--hi:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 24px;border:0;border-radius:999px;background-color:var(--bg);color:var(--text-accent);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--fx),var(--hi);outline:2px solid transparent;outline-offset:3px;transition:background-color .15s var(--ease),box-shadow .15s var(--ease);-webkit-tap-highlight-color:transparent}
 /* Liquid Glass buttons (D-074): primary = prominent glass (Forest tint, white text), secondary = plain glass. Inside the glass card they carry tint, edge highlight and shade but no second blur. */
-.btn.pri{min-height:48px;color:#fff;--bg:var(--g-ptint);--bg-h:var(--g-ptint-h);--bg-a:var(--g-ptint-a);--hi:var(--hi-pri);background-image:var(--p-shade)}
-.btn.sec{--bg:var(--g-sec);--bg-h:var(--g-sec-h);--bg-a:#BAC8B1;--hi:var(--hi-sec)}
+.btn.pri{min-height:48px;color:var(--on-primary);--bg:var(--primary);--bg-h:var(--primary-h);--bg-a:var(--primary-a);--hi:var(--hi-pri);background-image:var(--p-shade)}
+.btn.sec{color:var(--on-secondary);--bg:var(--secondary);--bg-h:var(--secondary-h);--bg-a:var(--secondary-a);--hi:var(--hi-sec)}
 .btn.ic{width:44px;height:44px;padding:0}
 .btn.bk{width:100%}
 .btn.is-focus,.btn:focus-visible{--fx:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
 @media (hover:hover){.btn:hover{background-color:var(--bg-h)}}
 .btn:active{background-color:var(--bg-a);--hi:var(--hi-press)}
-.btn.btn[disabled],.btn.btn[aria-disabled=true]{--bg:rgba(64,78,59,.1);--bg-h:rgba(64,78,59,.1);--bg-a:rgba(64,78,59,.1);--hi:0 0 0 0 transparent;background-image:none;color:rgba(64,78,59,.58);cursor:not-allowed}
+.btn.btn[disabled],.btn.btn[aria-disabled=true]{--bg:var(--disabled-bg);--bg-h:var(--disabled-bg);--bg-a:var(--disabled-bg);--hi:0 0 0 0 transparent;background-image:none;color:var(--disabled-text);cursor:not-allowed}
 .btn[aria-busy=true]{pointer-events:none}
 .btn[aria-busy=true]::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:2px solid currentColor;border-inline-end-color:transparent;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* Language switch = one glass container (D-074): one track, one sliding thumb. Flat tint on the card's glass, no blur of its own. */
-.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border-radius:999px;background:rgba(186,200,177,.85);box-shadow:var(--g-hi);isolation:isolate}
-.seg::before{content:"";position:absolute;z-index:0;inset-block:3px;inset-inline-start:3px;inline-size:calc(50% - 3px);border-radius:999px;background:var(--forest);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border-radius:999px;background:var(--track);box-shadow:var(--g-hi);isolation:isolate}
+.seg::before{content:"";position:absolute;z-index:0;inset-block:3px;inset-inline-start:3px;inline-size:calc(50% - 3px);border-radius:999px;background:var(--thumb);box-shadow:var(--g-hi)}
 .seg:has(button:nth-child(2)[aria-pressed=true])::before{inset-inline-start:50%}
-.seg button{position:relative;z-index:1;min-height:32px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--forest);font:inherit;font-size:.85em;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:color .2s,background-color .15s}
+.seg.s3::before{inline-size:calc((100% - 6px)/3)}
+.seg.s3:has(button:nth-child(2)[aria-pressed=true])::before{inset-inline-start:calc(3px + (100% - 6px)/3)}
+.seg.s3:has(button:nth-child(3)[aria-pressed=true])::before{inset-inline-start:calc(3px + (100% - 6px)*2/3)}
+.seg button{position:relative;z-index:1;min-height:32px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--text-accent);font:inherit;font-size:.85em;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:color .2s,background-color .15s;display:inline-flex;align-items:center;justify-content:center}
+.seg button .ph{width:20px;height:20px}
 .seg button::after{content:"";position:absolute;inset-block:-6px;inset-inline:0}
-.seg button[aria-pressed=true]{color:#fff}
-@media (hover:hover){.seg button[aria-pressed=false]:hover{background:rgba(255,255,255,.4)}}
-.seg button[aria-pressed=false]:active{background:rgba(64,78,59,.14)}
+.seg button[aria-pressed=true]{color:var(--on-thumb)}
+@media (hover:hover){.seg button[aria-pressed=false]:hover{background:var(--track-hover)}}
+.seg button[aria-pressed=false]:active{background:var(--track-press)}
 .seg button:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
 .ready .seg::before{transition:inset-inline-start .3s var(--ease)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.btn[aria-busy=true]::before{border-inline-end-color:currentColor;opacity:.6}}
 body.still *,body.still *::before,body.still *::after{transition:none!important;animation:none!important}
 /* fields */
 .fld{display:block;margin-block-end:16px}.lb{display:block;font-weight:600;margin-block-end:8px}
-.in{display:block;width:100%;min-height:48px;padding:8px 16px;border:1px solid var(--slate);border-radius:12px;background:#fff;color:inherit;font:inherit;outline:2px solid transparent;transition:box-shadow .15s var(--ease),border-color .15s}
-.in:focus{border-color:var(--forest);box-shadow:0 0 0 2px var(--paper),0 0 0 5px var(--forest)}
-.hint{color:var(--ink2);font-size:.85em;margin:24px 0 0}
+.in{display:block;width:100%;min-height:48px;padding:8px 16px;border:1px solid var(--line-strong);border-radius:12px;background:var(--field);color:var(--text);font:inherit;outline:2px solid transparent;transition:box-shadow .15s var(--ease),border-color .15s}
+.in:focus{border-color:var(--ring-out);box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.hint{color:var(--text-2);font-size:.85em;margin:24px 0 0}
 .ban{display:flex;gap:8px;align-items:flex-start;padding:8px 16px;border-radius:16px;margin-block:0 16px}
-.ban.e{background:var(--e-bg);color:var(--e-ink)}.ban.inf{background:var(--i-bg);color:var(--ink)}.ban p{margin:0}
+.ban.e{background:var(--e-bg);color:var(--e-ink)}.ban.inf{background:var(--i-bg);color:var(--text)}.ban p{margin:0}
 /* screen: three sizes only: 1.25em (name), 1em, .85em */
 .lgn{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:24px 16px}
 .bd{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .card{position:relative;z-index:1;width:100%;max-width:400px;padding:16px 24px 32px;border-radius:24px}
-.top{display:flex;justify-content:flex-end;margin-inline-end:-8px}
+.top{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px;margin-inline-end:-8px}
 .brand{display:flex;align-items:center;gap:16px;margin-block:8px 32px}
 .brand .mk{width:48px;height:48px;flex:none}
-.brand h1{font-size:1.25em;font-weight:700;color:var(--forest)}
-.brand span{display:block;color:var(--ink2);font-size:.85em}
+.mk.l{display:var(--logo-l)}.mk.d{display:var(--logo-d)}
+.brand h1{font-size:1.25em;font-weight:700;color:var(--text-accent)}
+.brand span{display:block;color:var(--text-2);font-size:.85em}
+.coast-land{fill:var(--coast-land)}.coast-sea{fill:var(--coast-sea)}.coast-line{stroke:var(--coast-line);stroke-opacity:var(--coast-line-o)}
 .pw{position:relative;display:block}.pw .in{padding-inline-end:56px}.pw .btn{position:absolute;inset-block-start:2px;inset-inline-end:2px}
 .go{margin-block-start:24px}
 @container (min-width:1024px){.lgn{justify-content:flex-start;padding-inline:112px}.card{max-width:432px;padding:16px 40px 40px}}
 /* ===== Liquid Glass layer (D-067, D-071, D-072, D-074): level 2 (0.76), blur 18 px, 1 px top highlight, 48 px specular wash, one shadow ===== */
-:root{--g-l2:rgba(245,245,245,.76);--g-blur:blur(18px) saturate(170%);--g-edge:rgba(255,255,255,.3);--shadow:0 4px 16px rgba(38,47,35,.16);--g-hi:inset 0 1px 0 rgba(255,255,255,.5);--g-spec:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,0) 48px);--g-ptint:rgba(64,78,59,.8);--g-ptint-h:rgba(64,78,59,.9);--g-ptint-a:rgba(38,47,35,.96);--p-shade:linear-gradient(180deg,rgba(38,47,35,0) 0,rgba(38,47,35,.14) 100%);--g-sec:rgba(186,200,177,.72);--g-sec-h:rgba(208,218,201,.92);--hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.5);--hi-press:inset 0 2px 4px rgba(38,47,35,.26);--line:#D0D7CC}
-.gl2{background:var(--g-spec),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi)}
+:root{--g-blur:blur(18px) saturate(170%)}
+.gl2{background:var(--g-spec),var(--glass-2);color:var(--text);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi)}
 /* Fallback (no backdrop-filter, or reduced transparency): opaque Paper card, solid Forest primary, no wash, no highlight */
-@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root{--g-l2:#F5F5F5;--g-spec:none;--g-hi:0 0 0 0 transparent;--g-ptint:#404E3B;--g-ptint-h:#303B2C;--g-ptint-a:#262F23;--p-shade:none;--g-sec:#BAC8B1;--g-sec-h:#D0DAC9;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-edge:#D0D7CC}}
-@media (prefers-reduced-transparency:reduce){:root{--g-l2:#F5F5F5;--g-spec:none;--g-blur:none;--g-hi:0 0 0 0 transparent;--g-ptint:#404E3B;--g-ptint-h:#303B2C;--g-ptint-a:#262F23;--p-shade:none;--g-sec:#BAC8B1;--g-sec-h:#D0DAC9;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-edge:#D0D7CC}}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root,[data-theme]{--glass-2:var(--surface);--g-spec:none;--g-hi:0 0 0 0 transparent;--primary:var(--primary-solid);--primary-h:var(--primary-solid-h);--primary-a:var(--primary-solid-a);--p-shade:none;--secondary:var(--secondary-a);--secondary-h:var(--secondary-a);--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-edge:var(--line)}}
+@media (prefers-reduced-transparency:reduce){:root,[data-theme]{--glass-2:var(--surface);--g-spec:none;--g-blur:none;--g-hi:0 0 0 0 transparent;--primary:var(--primary-solid);--primary-h:var(--primary-solid-h);--primary-a:var(--primary-solid-a);--p-shade:none;--secondary:var(--secondary-a);--secondary-h:var(--secondary-a);--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-edge:var(--line)}}
 @keyframes gin{from{opacity:0}}
 .card .ban:not([hidden]){animation:gin .25s var(--ease)}
 </style>
@@ -87,11 +135,15 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <!-- brand mark (same geometry and colours as brand/logo-mark.svg) -->
 <symbol id="mark" viewBox="0 0 64 64"><defs><linearGradient id="ga-t1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E7252"/><stop offset="1" stop-color="#404E3B"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ga-t1)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z" fill="#F5F5F5"/><g fill="#404E3B"><rect x="23" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="33.5" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="23" y="28" width="7.5" height="7.5" rx="2"/></g><rect x="33.5" y="28" width="7.5" height="7.5" rx="2" fill="#7B9669"/></symbol>
+<symbol id="mark-d" viewBox="0 0 64 64"><defs><linearGradient id="ga-t1d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5F5F5"/><stop offset="1" stop-color="#E6E6E6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ga-t1d)"/><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z" fill="#262F23"/><g fill="#F5F5F5"><rect x="23" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="33.5" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="23" y="28" width="7.5" height="7.5" rx="2"/></g><rect x="33.5" y="28" width="7.5" height="7.5" rx="2" fill="#7B9669"/></symbol>
+<symbol id="ph-sun" viewBox="0 0 256 256"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
+<symbol id="ph-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+<symbol id="ph-desktop" viewBox="0 0 256 256"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24h72v16H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V200h72a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40ZM48,56H208a8,8,0,0,1,8,8v80H40V64A8,8,0,0,1,48,56ZM208,184H48a8,8,0,0,1-8-8V160H216v16A8,8,0,0,1,208,184Z"/></symbol>
 <!-- calm backdrop: Mist land, Pale jade sea, three Slate green contour lines. Decorative, static, never mirrored. -->
 <symbol id="coast" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
- <rect width="400" height="800" fill="#E6E6E6"/>
- <path d="M262 0C248 90 292 150 276 230C262 300 318 352 300 430C286 500 336 560 322 640C312 700 346 750 340 800L400 800L400 0Z" fill="#BAC8B1"/>
- <g fill="none" stroke="#6C8480" stroke-opacity=".28" stroke-width="1.5"><path id="cl" d="M262 0C248 90 292 150 276 230C262 300 318 352 300 430C286 500 336 560 322 640C312 700 346 750 340 800"/><use href="#cl" transform="translate(-44 0)"/><use href="#cl" transform="translate(-96 0)"/></g>
+ <rect width="400" height="800" class="coast-land"/>
+ <path d="M262 0C248 90 292 150 276 230C262 300 318 352 300 430C286 500 336 560 322 640C312 700 346 750 340 800L400 800L400 0Z" class="coast-sea"/>
+ <g fill="none" class="coast-line" stroke-width="1.5"><path id="cl" d="M262 0C248 90 292 150 276 230C262 300 318 352 300 430C286 500 336 560 322 640C312 700 346 750 340 800"/><use href="#cl" transform="translate(-44 0)"/><use href="#cl" transform="translate(-96 0)"/></g>
 </symbol>
 <!-- Phosphor Icons, Regular (MIT), official SVGs from brand/icons/sprite.svg; fill is currentColor -->
 <symbol id="ph-eye" viewBox="0 0 256 256"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></symbol>
@@ -104,6 +156,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
 <button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
 <label>State <select data-sel="state"><option value="default">Empty</option><option value="busy">Logging in</option><option value="failed">Wrong username or password</option><option value="locked">Locked (5 failed)</option><option value="session">Session ended / asked for a link</option></select></label>
+<label>Theme <select data-sel="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 <label><input type="checkbox" id="keys"> Show text keys</label>
 <label><input type="checkbox" id="mo" checked> Play transitions</label></div>
 
@@ -111,8 +164,10 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <main class="lgn">
  <svg class="bd" aria-hidden="true"><use href="#coast"/></svg>
  <div class="card gl2">
-  <div class="top"><div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div></div>
-  <div class="brand"><svg class="mk" aria-hidden="true"><use href="#mark"/></svg><div><h1 data-k="app.name"></h1><span data-k="app.name_other"></span></div></div>
+  <div class="top">
+   <div class="seg s3" role="group" data-al="theme.label"><button type="button" data-s="theme:system" data-al="theme.system"><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg></button><button type="button" data-s="theme:light" data-al="theme.light"><svg class="ph" aria-hidden="true"><use href="#ph-sun"/></svg></button><button type="button" data-s="theme:dark" data-al="theme.dark"><svg class="ph" aria-hidden="true"><use href="#ph-moon"/></svg></button></div>
+   <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div></div>
+  <div class="brand"><svg class="mk l" aria-hidden="true"><use href="#mark"/></svg><svg class="mk d" aria-hidden="true"><use href="#mark-d"/></svg><div><h1 data-k="app.name"></h1><span data-k="app.name_other"></span></div></div>
   <div class="ban inf" role="status" data-st="session"><svg class="ph" aria-hidden="true"><use href="#ph-lock-key"/></svg><p data-k="msg.session_ended"></p></div>
   <div class="ban e" role="alert" data-st="failed"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.login_failed"></p></div>
   <div class="ban e" role="alert" data-st="locked"><svg class="ph" aria-hidden="true"><use href="#ph-lock-key"/></svg><p data-k="msg.account_locked"></p></div>
@@ -134,6 +189,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <li><b>Roles:</b> everyone, logged out. A deactivated account gets the same <code>msg.login_failed</code> (US-001 AC4), so there is no extra state for it.</li>
 <li><b>One primary action:</b> the full-width prominent-glass "Log in" pill. No arrow bubble, no drop shadow. The show-password button is a flat 44 px icon button (Phosphor <code>eye</code>).</li>
 <li><b>Calmer backdrop:</b> Mist land, a Pale jade sea and three Slate green contour lines. Removed from revision 2: the dashed Sage lines, the faint pins, the extra contour lines and the Paper patch. Static, decorative, hidden from screen readers, never mirrored. The darkest drawn colour is lighter than Slate green, so the contrast figures use solid Slate green as the worst case.</li>
+<li><b>Revision 5, light and dark (D-075) and start-side primary (D-076):</b> every colour is a semantic token with a light and a dark value (<code>data-theme="light|dark"</code> on <code>&lt;html&gt;</code>; System follows <code>prefers-color-scheme</code>; saved on the device). The card top has a three-way theme switch (desktop = System, sun = Light, moon = Dark, official Phosphor icons) next to the language switch; the state bar has a Theme selector. In dark the backdrop is a Night land with a Forest sea and Slate contours, the card is dark glass (Night 0.80, Mist text), the mark is the dark-surface mark, and "Log in" is a Pale jade prominent button with Ink text (Ink on jade 7.9:1). "Log in" is full width, so it already starts on the start side. Contrast table: brand board and HO-004a.</li>
 <li><b>Liquid Glass (D-074):</b> the card is the only glass layer on this screen (floating card, never nested). It has a 1 px top highlight (white 0.5) and a 48 px specular wash. The language switch is one glass container (one track, one thumb that slides between the two options). "Log in" is prominent glass: Forest tint 0.80, white text, top highlight and soft bottom shade; it sits inside the card, so it has no blur of its own. White on the tint over the worst backdrop (white) is 5.1:1; a white wash on it would give 4.2:1, so it has none. Hover deepens the tint, press insets and darkens. Banners fade in. Transitions are 250 to 300 ms and stop under <code>prefers-reduced-motion</code>; the state bar has a "Play transitions" switch. Fallback: opaque card and solid Forest button.</li>
 <li><b>Card:</b> one level-2 glass card (Paper at 0.76, blur 18 px, saturate 170%), 24 px corners, one shadow. It holds fields, so the inputs are solid. Worst case over solid Slate green: Ink 9.8:1, Forest 6.3:1, Slate ink 5.5:1 (all pass AA; no plate needed). Fallback (reduced transparency or no <code>backdrop-filter</code>): opaque <code>#F5F5F5</code>.</li>
 <li><b>Identity:</b> the Forest mark (48 px) and the product name in the UI language as the page title, with the other language's name under it in small Slate ink. The mark is never mirrored. Three type sizes only: 1.25em (name), 1em, 0.85em (hint, other name, language switch).</li>
@@ -148,7 +204,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 
 <script>
 const K={
-'+lang.switch':['اللغة','Language'],
+'+lang.switch':['اللغة','Language'],'+theme.label':['المظهر','Theme'],'+theme.system':['حسب الجهاز','System'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
 '+app.name':['الأصول الجغرافية','GeoAssets'],
 '+app.name_other':['GeoAssets','الأصول الجغرافية'],
 'action.login':['تسجيل الدخول','Log in'],
@@ -162,19 +218,21 @@ const K={
 '+msg.session_ended':['انتهت جلستك. سجّل الدخول للمتابعة.','Your session has ended. Log in to continue.']
 };
 const P=new Set();for(const k of Object.keys(K))if(k[0]=='+'){K[k.slice(1)]=K[k];P.add(k.slice(1));delete K[k]}
-const S={lang:'ar',w:375,state:'',role:''},L=()=>S.lang=='ar',$$=q=>document.querySelectorAll(q);
+const S={lang:'ar',w:375,state:'',role:'',theme:(()=>{try{return localStorage.getItem('ga-theme')||'system'}catch(e){return 'system'}})()},MQ=matchMedia('(prefers-color-scheme:dark)'),L=()=>S.lang=='ar',$$=q=>document.querySelectorAll(q);
 const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
 const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
 function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x in a){let r=a[x];r=Array.isArray(r)?r[L()?0:1]:typeof r=='number'?nf(r):'⁦'+dg(r)+'⁩';s=s.split('{'+x+'}').join(r)}return s}
 const ok=(l,v)=>{const a=l.split(' ');return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
-function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';const dv=document.querySelector('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
+function applyTheme(){const h=document.documentElement;h.dataset.theme=S.theme=='system'?(MQ.matches?'dark':'light'):S.theme;h.dataset.pref=S.theme;try{localStorage.setItem('ga-theme',S.theme)}catch(e){}}
+MQ.addEventListener&&MQ.addEventListener('change',()=>{if(S.theme=='system')applyTheme()});
+function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';applyTheme();const dv=document.querySelector('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
 $$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(e.dataset.a));e.classList.toggle('prop',P.has(e.dataset.k))});
 $$('[data-k="app.name_other"]').forEach(e=>e.lang=L()?'en':'ar');
 $$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al)));
 $$('[data-st],[data-ro]').forEach(e=>e.hidden=!((!e.dataset.st||ok(e.dataset.st,S.state))&&(!e.dataset.ro||ok(e.dataset.ro,S.role))));
 $$('[data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
-$$('.wf [data-sel]').forEach(s=>S[s.dataset.sel]=s.value);
-{const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state']){const v=q.get(k);if(v==null)continue;if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
+$$('.wf [data-sel]').forEach(s=>{if(s.dataset.sel!='theme')S[s.dataset.sel]=s.value});
+{const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state','theme']){const v=q.get(k);if(v==null)continue;if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');S[k]=k=='w'?+v:v;R();return}
 const g=e.target.closest('[data-go]');if(g){e.preventDefault();S.state=g.dataset.go;R();return}
 const a=e.target.closest('a[href*=".html"]');if(a){const[f,hs]=a.getAttribute('href').split('#');const p=new URLSearchParams(hs||'');p.set('lang',S.lang);p.set('w',S.w);if(S.role&&!p.has('role'))p.set('role',S.role);a.href=f+'#'+p;return}});
