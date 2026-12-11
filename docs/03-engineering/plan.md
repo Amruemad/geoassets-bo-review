@@ -24,14 +24,14 @@ Each task is about one sitting of the Developer agent, reviewed by the Lead (cod
 
 | Task | Content | Stories | Depends on |
 |---|---|---|---|
-| TASK-006 | Scaffold: monorepo (`shared/`, `server/`, `web/`), compose (db, app, caddy, backup), migrations 001, Vitest with a test DB, lint (no `dangerouslySetInnerHTML`), `.env.example` | — (foundation) | Phase 03 approval, Docker |
+| TASK-006 | Scaffold (incl. light/dark semantic colour tokens, D-075): monorepo (`shared/`, `server/`, `web/`), compose (db, app, caddy, backup), migrations 001, Vitest with a test DB, lint (no `dangerouslySetInnerHTML`), `.env.example` | — (foundation) | Phase 03 approval, Docker |
 | TASK-007 | Auth, sessions, users admin API, lockout, deactivation, last-admin rule | US-001…US-008 | 006 |
 | TASK-008 | Boundary loader + boundaries API; categories API; Eastern Province check | US-027 (data), US-028…US-031 | 006 |
 | TASK-009 | Assets API: create/edit/delete/restore, check order, nearby, geofence, photos, optimistic lock, history | US-009…US-015, US-037…US-040, US-042…US-045 | 007, 008 |
-| TASK-010 | Pages 1: shell, AR/EN, digits and dates, login, users admin, categories | US-001…US-008, US-028…US-031, US-046…US-048 | 007, 008, Phase 02 approval |
+| TASK-010 | Pages 1: shell, AR/EN, digits and dates, login, users admin, categories | US-001…US-008, US-028…US-031, US-037, US-046…US-048, US-052 | 007, 008, Phase 02 approval |
 | TASK-011 | Pages 2: asset list, search, filters, details, history, deleted assets | US-018…US-023, US-043…US-045 | 009, 010 |
-| TASK-012 | Pages 3: map (clusters, service layers, popup, filters) and add/edit with location picker, GPS, photos, nearby dialog, geofence feedback | US-009…US-017, US-024…US-027, US-041 | 009, 010 |
-| TASK-013 | CSV import with photos, Excel template, import report | US-033…US-036, US-049, US-050 | 009 |
+| TASK-012 | Pages 3: map (clusters, service layers, popup, filters) and add/edit with location picker, GPS, photos, nearby dialog, geofence feedback | US-009…US-017, US-024…US-027, US-038, US-039, US-041 | 009, 010 |
+| TASK-013 | CSV import with photos, Excel template, import report | US-033…US-036, US-040, US-049, US-050 | 009 |
 | TASK-014 | Dashboard, backup service, HTTPS, 10k seed data, performance pass | US-032, US-051 | 009, 012 |
 
 **Parallel work:** TASK-007 ‖ TASK-008. TASK-011 ‖ TASK-013 (different folders). QA writes test cases for each epic before its pages are built (Phase 04 parallel plan in `CLAUDE.md`).
