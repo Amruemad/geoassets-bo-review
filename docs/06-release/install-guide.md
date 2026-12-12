@@ -2,7 +2,7 @@
 
 Arabic version: [install-guide-ar.md](install-guide-ar.md).
 
-No Docker on the server (for example a Windows Server)? Use the native path instead: [deployment-windows-native.md](deployment-windows-native.md) (D-099, proposed).
+No Docker on the server (for example a Windows Server)? Use the native path instead: [deployment-windows-native.md](deployment-windows-native.md) (D-099, approved).
 
 Status: Tested on a clean clone 2026-12-13 (Windows 11, Docker Desktop 29, Compose v5; first install about 3 minutes). The Arabic version and the one-page restore sheet (US-051 AC5) are Phase 06 work.
 
