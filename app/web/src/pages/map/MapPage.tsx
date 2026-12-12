@@ -215,7 +215,7 @@ export function MapPage() {
     <label className={`mp-sbox ${cls}`} data-test="search">
       <Icon name="ph-magnifying-glass" />
       <input type="search" value={text} dir={text ? 'ltr' : 'auto'} placeholder={t('search.placeholder')} aria-label={t('search')} autoComplete="off" onChange={(e) => setText(e.target.value)} />
-      <button type="button" className="btn ic" aria-label={t('filter')} aria-expanded={filtersOpen} aria-controls="mp-filters" aria-haspopup="dialog" data-test="filter-button" onClick={toggleFilters}>
+      <button type="button" className="btn ic" aria-label={t('filter')} aria-expanded={filtersOpen} aria-controls="mp-filters" data-test="filter-button" onClick={toggleFilters}>
         <Icon name="ph-funnel" />
         {badge > 0 && <span className="badge">{n(badge)}</span>}
       </button>

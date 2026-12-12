@@ -259,9 +259,11 @@ Other actions on a user:
 Open **Dashboard**. It shows:
 
 - Tiles: **Total assets**, each status with its share of the total, and the assets added in the last 30 days.
-- A donut chart of the assets by status, a map of the assets coloured by status (**Open map**), the assets by category, the top municipalities, **Registrations per month** for the last 12 months and **Recent assets**.
+- A donut chart of the assets by status, a map of the assets coloured by status (**Open map**), the assets by category, the top municipalities, **Registrations per month** for the last 12 months (press a month to list its assets) and **Recent assets**.
 
-Press a tile, a slice of the donut, a bar or **View** to open the asset list with that filter already set. Press a recent asset to open it.
+To see the dashboard for part of the region, pick a municipality from **Municipality** at the top; pick more to add them. Every figure and the map then count only the assets inside the chosen municipalities. Remove one with its **×**, or all with **Clear filters**.
+
+Press a tile, a slice of the donut, a bar or **View** to open the asset list with that filter already set (and the chosen municipalities). Press a recent asset to open it.
 
 ![Dashboard](../04-implementation/evidence/task-022/dash-en-1366-light.png)
 

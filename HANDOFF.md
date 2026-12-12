@@ -14,7 +14,12 @@ Then follow **"Next steps"** below. Report to the user (the BO) in English.
 
 ---
 
-## 0. Latest status (2026-12-15, release 1.1.0 signed off) — this section wins over older sections below
+## 0. Latest status (2026-12-15, release 1.2.0 built, BO retest pending) — this section wins over older sections below
+
+- **Release 1.2.0 (TASK-028, D-096):** CR-07 dashboard filtered by one or more municipalities (`/dashboard?municipality=<id>,<id>`), plus review fixes D-097 (monthly columns link to their month, phone month labels, Zoom to label, Status legend in the map filter panel). Tag `v1.2.0`, `dist/geoassets-1.2.0.zip`, GitHub release. **Next: BO retest and sign-off of 1.2.0**; QA test cases for CR-07 at that retest.
+- **1.1.0 documents brought up to date:** requirements revision 5 (TASK-025, FR-058…061), design records rev 6 (TASK-026), QA TC-471…518 run (TASK-027: PASS 43, PARTIAL 3, NOT RUN 2, FAIL 0; overall 518 cases). Q-074 and Q-076…Q-079 answered.
+- **Open, not for now:** Q-058 (reference machine), DEF-003 (BO map service names), US-041 (cut), 15 blocked test cases, Designer findings 1 and 11 (minor, next release), status choice on the list is single while the map panel is multi (QA point; BO to decide if it matters).
+
 
 | Phase / item | Status | Evidence |
 |---|---|---|

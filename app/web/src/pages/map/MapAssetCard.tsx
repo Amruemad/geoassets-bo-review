@@ -124,8 +124,9 @@ export function MapAssetCard({ asset, details, category, onClose, onZoom, onBack
             <span>{t('action.edit')}</span>
           </Link>
         )}
-        <button type="button" className="btn ic" aria-label={t('popup.zoom_to')} title={t('popup.zoom_to')} data-test="popup-zoom" onClick={onZoom}>
+        <button type="button" className="btn sec" data-test="popup-zoom" onClick={onZoom}>
           <Icon name="ph-crosshair" />
+          <span>{t('popup.zoom_to')}</span>
         </button>
       </div>
     </div>

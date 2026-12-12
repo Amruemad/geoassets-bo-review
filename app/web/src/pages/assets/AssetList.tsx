@@ -96,7 +96,7 @@ export function AssetList() {
       return { key: `c-${id}`, label: <span>{c ? catName(c, lang) : n(id)}</span>, remove: () => set({ categories: filters.categories.filter((v) => v !== id) }) };
     }),
     ...filters.districts.map((id) => ({ key: `d-${id}`, label: <span>{nameOf(districts, id, lang)}</span>, remove: () => set({ districts: [] }) })),
-    ...filters.municipalities.map((id) => ({ key: `m-${id}`, label: <span>{nameOf(municipalities, id, lang)}</span>, remove: () => set({ municipalities: [] }) })),
+    ...filters.municipalities.map((id) => ({ key: `m-${id}`, label: <span>{nameOf(municipalities, id, lang)}</span>, remove: () => set({ municipalities: filters.municipalities.filter((v) => v !== id) }) })),
     ...(filters.from || filters.to
       ? [{ key: 'dates', label: <span>{[filters.from, filters.to].filter(Boolean).map((d) => formatGregorianOnly(`${d}T12:00:00+03:00`, lang)).join(' – ')}</span>, remove: () => set({ from: '', to: '' }) }]
       : []),

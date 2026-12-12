@@ -1,11 +1,24 @@
+# GeoAssets 1.2.0: what changed since 1.1.0
+
+Release date: 2026-12-15. Package: `geoassets-1.2.0.zip`. BO change request CR-07 (D-096, TASK-028); review fixes (D-097).
+
+- **Dashboard by municipality (CR-07):** pick one or more municipalities at the top of the dashboard; every figure, the map and the recent assets then count only the assets inside them, and every link into the list keeps them.
+- **Dashboard months:** each month in Registrations per month opens the list for that month; on phones every third month name is shown so the names no longer overlap.
+- **Map:** the popup's Zoom to button shows its label; the filter panel shows a Status heading over the chips.
+
+---
+
 # GeoAssets 1.1.0: what changed since 1.0.0
 
-Release date: 2026-12-15. Package: `geoassets-1.1.0.zip`. BO change requests CR-01…CR-05 (D-091, D-092, TASK-022).
+Release date: 2026-12-15. Package: `geoassets-1.1.0.zip`. BO change requests CR-01…CR-06 (D-091, D-092, D-093, TASK-022); GitHub milestone "Release 1.1.0".
 
 - **Map filters on the map (CR-01, CR-02):** the filter button opens and closes a filter panel on the map (status multi-select, category, district, municipality, dates, live count) instead of opening the asset list. The status chips live inside the panel.
-- **Asset popup (CR-03):** selecting an asset opens a popup anchored on it with photo, number, name, status, category, district, municipality, registration date (Hijri and Gregorian), coordinates and last edit; actions View details, Edit (role-aware), Zoom to. Phones keep the bottom sheet with the same fields. The popup opens from a click on the asset's marker on the map as well as from the list (DEF-005, BO retest 2026-12-12). Clustering stops from 1:50,000 inward; a click on a cluster (or on markers on top of each other) lists all its assets in the popup, each opening its card with Back to the list (D-093).
+- **Asset popup (CR-03):** selecting an asset opens a popup anchored on it with photo, number, name, status, category, district, municipality, registration date (Hijri and Gregorian), coordinates and last edit; actions View details, Edit (role-aware), Zoom to. Phones keep the bottom sheet with the same fields. The popup opens from a click on the asset's marker on the map as well as from the list (DEF-005, BO retest 2026-12-12). 
+- **Clusters (CR-06, D-093):** clustering stops from 1:50,000 inward, so every asset can be clicked on its own; a click on a cluster (or on markers on top of each other) lists all its assets in the popup, each opening its card with Back to the list.
 - **Login (CR-04):** split screen on computers (form + satellite image of the Eastern Province coast), centred card on tablets, image band on phones; light and dark.
 - **Dashboard (CR-05):** panel layout in the style of ArcGIS Dashboards: KPI tiles, status donut chart, status-coloured map, assets by category, top 10 municipalities, registrations per month, recent assets. Every figure opens the filtered asset list. API `GET /api/dashboard` adds `by_municipality`, `monthly`, `added_30d`, `recent`.
+- **Run it with one command:** `.\start.ps1` starts the whole Docker stack and `.\drop.ps1` removes it (TASK-023).
+- **Documents:** technology and architecture rationale in English and Arabic (TASK-024).
 - Known data note: some municipality names in the BO map service have no or misspelt English names (for example "Damam Municipality"); the app shows the service data, falling back to Arabic (see DEF-003).
 
 ---

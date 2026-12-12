@@ -71,6 +71,7 @@
   "category.name_en": "English name",
   "category.nearby_distance": "Nearby-check distance (m)",
   "coordinates": "Coordinates",
+  "dash.add_municipality": "Add a municipality",
   "dash.added_30d": "Added in the last {n} days",
   "dash.map": "Assets on the map",
   "dash.map_open": "Open map",

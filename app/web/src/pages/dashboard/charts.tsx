@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useT } from '../../useT';
 import { StatusIcon } from '../assets/StatusShape';
-import { arcPath, barRect, donutArcs, monthLabels, polar, share } from './chartMath';
+import { arcPath, barRect, donutArcs, monthLabels, monthRange, polar, share } from './chartMath';
 
 // The charts of the dashboard (CR-05): plain SVG, no chart library. Each graphic is one image for a screen reader
 // (`role="img"` with the figures in its label); the real controls are the links beside it (the legend and the bar rows), which
@@ -145,8 +145,12 @@ const TOP = 3;
 
 // Columns for the months, oldest first (so, from the start side). The picture is one SVG; the value labels and the month names
 // are text around it, so that they stay a readable size on a phone. The last column (this month) is the strong one.
-export function ColumnChart({ columns, title }: { columns: Column[]; title: string }) {
-  const { lang, n } = useT();
+export function ColumnChart({ columns, title, extra = '' }: { columns: Column[]; title: string; extra?: string }) {
+  const { t, lang, n } = useT();
+  const href = (key: string) => {
+    const r = monthRange(key);
+    return `/assets#from=${r.from}&to=${r.to}${extra}`;
+  };
   const rtl = lang === 'ar';
   const max = Math.max(1, ...columns.map((c) => c.value));
   const labels = monthLabels(
@@ -185,14 +189,20 @@ export function ColumnChart({ columns, title }: { columns: Column[]; title: stri
             </span>
           ))}
         </div>
+        {/* Each column opens the list filtered to its month; the month names below are the keyboard links. */}
+        <div className="cc-k">
+          {columns.map((c) => (
+            <Link key={c.key} to={href(c.key)} tabIndex={-1} aria-hidden="true" data-test="month-col" />
+          ))}
+        </div>
       </div>
-      <div className="cc-m" aria-hidden="true">
+      <div className="cc-m">
         {columns.map((c, i) => (
-          <span key={c.key}>
+          <Link key={c.key} to={href(c.key)} aria-label={`${labels[i]!.full}: ${t('list.count', { n: c.value })}`} data-test="month-link">
             <b>{labels[i]!.month}</b>
             {labels[i]!.hijri && <small>{labels[i]!.hijri}</small>}
             {labels[i]!.year && <small className="y">{labels[i]!.year}</small>}
-          </span>
+          </Link>
         ))}
       </div>
     </div>

@@ -42,17 +42,20 @@ export function MapFilters({ categories, total, loading, onClose }: Props) {
         </button>
       </div>
       <div className="mf-b">
-        <div className="mf-st" role="group" aria-label={t('map.filters_status')} data-test="chips">
-          <button type="button" className="mp-chip" aria-pressed={none} data-chip="all" onClick={() => set({ statuses: [] })}>
-            <span>{t('filter.all')}</span>
-          </button>
-          {STATUS_CODES.map((s) => (
-            <button key={s} type="button" className="mp-chip" aria-pressed={filters.statuses.includes(s)} data-chip={s} onClick={() => pickStatus(s)}>
-              <StatusIcon status={s} />
-              <span>{t(statusLabelKey(s))}</span>
+        <fieldset className="mf-sf">
+          <legend>{t('asset.status')}</legend>
+          <div className="mf-st" role="group" aria-label={t('map.filters_status')} data-test="chips">
+            <button type="button" className="mp-chip" aria-pressed={none} data-chip="all" onClick={() => set({ statuses: [] })}>
+              <span>{t('filter.all')}</span>
             </button>
-          ))}
-        </div>
+            {STATUS_CODES.map((s) => (
+              <button key={s} type="button" className="mp-chip" aria-pressed={filters.statuses.includes(s)} data-chip={s} onClick={() => pickStatus(s)}>
+                <StatusIcon status={s} />
+                <span>{t(statusLabelKey(s))}</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
         <FilterFields filters={filters} set={set} categories={categories} districts={districts} municipalities={municipalities} boundariesOk={boundariesOk} hideStatus />
       </div>
       <div className="mf-f">

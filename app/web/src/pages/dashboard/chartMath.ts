@@ -83,3 +83,10 @@ export function monthLabels(keys: string[], lang: Lang): MonthLabel[] {
     };
   });
 }
+
+/** The first and last day of a `YYYY-MM` month, for the list's date filter (a month's column opens its assets, D-092 (4)). */
+export function monthRange(key: string): { from: string; to: string } {
+  const [y, m] = key.split('-').map(Number) as [number, number];
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return { from: `${key}-01`, to: `${key}-${String(last).padStart(2, '0')}` };
+}

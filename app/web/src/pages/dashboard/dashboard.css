@@ -3,6 +3,15 @@
 .main:has(.db) { max-width: none; }
 @media (min-width: 1024px) { .main:has(.db) { max-width: 1360px; } }
 
+/* CR-07: the title and the municipality the whole dashboard is limited to */
+.db-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-block-end: 16px; }
+.db-top .ttl { margin-block-end: 0; }
+.db-scope { inline-size: 100%; margin: 0; }
+@media (min-width: 768px) { .db-scope { inline-size: 320px; } }
+.db-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: -4px 16px; }
+.db-tags .tag { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding-inline: 16px 4px; border-radius: 999px; background: var(--sel); color: var(--text); font-weight: 600; }
+.db-tags .tag .btn { position: relative; width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; }
+.db-tags .tag .btn .ph { width: 18px; height: 18px; }
 .db { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-auto-flow: dense; }
 @media (min-width: 768px) { .db { grid-template-columns: repeat(2, minmax(0, 1fr)); } .db > .db-kpis, .db > .db-zero, .db > .map, .db > .monthly { grid-column: 1 / -1; } }
 @media (min-width: 1024px) {
@@ -100,6 +109,19 @@ a.db-kpi.total { background: var(--p-shade), var(--primary-solid); border-color:
 .cc-v em { position: absolute; inset-inline: -4px; text-align: center; font-style: normal; font-size: .78em; font-weight: 600; line-height: 1.2; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .cc-v em.now { color: var(--text); font-weight: 700; }
 .cc-m { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); text-align: center; }
+.cc-k { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.cc-k a { border-radius: 6px; }
+.cc-k a:hover { background: var(--sel-soft); }
+.cc-m a { display: grid; align-content: start; justify-items: center; min-inline-size: 0; line-height: 1.3; color: inherit; text-decoration: none; border-radius: 6px; outline: 2px solid transparent; }
+.cc-m a:hover b { text-decoration: underline; }
+.cc-m a:focus-visible { box-shadow: 0 0 0 2px var(--ring-in), 0 0 0 5px var(--ring-out); }
+/* Phone: 12 month names do not fit; every third name is shown (the newest always), the Hijri line is left to the wide layout (TASK-026 #10). */
+@media (max-width: 767px) {
+  .cc-m a small:not(.y) { display: none; }
+  .cc-m a b { visibility: hidden; }
+  .cc-m a:nth-last-child(3n+1) b { visibility: visible; }
+  .cc-m b { white-space: nowrap; }
+}
 .cc-m span { display: grid; align-content: start; justify-items: center; min-inline-size: 0; line-height: 1.3; }
 .cc-m b { font-size: .78em; font-weight: 600; color: var(--text); }
 .cc-m small { font-size: .7em; color: var(--text-2); font-weight: 400; }

@@ -71,7 +71,7 @@ const isRealDay = (v: string): boolean => {
   return /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
 };
 
-// Dashboard drill-down (D-080, CR-05): `#status=good|maint|out|all`, `#category=<id>`, `#municipality=<id>`,
+// Dashboard drill-down (D-080, CR-05): `#status=good|maint|out|all`, `#category=<id>`, `#municipality=<id>[,<id>…]` (CR-07),
 // `#from=YYYY-MM-DD` and `#to=YYYY-MM-DD` are read on load.
 // Returns null when the hash carries nothing usable.
 export function readHashFilters(hash: string): Partial<AssetFilters> | null {
@@ -90,8 +90,8 @@ export function readHashFilters(hash: string): Partial<AssetFilters> | null {
     found = true;
   }
   const municipality = params.get('municipality');
-  if (municipality && /^\d{1,9}$/.test(municipality)) {
-    out.municipalities = [Number(municipality)];
+  if (municipality && /^\d{1,9}(,\d{1,9}){0,99}$/.test(municipality)) {
+    out.municipalities = municipality.split(',').map(Number);
     found = true;
   }
   for (const key of ['from', 'to'] as const) {

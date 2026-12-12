@@ -129,6 +129,8 @@
 .mf-b legend { padding: 0; font-weight: 600; margin-block-end: 4px; color: var(--text); }
 .mf-b .fld { margin-block-end: 12px; }
 .mf-b .lb { margin-block-end: 4px; }
+.mf-sf { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+.mf-sf > legend { padding: 0; margin-block-end: 8px; font-weight: 600; color: var(--text); }
 .mf-st { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 16px; }
 .mf-st .mp-chip { min-height: 44px; background: var(--surface-2); }
 .mf-st .mp-chip[aria-pressed="true"] { background: var(--p-shade), var(--primary-solid); color: var(--on-primary); box-shadow: var(--hi-pri); }

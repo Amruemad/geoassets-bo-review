@@ -150,4 +150,63 @@ describe('GET /api/dashboard: added in 30 days, monthly, recent, by municipality
     expect(mine[1]).toMatchObject({ name_en: 'Muni 9', count: 10 });
     expect(mine.some((m) => m.id === ids[0])).toBe(false); // the smallest (1 asset) is cut by the limit
   });
+
+  // CR-07: the municipality filter limits every figure to the assets inside that boundary.
+  it('with ?municipality=<id>, counts only the assets inside that municipality in every figure', async () => {
+    const cat = await addCategory('T9 Scope', 10);
+    const other = await addCategory('T9 Other', 10);
+    const r1 = await owner.query<{ id: string }>(
+      `INSERT INTO boundary (layer, muni_code, code, name_ar, name_en, geom) VALUES ('municipality', $1, 'sc1', 'بلدية النطاق', 'Scope Muni', ST_Multi(ST_MakeEnvelope(52, 21, 52.05, 21.05, 4326))) RETURNING id`,
+      [MUNI],
+    );
+    const id = Number(r1.rows[0]!.id);
+    const inside = { lat: 21.01, lng: 52.01 };
+    await seedAsset(w.admin.id, { category_id: cat, status: 'good', point: inside });
+    await seedAsset(w.admin.id, { category_id: cat, status: 'out', point: inside });
+    await seedAsset(w.admin.id, { category_id: cat, status: 'maint', point: inside, deleted: true });
+    await seedAsset(w.admin.id, { category_id: other, status: 'good', point: PT.p }); // outside the municipality
+    const r = await inject(w.t.app, 'GET', `/api/dashboard?municipality=${id}`, w.c.admin, undefined);
+    expect(r.status).toBe(200);
+    expect(r.body.total).toBe(2);
+    expect(r.body.by_status).toEqual({ good: 1, maint: 0, out: 1 });
+    const cats = r.body.categories as { id: number; count: number }[];
+    expect(cats.find((c) => c.id === cat)!.count).toBe(2);
+    expect(cats.find((c) => c.id === other)!.count).toBe(0); // every category still listed, with 0
+    expect(r.body.added_30d).toBe(2);
+    expect((r.body.monthly as { count: number }[]).reduce((s, m) => s + m.count, 0)).toBe(2);
+    expect((r.body.recent as unknown[]).length).toBe(2);
+    expect(r.body.by_municipality).toEqual([{ id, name_ar: 'بلدية النطاق', name_en: 'Scope Muni', count: 2 }]);
+  });
+
+  it('with several municipalities, counts the assets inside any of them, each asset once', async () => {
+    const cat = await addCategory('T9 Two', 10);
+    const ids: number[] = [];
+    for (const [code, lng] of [['tw1', 53], ['tw2', 53.1]] as const) {
+      const r = await owner.query<{ id: string }>(
+        `INSERT INTO boundary (layer, muni_code, code, name_ar, name_en, geom) VALUES ('municipality', $1, $2, $2, $2, ST_Multi(ST_MakeEnvelope($3, 22, $4, 22.05, 4326))) RETURNING id`,
+        [MUNI, code, lng, lng + 0.05],
+      );
+      ids.push(Number(r.rows[0]!.id));
+    }
+    await seedAsset(w.admin.id, { category_id: cat, status: 'good', point: { lat: 22.01, lng: 53.01 } });
+    await seedAsset(w.admin.id, { category_id: cat, status: 'maint', point: { lat: 22.01, lng: 53.11 } });
+    await seedAsset(w.admin.id, { category_id: cat, status: 'maint', point: { lat: 22.01, lng: 53.12 } });
+    const r = await inject(w.t.app, 'GET', `/api/dashboard?municipality=${ids.join(',')}`, w.c.admin, undefined);
+    expect(r.status).toBe(200);
+    expect(r.body.total).toBe(3);
+    expect(r.body.by_status).toEqual({ good: 1, maint: 2, out: 0 });
+    expect((r.body.by_municipality as { id: number; count: number }[]).map((m) => [m.id, m.count])).toEqual([
+      [ids[1], 2],
+      [ids[0], 1],
+    ]);
+    expect((await inject(w.t.app, 'GET', `/api/dashboard?municipality=${ids[0]},`, w.c.admin, undefined)).status).toBe(400);
+  });
+
+  it('refuses a malformed municipality id with 400, and an unknown one gives zeros', async () => {
+    expect((await inject(w.t.app, 'GET', '/api/dashboard?municipality=abc', w.c.admin, undefined)).status).toBe(400);
+    const r = await inject(w.t.app, 'GET', '/api/dashboard?municipality=999999999', w.c.admin, undefined);
+    expect(r.status).toBe(200);
+    expect(r.body.total).toBe(0);
+    expect(r.body.by_municipality).toEqual([]);
+  });
 });

@@ -60,6 +60,7 @@ describe('dashboard drill-down hashes (D-080)', () => {
   });
   it('reads #municipality= and #from= / #to= (CR-05: municipality bars, the 30-day tile)', () => {
     expect(readHashFilters('#municipality=12')).toEqual({ municipalities: [12] });
+    expect(readHashFilters('#status=all&municipality=12,13')).toEqual({ municipalities: [12, 13] }); // CR-07: several from the dashboard
     expect(readHashFilters('#from=2026-11-15&to=2026-12-15')).toEqual({ from: '2026-11-15', to: '2026-12-15' });
     expect(readHashFilters('#municipality=x&from=15/11/2026&to=2026-02-30')).toBeNull();
   });

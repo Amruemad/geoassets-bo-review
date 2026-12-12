@@ -71,6 +71,7 @@
   "category.name_en": "الاسم بالإنجليزية",
   "category.nearby_distance": "مسافة التحقق من الأصول القريبة (م)",
   "coordinates": "الإحداثيات",
+  "dash.add_municipality": "إضافة بلدية",
   "dash.added_30d": "أُضيفت خلال آخر {n} يومًا",
   "dash.map": "الأصول على الخريطة",
   "dash.map_open": "فتح الخريطة",

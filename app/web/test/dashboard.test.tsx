@@ -180,6 +180,12 @@ describe('registrations per month (CR-05)', () => {
     renderApp('/dashboard');
     const chart = await screen.findByTestId('chart-monthly');
     expect(chart.querySelectorAll('[data-test=month-bar]')).toHaveLength(12);
+    // every month opens the list filtered to that month (D-092 (4), Q-076)
+    const links = [...chart.querySelectorAll('[data-test=month-link]')];
+    expect(links).toHaveLength(12);
+    expect(links[0]!.getAttribute('href')).toBe('/assets#from=2026-01-01&to=2026-01-31');
+    expect(links[1]!.getAttribute('href')).toBe('/assets#from=2026-02-01&to=2026-02-28');
+    expect(chart.querySelectorAll('[data-test=month-col]')).toHaveLength(12);
     const label = chart.querySelector('[role=img]')!.getAttribute('aria-label')!;
     expect(label).toContain('Registrations per month: January 2026 0');
     expect(label).toContain('November 2026 2, December 2026 4');
@@ -281,5 +287,42 @@ describe('dashboard states', () => {
     renderApp('/dashboard');
     expect(await screen.findByTestId('forbidden')).toBeTruthy();
     expect(calls.some((c) => c.path === '/api/dashboard')).toBe(false);
+  });
+});
+
+// CR-07 (D-096): one or more municipalities for the whole dashboard.
+describe('dashboard municipality filter (CR-07)', () => {
+  const MUNIS = { 'GET /api/boundaries': () => ({ json: { boundaries: [{ id: 7, name_ar: 'بلدية الخبر', name_en: 'Khobar Municipality' }, { id: 8, name_ar: 'بلدية الدمام', name_en: 'Dammam Municipality' }] } }) };
+  it('adds municipalities one by one; every figure, the map and every link follow them; a tag removes one, Clear removes all', async () => {
+    const calls = installApi({ ...me(ADMIN), ...dash(), ...MUNIS });
+    renderApp('/dashboard');
+    const sel = (await screen.findByTestId('dash-municipality')) as HTMLSelectElement;
+    await screen.findByText('Khobar Municipality');
+    expect([...sel.options].map((o) => o.textContent)).toEqual(['All', 'Khobar Municipality', 'Dammam Municipality']);
+    fireEvent.change(sel, { target: { value: '7' } });
+    await waitFor(() => expect(calls.some((c) => c.path === '/api/dashboard?municipality=7')).toBe(true));
+    await waitFor(() => expect([...sel.options].map((o) => o.textContent)).toEqual(['Add a municipality', 'Dammam Municipality']));
+    fireEvent.change(sel, { target: { value: '8' } });
+    await waitFor(() => expect(calls.some((c) => c.path === '/api/dashboard?municipality=7,8')).toBe(true));
+    expect(calls.some((c) => c.path === '/api/assets/map?municipality=7,8')).toBe(true);
+    await waitFor(() => expect(screen.getByTestId('kpi-total').getAttribute('href')).toBe('/assets#status=all&municipality=7,8'));
+    expect(screen.getByTestId('kpi-good').getAttribute('href')).toBe('/assets#status=good&municipality=7,8');
+    expect(screen.getAllByTestId('drill-category')[0]!.getAttribute('href')).toMatch(/^\/assets#category=\d+&municipality=7,8$/);
+    expect(screen.getAllByTestId('month-link')[0]!.getAttribute('href')).toMatch(/^\/assets#from=\d{4}-\d{2}-01&to=\d{4}-\d{2}-\d{2}&municipality=7,8$/);
+    const tags = screen.getAllByTestId('dash-municipality-tag');
+    expect(tags.map((x) => x.textContent)).toEqual(['Khobar Municipality', 'Dammam Municipality']);
+    fireEvent.click(within(tags[0]!).getByRole('button', { name: 'Remove filter: Khobar Municipality' }));
+    await waitFor(() => expect(screen.getByTestId('kpi-total').getAttribute('href')).toBe('/assets#status=all&municipality=8'));
+    fireEvent.click(screen.getByTestId('dash-municipality-clear'));
+    await waitFor(() => expect(screen.getByTestId('kpi-total').getAttribute('href')).toBe('/assets#status=all'));
+    expect(screen.queryByTestId('dash-municipality-tags')).toBeNull();
+  });
+
+  it('opens already limited when the address carries the municipalities', async () => {
+    const calls = installApi({ ...me(ADMIN), ...dash(), ...MUNIS });
+    renderApp('/dashboard?municipality=8,7');
+    await screen.findByText('Dammam Municipality');
+    expect(screen.getAllByTestId('dash-municipality-tag').map((x) => x.textContent)).toEqual(['Dammam Municipality', 'Khobar Municipality']);
+    expect(calls.some((c) => c.path === '/api/dashboard?municipality=8,7')).toBe(true);
   });
 });
