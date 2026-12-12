@@ -40,4 +40,4 @@ install and start, next to the Docker path (`start.ps1`). Docker files stay unch
 ## Review notes
 Lead review: plan and scripts accepted; IIS left out unless IT requires it (separate task); API binding to
 localhost only listed as a follow-up if IT policy asks for it. BO approved in chat: "go ahead" (D-099).
-Commits: 029199a (plan and scripts), c058279 (approval), then the README and task records.
+Commits: 029199a (plan and scripts), c058279 (approval), 392ce18 (README and task records). GitHub: issue #105, sub-issue of TASK-021 #84, milestone Release 1.2.0.
