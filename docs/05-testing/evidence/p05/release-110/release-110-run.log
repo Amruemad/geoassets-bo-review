@@ -1,0 +1,341 @@
+release_110 run 2026-12-12 22:39:29 base http://localhost:5173
+setup: asset QA110 Deleted -> 201 
+setup: soft-delete QA110 Deleted (id 50342) -> 200
+setup ids: {"cat": 43, "dammam": 50332, "khobar": 50333, "stack1": 50334, "stack2": 50335, "stack3": 50336, "solo": 50337, "tag": 50338, "deleted": 50342}
+== TC-471 Filter button opens a filter panel on the map (no navigation to the list)
+   PASS AR 375: filter button is a button with aria-expanded=false
+   PASS AR 375: click opens filter-panel and stays on /map
+   PASS AR 1366 dark: filter button is a button with aria-expanded=false
+   PASS AR 1366 dark: click opens filter-panel and stays on /map
+   PASS EN 1366: filter button is a button with aria-expanded=false
+   PASS EN 1366: click opens filter-panel and stays on /map
+   PASS no console or page errors on the pages visited
+== TC-472 Second press, Esc and the close button close the panel; focus returns to the button
+   PASS EN 1366: second press closes the panel
+   PASS EN 1366: Esc closes the panel
+   PASS EN 1366: focus returns to filter-button after Esc
+   PASS EN 1366: close button closes the panel
+   PASS EN 1366: focus returns to filter-button after close
+   PASS AR 375: second press closes the panel
+   PASS AR 375: Esc closes the panel
+   PASS AR 375: focus returns to filter-button after Esc
+   PASS AR 375: close button closes the panel
+   PASS AR 375: focus returns to filter-button after close
+   PASS no console or page errors on the pages visited
+== TC-473 Filter button shows the number of active filter groups
+   PASS EN 1366: no badge when no filter is active
+   PASS EN 1366: badge shows 1 after one status is chosen
+   PASS EN 1366: Clear filters removes the badge
+   PASS AR 1366 dark: no badge when no filter is active
+   PASS AR 1366 dark: badge shows 1 after one status is chosen
+   PASS AR 1366 dark: Clear filters removes the badge
+   PASS no console or page errors on the pages visited
+== TC-474 Live count in the filter panel equals the number of assets the filters select
+   PASS EN 1366: count with Good condition = API count (135)
+   PASS EN 1366: count with Good and Out = API count (144)
+   PASS AR 375: count with Good condition = API count (135)
+   PASS AR 375: count with Good and Out = API count (144)
+   PASS no console or page errors on the pages visited
+== TC-475 Status chips are only inside the filter panel
+   PASS EN 1366: no status chips visible while the panel is closed
+   PASS EN 1366: chips are inside filter-panel with All, Good, Needs maintenance, Out of service
+   PASS AR 1366 dark: no status chips visible while the panel is closed
+   PASS AR 1366 dark: chips are inside filter-panel with All, Good, Needs maintenance, Out of service
+   PASS no console or page errors on the pages visited
+== TC-476 Status is a multi-select; All clears the selection
+   PASS Good is pressed after one click
+   PASS Out is pressed as well, Good stays pressed (multi-select)
+   PASS All clears the selection
+   PASS no console or page errors on the pages visited
+== TC-477 Filters are shared between the map and the asset list
+   PASS list page shows Good condition chosen on the map
+   PASS back on the map: only Needs maintenance chosen (the list replaced the choice)
+   PASS no console or page errors on the pages visited
+== TC-478 Phone: the filter panel opens as a section above the bottom sheet
+   PASS bottom sheet hidden while the filter panel is open
+   PASS filter panel with Clear filters visible and filter button still visible
+   PASS panel is full width and fits the screen height
+   PASS no console or page errors on the pages visited
+== TC-479 Selecting an asset opens the popup with photo, number, name, status, category, district, municipality, registration date, coordinates, last edit and actions
+   PASS EN 1366: popup open for QA110 Lamp Dammam
+   PASS EN 1366: photo thumbnail shown
+   PASS EN 1366: asset number (GA-) and name shown
+   PASS EN 1366: status with its label
+   PASS EN 1366: category shown
+   PASS EN 1366: district and municipality shown
+   PASS EN 1366: registration date in Hijri (1448) and Gregorian (2026)
+   PASS EN 1366: coordinates 26.4207, 50.0888
+   PASS EN 1366: last edited by and when
+   PASS EN 1366: actions View details and Zoom to asset
+   PASS no console or page errors on the pages visited
+== TC-480 Phone: the bottom sheet shows the same fields as the popup
+   PASS AR 375: popup open for QA110 Lamp Dammam
+   PASS AR 375: photo thumbnail shown
+   PASS AR 375: asset number (GA-) and name shown
+   PASS AR 375: status with its label
+   PASS AR 375: category shown
+   PASS AR 375: district and municipality shown
+   PASS AR 375: registration date in Hijri (1448) and Gregorian (2026)
+   PASS AR 375: coordinates 26.4207, 50.0888
+   PASS AR 375: last edited by and when
+   PASS AR 375: actions View details and Zoom to asset
+   PASS AR 375: the card is a bottom sheet (lower part of the screen)
+   PASS no console or page errors on the pages visited
+== TC-481 Popup fields in Arabic dark theme: Hijri and Gregorian dates, Arabic digits
+   PASS AR 1366 dark: popup open for QA110 Lamp Dammam
+   PASS AR 1366 dark: photo thumbnail shown
+   PASS AR 1366 dark: asset number (GA-) and name shown
+   PASS AR 1366 dark: status with its label
+   PASS AR 1366 dark: category shown
+   PASS AR 1366 dark: district and municipality shown
+   PASS AR 1366 dark: registration date in Hijri (1448) and Gregorian (2026)
+   PASS AR 1366 dark: coordinates 26.4207, 50.0888
+   PASS AR 1366 dark: last edited by and when
+   PASS AR 1366 dark: actions View details and Zoom to asset
+   PASS no console or page errors on the pages visited
+== TC-482 Popup actions: View details opens the asset, Zoom to asset works, close button and Esc close the popup
+   PASS View details opens /assets/<id> of the asset
+   PASS Zoom to asset keeps the user on the map without an error
+   PASS close button closes the popup
+   PASS Esc closes the popup
+   PASS no console or page errors on the pages visited
+== TC-483 Edit in the popup is shown to the administrator and opens the edit form
+   PASS admin sees Edit in the popup
+   PASS Edit opens the edit form for the same asset
+   PASS no console or page errors on the pages visited
+== TC-484 Edit in the popup for a Data Entry user: shown inside the district, hidden outside it; geofence off shows it everywhere; API blocks the outside edit
+   PASS geofenced Data Entry: Edit shown for an asset inside Al Etsalat
+   PASS geofenced Data Entry: popup open for an asset outside the district, no Edit
+   PASS API: geofenced edit of the outside asset is refused (403)
+   PASS Data Entry with geofencing off: Edit shown for the same outside asset
+   PASS no console or page errors on the pages visited
+== TC-485 Viewer: no Edit in the popup, no add-asset route, API writes return 403
+   PASS viewer: popup shows details and View details, no Edit
+   PASS viewer typing /assets/new sees the forbidden page, not the form
+   PASS API: viewer PUT refused with 403
+   PASS API: viewer POST refused with 403
+   PASS no console or page errors on the pages visited
+== TC-486 Asset name in the popup is shown as text, never as HTML
+   PASS name shows the literal characters <b>bold</b>
+   PASS no bold element is rendered from the name (none nested inside popup-name)
+   PASS no console or page errors on the pages visited
+== TC-487 Popup follows the asset when the map is panned or zoomed
+   PASS popup stays open after Zoom in
+   NOTE Position follow after a pan is not measured by script; evidence TC-487-en-1366-zoomed.png for the Lead's visual check.
+   PASS no console or page errors on the pages visited
+== TC-488 DEF-005: a click on a single asset's marker opens its popup (not the list) at 1:50,000 or closer
+   PASS EN 1366: marker click opens the popup of QA110 Solo
+   PASS EN 1366: no group list for a single asset
+   PASS AR 375: marker click opens the popup of QA110 Solo
+   PASS AR 375: no group list for a single asset
+   PASS no console or page errors on the pages visited
+== TC-489 Click on a cluster at about 1:150,000 lists its assets; a row opens the card; Back to the list; Esc closes
+   PASS cluster click opens the list 'N assets at this place'
+   PASS the list has the three QA110 Stack assets and the Solo
+   PASS a row opens the card of that asset with Back to the list
+   PASS Back to the list returns to the list
+   PASS Esc closes the list
+   PASS no console or page errors on the pages visited
+== TC-490 Markers drawn on top of each other (1:50,000 or closer) are listed; each row opens its card
+   PASS three stacked assets listed under '3 assets at this place'
+   PASS row opens the card of its asset
+   PASS Back to the list works
+   PASS Esc closes the list
+   PASS no console or page errors on the pages visited
+== TC-491 Phone: the stacked-asset list and its card are shown in the bottom sheet
+   PASS AR 375: list titled '3 أصل في هذا الموقع' with 3 rows
+   PASS AR 375: the list is in the bottom part of the screen
+   PASS AR 375: row opens the card with Back to the list
+   PASS AR 375: Back to the list returns
+   PASS no console or page errors on the pages visited
+== TC-492 No clustering at 1:50,000 or closer: each asset is its own marker
+   PASS at 1:50,000 or closer a lone marker 39 px from the stack opens its own card
+   NOTE Cluster rings are drawn on a canvas, so 'no cluster ring' is checked only by eye: evidence TC-492-en-1366.png (and TC-488 and TC-490 screenshots).
+   PASS no console or page errors on the pages visited
+== TC-493 Login at 1024 px and wider: split screen with the form on the start side and the image on the end side
+   PASS AR 1366 dark: image takes about 58% of the width
+   PASS AR 1366 dark: form on the start side, image on the end side
+   PASS AR 1366 dark: Imagery credit visible
+   PASS EN 1366: image takes about 58% of the width
+   PASS EN 1366: form on the start side, image on the end side
+   PASS EN 1366: Imagery credit visible
+   PASS no console or page errors on the pages visited
+== TC-494 Login at 768 to 1023 px: image fills the page, card centred over it
+   PASS EN 820: image spans the page width
+   PASS EN 820: form card centred horizontally (within 40 px)
+   PASS no console or page errors on the pages visited
+== TC-495 Login on a phone: form only, with a short image band at the top; no horizontal scroll
+   PASS AR 375: image band is at most 40% of the screen height and at the top
+   PASS AR 375: form below the band
+   PASS AR 375: no horizontal scroll
+   PASS no console or page errors on the pages visited
+== TC-496 Login page shows no asset data and makes no asset requests
+   PASS only /api/auth/me is requested before login (['/api/auth/me'])
+   PASS no asset number or QA110 name on the page
+   PASS no console or page errors on the pages visited
+== TC-497 Login still works on the new layout: wrong password message, then a correct login
+   PASS wrong password shows the login error
+   PASS correct password opens the map
+   PASS no console or page errors on the pages visited
+== TC-498 Imagery credit on the login image
+   PASS AR 375: credit visible and names Esri
+   PASS EN 820: credit visible and names Esri
+   PASS no console or page errors on the pages visited
+== TC-499 Dashboard KPI tiles show the totals from the API
+   PASS kpi-total shows 151 (numbers in tile: [151])
+   PASS kpi-good shows 135 (numbers in tile: [135, 89])
+   PASS kpi-maint shows 7 (numbers in tile: [7, 5])
+   PASS kpi-out shows 9 (numbers in tile: [9, 6])
+   PASS kpi-added shows 151 (numbers in tile: [30, 151])
+   PASS no console or page errors on the pages visited
+== TC-500 Status donut: three slices, centre total, legend counts add up to the total
+   PASS donut drawn with three slices
+   PASS legend has three rows whose counts add up to the total 151
+   PASS no console or page errors on the pages visited
+== TC-501 Every dashboard figure opens the filtered asset list
+   PASS slice Out opens the list with status Out
+   PASS category bar opens the list filtered by category
+   PASS municipality bar opens the list filtered by municipality
+   PASS Added in the last 30 days opens the list with a date range
+   PASS no console or page errors on the pages visited
+== TC-502 Dashboard map panel shows the assets and links to the map
+   PASS map panel visible with the map drawn
+   PASS the map link opens /map
+   PASS no console or page errors on the pages visited
+== TC-503 Registrations per month: 12 columns, zero-filled, month names in the chosen language
+   PASS 12 monthly columns (month-col)
+   PASS Gregorian month names with Hijri month names (رجب and يناير shown)
+   PASS no console or page errors on the pages visited
+== TC-504 Recent assets: up to five, newest first; a row opens the asset
+   PASS 5 recent rows
+   PASS the first row opens its asset
+   PASS no console or page errors on the pages visited
+== TC-505 Dashboard is for the System Administrator only (API and screen)
+   PASS API: Data Entry gets 403 on /api/dashboard
+   PASS no Dashboard item in the Data Entry menu
+   PASS typed URL /dashboard shows the forbidden page, no figures
+   PASS API: Viewer gets 403 on /api/dashboard
+   PASS no console or page errors on the pages visited
+== TC-506 Dashboard on a phone: one column of panels, no horizontal scroll
+   PASS phone: total tile full width, the other tiles two per row (08-dashboard: .db-kpis .total spans 1 / -1 below 1024 px)
+   PASS no horizontal scroll
+   PASS no console or page errors on the pages visited
+== TC-507 Dashboard API: by_municipality top 10, monthly zero-filled, added_30d, recent 5, deleted assets not counted
+   PASS by_municipality: at most 10, sorted by count
+   PASS monthly: 12 consecutive months ending in the current month (2026-12), zero-filled
+   PASS added_30d is a number not above the total
+   PASS recent: at most 5, newest first
+   PASS QA110 Deleted (soft-deleted) is not in recent
+   PASS total equals the non-deleted assets on the map (151)
+   PASS the test asset is in the Deleted assets list (admin)
+   PASS no console or page errors on the pages visited
+== TC-508 Dashboard empty state (zero assets): every number 0, no broken chart
+   NOT RUN Needs zero non-deleted assets. The shared dev database holds 144 assets, so emptying it is not allowed in this run. Run on a fresh database in Phase 05 sign-off.
+   PASS no console or page errors on the pages visited
+== TC-509 Filter panel mirrored in Arabic: panel and close button on the correct side
+   PASS AR 375: full-width panel
+   PASS AR 1366 dark: panel on the start side, close button at the end side
+   PASS EN 1366: panel on the start side, close button at the end side
+   PASS no console or page errors on the pages visited
+== TC-510 Popup mirrored in Arabic; coordinates stay LTR; digits follow the interface language
+   PASS AR 1366 dark: popup direction rtl
+   PASS AR 1366 dark: coordinates in an LTR isolate
+   info: AR coordinates use Arabic-Indic digits
+   PASS AR 375: popup direction rtl
+   PASS AR 375: coordinates in an LTR isolate
+   info: AR coordinates use Arabic-Indic digits
+   PASS EN 1366: popup direction ltr
+   PASS EN 1366: coordinates in an LTR isolate
+   PASS EN 1366: Western digits
+   PASS no console or page errors on the pages visited
+== TC-511 Viewer can use the map filters and read the popup, but has no Edit
+   PASS viewer: the filter count is shown after choosing Good
+   PASS viewer: popup open, View details present, no Edit
+   PASS no console or page errors on the pages visited
+== TC-512 Phone: the filter badge counts active groups, not each chip
+   PASS two statuses chosen: badge reads 1 (one group)
+   PASS cleared: no badge
+   PASS no console or page errors on the pages visited
+== TC-513 Filters that match no asset show 0 and do not break the panel
+   PASS Lamp Dammam is Good, so Out gives 0 assets
+   PASS the panel stays usable (Clear filters enabled)
+   NOTE Empty-state text on the map shown: 1 element(s); not required by FR-058 (count of 0 is the rule).
+   PASS no console or page errors on the pages visited
+== TC-514 Q-074: phone More list has Import, Categories, Dashboard, Users, Deleted assets; tab bar has Map and Assets
+   info: tab bar = ['الخريطة', 'الأصول', 'المزيد']
+   info: More list = ['استيراد', 'التصنيفات', 'لوحة المؤشرات', 'المستخدمون', 'الأصول المحذوفة']
+   PASS More list holds the five guide items
+   PASS tab bar holds the Map and Assets items
+   PASS no console or page errors on the pages visited
+== TC-515 Q-074: desktop links: Assets, Categories, Dashboard, Users, Deleted assets and Import are reachable
+   info: desktop nav = ['Map', 'Assets', 'Import', 'Categories', 'Dashboard', 'Users', 'Deleted assets', 'Add asset', 'العربية', 'English']
+   PASS Dashboard is a route the admin can open (/ /dashboard)
+   PASS Users is a route the admin can open (/ /users)
+   PASS Deleted assets is a route the admin can open (/ /deleted)
+   PASS no console or page errors on the pages visited
+== TC-516 Q-074: map control names Zoom in, Zoom out, My location, placed on the start side
+   PASS EN 1366: control names ('Zoom in', 'Zoom out', 'My location')
+   PASS EN 1366: controls on the start side
+   PASS AR 375: control names ('تكبير', 'تصغير', 'موقعي')
+   PASS AR 375: controls on the start side
+   PASS no console or page errors on the pages visited
+== TC-517 Performance with 10,000 assets on the map (new clustering, cluster list)
+   NOT RUN The 10,000-asset seed (npm run seed:10k) is not part of this run: the task allows only QA110 data. Re-run smoke_012.py --perf with the seed before sign-off; the cluster list (TC-489) was not timed.
+   PASS no console or page errors on the pages visited
+== TC-518 Each monthly column opens the asset list filtered to that month; on a phone every third month name is shown, the newest always
+   PASS EN 1366: 12 monthly links
+   PASS last column links to the list for December 2026 (from 2026-12-01, to 2026-12-31)
+   PASS click opens /assets with the same date range
+   PASS AR 375: 12 monthly columns, labels for about every third month (4 to 5 shown, newest included)
+   PASS no console or page errors on the pages visited
+
+RESULT TABLE
+TC-471  PASS      7/7  
+TC-472  PASS      11/11  
+TC-473  PASS      7/7  
+TC-474  PASS      5/5  
+TC-475  PASS      5/5  
+TC-476  PASS      4/4  
+TC-477  PASS      3/3  
+TC-478  PASS      4/4  
+TC-479  PASS      11/11  
+TC-480  PASS      12/12  
+TC-481  PASS      11/11  
+TC-482  PASS      5/5  
+TC-483  PASS      3/3  
+TC-484  PASS      5/5  
+TC-485  PASS      5/5  
+TC-486  PASS      3/3  
+TC-487  PARTIAL   2/2  Position follow after a pan is not measured by script; evidence TC-487-en-1366-zoomed.png for the Lead's visual check.
+TC-488  PASS      5/5  
+TC-489  PASS      6/6  
+TC-490  PASS      5/5  
+TC-491  PASS      5/5  
+TC-492  PARTIAL   2/2  Cluster rings are drawn on a canvas, so 'no cluster ring' is checked only by eye: evidence TC-492-en-1366.png (and TC-488 and TC-490 screenshots).
+TC-493  PASS      7/7  
+TC-494  PASS      3/3  
+TC-495  PASS      4/4  
+TC-496  PASS      3/3  
+TC-497  PASS      3/3  
+TC-498  PASS      3/3  
+TC-499  PASS      6/6  
+TC-500  PASS      3/3  
+TC-501  PASS      5/5  
+TC-502  PASS      3/3  
+TC-503  PASS      3/3  
+TC-504  PASS      3/3  
+TC-505  PASS      5/5  
+TC-506  PASS      3/3  
+TC-507  PASS      8/8  
+TC-508  NOT RUN   1/1  Needs zero non-deleted assets. The shared dev database holds 144 assets, so emptying it is not allowed in this run. Run on a fresh database in Phase 05 sign-off.
+TC-509  PASS      4/4  
+TC-510  PASS      8/8  
+TC-511  PASS      3/3  
+TC-512  PASS      3/3  
+TC-513  PARTIAL   3/3  Empty-state text on the map shown: 1 element(s); not required by FR-058 (count of 0 is the rule).
+TC-514  PASS      3/3  
+TC-515  PASS      4/4  
+TC-516  PASS      5/5  
+TC-517  NOT RUN   1/1  The 10,000-asset seed (npm run seed:10k) is not part of this run: the task allows only QA110 data. Re-run smoke_012.py --perf with the seed before sign-off; the cluster list (TC-489) was not timed.
+TC-518  PASS      5/5  
+TOTALS {"PASS": 43, "PARTIAL": 3, "NOT RUN": 2}

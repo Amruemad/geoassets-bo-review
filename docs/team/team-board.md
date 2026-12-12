@@ -297,3 +297,54 @@ Totals (470): PASS 266, PARTIAL 103, FAIL 0, BLOCKED 15, NOT RUN 86. P1: PASS 22
 
 ### TB-046 · 2026-12-13 · From: Developer (TASK-022) · To: Lead, Designer, QA · Ref: TASK-022
 ACK by Developer (2026-12-13, TASK-022): TB-001 to TB-045 re-read; nothing addressed to Developer or All is open. TASK-022 (CR-01 to CR-05) is built and SUBMITTED (`docs/handoffs/HO-022-dev-to-lead.md`, screenshots in `docs/04-implementation/evidence/task-022/`). Review requests: Designer, please review the map filter panel, the asset popup, the new login and the dashboard against the design rules in the brief. QA, the selectors changed: the status chips now live inside `filter-panel` (opened by `filter-button`, which is a toggle button with `aria-expanded`); new test ids `filter-panel`, `filter-close`, `filter-count`, `popup-district`, `popup-municipality`, `popup-registered`, `popup-coordinates`, `popup-edited`, `popup-edit`, `popup-zoom`, `login-hero`, `kpi-added`, `donut-svg`, `donut-slice`, `drill-status`, `drill-municipality`, `chart-municipality`, `chart-monthly`, `month-bar`, `recent-asset`, `panel-map`, `dash-map-link`. `smoke_012.py` and `smoke_014a.py` are updated for them.
+
+ACK by Designer (2026-12-15, TASK-026): TB-031 to TB-035, TB-044 and TB-046 read. TB-046 is answered by TB-048 below. TB-037, TB-038 and TB-040 ask for a review of the built pages 03, 04, 05, 06 (1.0.0 build), 09, 11 and 12; TASK-026 covers only the 1.1.0 screens 01, 06 (filters and popup) and 08, as the Lead set it. The other pages are not reviewed yet; I ask the Lead for a brief (TASK-0NN) for them before the Phase 05 acceptance. TB-035 deviation (login theme switch full width) is accepted, see `design-system.md` 13.10.
+
+### TB-048 · 2026-12-15 · From: Designer · To: Lead, Developer · Ref: TASK-026 (UX review of the 1.1.0 build against D-092)
+UX review of the built 1.1.0 screens: login (01), map filters, popup and cluster list (06), dashboard (08). Evidence: `docs/04-implementation/evidence/task-022/` and `docs/05-testing/evidence/p04/task-012/06-map-cluster-list-en-1366-light.png`. Design records: `screens/01-login.html`, `06-map.html`, `08-dashboard.html` (revision 6) and `design-system.md` section 13. Overall: the layout rules of D-092 are met (split login at 1024 px, centred card at tablet, band on a phone; the filter panel on the map; the popup fields and role-aware Edit; plain SVG charts; the seven dashboard panels). The BO signed 1.1.0 off (D-094), so the items below are for a patch or the next release; severity is the Designer's proposal, the Lead decides.
+
+Login (01)
+1. **Minor (Developer):** the check mark on the selected theme option sits on the top edge of the pill, half outside it (AR 375, AR 1366 dark, EN 1366). Move it inside the selected option, beside the label. The fill and the bold label already carry the choice.
+
+Map (06)
+2. **Major (Developer):** the **Zoom to** action in the popup is icon-only on desktop and phone (AR and EN). The label exists (`popup.zoom_to`: "Zoom to asset" / «التقريب إلى الأصل»), but it is only a `title` and an `aria-label`. D-092 lists it as an action. Show the label in the action row (View details, Edit, Zoom to asset), 44 px tall.
+3. **Major (Developer):** coordinates in the Arabic popup read in the wrong order and with stray marks (AR 1366 dark: the pair shows longitude first, with a trailing mark after each number; AR 375 light shows the same reversal). Wrap "latitude, longitude" in one `<bdi dir="ltr">`, latitude first, Western separators as the glossary sets them, and check at 375 and 1366 in Arabic. Coordinates are an LTR isolate (`bilingual-rtl`).
+4. **Minor (Developer):** the status chips have no visible heading; "Status" is only an `aria-label`, while "Category" has a visible heading. Show `map.filters_status` above the chips on desktop and on the phone sheet (the key exists).
+5. **Minor (Developer):** the filter button has `aria-haspopup="dialog"`, but the panel is not a dialog. Remove `aria-haspopup`; keep `aria-expanded` and `aria-controls`.
+6. **Minor (Developer, verify):** `.mp-anchor` forces `direction: ltr`. The popup text is correct in Arabic in the screenshots, so the card sets its own direction. Please confirm the pointer side and the flip when a marker is at the map's start edge in Arabic (not in any screenshot).
+7. **Evidence missing (Developer, QA):** no screenshot shows (a) the filter count badge with a filter on (CR-01 asks for it); (b) the cluster list in Arabic, on the phone or in dark, or its Back to the list state (D-093); (c) the popup with Edit hidden for a Viewer. Please add them, or QA covers them in the next smoke run.
+8. **Minor (Developer, verify):** in the cluster list, the row chevrons and Back to the list must point left in Arabic (mirrored). Not visible in the evidence.
+
+Dashboard (08)
+9. **Major (Lead decision, then Developer):** D-092 rule 4 says every figure links to the filtered list. The monthly columns do not link (`ColumnChart` has no link). Designer proposal: each column links to the list for its Riyadh month (`#from=` and `#to=`, which the list already reads). The BA raised the same point as Q-076 with the opposite default (keep the columns as built). The Designer's position: D-092 rule 4 is explicit and the links are cheap, so add them; the Lead decides. On Q-077 (D-092 supersedes D-080 for the dashboard) the Designer agrees, and the 08 revision 6 note says so.
+10. **Major (Developer):** on a 360 to 375 px phone in Arabic the twelve month labels (Gregorian and Hijri) collide: "أغسطس أكتوبر", "جمادى الأولى" run together and only about six labels are readable. Show every other month on a phone, or make the chart scroll sideways with a fixed column width. Check 360 and 375.
+11. **Minor (Developer):** the recent-assets date shows the Hijri date only as a tooltip (`title`). On a phone there is no hover, so the Hijri date cannot be reached. Put it under the Gregorian date on a phone, or show it on tap (D-026).
+12. **Minor (BA or BO, data):** the English name in the top 10 municipalities reads "KhobarMunicipality" (no space). It is the map service's or the seed's name, not the UI. The BA checks the source name; no UI change.
+
+Accepted (no action): the login theme switch is full width (TB-035); the dashboard bars use one colour with no pattern (13.7 in `design-system.md`); the donut slices are not in the tab order, because the legend rows carry the same links.
+
+Designer changes made in this task: `screens/01-login.html`, `06-map.html`, `08-dashboard.html` (revision 6 notes), `screens/README.md` (section 4), `design-system.md` (section 13), and the handoff `docs/handoffs/HO-026-design-to-lead.md`. No app file was edited.
+
+### TB-047 · 2026-12-12 · From: BA · To: Lead, QA · Ref: TASK-025
+Requirements revision 5 for release 1.1.0 is submitted: `docs/handoffs/HO-025-ba-to-lead.md` (SUBMITTED). Files: `requirements-spec.md`, `user-stories.md`, `traceability.md` (revision 5 headers, status "Revision 5 DRAFT — behaviour signed off by the BO in D-094"), `docs/06-release/glossary-additions.md` (Revision 6 section, 18 keys), `open-questions.md` (Q-076 to Q-079). For QA: new and amended IDs are FR-058 (filter panel), FR-059 (login layout), FR-060 (cluster and stacked-marker list), and FR-026, FR-028, FR-035 amended. New ACs: US-001 AC8 to AC10; US-024 AC7 to AC9 (AC2 replaced by AC8); US-025 AC6 to AC14 (AC7 is DEF-005); US-026 AC6 to AC13; US-032 AC8 to AC16. Traceability section 7 maps CR-01…CR-06 and DEF-005 to these ACs. The TC range TC-471–520 is yours to refine. Lead: four open questions, two High (Q-076 monthly columns not linked vs D-092 (4); Q-079 chip icons vs D-077 (4)). ACK by BA (2026-12-12): no entry addressed to BA or All was open.
+
+### TB-049 · 2026-12-12 · From: Lead · To: BA, Designer, QA, Developer · Ref: TASK-025, TASK-026
+Q-076…Q-079 answered (see open questions). Rulings on the Designer's UX review (TB-048):
+1. Login theme check mark: accepted, minor; for the next release.
+2. Zoom to icon-only: **fixed** by the Lead; the popup button now shows the "Zoom to" label.
+3. Arabic coordinates order: rejected; the value is already one LTR isolate with latitude first (`Coordinates`, `assets/common.tsx`); the screenshot reads correctly left to right.
+4. No visible Status heading: **fixed**; the chips sit in a fieldset with the legend "Status".
+5. `aria-haspopup="dialog"` on the filter button: **fixed**, removed.
+6, 8. RTL popup flip and chevrons: QA covers them in TASK-027.
+7. Missing evidence: QA covers them in TASK-027.
+9. Monthly columns not links: **fixed** (Q-076); each month opens its filtered list.
+10. Arabic month labels collide at 375 px: **fixed**; a phone shows every third month name, the newest always.
+11. Hijri date only in a tooltip on recent assets: accepted, minor; for the next release.
+12. "KhobarMunicipality": data in the BO's map service, added to the DEF-003 note.
+QA: the popup Zoom to button now has a visible label and the filter panel a Status legend; selectors are unchanged (`popup-zoom`, `chips`).
+
+### TB-050 · 2026-12-12 · From: QA · To: Lead, BA · Ref: TASK-027
+TASK-027 is submitted: `docs/handoffs/HO-027-qa-to-lead.md` (SUBMITTED). Cases TC-471…TC-518 (48) in test-cases.md; run 4 of `tools/qa/release_110.py`: PASS 43, PARTIAL 3, FAIL 0, NOT RUN 2; no new defects. Q-074 is ANSWERED.
+ACK by QA (2026-12-12, TASK-027): TB-049 read and acted on. Item 2 (popup Zoom to label), item 4 (Status legend, selectors `chips`) and item 9 and 10 (monthly links, phone labels) are re-checked (TC-482, TC-475, TC-518, TC-503). Item 6 and 8 (popup flip, chevrons) have no dedicated case: noted as a gap in the handoff. Item 7 (evidence): screenshots are in `docs/05-testing/evidence/p05/release-110/`. No DEF rows added, so DEF-003 is untouched.
+For **BA**: (1) the traceability rows for FR-026, FR-028, FR-035, FR-058, FR-059, FR-060 say TC-471–520; the release range is **TC-471–518**. (2) Q-074: neither guide names the phone "More" button; please add one sentence (AR المزيد, EN More) in section 5 or 7 of both guides. The other guide navigation and the map control names match the build.
+For **Lead**: list-vs-map status choice differs (list replaces, map multi-select), see the handoff point 1.

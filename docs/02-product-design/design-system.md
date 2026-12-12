@@ -582,3 +582,93 @@ Every key below is marked proposed (+) in the wireframes ("Show text keys" shows
 Category, district and municipality names in the wireframes are data, not keys (prefixed `data:`).
 
 **Review-fix pass (TASK-004, D-080 to D-083).** The keys marked (+) above were missing from this list and are now added. The four D-081 message keys (`msg.latitude_invalid`, `msg.longitude_invalid`, `msg.photo_size`, `msg.max_length`) are already in the glossary; they are listed so that every key a screen draws is in one list. `msg.geofence_role_invalid` (D-083) is the 422 message for geofencing set on an Admin or Viewer account. It has no screen state: the geofence switch is only drawn on Data Entry accounts, so the message can only come from the server. The BA confirms the Arabic and English text when the key is added to the glossary.
+
+## 13. Release 1.1.0 components (TASK-026, revision 6)
+
+Release 1.1.0 (D-091 to D-094) changed three screens: the login (01), the map (06) and the dashboard (08). The built components are below. Each one uses only the token names that exist in `app/web/src/styles/tokens.css` and the page CSS (`login.css`, `map-page.css`, `dashboard.css`). **No new tokens were added.** Nothing here overrides sections 2 to 11; where a 1.1.0 component needs a rule that section 4 or 11 does not cover, it is stated here. The screen notes of 01, 06 and 08 (revision 6) show where each component is used.
+
+Text keys used by these components are already in the app's `ar.json` and `en.json` (the BA adds them to the glossary in the next revision): `map.filters`, `map.filters_status`, `action.clear_filters`, `filter.all`, `popup.group_title`, `popup.back_to_list`, `popup.zoom_to`, `popup.last_edited`, `popup.loading`, `login.tagline`, `login.credit`, `dash.total`, `dash.share`, `dash.added_30d`, `dash.map`, `dash.map_open`, `dash.monthly`, `dash.top_municipalities`, `dash.no_municipalities`, `dash.recent`, `dash.no_recent`, `dash.zero`. Arabic plural forms for counts ("{n} أصل") are the BA's to check against the plural rules.
+
+### 13.1 Map filter panel (06, CR-01 and CR-02)
+
+- **Trigger:** the filter button in the search pill, a 44 px icon button (Phosphor `funnel`, accessible name `map.filters`). It is a toggle: `aria-expanded` follows the panel, `aria-controls` names the panel. It shows a count badge with the number of active filter groups (`activeFilterCount`), only when that number is above 0; the badge uses `--primary-solid` with `--on-primary` text and Arabic-Indic digits in Arabic. The filter button does not navigate.
+- **Panel surface:** glass level 2, `background: var(--g-spec), var(--plate-2)`, `-webkit-backdrop-filter` and `backdrop-filter: var(--g-blur)`, border `1px solid var(--g-edge)`, shadow `var(--shadow)` and `var(--g-hi)`. Corners 24 px. Desktop: under the search pill, the pill's width, scrolls inside when tall. Phone: a sheet above the bottom sheet, top corners 24 px, at most 64 dvh. The chips and the fields are solid (the panel is glass, its content is not).
+- **Header:** title `map.filters` (1.1em, 700) and a 44 px close button (Phosphor `x`, `action.close`) at the end side.
+- **Status group:** a fieldset with a visible legend `map.filters_status` (600). Three chips, each a `button` with `aria-pressed`, 44 px tall, icon (`check-circle`, `warning-circle`, `x-circle` from the status shapes) and label. Unpressed: `--surface-2` fill, `--text`. Pressed: `--p-shade`, `--primary-solid`, `--on-primary`, `--hi-pri` (the prominent rule of section 4a; a pressed chip is a choice, not a status). "All" clears the three.
+- **Fields:** category, district, municipality and dates, in the list's order, from the same filter store. Date fields follow section 11 (Gregorian with the Hijri date under each).
+- **Footer:** `--g-spec`, `--glass-2`, top border `--line-g`. Live count `{n} assets` (`role="status"`, tabular numerals), and Clear filters (secondary plain glass, `x-circle`, `action.clear_filters`). With no match the count reads 0 and the map shows `msg.no_assets` (section 7).
+- **Behaviour:** the panel opens and closes with a 200 ms ease (none under `prefers-reduced-motion`). Esc, the close button and a second press on the filter button close it. Focus moves into the panel on open and returns to the filter button on close. The layers panel, the legend card and the filter panel are never open together; opening one closes the others.
+- **Mobile:** the chips wrap in two rows; the panel body scrolls inside the sheet, the footer stays visible.
+- **RTL:** the panel is on the start side (desktop) and the close button on the end side. Chip order follows the reading direction. The check icon is not mirrored.
+
+### 13.2 Anchored asset popup (06, CR-03)
+
+- **Root:** `data-test="popup"`. Glass level 2 on `--plate-2` (0.92, nearly solid, so the text stays readable over imagery), `--g-blur`, `--g-edge`, `--g-hi`, shadow `0 12px 32px` in `--text` at 22 %. Width 340 px (never wider than the map minus 24 px), corners 24 px.
+- **Pointer:** an 18 px rotated square in `--plate-2` with a `--g-edge` border on the two sides that face outward. `data-side="above"` (default) or `"below"`; the page flips it below the marker when there is no room above. Its horizontal position follows the marker (`--px`).
+- **Follows the map:** the page re-places the popup on every pan and zoom. It does not move the map unless the marker is hidden; then it pans once to reveal it.
+- **Content (same fields on desktop and phone):** photo thumbnail 56 px, 16 px corners (first photo; tap opens the details; without a photo the dashed `.none` placeholder shows `import.no_photo`); asset number; name as text (`bdi`); category chip; status (shape and label); a definition list (label column 7.2em in `--text-2`, value 600): district, municipality, registration date (Gregorian with the Hijri date under it), coordinates (LTR isolate, section 10), last edited (or the dash when none).
+- **Actions:** one row. View details = primary (prominent glass, flex to fill). Edit = secondary (plain glass), **shown only when the server returns `can_edit`** (role and geofence, D-004; hidden, not greyed). Zoom to asset = a 44 px icon button **with a visible label** (`popup.zoom_to`) on phone, and on desktop as well (see review finding 2 in the team board).
+- **Close:** a 44 px close button at the end side and Esc. The popup is a non-modal card; focus does not move into it unless the user tabs into it.
+- **Loading:** the body shows skeleton rows and `popup.loading` until the details arrive. **Error:** a banner inside the card with Try again (section 11.8).
+- **Phone:** the same card is the bottom sheet's asset card (`.mp-sheet .mp-card`, at most 58 dvh, scrolls inside, View details first in the start side, D-076).
+- **RTL:** the card's text is in the page direction; the anchor container is LTR for placement only, so the card must set its own direction from the language. Labels are on the end side, values on the start side.
+
+### 13.3 Cluster list popup (06, D-093)
+
+- **When:** a click on a cluster, or on markers drawn on top of each other, opens the same popup with a list instead of a card. Clusters exist only at scales smaller than 1:50,000 (closer in, each asset is its own marker).
+- **Title:** `popup.group_title` ("{n} assets at this place"), 600, with a close button.
+- **Rows:** `.mp-row`, 56 px or taller, status shape and label, number and name. Each row is a whole-row button; the row's chevron points along the reading direction (right in English, **left in Arabic**; mirrored, per `bilingual-rtl`).
+- **Back:** after a row is opened, `popup.back_to_list` ("Back to the list", with the arrow mirrored in Arabic) returns to the list. Focus goes to the list's first row.
+- **Surface:** the rows sit on the popup's own `--plate-2` with `--line-g` dividers and scroll inside (max 46 dvh). There is no second glass layer.
+
+### 13.4 Split login (01, CR-04)
+
+- **Desktop, 1024 px and wider:** a two-column grid, 42fr for the form and 58fr for the image. The form is the **start** column (right in Arabic, left in English); the image is the **end** column (left in Arabic, right in English), full height (`min-block-size: 100dvh`). The image is not mirrored; it is a map.
+- **Tagline and brand:** at the bottom start of the image, the mark, the app name and the tagline `login.tagline` (about 1.9 to 2.75 rem, 700, balanced lines), on a soft `--bar-solid` gradient (90 % at the bottom, fading up). The credit `login.credit` sits in the bottom end corner.
+- **Tablet, 768 to 1023 px:** the image fills the page (absolute, `--bar-solid` at 52 %), and one glass card (radius 28 px, padding 40 px, `--plate-2`, `--g-blur`, `--g-edge`) is centred over it. No tagline; the credit stays bottom end.
+- **Phone, under 768 px:** the image is a 176 px band at the top (corners 0 0 32 px), with the credit at the bottom end. The form is below it, with no card, and no tagline.
+- **Image:** `login-hero.webp` (2400 px, about 339 KB) and `login-hero-1200.webp` (about 114 KB) through `srcset`. It is a still of the Eastern Province coast from the app's own Esri imagery map (no stock, no labels, slightly softened to fit the budget). It is the same in both themes; the overlay follows the theme. No asset data is on this page.
+- **Dark:** the same image under a dark `--bar-solid` overlay (`#1E261C`); the card keeps its dark plate.
+- **Contrast:** the tagline and credit sit on the overlay, not on the raw image. QA checks them in both themes (TASK-027).
+
+### 13.5 Dashboard KPI tile (08, CR-05)
+
+- **Surface:** solid card (`.db-card`): `--surface`, 1 px `--line`, 24 px corners, 16 px padding. Total assets is the one prominent tile: `--primary-solid` with `--on-primary` (no glass).
+- **Content:** a label with the status shape where the tile is a status; a 2em numeral (tabular); a share bar (track `--surface-2`, fill `--good`, `--maint` or `--out`, never colour alone, the shape and the share percentage are printed); "View" with a mirrored caret.
+- **Link:** the whole tile is one link (44 px or taller) to the list with the filter in the hash. Hover uses `--sel-soft` only on hover-capable pointers. Added in the last 30 days links to `#from=`/`#to=` for the last 30 Riyadh days.
+- **Grid:** 2 columns on a phone (Total full width), 2 columns on a tablet, 5 across on desktop.
+
+### 13.6 Status donut (08, CR-05)
+
+- **Chart:** an SVG with `role="img"` and an `aria-label` that carries every figure ("Good condition 103, 91 %; ..."). Slices in `--good`, `--maint` and `--out`, each with a thin gap in the surface colour. The largest slice carries its status shape. The centre shows the total (`dash.total` under the numeral, 2em).
+- **Legend (the keyboard path):** one row per status, 48 px, in the grid shape, label, share, count (end to start in Arabic). Each row is a link to the list filtered by that status.
+- **Slices:** hover (pointer only) shows the value; a click opens the filtered list. Slices are not in the tab order, because the legend covers the same links.
+- **Colour rule:** the three status colours are the only colours in the donut, and each status has its shape and label in the legend (section 3). The slices are supplementary.
+
+### 13.7 Bar list (08, CR-05: categories and top 10 municipalities)
+
+- **Rows:** a whole-row link, 48 px or taller, with the label on the start side and the value on the end side, on one line. Names are `bdi` (they are data).
+- **Bars:** a thin track in `--surface-2` and one fill, grown from the start side (`inline-size` as a share of the largest row). **Single colour:** the fill is `--c1` (Forest in light, Pale jade in dark) with no pattern. Each row carries its name and its number, so colour is not the only cue. This is an accepted simplification of section 11.7, which set four chart colours for a multi-series use; a single series does not need them.
+- **Sorted:** from the highest count down; rows with 0 still show (categories).
+- **Top 10 municipalities:** the same component, titled `dash.top_municipalities` with the number 10; each row links to the list filtered by municipality (`#municipality=`). Empty: `dash.no_municipalities`.
+
+### 13.8 Monthly columns (08, CR-05)
+
+- **Chart:** 12 Riyadh months, zero filled, a column per month in `--c1`, the value printed above each column, a baseline in `--line-g`, `role="img"` with an `aria-label` listing the months.
+- **Labels:** the Gregorian month short name, with the Hijri month name under it in Arabic (`small`, `--text-2`). The year is shown under the first month of each year.
+- **Phone:** the labels must not overlap at 360 and 375 px. Built fix: a phone shows every third month name (the newest always) and hides the Hijri line; every column stays a link (review finding 10).
+- **Links:** D-092 rule 4 says every figure links to the filtered list. Each column and month name links to the list for that month (`#from=`/`#to=`) (review finding 9; Lead decision Q-076, built).
+
+### 13.9 Recent assets (08, CR-05)
+
+- **Rows:** 60 px or taller link rows with the status shape, the number (LTR isolate), the name (`bdi`), and the registration date (Gregorian, with the Hijri date in the tooltip, section 10). Each row opens the details.
+- **Empty:** `dash.no_recent`. **Loading:** skeleton rows in the same shape.
+
+### 13.10 Accepted deviations from the 1.0.0 designs (for the record)
+
+| Deviation | Decision |
+|---|---|
+| Login theme switch is full width under the form (TB-035) | Accepted. Section 4 of the wireframe shows the same width. |
+| Bars use one colour, no pattern (13.7) | Accepted. Each row is labelled; one series needs no pattern. |
+| Donut slices are not in the tab order (13.6) | Accepted. The legend rows cover the same links. |
+| Top 10 municipalities are back on the dashboard | Required by D-091 and D-092 (CR-05). It supersedes the exclusion of D-080 for this screen. |

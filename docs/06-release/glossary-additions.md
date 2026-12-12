@@ -9,6 +9,34 @@
 
 The Developer added the keys in TB-032 and TB-033 (`msg.unauthorized`, `msg.user_not_found`, `msg.bad_request`, `msg.method_not_allowed`, `msg.route_not_found`, `msg.server_error`, `msg.geofence_role_invalid`, `msg.category_not_found`, and the `msg.import_*` keys). The texts below are copied from the server files, so the Arabic and English stay in step with the app.
 
+## Revision 6 (release 1.1.0)
+
+Source: `docs/tasks/inputs/TASK-025-i18n-diff-1.0.0-to-1.1.0.diff` (`app/web/src/i18n/ar.json` and `en.json`, release 1.1.0 against 1.0.0). The texts are copied exactly from the diff. The diff only adds keys: no key was removed or changed in it. (`dash.status_chart`, added and then removed during the build, is not in the diff.) These 18 keys are new in release 1.1.0 and follow the app. Other keys used by the release 1.1.0 user stories were already in the app and the glossary (for example `action.clear_filters`, `filter.all`, `import.no_photo`, `dash.share`, `dash.zero`).
+
+| Key | Arabic (ar.json) | English (en.json) | Used for (CR, story) |
+|---|---|---|---|
+| `dash.added_30d` | أُضيفت خلال آخر {n} يومًا | Added in the last {n} days | KPI tile, CR-05 (US-032 AC8) |
+| `dash.map` | الأصول على الخريطة | Assets on the map | Dashboard map panel title, CR-05 (US-032 AC13) |
+| `dash.map_open` | فتح الخريطة | Open map | Dashboard map panel link, CR-05 (US-032 AC13) |
+| `dash.monthly` | التسجيلات الشهرية | Registrations per month | Monthly panel title, CR-05 (US-032 AC12) |
+| `dash.no_municipalities` | لا توجد أصول داخل حدود البلديات بعد. | No assets fall inside a municipality boundary yet. | Empty top municipalities, CR-05 (US-032 AC11) |
+| `dash.no_recent` | لم تُسجَّل أصول بعد. | No assets registered yet. | Empty recent assets, CR-05 (US-032 AC14) |
+| `dash.recent` | أحدث الأصول | Recent assets | Recent assets panel title, CR-05 (US-032 AC14) |
+| `dash.top_municipalities` | أعلى {n} بلديات | Top {n} municipalities | Municipalities panel title, CR-05 (US-032 AC11) |
+| `dash.total` | الإجمالي | Total | KPI tile and donut centre, CR-05 (US-032 AC8, AC9) |
+| `login.credit` | الصور © Esri | Imagery © Esri | Login image credit, CR-04 (US-001 AC8, AC10) |
+| `login.tagline` | اعرف أين يقع كل أصل. | Know where every asset is. | Login image tagline, CR-04 (US-001 AC8) |
+| `map.filters` | عوامل التصفية | Filters | Filter panel title, CR-01 (US-026 AC12) |
+| `map.filters_status` | الحالة | Status | Status heading in the filter panel, CR-02 (US-026 AC12) |
+| `popup.back_to_list` | العودة إلى القائمة | Back to the list | Back from an asset card to the cluster list, CR-06 (US-025 AC13) |
+| `popup.group_title` | {n} أصل في هذا الموقع | {n} assets at this place | Title of the cluster and stacked-marker list, CR-06 (US-024 AC9) |
+| `dash.add_municipality` | إضافة بلدية | Add a municipality | First option of the dashboard municipality selector once one is chosen, CR-07 (US-032 AC17, release 1.2.0) |
+| `popup.last_edited` | آخر تعديل | Last edited | Last edit line in the asset popup, CR-03 (US-025 AC8) |
+| `popup.loading` | جارٍ تحميل التفاصيل… | Loading details… | Popup while details load, CR-03, CR-06 (US-025 AC12) |
+| `popup.zoom_to` | التقريب إلى الأصل | Zoom to asset | Popup action, CR-03 (US-025 AC9) |
+
+Glossary rule: the cluster list and the popup use the same words for the same things: "asset" (أصل), "Back to the list" (العودة إلى القائمة). Revision 5 glossary terms are unchanged.
+
 ## A. Keys missing from the glossary (63)
 
 Proposed section: 8 (messages) for `msg.*` keys that appear in the app. Keys also used by the web text files are marked "web".

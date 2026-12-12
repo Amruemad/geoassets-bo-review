@@ -5,8 +5,8 @@
 | Phase | 01 Business Analysis (QA fills the TC column in Phase 05) |
 | Task | TASK-001, TASK-016 |
 | Author | Business Analyst |
-| Revision | 4 (adds FR-057, NFR-016, US-052, the Build task column; statuses of revision 3 rows set to APPROVED) |
-| Status | Revision 4 APPROVED by BO 2026-12-11 (adds FR-057, NFR-016 and US-052; revision 3 approved 2026-12-10). |
+| Revision | 5 (release 1.1.0: FR-058, FR-059, FR-060 added; rows FR-026, FR-028, FR-035 amended with the release 1.1.0 test-case range; section 7 maps CR-01…CR-06 and DEF-005) |
+| Status | Revision 5 DRAFT — behaviour signed off by the BO in D-094. Awaiting Lead review. Revision 4 APPROVED by BO 2026-12-11. Rows marked "DRAFT (rev 5)" are the ones changed in revision 5. |
 
 Status values: `DRAFT` (written, not approved) · `APPROVED` (approved by the BO in revision 3) · `APPROVED (ASSUMPTION: …)` (approved with the named open assumption, spec section 8) · later `TESTED`, `WITHDRAWN`.
 Build task: the Phase 04 task(s) in `docs/03-engineering/plan.md` section 2 that build the row's stories, taken from the plan's task-to-story table. A story can be in more than one task (for example US-001 is in TASK-007 and TASK-010). Rows without a story use the task named in the plan for that work.
@@ -41,16 +41,16 @@ Every FR has at least one story; every story traces to at least one FR (section 
 | FR-023 Filter district/municipality (Arabic-name fallback) | D-016, D-060, D-061, D-064 | US-021 | TASK-011 | TC-161–169, TC-400 | APPROVED |
 | FR-024 Filter registration date (Riyadh days) | D-026, D-032 (4) | US-022 | TASK-011 | TC-170–174 | APPROVED |
 | FR-025 Combined filters shared by list and map | brief | US-020, US-026 | TASK-011, TASK-012 | TC-155–160, TC-192–196 | APPROVED |
-|  FR-026 Map: ArcGIS SDK, Esri hybrid, clustering | brief, D-033, D-051 | US-024, US-026 | TASK-012 | TC-181–186, TC-192–196, TC-382, TC-440–445 | APPROVED  |
+|  FR-026 Map: ArcGIS SDK, Esri hybrid, clustering only below 1:50,000 (rev 5) | brief, D-033, D-051, D-093 | US-024, US-026 | TASK-012, TASK-022 | TC-181–186, TC-192–196, TC-382, TC-440–445; TC-471–518 (release 1.1.0, see test-cases.md) | DRAFT (rev 5) |
 | FR-027 Status by colour and icon | brief | US-024 | TASK-012 | TC-183, TC-415 | APPROVED |
-| FR-028 Marker popup (text only) | brief, D-032 (3) | US-025 | TASK-012 | TC-187–191 | APPROVED |
+| FR-028 Marker popup: fields, actions, marker click (rev 5) | brief, D-032 (3), D-091, D-092 (2), D-093 (DEF-005) | US-025 | TASK-012, TASK-022 | TC-187–191; TC-471–518 (release 1.1.0, see test-cases.md) | DRAFT (rev 5) |
 |  FR-029 Four boundary layers live from the map service; Al-Baha | D-016, D-020, D-060, D-061, D-063, D-064 | US-027 | TASK-008, TASK-012 | TC-197–204, TC-419, TC-440, TC-445 | APPROVED  |
 | FR-030 Category list | brief, D-014 | US-028 | TASK-008, TASK-010 | TC-205–208, TC-377 | APPROVED |
 | FR-031 Add category | brief, D-002, D-015, D-040, D-046 | US-029 | TASK-008, TASK-010 | TC-209–216, TC-378 | APPROVED |
 | FR-032 Edit category | D-002 | US-030 | TASK-008, TASK-010 | TC-217–222, TC-379 | APPROVED |
 | FR-033 Delete unused category | brief, D-040 | US-031 | TASK-008, TASK-010 | TC-223–227, TC-380 | APPROVED |
 | FR-034 Seed categories | D-046 | US-028 | TASK-008, TASK-010 | TC-205 | APPROVED |
-|  FR-035 Dashboard (incl. 0 assets) | brief, D-014 | US-032 | TASK-014 | TC-228–234, TC-402, TC-456, TC-457 | APPROVED  |
+|  FR-035 Dashboard (incl. 0 assets; panels rev 5) | brief, D-014, D-091, D-092 (4) | US-032 | TASK-014, TASK-022 | TC-228–234, TC-402, TC-456, TC-457; TC-471–518 (release 1.1.0, see test-cases.md) | DRAFT (rev 5)  |
 | FR-036 Excel template with photo columns | D-008, D-018, D-048, D-055 | US-033 | TASK-013 | TC-235–241, TC-396 | APPROVED |
 | FR-037 CSV + photos upload, limits, Windows-1256 | D-008, D-048, D-055; A-06 | US-034, US-049 | TASK-013 | TC-242–255, TC-267–275, TC-397 | APPROVED (structure details ASSUMPTION) |
 | FR-038 Row validation in check order | D-008, D-031, D-048, D-032 (2), D-062 | US-034, US-040 | TASK-009, TASK-013 | TC-242–255, TC-316–319 | APPROVED |
@@ -73,6 +73,10 @@ Every FR has at least one story; every story traces to at least one FR (section 
 | FR-055 Import with photos | D-034, D-055; A-06 | US-049 | TASK-013 | TC-267–275 | APPROVED (matching details ASSUMPTION) |
 | FR-056 Nightly backup and restore step | D-054 | US-051 | TASK-014 | TC-362–366 | APPROVED |
 |  FR-057 Light/dark theme switch, saved on the device | D-075, D-076 | US-052 | TASK-006 (tokens), TASK-010 | TC-422–429, TC-432, TC-434, TC-435, TC-437–439 | DRAFT  |
+| FR-058 Map filter panel: filter button toggles a panel on the map; status chips inside it (rev 5) | D-091 (CR-01, CR-02), D-092 (1), D-094 | US-026 | TASK-012, TASK-022 | TC-471–518 (release 1.1.0, see test-cases.md) | DRAFT (rev 5) |
+| FR-059 Login page: split screen 1024 px+, centred 768–1023 px, image band below 768 px (rev 5) | D-091 (CR-04), D-092 (3), D-094 | US-001 | TASK-010, TASK-022 | TC-471–518 (release 1.1.0, see test-cases.md) | DRAFT (rev 5) |
+| FR-060 Cluster and stacked-marker list with Back to the list (rev 5) | D-093 (CR-06, DEF-005), D-094 | US-024, US-025 | TASK-012, TASK-022 | TC-471–518 (release 1.1.0, see test-cases.md) | DRAFT (rev 5) |
+| FR-061 Dashboard municipality filter, one or more (rev 5) | D-096 (CR-07) | US-032 | TASK-028 | web `dashboard.test.tsx`, server `dashboard.test.ts` (CR-07); QA at the 1.2.0 retest | DRAFT (rev 5) |
 
 ## 2. Non-functional requirements
 
@@ -239,4 +243,23 @@ Every FR has at least one story; every story traces to at least one FR (section 
 ## 6. Story → requirement check
 
 All 52 stories trace to at least one FR:
-US-001 FR-001 · US-002 FR-002 · US-003 FR-004 · US-004 FR-005 · US-005 FR-007 · US-006 FR-008 · US-007 FR-009 · US-008 FR-010 · US-009 FR-011 · US-010 FR-012 · US-011 FR-014 · US-012 FR-015 · US-013 FR-016 · US-014 FR-017 · US-015 FR-018 · US-016 FR-013 · US-017 FR-011 · US-018 FR-020 · US-019 FR-021 · US-020 FR-022 · US-021 FR-023 · US-022 FR-024 · US-023 FR-019 · US-024 FR-026 · US-025 FR-028 · US-026 FR-025 · US-027 FR-029 · US-028 FR-030 · US-029 FR-031 · US-030 FR-032 · US-031 FR-033 · US-032 FR-035 · US-033 FR-036 · US-034 FR-037 · US-035 FR-039 · US-036 FR-042 · US-037 FR-043 · US-038 FR-044 · US-039 FR-045 · US-040 FR-046 · US-041 FR-047 · US-042 FR-048 · US-043 FR-049 · US-044 FR-050 · US-045 FR-051 · US-046 FR-052 · US-047 FR-053 · US-048 FR-054 · US-049 FR-055 · US-050 FR-041 · US-051 FR-056 · US-052 FR-057.
+US-001 FR-001, FR-059 · US-002 FR-002 · US-003 FR-004 · US-004 FR-005 · US-005 FR-007 · US-006 FR-008 · US-007 FR-009 · US-008 FR-010 · US-009 FR-011 · US-010 FR-012 · US-011 FR-014 · US-012 FR-015 · US-013 FR-016 · US-014 FR-017 · US-015 FR-018 · US-016 FR-013 · US-017 FR-011 · US-018 FR-020 · US-019 FR-021 · US-020 FR-022 · US-021 FR-023 · US-022 FR-024 · US-023 FR-019 · US-024 FR-026, FR-060 · US-025 FR-028, FR-060 · US-026 FR-025, FR-058 · US-027 FR-029 · US-028 FR-030 · US-029 FR-031 · US-030 FR-032 · US-031 FR-033 · US-032 FR-035 · US-033 FR-036 · US-034 FR-037 · US-035 FR-039 · US-036 FR-042 · US-037 FR-043 · US-038 FR-044 · US-039 FR-045 · US-040 FR-046 · US-041 FR-047 · US-042 FR-048 · US-043 FR-049 · US-044 FR-050 · US-045 FR-051 · US-046 FR-052 · US-047 FR-053 · US-048 FR-054 · US-049 FR-055 · US-050 FR-041 · US-051 FR-056 · US-052 FR-057.
+
+Revision 5 (release 1.1.0): the three new requirements are in the matrix above (FR-058 in US-026, FR-059 in US-001, FR-060 in US-024 and US-025), so every story still traces to at least one FR and every FR to at least one story. No new stories.
+
+## 7. Release 1.1.0 change requests (revision 5)
+
+Every CR and the bug found in the BO retest trace to at least one requirement and to at least one story acceptance criterion. Test cases: QA refines the range "TC-471–518" in `test-cases.md` (release 1.1.0).
+
+| Change | Decision | Requirements | Story acceptance criteria | Test cases (QA) |
+|---|---|---|---|---|
+| CR-01 Filter button opens the filter panel on the map, not the list | D-091, D-092 (1) | FR-058 | US-026 AC6, AC7, AC8, AC10, AC11, AC12, AC13 | TC-471–518 (release 1.1.0, see test-cases.md) |
+| CR-02 Status chips inside the filter panel (multi-select, shared with the list) | D-091, D-092 (1) | FR-058 | US-026 AC9, AC10, AC12 | TC-471–518 (release 1.1.0, see test-cases.md) |
+| CR-03 Anchored popup with asset fields and role-aware actions | D-091, D-092 (2) | FR-028 | US-025 AC6, AC8, AC9, AC10, AC11, AC14 | TC-471–518 (release 1.1.0, see test-cases.md) |
+| CR-04 Split-screen login, centred on tablets, image band on phones | D-091, D-092 (3) | FR-059 | US-001 AC8, AC9, AC10 | TC-471–518 (release 1.1.0, see test-cases.md) |
+| CR-05 ArcGIS-style dashboard with status donut and panels | D-091, D-092 (4) | FR-035 | US-032 AC8 to AC16 | TC-471–518 (release 1.1.0, see test-cases.md) |
+| CR-06 (D-093) No clusters at 1:50,000 or closer; cluster and stacked-marker list with Back to the list | D-093 | FR-026, FR-060 | US-024 AC7, AC8, AC9; US-025 AC12, AC13, AC14 | TC-471–518 (release 1.1.0, see test-cases.md) |
+| DEF-005 A click on a single marker must open its popup | D-093 (BO retest) | FR-028 | US-025 AC7 | TC-471–518 (release 1.1.0, see test-cases.md) |
+| CR-07 Dashboard filtered by one or more municipalities | D-096 | FR-061 | US-032 AC17, AC18 | automated tests (TASK-028); QA at the 1.2.0 retest |
+
+The sign-off of the behaviour above is D-094. GitHub linking of these items (D-095) is tracked in GitHub, not in this matrix.

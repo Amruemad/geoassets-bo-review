@@ -1,0 +1,482 @@
+[
+  {
+    "tc": "TC-471",
+    "title": "Filter button opens a filter panel on the map (no navigation to the list)",
+    "pri": "P1",
+    "variants": "AR 375, AR 1366 dark, EN 1366",
+    "status": "PASS",
+    "checks_pass": 7,
+    "checks_total": 7,
+    "reason": ""
+  },
+  {
+    "tc": "TC-472",
+    "title": "Second press, Esc and the close button close the panel; focus returns to the button",
+    "pri": "P1",
+    "variants": "EN 1366, AR 375",
+    "status": "PASS",
+    "checks_pass": 11,
+    "checks_total": 11,
+    "reason": ""
+  },
+  {
+    "tc": "TC-473",
+    "title": "Filter button shows the number of active filter groups",
+    "pri": "P1",
+    "variants": "EN 1366, AR 1366 dark",
+    "status": "PASS",
+    "checks_pass": 7,
+    "checks_total": 7,
+    "reason": ""
+  },
+  {
+    "tc": "TC-474",
+    "title": "Live count in the filter panel equals the number of assets the filters select",
+    "pri": "P1",
+    "variants": "EN 1366, AR 375",
+    "status": "PASS",
+    "checks_pass": 5,
+    "checks_total": 5,
+    "reason": ""
+  },
+  {
+    "tc": "TC-475",
+    "title": "Status chips are only inside the filter panel",
+    "pri": "P1",
+    "variants": "EN 1366, AR 1366 dark",
+    "status": "PASS",
+    "checks_pass": 5,
+    "checks_total": 5,
+    "reason": ""
+  },
+  {
+    "tc": "TC-476",
+    "title": "Status is a multi-select; All clears the selection",
+    "pri": "P1",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 4,
+    "checks_total": 4,
+    "reason": ""
+  },
+  {
+    "tc": "TC-477",
+    "title": "Filters are shared between the map and the asset list",
+    "pri": "P1",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 3,
+    "checks_total": 3,
+    "reason": ""
+  },
+  {
+    "tc": "TC-478",
+    "title": "Phone: the filter panel opens as a section above the bottom sheet",
+    "pri": "P1",
+    "variants": "AR 375",
+    "status": "PASS",
+    "checks_pass": 4,
+    "checks_total": 4,
+    "reason": ""
+  },
+  {
+    "tc": "TC-479",
+    "title": "Selecting an asset opens the popup with photo, number, name, status, category, district, municipality, registration date, coordinates, last edit and actions",
+    "pri": "P1",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 11,
+    "checks_total": 11,
+    "reason": ""
+  },
+  {
+    "tc": "TC-480",
+    "title": "Phone: the bottom sheet shows the same fields as the popup",
+    "pri": "P1",
+    "variants": "AR 375",
+    "status": "PASS",
+    "checks_pass": 12,
+    "checks_total": 12,
+    "reason": ""
+  },
+  {
+    "tc": "TC-481",
+    "title": "Popup fields in Arabic dark theme: Hijri and Gregorian dates, Arabic digits",
+    "pri": "P1",
+    "variants": "AR 1366 dark",
+    "status": "PASS",
+    "checks_pass": 11,
+    "checks_total": 11,
+    "reason": ""
+  },
+  {
+    "tc": "TC-482",
+    "title": "Popup actions: View details opens the asset, Zoom to asset works, close button and Esc close the popup",
+    "pri": "P2",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 5,
+    "checks_total": 5,
+    "reason": ""
+  },
+  {
+    "tc": "TC-483",
+    "title": "Edit in the popup is shown to the administrator and opens the edit form",
+    "pri": "P1",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 3,
+    "checks_total": 3,
+    "reason": ""
+  },
+  {
+    "tc": "TC-484",
+    "title": "Edit in the popup for a Data Entry user: shown inside the district, hidden outside it; geofence off shows it everywhere; API blocks the outside edit",
+    "pri": "P1",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 5,
+    "checks_total": 5,
+    "reason": ""
+  },
+  {
+    "tc": "TC-485",
+    "title": "Viewer: no Edit in the popup, no add-asset route, API writes return 403",
+    "pri": "P1",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 5,
+    "checks_total": 5,
+    "reason": ""
+  },
+  {
+    "tc": "TC-486",
+    "title": "Asset name in the popup is shown as text, never as HTML",
+    "pri": "P1",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 3,
+    "checks_total": 3,
+    "reason": ""
+  },
+  {
+    "tc": "TC-487",
+    "title": "Popup follows the asset when the map is panned or zoomed",
+    "pri": "P2",
+    "variants": "EN 1366",
+    "status": "PARTIAL",
+    "checks_pass": 2,
+    "checks_total": 2,
+    "reason": "Position follow after a pan is not measured by script; evidence TC-487-en-1366-zoomed.png for the Lead's visual check."
+  },
+  {
+    "tc": "TC-488",
+    "title": "DEF-005: a click on a single asset's marker opens its popup (not the list) at 1:50,000 or closer",
+    "pri": "P1",
+    "variants": "EN 1366, AR 375",
+    "status": "PASS",
+    "checks_pass": 5,
+    "checks_total": 5,
+    "reason": ""
+  },
+  {
+    "tc": "TC-489",
+    "title": "Click on a cluster at about 1:150,000 lists its assets; a row opens the card; Back to the list; Esc closes",
+    "pri": "P1",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 6,
+    "checks_total": 6,
+    "reason": ""
+  },
+  {
+    "tc": "TC-490",
+    "title": "Markers drawn on top of each other (1:50,000 or closer) are listed; each row opens its card",
+    "pri": "P1",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 5,
+    "checks_total": 5,
+    "reason": ""
+  },
+  {
+    "tc": "TC-491",
+    "title": "Phone: the stacked-asset list and its card are shown in the bottom sheet",
+    "pri": "P1",
+    "variants": "AR 375",
+    "status": "PASS",
+    "checks_pass": 5,
+    "checks_total": 5,
+    "reason": ""
+  },
+  {
+    "tc": "TC-492",
+    "title": "No clustering at 1:50,000 or closer: each asset is its own marker",
+    "pri": "P1",
+    "variants": "EN 1366",
+    "status": "PARTIAL",
+    "checks_pass": 2,
+    "checks_total": 2,
+    "reason": "Cluster rings are drawn on a canvas, so 'no cluster ring' is checked only by eye: evidence TC-492-en-1366.png (and TC-488 and TC-490 screenshots)."
+  },
+  {
+    "tc": "TC-493",
+    "title": "Login at 1024 px and wider: split screen with the form on the start side and the image on the end side",
+    "pri": "P1",
+    "variants": "AR 1366 dark, EN 1366",
+    "status": "PASS",
+    "checks_pass": 7,
+    "checks_total": 7,
+    "reason": ""
+  },
+  {
+    "tc": "TC-494",
+    "title": "Login at 768 to 1023 px: image fills the page, card centred over it",
+    "pri": "P2",
+    "variants": "EN 820",
+    "status": "PASS",
+    "checks_pass": 3,
+    "checks_total": 3,
+    "reason": ""
+  },
+  {
+    "tc": "TC-495",
+    "title": "Login on a phone: form only, with a short image band at the top; no horizontal scroll",
+    "pri": "P1",
+    "variants": "AR 375",
+    "status": "PASS",
+    "checks_pass": 4,
+    "checks_total": 4,
+    "reason": ""
+  },
+  {
+    "tc": "TC-496",
+    "title": "Login page shows no asset data and makes no asset requests",
+    "pri": "P1",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 3,
+    "checks_total": 3,
+    "reason": ""
+  },
+  {
+    "tc": "TC-497",
+    "title": "Login still works on the new layout: wrong password message, then a correct login",
+    "pri": "P1",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 3,
+    "checks_total": 3,
+    "reason": ""
+  },
+  {
+    "tc": "TC-498",
+    "title": "Imagery credit on the login image",
+    "pri": "P2",
+    "variants": "AR 375, EN 820",
+    "status": "PASS",
+    "checks_pass": 3,
+    "checks_total": 3,
+    "reason": ""
+  },
+  {
+    "tc": "TC-499",
+    "title": "Dashboard KPI tiles show the totals from the API",
+    "pri": "P1",
+    "variants": "AR 1366 dark",
+    "status": "PASS",
+    "checks_pass": 6,
+    "checks_total": 6,
+    "reason": ""
+  },
+  {
+    "tc": "TC-500",
+    "title": "Status donut: three slices, centre total, legend counts add up to the total",
+    "pri": "P1",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 3,
+    "checks_total": 3,
+    "reason": ""
+  },
+  {
+    "tc": "TC-501",
+    "title": "Every dashboard figure opens the filtered asset list",
+    "pri": "P1",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 5,
+    "checks_total": 5,
+    "reason": ""
+  },
+  {
+    "tc": "TC-502",
+    "title": "Dashboard map panel shows the assets and links to the map",
+    "pri": "P2",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 3,
+    "checks_total": 3,
+    "reason": ""
+  },
+  {
+    "tc": "TC-503",
+    "title": "Registrations per month: 12 columns, zero-filled, month names in the chosen language",
+    "pri": "P2",
+    "variants": "AR 1366 dark",
+    "status": "PASS",
+    "checks_pass": 3,
+    "checks_total": 3,
+    "reason": ""
+  },
+  {
+    "tc": "TC-504",
+    "title": "Recent assets: up to five, newest first; a row opens the asset",
+    "pri": "P2",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 3,
+    "checks_total": 3,
+    "reason": ""
+  },
+  {
+    "tc": "TC-505",
+    "title": "Dashboard is for the System Administrator only (API and screen)",
+    "pri": "P1",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 5,
+    "checks_total": 5,
+    "reason": ""
+  },
+  {
+    "tc": "TC-506",
+    "title": "Dashboard on a phone: one column of panels, no horizontal scroll",
+    "pri": "P1",
+    "variants": "AR 375",
+    "status": "PASS",
+    "checks_pass": 3,
+    "checks_total": 3,
+    "reason": ""
+  },
+  {
+    "tc": "TC-507",
+    "title": "Dashboard API: by_municipality top 10, monthly zero-filled, added_30d, recent 5, deleted assets not counted",
+    "pri": "P1",
+    "variants": "API, admin",
+    "status": "PASS",
+    "checks_pass": 8,
+    "checks_total": 8,
+    "reason": ""
+  },
+  {
+    "tc": "TC-508",
+    "title": "Dashboard empty state (zero assets): every number 0, no broken chart",
+    "pri": "P2",
+    "variants": "AR 375, EN 1366",
+    "status": "NOT RUN",
+    "checks_pass": 1,
+    "checks_total": 1,
+    "reason": "Needs zero non-deleted assets. The shared dev database holds 144 assets, so emptying it is not allowed in this run. Run on a fresh database in Phase 05 sign-off."
+  },
+  {
+    "tc": "TC-509",
+    "title": "Filter panel mirrored in Arabic: panel and close button on the correct side",
+    "pri": "P1",
+    "variants": "AR 375, AR 1366 dark, EN 1366",
+    "status": "PASS",
+    "checks_pass": 4,
+    "checks_total": 4,
+    "reason": ""
+  },
+  {
+    "tc": "TC-510",
+    "title": "Popup mirrored in Arabic; coordinates stay LTR; digits follow the interface language",
+    "pri": "P1",
+    "variants": "AR 1366 dark, AR 375, EN 1366",
+    "status": "PASS",
+    "checks_pass": 8,
+    "checks_total": 8,
+    "reason": ""
+  },
+  {
+    "tc": "TC-511",
+    "title": "Viewer can use the map filters and read the popup, but has no Edit",
+    "pri": "P2",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 3,
+    "checks_total": 3,
+    "reason": ""
+  },
+  {
+    "tc": "TC-512",
+    "title": "Phone: the filter badge counts active groups, not each chip",
+    "pri": "P2",
+    "variants": "AR 375",
+    "status": "PASS",
+    "checks_pass": 3,
+    "checks_total": 3,
+    "reason": ""
+  },
+  {
+    "tc": "TC-513",
+    "title": "Filters that match no asset show 0 and do not break the panel",
+    "pri": "P2",
+    "variants": "EN 1366",
+    "status": "PARTIAL",
+    "checks_pass": 3,
+    "checks_total": 3,
+    "reason": "Empty-state text on the map shown: 1 element(s); not required by FR-058 (count of 0 is the rule)."
+  },
+  {
+    "tc": "TC-514",
+    "title": "Q-074: phone More list has Import, Categories, Dashboard, Users, Deleted assets; tab bar has Map and Assets",
+    "pri": "P1",
+    "variants": "AR 375",
+    "status": "PASS",
+    "checks_pass": 3,
+    "checks_total": 3,
+    "reason": ""
+  },
+  {
+    "tc": "TC-515",
+    "title": "Q-074: desktop links: Assets, Categories, Dashboard, Users, Deleted assets and Import are reachable",
+    "pri": "P1",
+    "variants": "EN 1366",
+    "status": "PASS",
+    "checks_pass": 4,
+    "checks_total": 4,
+    "reason": ""
+  },
+  {
+    "tc": "TC-516",
+    "title": "Q-074: map control names Zoom in, Zoom out, My location, placed on the start side",
+    "pri": "P1",
+    "variants": "EN 1366, AR 375",
+    "status": "PASS",
+    "checks_pass": 5,
+    "checks_total": 5,
+    "reason": ""
+  },
+  {
+    "tc": "TC-517",
+    "title": "Performance with 10,000 assets on the map (new clustering, cluster list)",
+    "pri": "P1",
+    "variants": "EN 1366",
+    "status": "NOT RUN",
+    "checks_pass": 1,
+    "checks_total": 1,
+    "reason": "The 10,000-asset seed (npm run seed:10k) is not part of this run: the task allows only QA110 data. Re-run smoke_012.py --perf with the seed before sign-off; the cluster list (TC-489) was not timed."
+  },
+  {
+    "tc": "TC-518",
+    "title": "Each monthly column opens the asset list filtered to that month; on a phone every third month name is shown, the newest always",
+    "pri": "P2",
+    "variants": "EN 1366, AR 375",
+    "status": "PASS",
+    "checks_pass": 5,
+    "checks_total": 5,
+    "reason": ""
+  }
+]

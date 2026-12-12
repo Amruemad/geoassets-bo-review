@@ -5,8 +5,9 @@
 | Phase | 01 Business Analysis |
 | Task | TASK-001 |
 | Author | Business Analyst |
-| Revision | 4 (adds US-052, D-075; revision 3 text otherwise unchanged) |
-| Status | Revision 4 APPROVED by BO 2026-12-11 (adds US-052; revision 3 approved 2026-12-10). |
+| Revision | 5 (release 1.1.0: amended US-001, US-024, US-025, US-026, US-032 with ACs added after the existing ones, each marked "(rev 5, CR-0x)" or "(rev 5, DEF-005)"; no new stories. Revision 4 ACs keep their wording unless marked as superseded.) |
+| Status | Revision 5 DRAFT — behaviour signed off by the BO in D-094. Awaiting Lead review. Revision 4 APPROVED by BO 2026-12-11. |
+| Sources | Revision 5: `docs/decisions/decision-log.md` D-091…D-095, `docs/tasks/TASK-022-cr-map-login-dashboard.md`, `docs/handoffs/HO-022-dev-to-lead.md`, `docs/06-release/user-guide-en.md`, `docs/tasks/inputs/TASK-025-i18n-diff-1.0.0-to-1.1.0.diff` |
 | Date | 2026-12-10 |
 
 Requirements (FR/NFR/BR) are in `requirements-spec.md`; terms and message texts in `glossary.md` (ACs cite message **keys**, and the glossary text is the expected result); the matrix in `traceability.md`.
@@ -92,7 +93,7 @@ The district names العليا / Al Olaya and الملز / Al Malaz are **fixtu
 
 ### US-001 · Log in
 Epic: EP-01 · Role: admin, data_entry, viewer · Priority: Must
-Traces to: FR-001, FR-003, BR-011, BR-025 · Decision: D-003, D-004, D-047, D-056
+Traces to: FR-001, FR-003, FR-059, BR-011, BR-025 · Decision: D-003, D-004, D-047, D-056, D-091, D-092 (3)
 
 **As a** user of any role
 **I want** to log in with my username and password
@@ -107,6 +108,9 @@ Traces to: FR-001, FR-003, BR-011, BR-025 · Decision: D-003, D-004, D-047, D-05
 - AC6 — Given the session settings are 8 h total and 60 min idle (the test environment may shorten them, FR-003), When requests are made every 30 min, Then a request at 7 h 59 min after login succeeds and one at 8 h 01 min returns `401` and the UI shows login (D-056).
 - AC6b — Given `de1` is idle for 59 min, Then the next request succeeds; idle for 61 min, Then it returns `401`; if `de1` had an Add asset form half-filled, Then after logging in again the entered values are still in the form (D-056).
 - AC7 — AC-UI for the login screen, including the language switch.
+- AC8 — (rev 5, CR-04) Given a desktop window 1024 px wide or wider, When the login page opens, Then the login card is a column on the start side (right in Arabic, left in English) 42% of the page width, and a full-height image panel on the end side 58% wide shows the logo, the app name, the tagline (`login.tagline`: "اعرف أين يقع كل أصل." / "Know where every asset is.") and the credit (`login.credit`: "الصور © Esri" / "Imagery © Esri").
+- AC9 — (rev 5, CR-04) Given a window from 768 px to 1023 px wide, When the login page opens, Then the image fills the page and the login card is centred over it. Given a phone below 768 px (for example 375 px wide), Then the form is shown alone with an image band above it, and the fields, buttons and messages are the same as AC1–AC4.
+- AC10 — (rev 5, CR-04) Given the login page in light theme, When I switch to dark and back, Then the image stays the same and only the overlay changes. Given I open the login page, Then the only request the page makes to the server is the session check (`/api/auth/me`); no request carries asset data.
 
 **Subtasks**: ST-001 login API, password hash check, session cookie · ST-002 login screen AR/EN · ST-003 redirect-after-login and session expiry setting
 
@@ -551,7 +555,7 @@ Traces to: FR-019, BR-019, BR-027 · Decision: brief, D-026, D-044, D-032 (8)
 
 ### US-024 · See all assets on the map by status
 Epic: EP-04 · Role: admin, data_entry, viewer · Priority: Must
-Traces to: FR-026, FR-027, NFR-005, NFR-006, NFR-008, NFR-014 · Decision: brief, D-033, D-051
+Traces to: FR-026, FR-027, FR-060, NFR-005, NFR-006, NFR-008, NFR-014 · Decision: brief, D-033, D-051, D-093, D-094
 
 **As a** Viewer
 **I want** to see all assets on a map, with their status visible
@@ -559,17 +563,20 @@ Traces to: FR-026, FR-027, NFR-005, NFR-006, NFR-008, NFR-014 · Decision: brief
 
 **Acceptance criteria**
 - AC1 — Given only 10,000 non-deleted assets, When `viewer1` opens the map on desktop, Then the Esri hybrid base map (satellite with labels) shows and all 10,000 assets appear in clusters whose counts total 10,000, within NFR-006 (≤ 3 s under the Phase 03 test conditions).
-- AC2 — Given zooming in to street level, Then clusters split into single markers.
+- AC2 — (rev 5, CR-06: replaced by AC8.) Was: given zooming in to street level, clusters split into single markers.
 - AC3 — Given one asset of each status, Then each marker has a different colour **and** icon shape, and a legend lists the 3 statuses in the UI language.
 - AC4 — Given a soft-deleted asset, Then it isn't on the map.
 - AC5 — Given a network capture while using the map, Then the only external requests are Esri tile/SDK-service requests, none carries asset data, and their `Referer` is the app's origin only (NFR-008).
 - AC6 — AC-UI for the map screen: the map isn't mirrored; zoom and layer controls are on the start side; legend translated.
+- AC7 — (rev 5, CR-06) Given the map at a scale smaller than 1:50,000 (zoomed out further than 1:50,000, for example 1:150,000) and 10,000 matching assets in view, Then they are drawn as clusters, each cluster shows its count, and the counts of all clusters add up to the number of matching assets.
+- AC8 — (rev 5, CR-06) Given the map at 1:50,000 or closer (the value 1:50,000 itself included), Then no cluster is drawn and every non-deleted asset in view is its own marker. Given I zoom in from 1:150,000 to 1:50,000, Then the clusters are replaced by single markers.
+- AC9 — (rev 5, CR-06, D-093) Given a cluster is pressed at a scale smaller than 1:50,000, or markers stacked on top of each other are pressed, Then a popup lists every asset in it, each with its name, under the title `popup.group_title` ("{n} assets at this place" / "{n} أصل في هذا الموقع"), and pressing a name opens that asset's card (US-025 AC12 and AC13).
 
 **Subtasks**: ST-059 map data API (filters applied) · ST-060 ArcGIS map with Esri hybrid base map (no API key, D-059), built-in clustering · ST-061 status symbols and legend
 
 ### US-025 · See an asset's data by selecting it on the map
 Epic: EP-04 · Role: admin, data_entry, viewer · Priority: Must
-Traces to: FR-028, NFR-007 · Decision: brief, D-032 (3)
+Traces to: FR-028, FR-060, NFR-007 · Decision: brief, D-032 (3), D-091, D-092 (2), D-093, D-094
 
 **As a** Viewer
 **I want** to tap a marker and see that asset's data
@@ -581,12 +588,21 @@ Traces to: FR-028, NFR-007 · Decision: brief, D-032 (3)
 - AC3 — Given an imported asset without a photo, Then the popup shows `import.no_photo`.
 - AC4 — Given an asset named `<img src=x onerror=alert(1)>`, Then the popup shows those literal characters and no script runs.
 - AC5 — AC-UI for the popup at 360 px (fits inside the screen).
+- AC6 — (rev 5, CR-03) Given the desktop map, When I click a single marker, Then a popup opens anchored on that marker, with a pointer to it. When I then pan or zoom the map, Then the popup stays attached to its marker.
+- AC7 — (rev 5, DEF-005) Given a single marker on the map on desktop or on a phone, When I click it, Then its popup opens (on a phone, the bottom sheet opens with the asset). A click on a single marker never leaves the map without a popup.
+- AC8 — (rev 5, CR-03) Given `GA-000010` ("Street light A", category Street lights, Good condition, registered and last edited by `de1`), When its popup opens, Then it shows in this order: the photo thumbnail; `GA-000010`; "Street light A"; "Street lights"; the status icon and "Good condition"; the district and the municipality (`—` when the asset lies in no such boundary); the registration date in Hijri and Gregorian; the coordinates; and `popup.last_edited` ("Last edited") with `de1` and the date and time of the last edit.
+- AC9 — (rev 5, CR-03) Given a Viewer opens a popup, Then the actions are **View details** and **Zoom to asset** (`popup.zoom_to`) only. Given the System Administrator opens a popup, Then **Edit** is shown. Given a Data Entry user who is not geofenced, Then **Edit** is shown. Given a geofenced Data Entry user whose districts do not include the asset, Then **Edit** is not shown (FR-045). Given **Zoom to asset** is pressed, Then the map centres on the asset.
+- AC10 — (rev 5, CR-03) Given an open popup, When I press its close button or Esc, Then it closes. Given I press **View details** (AC2), Then the asset details open.
+- AC11 — (rev 5, CR-03) Given a phone below 768 px, When I click a marker, Then the same fields and actions open in a bottom sheet, and the map is padded so that the sheet does not hide the marker.
+- AC12 — (rev 5, CR-06) Given a cluster list (US-024 AC9) is open, When I press an asset name, Then that asset's card opens, showing `popup.loading` ("Loading details…") until its details arrive, and then the card of AC8.
+- AC13 — (rev 5, CR-06) Given an asset card opened from a cluster list, When I press `popup.back_to_list` ("Back to the list" / "العودة إلى القائمة"), Then the cluster list opens again with the same assets.
+- AC14 — (rev 5, CR-03, CR-06) AC-UI for the popup and the cluster list: Arabic RTL and English LTR at 375 px and 1366 px, light and dark, following the `bilingual-rtl` checklist; no text is hard-coded.
 
 **Subtasks**: ST-062 marker popup built from text nodes (no HTML strings)
 
 ### US-026 · Search and filter on the map
 Epic: EP-04 · Role: admin, data_entry, viewer · Priority: Must
-Traces to: FR-025, FR-026 · Decision: brief
+Traces to: FR-022, FR-023, FR-024, FR-025, FR-026, FR-058 · Decision: brief, D-091, D-092 (1), D-094
 
 **As a** Viewer
 **I want** the map to show only the assets matching my search and filters
@@ -598,6 +614,14 @@ Traces to: FR-025, FR-026 · Decision: brief
 - AC3 — Given filters set on the map, When I switch to the list, Then the list shows the same 12 assets.
 - AC4 — Given no match, Then no markers and `msg.no_assets`.
 - AC5 — AC-UI for the map search and the no-results state.
+- AC6 — (rev 5, CR-01) Given I am on the map (any role), When I press the filter button at the end of the search field, Then the **Filters** panel opens on the map, the screen stays on the map (no navigation to the asset list), and the button shows `aria-expanded="true"`.
+- AC7 — (rev 5, CR-01) Given the Filters panel is open, When I press the filter button again, or press Esc, or press the panel's close button, Then the panel closes, the button shows `aria-expanded="false"`, and keyboard focus is on the filter button.
+- AC8 — (rev 5, CR-01) Given I choose the status Out of service, the category Trees and a From date, Then the filter button shows the count 3. Given only the search text `GA-000010` is typed, Then the count is 0, because the search text is not counted.
+- AC9 — (rev 5, CR-02) Given the Filters panel is closed, Then no status chips are shown on the map. Given the panel is open, Then the status chips are shown inside it, and each chip shows its status label and its status icon (Q-079). Given I press Good condition and then Out of service, Then both chips are pressed and the map shows assets of both statuses. Given I press **All** (`filter.all`), Then both chips are released and no status filter applies.
+- AC10 — (rev 5, CR-01, CR-02) Given I change a choice in the panel, Then the map updates at once and the live count of matching assets changes. Given I switch to the asset list, Then it shows the same choices (AC3). Given I press **Clear filters** (`action.clear_filters`), Then every choice is cleared, the button count is 0, and the count shows all non-deleted assets.
+- AC11 — (rev 5, CR-01) Given a desktop window (1366 px), Then the panel sits under the search field with the same width as the search field and scrolls inside when it is taller than the space. Given a phone (375 px), Then the panel is a full-width section above the bottom sheet. Opening the Filters panel closes the layers panel and the legend, and the reverse.
+- AC12 — (rev 5, CR-01, CR-02) AC-UI for the Filters panel: the title `map.filters` ("Filters" / "عوامل التصفية") and the status heading `map.filters_status` ("Status" / "الحالة"); RTL at 375 px and LTR at 1366 px; light and dark; following the `bilingual-rtl` checklist.
+- AC13 — (rev 5, CR-01) Given a Viewer, Then the Filters panel works the same as for the other roles (filters change no data).
 
 **Subtasks**: ST-063 shared filter state on the map layer · ST-064 centre-on-result behaviour
 
@@ -702,7 +726,7 @@ Traces to: FR-033, BR-023 · Decision: D-040
 
 ### US-032 · View the dashboard
 Epic: EP-06 · Role: admin · Priority: Must
-Traces to: FR-035, BR-007, NFR-006, NFR-014 · Decision: brief, D-014, D-051
+Traces to: FR-035, BR-007, NFR-006, NFR-014 · Decision: brief, D-014, D-051, D-091, D-092 (4), D-094
 
 **As a** System Administrator
 **I want** a simple dashboard with asset totals by category and status
@@ -716,6 +740,17 @@ Traces to: FR-035, BR-007, NFR-006, NFR-014 · Decision: brief, D-014, D-051
 - AC5 — Given the Arabic UI, Then numbers use Arabic-Indic digits and labels are Arabic; statuses are labelled with text.
 - AC6 (permission) — Given `de1` or `viewer1`, Then no Dashboard menu item and its URL shows the no-permission page; AC-API for `GET /api/dashboard`.
 - AC7 — AC-UI for the dashboard.
+- AC8 — (rev 5, CR-05) KPI tiles. Given the data of AC1 (5 Good condition, 3 Needs maintenance, 2 Out of service), Then the tiles show Total 10 (`dash.total`); Good condition 5 with 50%; Needs maintenance 3 with 30%; Out of service 2 with 20%; and "Added in the last 30 days" (`dash.added_30d`: "Added in the last {n} days", n = 30) with the number of assets registered in the last 30 Riyadh days, today included. Percentages are whole numbers, rounded half up (as built). In Arabic the numbers use Arabic-Indic digits and the ٪ sign.
+- AC9 — (rev 5, CR-05) Status donut. Given the data of AC1, Then the donut has one slice per status in its status colour, the total 10 in the centre (`dash.total`), and a legend with each status's count and share (`dash.share`: "Share of the total for each status"). Hovering or focusing a slice shows its value. Pressing a slice or a legend row opens the asset list filtered to that status (US-020).
+- AC10 — (rev 5, CR-05) Assets by category. Then the bars are horizontal, sorted from the largest count, each labelled with its count; with the AC1 data, Street lights (6) is first, Trees (4) second and Guide signs (0) last. Pressing a bar opens the asset list filtered to that category.
+- AC11 — (rev 5, CR-05) Top municipalities. Then at most 10 horizontal bars, sorted from the largest count, under the title `dash.top_municipalities` ("Top {n} municipalities" / "أعلى {n} بلديات", n = 10), each with its name in the UI language (AC5 of US-027 applies to missing English names) and its count. Pressing a bar opens the asset list filtered to that municipality. Given no asset lies inside a municipality boundary, Then `dash.no_municipalities` is shown.
+- AC12 — (rev 5, CR-05) Registrations per month. Then 12 columns for the last 12 calendar months in Riyadh time, the current month last. A month with no registrations is a column with the value 0. The label is the Gregorian month name; in Arabic the Hijri month name is shown under it. A click on a month's column or name opens the asset list filtered to that month (`#from=YYYY-MM-01&to=YYYY-MM-<last day>`); on a phone every third month name is shown, the newest always, and every column stays a link (Lead decision Q-076, TASK-026 findings 9 and 10).
+- AC13 — (rev 5, CR-05) Map panel. Then the panel titled `dash.map` ("Assets on the map") shows every non-deleted asset as a marker coloured by status, with clustering on. Pressing the **Open map** link (`dash.map_open`) opens the Map page (US-024).
+- AC14 — (rev 5, CR-05) Recent assets. Then the 5 most recently registered non-deleted assets, newest first, each row with its status icon, asset number, name and registration date (Hijri and Gregorian). Pressing a row opens its details (US-023). With no asset, `dash.no_recent` ("No assets registered yet.") is shown.
+- AC15 — (rev 5, CR-05) Only non-deleted assets are counted: a soft-deleted asset in Good condition is in no figure, bar, month, recent row or map marker. AC-API: `GET /api/dashboard` (admin only, AC6) returns `by_municipality` (at most 10 items, sorted by count), `monthly` (12 items, zero-filled), `added_30d` (a whole number) and `recent` (at most 5 items, newest first); a Data Entry or Viewer request returns `403`.
+- AC16 — (rev 5, CR-05) AC-UI for the dashboard panels: at 1366 px the panels sit on a 12-column grid with the five KPI tiles in one row; from 768 px to 1023 px, two columns; below 768 px, one column. In Arabic the bars grow from the start side (right), the donut legend and the rows read from the right, and every number uses Arabic-Indic digits; in English the same panels read left to right with Western digits. Light and dark themes: every panel stays readable (`bilingual-rtl` checklist).
+- AC17 — (rev 5, CR-07) Given the dashboard with all municipalities, When the admin adds Khobar and then Dammam from **Municipality**, Then two tags show, every figure, the map and the recent assets count only assets inside Khobar or Dammam, the address reads `?municipality=<khobar>,<dammam>`, and the Good condition tile opens `/assets#status=good&municipality=<khobar>,<dammam>`.
+- AC18 — (rev 5, CR-07) Given two municipalities picked, When the admin removes one tag, Then the figures follow the other one only; When **Clear filters**, Then all assets are counted again. Opening `/dashboard?municipality=<id>` shows the dashboard already limited.
 
 **Subtasks**: ST-075 dashboard counts API · ST-076 dashboard screen (counts and simple bar charts)
 

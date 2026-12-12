@@ -354,6 +354,26 @@ a.kpi:hover{background:var(--sel-soft)}a.kpi:focus-visible{box-shadow:0 0 0 2px 
 
 <section class="note" dir="ltr">
 <h2>Screen note: 08 Dashboard (Step B2: Liquid Glass identity, light and dark)</h2>
+<h3>Revision 6 — release 1.1.0 (CR-05, D-091; rule 4 of D-092)</h3>
+<ul>
+<li><b>Superseded:</b> the single stacked status bar with its three-row legend (now a status donut), category rows as the only chart, the four-card layout, and the rule of D-080 that left out a municipality block. D-091 and D-092 bring back the top 10 municipalities for this screen, so D-080 no longer applies here. Stories are unchanged (US-032). Kept below as history.</li>
+<li><b>Built now</b> (admin only; a 12-column panel grid on desktop, 2 columns on a tablet, 1 column on a phone):
+<br>(1) KPI tiles: Total assets (prominent), Good condition, Needs maintenance and Out of service, each with count and share, and Added in the last 30 days (<code>dash.added_30d</code>). Each tile links to the list.
+<br>(2) Status donut: three slices in the status colours, the status shape on the largest slice, the total in the centre. The legend lists shape, label, share and count; each legend row links to the list filtered by that status. Hover shows the value.
+<br>(3) Assets on the map: every asset, clustered and coloured by status, read only. "Open map" (<code>dash.map_open</code>) opens the map page.
+<br>(4) Assets by category: horizontal bars, sorted, values printed; each row links to the list filtered by that category.
+<br>(5) Top 10 municipalities (<code>dash.top_municipalities</code>): horizontal bars; each row links to the list filtered by that municipality. Empty: <code>dash.no_municipalities</code>.
+<br>(6) Registrations per month: 12 Riyadh months, zero filled. In Arabic the Hijri month name shows under the Gregorian month name.
+<br>(7) Recent assets: the five newest, with status shape, number, name and registration date; each row opens the details.</li>
+<li><b>Charts:</b> plain SVG components, no chart library. Each chart is <code>role="img"</code> with an <code>aria-label</code> that carries its figures. The legend rows and the bar rows are the keyboard path (the donut slices are not in the tab order, because the legend covers them). Bars grow from the start side (right in Arabic). Digits follow the language (Arabic-Indic in Arabic).</li>
+<li><b>Drill-down:</b> the list reads <code>#status=</code>, <code>#category=</code>, <code>#municipality=</code>, <code>#from=</code> and <code>#to=</code>. The last three are new in CR-05 and need a revision note on screen 03, which is not redrawn here.</li>
+<li><b>Review (HO-026, team board):</b> the monthly columns are not links, but D-092 rule 4 says every figure links to the filtered list; and on a 360 to 375 px phone the Arabic month labels collide. Both fixed by the Lead after the review: every month column and name links to the list for that month, and a phone shows every third month name (Q-076).</li>
+<li><b>States:</b> loading = skeleton panels in the panel shapes; zero = <code>dash.zero</code> and empty charts, no error; error = banner with Try again (unchanged); recent list empty = <code>dash.no_recent</code>.</li>
+<li><b>RTL and phone:</b> the grid order follows the page order, and the KPI tiles come first. Dates: Gregorian with the Hijri date in the tooltip (D-026, the tight-cell rule), and the monthly chart shows Hijri month names in Arabic. Logical properties only; the map panel is not mirrored.</li>
+<li><b>Permissions:</b> admin only (D-014). Data Entry and Viewer see the no-permission page (13). The donut and the rows link into the list, which each role sees as before.</li>
+<li><b>Screenshots of the 1.1.0 build:</b> <a href="../../04-implementation/evidence/task-022/dash-ar-375-light.png">AR 375 light</a>; <a href="../../04-implementation/evidence/task-022/dash-ar-1366-dark.png">AR 1366 dark</a>; <a href="../../04-implementation/evidence/task-022/dash-en-1366-light.png">EN 1366 light</a>.</li>
+</ul>
+<h3>Revision 6 — the original notes below are the history of the 1.0.0 layout</h3>
 <ul>
 <li><b>Stories:</b> US-032 (total, by category, by status; deleted assets are not counted; zero state without an error; Arabic-Indic digits; statuses labelled with text and shape). Admin only (D-014): Data Entry and Viewer have no menu item, and the URL shows the no-permission page (13). The numbers refresh each time the page opens (AC2), so there is no refresh control. There is no by-municipality block (D-080): US-032 covers total, category and status only.</li>
 <li><b>Layout, in this order:</b> (1) four KPI cards: Total assets, Good condition, Needs maintenance, Out of service, 2 x 2 on a phone and 4 across on desktop. (2) Status breakdown: one stacked bar (the share of the total) and a three-row legend (shape, label, share, count). (3) Assets by category, full width on desktop and on a phone. Every card is solid (D-067); only the header, tab bar and account popover are glass.</li>

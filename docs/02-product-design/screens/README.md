@@ -72,3 +72,15 @@ No screen was drawn for a feature without a story. Two designer additions are no
 - Liquid Glass only on chrome (bars, sheets, dialogs, popovers); tables, lists, forms and charts are solid (D-067, D-074). Opaque fallbacks for reduced transparency.
 - Every colour is a semantic token with a light and a dark value (D-075).
 - Not rendered by the designer: the Lead's Playwright probe is the rendering check (see `HO-004-design-to-lead.md`).
+
+## 4. Revision 6 (release 1.1.0, TASK-026)
+
+Status: revision 6 SUBMITTED (HO-026). The designs below were superseded by the BO change requests CR-01 to CR-05 (D-091), built to the Lead's rules (D-092) and signed off as release 1.1.0 (D-094). The three screens carry a revision 6 block at the top of their notes; the old design stays below it as history. Nothing was redrawn. Build screenshots are linked from each note.
+
+| # | File | Revision 6 | Reason |
+|---|---|---|---|
+| 01 | `01-login.html` | Split screen at 1024 px and wider (form on the start side, image on the end side), centred card over the image at 768 to 1023 px, image band above the form on a phone. The coast image is a still from the app's Esri imagery map, not a drawn backdrop. | CR-04 (D-091), D-092 rule 3 |
+| 06 | `06-map.html` | Status chips move into a Filters panel opened by the filter button (toggle, count badge, `aria-expanded`); the popup anchored on the marker with the full field list and role-aware actions; cluster list popup with Back to the list. | CR-01 to CR-03 (D-091), D-092 rules 1 and 2, D-093 |
+| 08 | `08-dashboard.html` | Panel grid: five KPI tiles, status donut with legend, map panel, category bars, top 10 municipalities, 12-month columns, recent assets. Admin only, as before. | CR-05 (D-091), D-092 rule 4; supersedes the municipality exclusion of D-080 for this screen |
+
+Screens 02 to 05 and 07 and 09 to 13 are unchanged by release 1.1.0. Screen 03 (the list) now also reads `#municipality=`, `#from=` and `#to=` from the dashboard links; its revision note is still to come (see the team board).
