@@ -14,21 +14,37 @@ Then follow **"Next steps"** below. Report to the user (the BO) in English.
 
 ---
 
-## 0. Latest status (2026-12-10, evening) — this section wins over older sections below
+## 0. Latest status (2026-12-13) — this section wins over older sections below
 
-| Item | Status | GitHub issue |
+| Phase / item | Status | Evidence |
 |---|---|---|
-| Phase 01 (TASK-001…003) | BO APPROVED (rev. 3) | #63–#65 closed; 11 epics + 51 stories open on board #35 |
-| TASK-005 spike | APPROVED (PostGIS check waits for Docker Desktop) | #67 closed |
-| Phase 03 `architecture.md`, `plan.md` | SUBMITTED, waiting for BO | — |
-| TASK-004 Phase 02 | Step A rejected by BO → **revision 2** in progress (Jade palette, D-071) | #66 open |
-| TASK-015 test plan + 421 TCs | APPROVED (D-070 answers) | #68 closed |
-| TASK-006…014 build tasks | Planned; start after Phase 02 + 03 gates | #69–#77 open |
+| 01 Business analysis | BO APPROVED rev. 4 (adds US-052 theme) | approval log 2026-12-11 |
+| 02 Product design (TASK-004, 13 screens) | BO APPROVED 2026-12-11 | GitHub #66 closed |
+| 03 Architecture + plan | BO APPROVED 2026-12-11 (D-085) | `docs/03-engineering/` |
+| 04 Build TASK-006…014b | DONE, all Lead-approved | approval log; commits `bbaba6c`…`c7afbae` |
+| 05 Test run TASK-017 | DONE: 470 TCs → PASS 262, PARTIAL 102, FAIL 0, BLOCKED 15, NOT RUN 91 (P1: 216/47/0/9/6) | `docs/05-testing/test-results.md`, HO-017 |
+| 05 Defects | DEF-001, DEF-002 FIXED (awaiting QA retest); DEF-003 is BO map-service data ("Eastren Province"); D-088 lazy service layers | `defect-log.md`, HO-019b, commit `9ffd9a2` |
+| 05/06 User guide AR + EN (TASK-018) | DONE, Lead not yet reviewed in detail | `docs/06-release/user-guide-*.md` |
+| 06 Install guide | Draft (English only) | `docs/06-release/install-guide.md` |
 
-- Models: Lead on Opus, BA, Designer and QA on **Haiku** (D-082), Developer on **Sonnet** (D-085).
-- Team communication: `docs/team/team-board.md` + cross-review duties in `CLAUDE.md`.
-- GitHub: issues and board are synced with `tools/github/create_issues.py` (idempotent; re-run after adding tasks). Code is **not pushed** (no remote) unless the BO says otherwise.
-- Waiting for the BO: identity revision 2 review, Q-053/Q-054, Phase 03 approval, Docker Desktop, Q-058 (devices for Mon 14).
+- **Tests:** `npm test` 941/941 (shared 15, server 534, web 392); lint and build clean. NFR-006 with 10k assets: list 0.21 s, search 0.35 s, map 1.19 s, dashboard 0.21 s (dev PC, indicative).
+- **Models:** Lead on Opus; BA, Designer, QA on **Haiku** (D-082); Developer on **Sonnet** (D-085, pass `model: sonnet` explicitly at launch). Don't relaunch an agent whose phase is finished.
+- **QA retest was interrupted** (session ended). Partial, uncommitted evidence is in `docs/05-testing/evidence/p05/` (`console-probe-retest-*`, `logs/*retest*`). `defect-log.md` and `test-results.md` were **not** yet updated. BO said: do not resume for now.
+- **Dev servers:** API on 3100 via `API_TARGET` (port 3000 is held by another process), web on 5173. Dev DB container on 127.0.0.1:5433.
+- **Cleanup the BO may run** (blocked for agents): `docker compose -p geoassets-pkg --env-file ../.env down -v` (in `app/docker`) and `docker rm pkg-sched-test`. Dev DB holds ~87 `SMK-012` smoke assets and two QA17 categories.
+- **GitHub:** private repo issues/board only; code **not pushed** (no remote) — BO has not approved a push.
+
+### Waiting for the BO
+1. **US-041 (Could) cut?** Show a Data Entry user's own districts on the picker map — first item on the cut line; not built.
+2. **Glossary revision 5** (Q-071/Q-073): approve the app's wording for 63 missing and 15 differing message keys (`docs/06-release/glossary-additions.md`).
+3. **Phase 05 acceptance** after the QA retest.
+4. DEF-003: fix the English province name in the BO map service.
+5. Q-058 (reference performance machine / devices), push approval.
+
+### Next steps
+1. When the BO says so: resume QA retest (DEF-001/002 three runs each, TC-185 per D-088, the 6 NOT RUN P1 TCs) → update `defect-log.md`, `test-results.md`, HO-017 "Retest".
+2. Lead reviews the user guides; present Phase 05 to the BO with items 1–2 above.
+3. Phase 06: release package, clean-machine install test, Arabic install guide, final report (time per task from the briefs, challenges, results); BO sign-off by **Tue 2026-12-15**.
 
 ## 1. Context in one paragraph
 
