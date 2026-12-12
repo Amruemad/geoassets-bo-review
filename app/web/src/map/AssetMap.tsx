@@ -3,7 +3,7 @@ import { useT } from '../useT';
 import { getPosition, type LocateFailure } from './geolocation';
 import type { Lang } from '../i18n';
 import type { MapAsset } from './mapData';
-import { clusterReduction, FLAG_FIELDS, statusFlags } from './cluster';
+import { CLUSTER_MAX_SCALE, clusterReduction, FLAG_FIELDS, statusFlags } from './cluster';
 import { BOUNDARY_LAYERS, BOUNDARY_SERVICE, labelExpression, loadSdk, type BoundaryKey, type Sdk } from './sdk';
 import { BOUNDARY_ORDER } from './sdk';
 import { createBoundaryLoader, loadWithRetry } from './resilience';
@@ -22,6 +22,8 @@ export interface AssetMapHandle {
   reveal: (asset: Pick<MapAsset, 'longitude' | 'latitude'>, above: number) => Promise<void>;
 }
 
+export type MapPoint = Pick<MapAsset, 'longitude' | 'latitude'>;
+
 export interface ScreenAnchor {
   x: number;
   y: number;
@@ -37,6 +39,10 @@ interface Props {
   lang: Lang;
   label: string;
   onSelect: (id: number | null) => void;
+  /** A click on a cluster, or on markers drawn on top of each other: every asset there, and the place the popup stands on. Without it a cluster click zooms in. */
+  onSelectGroup?: (ids: number[], at: MapPoint) => void;
+  /** The place the popup stands on, when it is not the selected asset (a group). */
+  anchorAt?: MapPoint | null;
   /** false when a service layer could not be reached (US-027 AC7). */
   onBoundaries: (available: boolean) => void;
   /** Where the selected asset is on the screen, kept up to date while the map moves (the popup follows it, CR-03). Null when none. */
@@ -52,12 +58,14 @@ interface Props {
 const STATUS_ORDER = ['good', 'maint', 'out'] as const;
 // How far from a marker's centre, in screen pixels, a click still opens it (a 40 px marker plus a finger's margin).
 const HIT_RADIUS = 30;
+// Markers closer than this on the screen are drawn on top of each other: a click opens the list of them all.
+const STACK_RADIUS = 12;
 const EASTERN_PROVINCE_VIEW = { center: [49.6, 26.2] as [number, number], zoom: 6 };
 
 // The ArcGIS map for screen 06: the Esri hybrid base map without a key (D-059), the four service layers live from the
 // BO's service and all off at start (D-061, US-027), and every matching asset in one clustered client-side layer (D-051).
 // The map is never mirrored; only the controls around it are (they are plain page buttons placed by the page).
-export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ assets, selectedId, layers, lang, label, onSelect, onBoundaries, onBasemapFailed, onAnchor, fit, bottomInset = 0 }, ref) {
+export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ assets, selectedId, layers, lang, label, onSelect, onBoundaries, onBasemapFailed, onAnchor, onSelectGroup, anchorAt, fit, bottomInset = 0 }, ref) {
   const host = useRef<HTMLDivElement>(null);
   const sdk = useRef<Sdk | null>(null);
   const view = useRef<MapViewType | null>(null);
@@ -67,8 +75,8 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
   const tokens = useRef<MapTokens | null>(null);
   const loader = useRef<ReturnType<typeof createBoundaryLoader<FeatureLayerType>> | null>(null);
   const moving = useRef<Promise<unknown>>(Promise.resolve());
-  const latest = useRef({ assets, selectedId, layers, lang, onSelect, onBoundaries, onBasemapFailed, onAnchor, fit });
-  latest.current = { assets, selectedId, layers, lang, onSelect, onBoundaries, onBasemapFailed, onAnchor, fit };
+  const latest = useRef({ assets, selectedId, layers, lang, onSelect, onSelectGroup, onBoundaries, onBasemapFailed, onAnchor, fit });
+  latest.current = { assets, selectedId, layers, lang, onSelect, onSelectGroup, onBoundaries, onBasemapFailed, onAnchor, fit };
   // The map objects live in refs; this counter re-runs the effects below once the map exists or the theme changes.
   const [tick, setTick] = useState(0);
   const force = () => setTick((n) => n + 1);
@@ -149,31 +157,48 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
       view.current = v;
       // Esri's attribution is required by the terms of the base map; it goes on the end side.
       v.ui.add(new s.Attribution({ view: v }), 'bottom-trailing');
+      // A click is matched on the screen, not with the view's hit test: that comes back empty on this client-side clustered
+      // layer (DEF-005). Above 1:50,000 the cluster under the pointer is asked for its assets; closer in, the markers are.
       v.on('click', (event) => {
         const layer = assetLayer.current;
         if (!layer) return;
         const zoomTo = (target: unknown) => void v.goTo({ target: target as never, zoom: Math.min((v.zoom ?? 6) + 2, 19) }, { duration: 300 }).catch(() => undefined);
+        const open = (ids: number[], at: MapPoint, points: MapPoint[]) => {
+          const group = latest.current.onSelectGroup;
+          if (ids.length === 1) return latest.current.onSelect(ids[0]!);
+          if (group) return group(ids, at);
+          zoomTo(points.map((p) => new s.Point({ longitude: p.longitude, latitude: p.latitude })));
+        };
+        const away = (p: { x: number; y: number } | null | undefined) => (p ? Math.hypot(p.x - event.x, p.y - event.y) : Infinity);
+        const byMarkers = () => {
+          const near = latest.current.assets
+            .map((a) => ({ a, p: v.toScreen(new s.Point({ longitude: a.longitude, latitude: a.latitude })) }))
+            .map((x) => ({ ...x, d: away(x.p) }))
+            .filter((x) => x.d <= HIT_RADIUS)
+            .sort((x, y) => x.d - y.d);
+          const first = near[0];
+          if (!first) return latest.current.onSelect(null);
+          // The nearest marker, with the ones drawn on top of it.
+          const stack = near.filter((x) => x.p && first.p && Math.hypot(x.p.x - first.p.x, x.p.y - first.p.y) <= STACK_RADIUS);
+          open(stack.map((x) => x.a.id), first.a, stack.map((x) => x.a));
+        };
+        if ((v.scale ?? 0) <= CLUSTER_MAX_SCALE) return byMarkers();
         void v
-          .hitTest(event, { include: [layer] })
-          .then((hit) => {
-            const g = hit.results.find((r) => r.type === 'graphic')?.graphic;
-            if (g?.isAggregate) return zoomTo(g.geometry!);
-            const id = Number(g?.attributes?.id);
-            if (g && Number.isFinite(id)) return latest.current.onSelect(id);
-            // The layer's GPU hit test can come back empty on the client-side clustered layer (CR-03 retest): the click is
-            // matched on the screen instead, to the markers within reach of the pointer.
-            const near = latest.current.assets
-              .map((a) => ({ a, p: v.toScreen(new s.Point({ longitude: a.longitude, latitude: a.latitude })) }))
-              .filter((x): x is { a: MapAsset; p: { x: number; y: number } } => !!x.p && Math.hypot(x.p.x - event.x, x.p.y - event.y) <= HIT_RADIUS)
-              .sort((x, y) => Math.hypot(x.p.x - event.x, x.p.y - event.y) - Math.hypot(y.p.x - event.x, y.p.y - event.y));
-            const first = near[0];
-            if (!first) return latest.current.onSelect(null);
-            const spread = near.some((x) => Math.hypot(x.p.x - first.p.x, x.p.y - first.p.y) > 2);
-            // Several markers drawn as one cluster: zoom in on them; at the closest zoom, or when they share one spot, open the nearest.
-            if (near.length > 1 && spread && (v.zoom ?? 0) < 18) return zoomTo(near.map((x) => new s.Point({ longitude: x.a.longitude, latitude: x.a.latitude })));
-            latest.current.onSelect(first.a.id);
+          .whenLayerView(layer)
+          .then(async (lv) => {
+            const set = await lv.queryAggregates();
+            const hit = set.features
+              .map((g) => ({ g, d: away(g.geometry ? v.toScreen(g.geometry as never) : null) }))
+              .filter((x) => x.d <= HIT_RADIUS)
+              .sort((x, y) => x.d - y.d)[0];
+            if (!hit) return byMarkers();
+            const members = await lv.queryFeatures({ aggregateIds: [hit.g.getObjectId()], outFields: ['id'], returnGeometry: false } as never);
+            const ids = members.features.map((f) => Number(f.attributes.id)).filter(Number.isFinite);
+            const points = latest.current.assets.filter((a) => ids.includes(a.id));
+            const c = hit.g.geometry as unknown as { longitude: number; latitude: number };
+            open(ids, { longitude: c.longitude, latitude: c.latitude }, points);
           })
-          .catch(() => undefined);
+          .catch(() => byMarkers());
       });
       // Theme change (System follows the device): the marker pictures are rebuilt with the new colours.
       const mo = new MutationObserver(() => {
@@ -246,7 +271,7 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
   useEffect(() => {
     const s = sdk.current;
     const v = view.current;
-    const a = assets.find((x) => x.id === selectedId);
+    const a = assets.find((x) => x.id === selectedId) ?? anchorAt;
     if (!s || !v || !a) {
       latest.current.onAnchor?.(null);
       return;
@@ -266,7 +291,7 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
       cancelAnimationFrame(frame);
       latest.current.onAnchor?.(null);
     };
-  }, [selectedId, assets, tick]);
+  }, [selectedId, assets, tick, anchorAt?.longitude, anchorAt?.latitude]);
 
   // A sheet over the bottom of the map (phone): the selected asset is brought to the middle of what stays visible.
   useEffect(() => {

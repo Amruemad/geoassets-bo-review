@@ -26,17 +26,25 @@ interface Props {
   category: string;
   onClose: () => void;
   onZoom: () => void;
+  /** Shown when the card was opened from a cluster's list: goes back to it. */
+  onBack?: () => void;
 }
 
 // CR-03 (D-091, D-092): the asset's properties, in the popup anchored on the map (desktop) and in the bottom sheet (phone).
 // The popup shows the same fields in both; Edit only when the server says this user may edit this asset (role and geofence).
-export function MapAssetCard({ asset, details, category, onClose, onZoom }: Props) {
+export function MapAssetCard({ asset, details, category, onClose, onZoom, onBack }: Props) {
   const { t, lang, digits } = useT();
   const place = (p: MapDetails['district']) => (p ? (lang === 'ar' ? p.name_ar : p.name_en) : '—');
   const photo = details?.photos[0];
 
   return (
     <div className="mp-card" data-test="popup" role="dialog" aria-label={asset.name} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+      {onBack && (
+        <button type="button" className="btn sec mp-back" data-test="popup-back" onClick={onBack}>
+          <Icon name="ph-caret-left" flip />
+          <span>{t('popup.back_to_list')}</span>
+        </button>
+      )}
       <div className="top">
         <Link className="mp-thumb-l" to={`/assets/${asset.id}`} tabIndex={-1} aria-hidden="true" data-test="popup-photo">
           {photo ? <img className="mp-thumb" src={photo.url} alt="" /> : <span className="mp-thumb none">{t('import.no_photo')}</span>}

@@ -325,6 +325,8 @@
   "photo.open": "Photo {n}",
   "photo.remove": "Remove photo {i}",
   "photo.rules": "1 to 3 photos, JPG or PNG, up to 10 MB each.",
+  "popup.back_to_list": "Back to the list",
+  "popup.group_title": "{n} assets at this place",
   "popup.last_edited": "Last edited",
   "popup.loading": "Loading details…",
   "popup.zoom_to": "Zoom to asset",

@@ -86,7 +86,7 @@ Press **Legend**:
 
 ### Open an asset from the map
 
-Zoom in and press an asset marker (pressing a group of assets zooms in). A popup opens on the asset with its photo, number, name, status, category, district, municipality, registration date, coordinates and last edit. Press **View details**, **Edit** (if your role allows it) or **Zoom to asset**. On a phone the same information opens at the bottom of the screen.
+Press an asset marker. Groups of assets are shown only when the map is zoomed out further than 1:50,000; pressing a group lists all its assets in the popup, and pressing a name opens that asset (**Back to the list** returns). Markers on top of each other are listed the same way. A popup opens on the asset with its photo, number, name, status, category, district, municipality, registration date, coordinates and last edit. Press **View details**, **Edit** (if your role allows it) or **Zoom to asset**. On a phone the same information opens at the bottom of the screen.
 
 The map controls are **Zoom in**, **Zoom out** and **My location** (moves the map to your current position).
 

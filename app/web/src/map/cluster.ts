@@ -75,6 +75,9 @@ export function ringSvg(key: string, t: MapTokens): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="${t.markerBg}"/>${slices}<circle cx="32" cy="32" r="19.5" fill="${t.markerBg}"/></svg>`;
 }
 
+/** Clusters are drawn only at scales smaller than 1:50,000 (zoomed further out). */
+export const CLUSTER_MAX_SCALE = 50_000;
+
 const STATUSES: StatusCode[] = ['good', 'maint', 'out'];
 
 export function clusterReduction(tk: MapTokens, lang: Lang, markerUrl: (status: StatusCode) => string) {
@@ -82,6 +85,8 @@ export function clusterReduction(tk: MapTokens, lang: Lang, markerUrl: (status: 
   return {
     type: 'cluster' as const,
     clusterRadius: '70px',
+    // BO retest of 1.1.0: from 1:50,000 inward every asset is its own marker, so each one can be clicked (CR-03).
+    maxScale: CLUSTER_MAX_SCALE,
     popupEnabled: false,
     fields: FLAG_FIELDS.map((name) => ({ name, onStatisticField: name, statisticType: 'sum' as const })),
     renderer: {

@@ -241,6 +241,35 @@ def map_page(browser, lang: str, width: int, theme: str) -> None:
         page.wait_for_timeout(1500)
         check(f"[{tag}] map: a click on the marker on the map opens its popup", closed and page.locator("[data-test=popup]:visible").count() == 1)
         page.keyboard.press("Escape")
+        # BO retest of 1.1.0: clusters stop at 1:50,000; zoomed out (about 1:150,000) a click on a cluster lists all its assets
+        page.get_by_test_id("search").first.locator("input").fill("SMK-012")
+        page.wait_for_timeout(1200)
+        page.get_by_test_id("result-row").first.click()
+        page.wait_for_timeout(2500)
+        pop = page.locator(".mp-pop")
+        ax, ay = int(pop.get_attribute("data-ax")), int(pop.get_attribute("data-ay"))
+        page.keyboard.press("Escape")
+        for _ in range(4):  # 1:9,000 to about 1:144,000, around the centre of the map
+            page.get_by_test_id("zoom-out").click()
+            page.wait_for_timeout(700)
+        page.wait_for_timeout(2500)
+        cx, cy = box["width"] / 2, box["height"] / 2
+        page.mouse.click(box["x"] + cx + (ax - cx) / 16, box["y"] + cy + (ay - cy) / 16)
+        page.wait_for_timeout(2500)
+        grp = page.locator("[data-test=popup-group]:visible")
+        rows_g = grp.locator("[data-test=popup-group-row]")
+        check(f"[{tag}] map: a click on a cluster lists all its assets in the popup", grp.count() == 1 and rows_g.count() >= 2, f"{grp.count()} lists")
+        if grp.count():
+            shot(page, f"06-map-cluster-list-{tag}")
+            rows_g.nth(1).click()
+            page.wait_for_timeout(1200)
+            back = page.locator("[data-test=popup-back]:visible")
+            check(f"[{tag}] map: an asset picked in the cluster list opens its card with Back to the list", page.locator("[data-test=popup]:visible").count() == 1 and back.count() == 1)
+            if back.count():
+                back.click()
+                page.wait_for_timeout(600)
+            check(f"[{tag}] map: Back returns to the cluster list", page.locator("[data-test=popup-group]:visible").count() == 1)
+        page.keyboard.press("Escape")
         page.get_by_test_id("search").first.locator("input").fill("")
         page.wait_for_timeout(600)
     else:

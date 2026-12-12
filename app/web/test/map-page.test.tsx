@@ -16,7 +16,7 @@ let basemapFails = false;
 const focused: number[] = [];
 vi.mock('../src/map/AssetMap', () => ({
   AssetMap: forwardRef(function AssetMapMock(
-    props: { assets: { id: number; name: string }[]; layers: Record<string, boolean>; selectedId: number | null; onSelect: (id: number | null) => void; onBoundaries: (ok: boolean) => void; onBasemapFailed: () => void },
+    props: { assets: { id: number; name: string }[]; layers: Record<string, boolean>; selectedId: number | null; onSelect: (id: number | null) => void; onSelectGroup?: (ids: number[], at: { longitude: number; latitude: number }) => void; onBoundaries: (ok: boolean) => void; onBasemapFailed: () => void },
     ref,
   ) {
     useImperativeHandle(ref, () => ({ zoomIn() {}, zoomOut() {}, focus: (a: { latitude: number }) => void focused.push(a.latitude), reveal: () => Promise.resolve(), locate: () => Promise.resolve(null) }));
@@ -31,6 +31,9 @@ vi.mock('../src/map/AssetMap', () => ({
             {a.name}
           </button>
         ))}
+        <button type="button" data-test="mock-cluster" onClick={() => props.onSelectGroup?.(props.assets.map((a) => a.id), { longitude: 50.1, latitude: 26.3 })}>
+          cluster
+        </button>
       </div>
     );
   }),
@@ -330,6 +333,27 @@ describe('asset popup (CR-03)', () => {
     await popup();
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.queryAllByTestId('popup')).toHaveLength(0);
+  });
+
+  it('a click on a cluster lists all its assets; one opens its card, Back returns to the list, Esc closes (BO retest 1.1.0)', async () => {
+    stub(ADMIN);
+    open();
+    fireEvent.click(await screen.findByTestId('mock-cluster'));
+    const list = (await screen.findAllByTestId('popup-group'))[0]!;
+    expect(within(list).getByTestId('popup-group-title').textContent).toBe('3 assets at this place');
+    const rows = within(list).getAllByTestId('popup-group-row');
+    expect(rows.map((r) => r.textContent)).toEqual([expect.stringContaining('Street light A'), expect.stringContaining('عمود ب'), expect.stringContaining('Sign 3')]);
+    fireEvent.click(rows[2]!);
+    const card = await popup();
+    expect(card.textContent).toContain('Sign 3');
+    expect(map().getAttribute('data-selected')).toBe('3');
+    fireEvent.click(within(card).getByTestId('popup-back'));
+    expect((await screen.findAllByTestId('popup-group')).length).toBeGreaterThan(0);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryAllByTestId('popup-group')).toHaveLength(0);
+    // a single asset picked on the map has no Back
+    fireEvent.click((await screen.findAllByTestId('mock-marker'))[0]!);
+    expect(within(await popup()).queryByTestId('popup-back')).toBeNull();
   });
 
   it('Esc closes the filter panel first and keeps the popup', async () => {

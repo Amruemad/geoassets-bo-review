@@ -325,6 +325,8 @@
   "photo.open": "الصورة {n}",
   "photo.remove": "إزالة الصورة {i}",
   "photo.rules": "من ١ إلى ٣ صور بصيغة JPG أو PNG، حتى ١٠ ميجابايت لكل صورة.",
+  "popup.back_to_list": "العودة إلى القائمة",
+  "popup.group_title": "{n} أصل في هذا الموقع",
   "popup.last_edited": "آخر تعديل",
   "popup.loading": "جارٍ تحميل التفاصيل…",
   "popup.zoom_to": "التقريب إلى الأصل",

@@ -136,3 +136,9 @@
 .mf-f { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-block-start: 1px solid var(--line-g); background: var(--g-spec), var(--glass-2); }
 .mf-n { margin: 0; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
 .mf .ban { margin-block: 0 12px; }
+
+/* BO retest of 1.1.0: the popup lists every asset of a clicked cluster; picking one opens its card */
+.mp-group .top { align-items: center; }
+.mp-grows { max-height: min(46dvh, 360px); padding: 0; margin-inline: -8px; overscroll-behavior: contain; border-block-start: 1px solid var(--line-g); }
+.mp-grows .mp-row { min-height: 56px; }
+.mp-back { margin-block: -4px 6px; margin-inline-start: -8px; min-height: 36px; padding-inline: 8px 12px; }

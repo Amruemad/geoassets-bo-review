@@ -4,7 +4,7 @@ import { api, ApiError } from '../../api';
 import { useAuth } from '../../auth';
 import { Icon } from '../../components/Icon';
 import { Toast } from '../../components/Toast';
-import { AssetMap, type AssetMapHandle, type ScreenAnchor } from '../../map/AssetMap';
+import { AssetMap, type AssetMapHandle, type MapPoint, type ScreenAnchor } from '../../map/AssetMap';
 import { decodeMapPayload, type MapAsset, type MapPayload } from '../../map/mapData';
 import type { BoundaryKey } from '../../map/sdk';
 import { canAddAsset } from '../../permissions';
@@ -13,6 +13,7 @@ import { StatusIcon, statusLabelKey } from '../assets/StatusShape';
 import { activeFilterCount, filtersToParams, useFilters } from '../assets/filterStore';
 import { MapAssetCard, type MapDetails } from './MapAssetCard';
 import { MapFilters } from './MapFilters';
+import { MapGroupList } from './MapGroupList';
 import '../../map/map.css';
 import './map-page.css';
 
@@ -55,6 +56,8 @@ export function MapPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [details, setDetails] = useState<MapDetails | null>(null);
+  // A clicked cluster, or markers on top of each other: the popup lists them (BO retest of 1.1.0).
+  const [group, setGroup] = useState<{ ids: number[]; at: MapPoint } | null>(null);
   const [layers, setLayers] = useState<Record<BoundaryKey, boolean>>({ province: false, municipality: false, sub_municipality: false, district: false });
   const [boundariesOk, setBoundariesOk] = useState(true);
   const [layersOpen, setLayersOpen] = useState(false);
@@ -112,6 +115,22 @@ export function MapPage() {
   useEffect(() => {
     if (selectedId !== null && !selected && load === 'ok') setSelectedId(null);
   }, [selected, selectedId, load]);
+  const groupAssets = useMemo(() => (group ? assets.filter((a) => group.ids.includes(a.id)) : []), [assets, group]);
+  useEffect(() => {
+    if (group && groupAssets.length === 0 && load === 'ok') setGroup(null);
+  }, [group, groupAssets, load]);
+  const closePopup = useCallback(() => {
+    setSelectedId(null);
+    setGroup(null);
+  }, []);
+  const selectOne = useCallback((id: number | null) => {
+    setGroup(null);
+    setSelectedId(id);
+  }, []);
+  const selectGroup = useCallback((ids: number[], at: MapPoint) => {
+    setSelectedId(null);
+    setGroup({ ids, at });
+  }, []);
 
   useEffect(() => {
     setDetails(null);
@@ -152,7 +171,7 @@ export function MapPage() {
       else if (legendOpenRef.current || layersOpenRef.current) {
         setLegendOpen(false);
         setLayersOpen(false);
-      } else setSelectedId(null);
+      } else closePopup();
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
@@ -184,7 +203,7 @@ export function MapPage() {
   const canAdd = canAddAsset(user?.role);
 
   const select = (a: MapAsset) => {
-    setSelectedId(a.id);
+    selectOne(a.id);
     map.current?.focus(a);
   };
   const locate = () =>
@@ -258,8 +277,17 @@ export function MapPage() {
 
   const zoomToSelected = () => selected && map.current?.focus(selected);
   const card = selected && (
-    <MapAssetCard asset={selected} details={details} category={categoryName(selected.category_id)} onClose={() => setSelectedId(null)} onZoom={zoomToSelected} />
+    <MapAssetCard
+      asset={selected}
+      details={details}
+      category={categoryName(selected.category_id)}
+      onClose={closePopup}
+      onZoom={zoomToSelected}
+      onBack={group?.ids.includes(selected.id) ? () => setSelectedId(null) : undefined}
+    />
   );
+  const list = !selected && groupAssets.length > 0 && <MapGroupList assets={groupAssets} onPick={(a) => setSelectedId(a.id)} onClose={closePopup} />;
+  const popupOpen = !!(card || list);
 
   // The desktop popup stands above the asset's marker and follows it while the map moves; below it when there is no room above.
   const place = useCallback(() => {
@@ -298,7 +326,7 @@ export function MapPage() {
     },
     [place],
   );
-  useLayoutEffect(place, [place, selected, details, lang]);
+  useLayoutEffect(place, [place, selected, details, lang, group]);
 
   // A newly opened popup is moved into view: when it does not fit above the marker, the map slides down under it (once per asset).
   const panned = useRef<number | null>(null);
@@ -320,7 +348,7 @@ export function MapPage() {
     const ro = new ResizeObserver(place);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [place, selectedId]);
+  }, [place, selectedId, group]);
 
   return (
     <div className="mp" ref={root} data-test="map-page">
@@ -341,11 +369,11 @@ export function MapPage() {
       </aside>
 
       <div className="mp-map">
-        <AssetMap ref={map} assets={assets} selectedId={selectedId} layers={layers} lang={lang} label={t('interactive_map')} onSelect={setSelectedId} onBoundaries={setBoundariesOk} onBasemapFailed={() => setToast(t('msg.basemap_unavailable'))} onAnchor={onAnchor} bottomInset={selected ? sheetH : 0} />
-        {selected && (
+        <AssetMap ref={map} assets={assets} selectedId={selectedId} layers={layers} lang={lang} label={t('interactive_map')} onSelect={selectOne} onSelectGroup={selectGroup} anchorAt={group?.at ?? null} onBoundaries={setBoundariesOk} onBasemapFailed={() => setToast(t('msg.basemap_unavailable'))} onAnchor={onAnchor} bottomInset={popupOpen ? sheetH : 0} />
+        {popupOpen && (
           <div className="mp-anchor on-desk">
             <div className="mp-pop" ref={popupRef} data-side="above">
-              {card}
+              {card || list}
             </div>
           </div>
         )}
@@ -407,7 +435,7 @@ export function MapPage() {
             </div>
           </div>
         )}
-        {!(selected && !legendOpen) && (
+        {!(popupOpen && !legendOpen) && (
           <button type="button" className="mp-lgd" aria-label={t('map.legend')} aria-expanded={legendOpen} aria-controls="mp-legend" data-test="legend-button" onClick={() => setLegendOpen((v) => !v)}>
             <Icon name="ph-list-bullets" />
           </button>
@@ -441,8 +469,8 @@ export function MapPage() {
 
       <div className="mp-sheet gl2 on-phone" ref={sheet} hidden={layersOpen || filtersOpen} data-test="sheet">
         <button type="button" className="mp-grab" aria-label={t('sheet.toggle')} aria-expanded={expanded} onClick={() => setExpanded((v) => !v)} />
-        {selected ? (
-          card
+        {popupOpen ? (
+          card || list
         ) : (
           <>
             {load === 'ok' && !empty && (

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clusterReduction, mixKey, mixKeys, ringSvg, statusFlags } from '../src/map/cluster';
+import { CLUSTER_MAX_SCALE, clusterReduction, mixKey, mixKeys, ringSvg, statusFlags } from '../src/map/cluster';
 import type { MapTokens } from '../src/map/symbols';
 
 const TK = { good: '#g', onGood: '#og', maint: '#m', maintLine: '#ml', maintMark: '#mm', out: '#o', stRing: '#sr', markerBg: '#w', markerFg: '#f', markerLine: '#l', markerSel: '#s', ink: '#i', line: '#n' } as MapTokens;
@@ -74,5 +74,10 @@ describe('cluster status-mix ring', () => {
     expect(clusterReduction(TK, 'ar', () => 'x').labelingInfo[0]!.labelExpressionInfo.expression).toContain('٠');
     expect(clusterReduction(TK, 'en', () => 'x').labelingInfo[0]!.labelExpressionInfo.expression).not.toContain('٠');
     expect(clusterReduction(TK, 'en', () => 'x').labelingInfo[0]!.labelPlacement).toBe('center-center');
+  });
+
+  it('stops clustering from 1:50,000 inward, so every asset can be clicked on its own (BO retest 1.1.0)', () => {
+    expect(CLUSTER_MAX_SCALE).toBe(50_000);
+    expect(clusterReduction(TK, 'en', () => 'data:marker').maxScale).toBe(50_000);
   });
 });
