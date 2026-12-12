@@ -28,6 +28,8 @@
 .card .hint { margin: 24px 0 0; }
 .card .theme { margin-block-start: 24px; }
 .card .theme .seg { display: grid; width: 100%; }
+/* The check sits inside the selected pill, centred on its end side, not on its rounded top edge (TASK-026 finding 1). */
+.card .theme .seg.s3 button .ck { inset-block-start: 50%; inset-inline-end: 12px; transform: translateY(-50%); }
 .card .ban:not([hidden]) { animation: gin .25s var(--ease); }
 .card .ban.e, .card .ban.inf { margin-block: 0 16px; }
 

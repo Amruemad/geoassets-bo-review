@@ -18,7 +18,8 @@ Then follow **"Next steps"** below. Report to the user (the BO) in English.
 
 - **Release 1.2.0 (TASK-028, D-096):** CR-07 dashboard filtered by one or more municipalities (`/dashboard?municipality=<id>,<id>`), plus review fixes D-097 (monthly columns link to their month, phone month labels, Zoom to label, Status legend in the map filter panel). Tag `v1.2.0`, `dist/geoassets-1.2.0.zip`, GitHub release. **Next: BO retest and sign-off of 1.2.0**; QA test cases for CR-07 at that retest.
 - **1.1.0 documents brought up to date:** requirements revision 5 (TASK-025, FR-058…061), design records rev 6 (TASK-026), QA TC-471…518 run (TASK-027: PASS 43, PARTIAL 3, NOT RUN 2, FAIL 0; overall 518 cases). Q-074 and Q-076…Q-079 answered.
-- **Open, not for now:** Q-058 (reference machine), DEF-003 (BO map service names), US-041 (cut), 15 blocked test cases, Designer findings 1 and 11 (minor, next release), status choice on the list is single while the map panel is multi (QA point; BO to decide if it matters).
+- **TASK-029 (D-098), in 1.2.0:** US-041 restored and built (own districts outlined on the asset form map); list status chips take several statuses; Designer findings 1 and 11 fixed; blocked cases run (test-results §11). `start.ps1`/`drop.ps1` survive redirected output.
+- **Open, not for now:** Q-058 (reference machine), DEF-003 (BO map service names), test cases that need real phones, iPhone Safari, Chrome or Al-Baha data (test-results §11), BO sign-off of 1.2.0.
 
 
 | Phase / item | Status | Evidence |

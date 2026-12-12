@@ -11,7 +11,7 @@
 | Technology and architecture rationale (for the BO discussion) | `docs/06-release/technology-and-architecture.md` (+ `-ar`) |
 | Phase outputs 01–06 | `docs/01-business-analysis/` … `docs/06-release/` |
 | AI skills, instructions, workflows | `CLAUDE.md` (Lead), `ai-team/agents/` (4 agents), `ai-team/skills/` (11 skills), `docs/tasks/_TEMPLATE.md`, team board, handoffs |
-| Decisions, questions, approvals (full history) | `docs/decisions/decision-log.md` (D-001…D-097), `docs/questions/open-questions.md`, `docs/approvals/approval-log.md`, Git history (~95 commits) |
+| Decisions, questions, approvals (full history) | `docs/decisions/decision-log.md` (D-001…D-098), `docs/questions/open-questions.md`, `docs/approvals/approval-log.md`, Git history (~95 commits) |
 | Project tracking | Private GitHub repo: 11 epics with their 52 stories as sub-issues, tasks with change requests and defects as sub-issues, every issue with a Links section (documents, commits, test cases), milestones per phase and per release, project board, tags and releases (D-095) |
 | User guides | `docs/06-release/user-guide-ar.md`, `user-guide-en.md` |
 
@@ -38,14 +38,15 @@
 | 06 Release | 12-13 – 12-15 | ~3 h | Clean install test, Arabic install guide, release package, this report |
 | 1.1.0 change requests | 12-15 | ~3 h | BO CR-01…06 (map filter panel, asset popup, split login, ArcGIS-style dashboard), BO retest fixes DEF-005 and CR-06 (D-093); Phase 01, 02 and 05 documents brought up to 1.1.0 (TASK-025…027) |
 | 1.2.0 change request | 12-15 | ~1 h | BO CR-07: dashboard filtered by one or more municipalities (D-096); review fixes (D-097) |
+| 1.2.0 open items | 12-15 | ~3 h | TASK-029 (D-098): US-041 restored and built, list status chips take several statuses, Designer findings 1 and 11, blocked test cases run on Edge, Excel 2016, the Docker backup host and phone emulation |
 
 Agent time per task is recorded in each brief under `docs/tasks/`. Most elapsed time is BO review and waiting, not agent work.
 
 ## 4. Results
 
-- **Requirements coverage:** all Must and Should stories built. One Could story (US-041, own districts on the picker map) cut by the BO (D-089).
-- **Automated tests:** 941 at 1.0.0 (shared 15, server 534, web 392); 992 at 1.1.0 (shared 15, server 545, web 432); 997 at 1.2.0 (shared 15, server 548, web 434); lint and build clean.
-- **Test execution:** 518 test cases (470 at 1.0.0, plus 48 for 1.1.0 in TASK-027): PASS 309, PARTIAL 106, FAIL 0, BLOCKED 15, NOT RUN 88. The 1.1.0 cases alone: PASS 43, PARTIAL 3, NOT RUN 2 (an empty database and the 10,000-asset timing), FAIL 0. At 1.0.0: Priority 1 (278): PASS 220, PARTIAL 48, FAIL 0, BLOCKED 9 (need phones, Excel 2016, the backup host or Chrome/Edge), NOT RUN 1 (time-of-day case). PARTIAL means verified in part, with the gap written down per case.
+- **Requirements coverage:** all Must and Should stories built. US-041 (own districts on the picker map, Could), first cut (D-089), was restored by the BO and built in 1.2.0 (D-098): every story is built.
+- **Automated tests:** 941 at 1.0.0 (shared 15, server 534, web 392); 992 at 1.1.0 (shared 15, server 545, web 432); 1,001 at 1.2.0 (shared 15, server 548, web 438); lint and build clean.
+- **Test execution:** 518 test cases (470 at 1.0.0, plus 48 for 1.1.0 in TASK-027): PASS 319, PARTIAL 112, FAIL 0, BLOCKED 2, NOT RUN 85 after the TASK-029 run (before it: PASS 309, PARTIAL 106, BLOCKED 15, NOT RUN 88). Still blocked: iPhone Safari (TC-409) and Al-Baha (TC-200). The 1.1.0 cases alone: PASS 43, PARTIAL 3, NOT RUN 2 (an empty database and the 10,000-asset timing), FAIL 0. At 1.0.0: Priority 1 (278): PASS 220, PARTIAL 48, FAIL 0, BLOCKED 9 (need phones, Excel 2016, the backup host or Chrome/Edge), NOT RUN 1 (time-of-day case). PARTIAL means verified in part, with the gap written down per case.
 - **Defects:** 5 found. DEF-001, DEF-002, DEF-004 and DEF-005 (found by the BO in the 1.1.0 retest: a marker click did not open the popup) fixed and verified; DEF-003 is data in the BO's map service.
 - **Performance (NFR-006, 10,000 assets, dev PC):** list 0.21 s, search 0.35 s, map 1.19 s, dashboard 0.21 s (targets 2–3 s).
 - **Clean install:** a fresh clone installed by following only the install guide: 4 services healthy, first build 138 s, admin and 481 boundaries loaded, backup and restore tested, asset added with a photo through the browser. It found one real problem (shell scripts got Windows line endings on a Windows clone), fixed with `.gitattributes`.
@@ -61,7 +62,7 @@ Agent time per task is recorded in each brief under `docs/tasks/`. Most elapsed 
 
 ## 6. Known limitations
 
-- US-041 not built (BO cut, D-089).
+- US-041 built in 1.2.0 (D-098) after the earlier cut (D-089).
 - DEF-003: English province name in the BO map service.
 - Al-Baha boundaries need a second public source (D-087).
 - Performance measured on a dev PC only; reference machine still open (Q-058).

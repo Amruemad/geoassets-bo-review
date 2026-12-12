@@ -218,6 +218,8 @@ describe('recent assets and the map panel (CR-05)', () => {
     expect(rows[0]!.textContent).toContain('10 December 2026');
     expect(rows[0]!.querySelector('svg.sy')).toBeTruthy();
     expect(rows[0]!.querySelector('time')!.getAttribute('title')).toContain('AH'); // the Hijri date in the tooltip
+    // the Hijri date is visible text, not only a tooltip (TASK-026 finding 11)
+    expect(screen.getAllByTestId('recent-hijri')[0]!.textContent).toMatch(/AH|هـ/);
   });
 
   it('shows every asset on a read-only map that fits them all, and the map is a link to the map page', async () => {

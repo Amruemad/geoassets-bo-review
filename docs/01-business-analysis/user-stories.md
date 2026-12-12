@@ -965,6 +965,7 @@ Traces to: FR-046, BR-012, BR-015 · Decision: D-012, D-031, D-036
 
 ### US-041 · See my assigned districts on the map while adding
 Epic: EP-08 · Role: data_entry · Priority: Could (reason: helps the user avoid a blocked save, but the block message already names the districts)
+**Status (rev 5, D-098):** restored and built in release 1.2.0 (TASK-029); the cut in D-089 is reversed. Outlines come live from the BO map service (D-061); a new asset opens on the districts.
 Traces to: FR-047 · Decision: D-012
 
 **As a** geofenced Data Entry user

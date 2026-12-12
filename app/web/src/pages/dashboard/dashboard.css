@@ -137,7 +137,8 @@ a.db-kpi.total { background: var(--p-shade), var(--primary-solid); border-color:
 .rc-r .tx { min-width: 0; display: grid; }
 .rc-r b { font-weight: 600; overflow-wrap: anywhere; line-height: 1.35; }
 .rc-r small { color: var(--text-2); font-size: .82em; }
-.rc-r time { color: var(--text-2); font-size: .8em; text-align: end; max-inline-size: 7.5em; line-height: 1.3; }
+.rc-r time { color: var(--text-2); font-size: .8em; text-align: end; max-inline-size: 8.5em; line-height: 1.3; display: grid; gap: 2px; }
+.rc-r time small { font-size: .9em; opacity: .85; }
 
 /* the map panel: read-only, the whole map is one link to the map page */
 .db-p.map .db-pb { padding: 12px; }

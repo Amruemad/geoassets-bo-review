@@ -34,9 +34,9 @@ describe('GET /api/auth/me districts', () => {
     const res = await call(t.app, 'GET', '/api/auth/me', { cookie: await loginAs(t.app, u) });
     expect(res.status).toBe(200);
     expect(res.body.user.districts).toEqual([
-      { id: a, name_ar: 'العليا', name_en: 'Al Olaya' },
-      { id: b, name_ar: 'الملز', name_en: null },
-    ]);
+      { id: a, name_ar: 'العليا', name_en: 'Al Olaya', code: 'd1', muni_code: expect.anything() },
+      { id: b, name_ar: 'الملز', name_en: null, code: 'd2', muni_code: expect.anything() },
+    ]); // the codes let the asset form map outline them (US-041)
   });
 
   it('answers the same on login, so the page has them straight away', async () => {

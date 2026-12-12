@@ -1,10 +1,13 @@
 # GeoAssets 1.2.0: what changed since 1.1.0
 
-Release date: 2026-12-15. Package: `geoassets-1.2.0.zip`. BO change request CR-07 (D-096, TASK-028); review fixes (D-097).
+Release date: 2026-12-15. Package: `geoassets-1.2.0.zip`. BO change request CR-07 (D-096, TASK-028); review fixes (D-097); open items fixed (D-098, TASK-029).
 
 - **Dashboard by municipality (CR-07):** pick one or more municipalities at the top of the dashboard; every figure, the map and the recent assets then count only the assets inside them, and every link into the list keeps them.
 - **Dashboard months:** each month in Registrations per month opens the list for that month; on phones every third month name is shown so the names no longer overlap.
 - **Map:** the popup's Zoom to button shows its label; the filter panel shows a Status heading over the chips.
+- **Own districts on the add and edit map (US-041, D-098):** a Data Entry user limited to districts sees them outlined in white with their names, and a new asset opens on them.
+- **Asset list status buttons:** several statuses can be chosen together, as in the map's filter panel.
+- **Small fixes:** the login theme check mark sits inside its pill; recent assets on the dashboard show the Hijri date as text (readable on phones); `start.ps1` and `drop.ps1` no longer stop when their output is saved to a file.
 
 ---
 

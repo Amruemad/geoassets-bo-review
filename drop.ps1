@@ -24,6 +24,8 @@ if (-not $Force) {
 # The compose file needs these names to be set even when nothing is started.
 if (-not (Test-Path $envFile)) { $env:POSTGRES_PASSWORD = 'unused' }
 $envArgs = if (Test-Path $envFile) { @('--env-file', $envFile) } else { @() }
+# Docker's progress goes to stderr; with redirected output PowerShell 5.1 would make it fatal (see start.ps1).
+$ErrorActionPreference = 'Continue'
 & docker compose -p $project @envArgs -f $composeFile down --volumes --rmi local --remove-orphans
 if ($LASTEXITCODE -ne 0) { throw "docker compose down failed (exit $LASTEXITCODE)." }
 

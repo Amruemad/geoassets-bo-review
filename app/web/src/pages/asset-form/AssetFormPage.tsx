@@ -522,7 +522,7 @@ export function AssetFormPage() {
 
         {desktop && (
           <div className="fm-map">
-            <PickerMap ref={picker} lat={lat} lng={lng} lang={lang} label={t('asset.location')} onPick={onPick} accuracy={accuracy !== null} />
+            <PickerMap ref={picker} lat={lat} lng={lng} lang={lang} label={t('asset.location')} onPick={onPick} accuracy={accuracy !== null} districts={user?.districts} />
             <p className="tip" style={{ insetBlockStart: 16 }}>
               {t('loc.tip')}
             </p>
@@ -560,7 +560,7 @@ export function AssetFormPage() {
 
       {!desktop && pickerOpen && createPortal(
         <div className="fm-picker" role="dialog" aria-modal="true" aria-labelledby="fm-pk" data-test="picker">
-          <PickerMap ref={picker} lat={lat} lng={lng} lang={lang} label={t('asset.location')} padding={{ top: 56, bottom: 196 }} onPick={onPick} accuracy={accuracy !== null} />
+          <PickerMap ref={picker} lat={lat} lng={lng} lang={lang} label={t('asset.location')} padding={{ top: 56, bottom: 196 }} onPick={onPick} accuracy={accuracy !== null} districts={user?.districts} />
           <header className="fm-pkh">
             <button
               type="button"

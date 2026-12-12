@@ -5,6 +5,9 @@ export interface UserDistrict {
   id: number;
   name_ar: string;
   name_en: string | null;
+  /** Codes in the BO map service (US-041): the asset form map outlines these districts. */
+  code?: string;
+  muni_code?: string | null;
 }
 
 // "Al Olaya, Al Malaz" or "العليا، الملز". District names come from the map service; when the English name

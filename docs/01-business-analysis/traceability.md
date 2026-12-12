@@ -62,7 +62,7 @@ Every FR has at least one story; every story traces to at least one FR (section 
 |  FR-044 Geofence on add; no boundaries → blocked | D-010, D-012, D-019, D-061 | US-038 | TASK-009, TASK-012 | TC-295–306, TC-465 | APPROVED  |
 |  FR-045 Geofence on edit/move | D-036, D-061 | US-039 | TASK-009, TASK-012 | TC-307–315, TC-453 | APPROVED  |
 | FR-046 Geofence on import | D-012, D-036 | US-040 | TASK-009, TASK-013 | TC-274, TC-316–319 | APPROVED |
-| FR-047 Own districts on map | D-012 | US-041 | TASK-012 | TC-320–322 | APPROVED |
+| FR-047 Own districts on map | D-012, D-098 | US-041 | TASK-029 (cut in D-089, restored in D-098) | TC-320–322; web `picker-districts.test.ts`, `asset-form.test.tsx` (US-041) | APPROVED, built in 1.2.0 |
 | FR-048 Record history | D-006, D-002 | US-042 | TASK-009 | TC-323–330 | APPROVED |
 | FR-049 View history (admin) | D-028 | US-043 | TASK-009, TASK-011 | TC-331–335, TC-390 | APPROVED |
 |  FR-050 Deleted assets view | D-029 | US-044 | TASK-009, TASK-011 | TC-336–340, TC-389, TC-458 | APPROVED  |

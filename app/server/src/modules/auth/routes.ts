@@ -51,18 +51,21 @@ interface DistrictRef {
   id: number;
   name_ar: string;
   name_en: string | null;
+  /** The district's codes in the BO map service, so the asset form map can outline it (US-041, FR-047). */
+  code: string;
+  muni_code: string | null;
 }
 
 // The user's own districts, for the page to name them in the outside-districts note and the geofence message (TASK-014a).
 // Only a Data Entry user with geofencing on has any; everyone else gets an empty list.
 async function districtsOf(pool: pg.Pool, user: { id: number; role: string; geofence_on: boolean }): Promise<DistrictRef[]> {
   if (user.role !== 'data_entry' || !user.geofence_on) return [];
-  const { rows } = await pool.query<{ id: string; name_ar: string; name_en: string | null }>(
-    `SELECT b.id, b.name_ar, b.name_en FROM user_district ud JOIN boundary b ON b.id = ud.boundary_id
+  const { rows } = await pool.query<{ id: string; name_ar: string; name_en: string | null; code: string; muni_code: string | null }>(
+    `SELECT b.id, b.name_ar, b.name_en, b.code, b.muni_code FROM user_district ud JOIN boundary b ON b.id = ud.boundary_id
       WHERE ud.user_id = $1 ORDER BY b.id`,
     [user.id],
   );
-  return rows.map((r) => ({ id: toId(r.id), name_ar: r.name_ar, name_en: r.name_en }));
+  return rows.map((r) => ({ id: toId(r.id), name_ar: r.name_ar, name_en: r.name_en, code: r.code, muni_code: r.muni_code }));
 }
 
 export function registerAuth(app: FastifyInstance, { pool, sessions, guards, limits }: Deps): void {

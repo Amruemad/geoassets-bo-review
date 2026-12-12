@@ -11,10 +11,10 @@ import i18n from '../src/i18n';
 // The map is a canvas that jsdom cannot draw: the picker is replaced by two buttons that do what the real one does
 // (the user puts the pin on a point; the page asks it to move). Everything else is the real page.
 vi.mock('../src/map/PickerMap', () => ({
-  PickerMap: forwardRef(function PickerMapMock(props: { onPick: (lat: number, lng: number) => void }, ref) {
+  PickerMap: forwardRef(function PickerMapMock(props: { onPick: (lat: number, lng: number) => void; districts?: { id: number }[] }, ref) {
     useImperativeHandle(ref, () => ({ zoomIn() {}, zoomOut() {}, setCenter() {} }));
     return (
-      <div data-test="picker-map">
+      <div data-test="picker-map" data-districts={(props.districts ?? []).map((d) => d.id).join(',')}>
         <button type="button" data-test="mock-pick" onClick={() => props.onPick(26.4207, 50.0888)}>pick</button>
       </div>
     );
@@ -263,6 +263,18 @@ describe('refusals from the server (US-011, US-036, BR-026)', () => {
     await waitFor(() => expect(screen.getByTestId('geofence').textContent).toContain('Al Olaya'));
     expect(screen.queryByTestId('nearby-dialog')).toBeNull();
   });
+  it('US-041: the map of a geofenced Data Entry user gets their districts to outline; others get none', async () => {
+    stubApi({ ...DE, geofence_on: true, districts: [{ id: 1, name_ar: 'العليا', name_en: 'Al Olaya', code: '230', muni_code: '10513' }] }, {});
+    open('/assets/new');
+    await ready();
+    await waitFor(() => expect(screen.getAllByTestId('picker-map')[0]!.getAttribute('data-districts')).toBe('1'));
+    cleanup();
+    stubApi(DE, {});
+    open('/assets/new');
+    await ready();
+    await waitFor(() => expect(screen.getAllByTestId('picker-map')[0]!.getAttribute('data-districts')).toBe(''));
+  });
+
   it('geofence: names the districts from the signed-in user (/me), in the language of the page', async () => {
     const geofenced = { ...DE, geofence_on: true, districts: [{ id: 1, name_ar: 'العليا', name_en: 'Al Olaya' }, { id: 2, name_ar: 'الملز', name_en: null }] };
     stubApi(geofenced, { 'POST /api/assets': () => ({ status: 403, json: { code: 'msg.geofence_blocked', params: { districts: 'stale server text' } } }) });

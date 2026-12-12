@@ -1,0 +1,192 @@
+{
+ "TC-408": [
+  [
+   "Edge version",
+   true,
+   "158.0.4370.61"
+  ],
+  [
+   "[Edge en 1366] log in",
+   true,
+   ""
+  ],
+  [
+   "[Edge en 1366] add an asset with 1 photo",
+   true,
+   "GA-050355"
+  ],
+  [
+   "[Edge en 1366] open the map",
+   true,
+   ""
+  ],
+  [
+   "[Edge en 1366] search finds the asset",
+   true,
+   "assets on the map after search: 1"
+  ],
+  [
+   "[Edge en 1366] switch language",
+   true,
+   "en -> ar, dir=rtl"
+  ],
+  [
+   "[Edge en 1366] no horizontal page scroll",
+   true,
+   ""
+  ],
+  [
+   "[Edge en 1366] no page errors",
+   true,
+   ""
+  ],
+  [
+   "[Edge ar 1366] log in",
+   true,
+   ""
+  ],
+  [
+   "[Edge ar 1366] add an asset with 1 photo",
+   true,
+   "GA-050356"
+  ],
+  [
+   "[Edge ar 1366] open the map",
+   true,
+   ""
+  ],
+  [
+   "[Edge ar 1366] search finds the asset",
+   true,
+   "assets on the map after search: 1"
+  ],
+  [
+   "[Edge ar 1366] switch language",
+   true,
+   "ar -> en, dir=ltr"
+  ],
+  [
+   "[Edge ar 1366] no horizontal page scroll",
+   true,
+   ""
+  ],
+  [
+   "[Edge ar 1366] no page errors",
+   true,
+   ""
+  ]
+ ],
+ "TC-425": [
+  [
+   "[ar] theme labels",
+   true,
+   "label=المظهر options=['تلقائي', 'فاتح', 'داكن']"
+  ],
+  [
+   "[en] theme labels",
+   true,
+   "label=Theme options=['System', 'Light', 'Dark']"
+  ]
+ ],
+ "TC-410": [
+  [
+   "[Pixel 7 ar] log in",
+   true,
+   ""
+  ],
+  [
+   "[Pixel 7 ar] add an asset with 1 photo",
+   true,
+   "GA-050357"
+  ],
+  [
+   "[Pixel 7 ar] open the map",
+   true,
+   ""
+  ],
+  [
+   "[Pixel 7 ar] search finds the asset",
+   true,
+   "assets on the map after search: 1"
+  ],
+  [
+   "[Pixel 7 ar] switch language",
+   true,
+   "ar -> en, dir=ltr"
+  ],
+  [
+   "[Pixel 7 ar] no horizontal page scroll",
+   true,
+   ""
+  ],
+  [
+   "[Pixel 7 ar] no page errors",
+   true,
+   ""
+  ],
+  [
+   "[Pixel 7 ar] landscape does not break the page",
+   true,
+   ""
+  ],
+  [
+   "[Pixel 7 en] log in",
+   true,
+   ""
+  ],
+  [
+   "[Pixel 7 en] add an asset with 1 photo",
+   true,
+   "GA-050358"
+  ],
+  [
+   "[Pixel 7 en] open the map",
+   true,
+   ""
+  ],
+  [
+   "[Pixel 7 en] search finds the asset",
+   true,
+   "assets on the map after search: 1"
+  ],
+  [
+   "[Pixel 7 en] switch language",
+   true,
+   "en -> ar, dir=rtl"
+  ],
+  [
+   "[Pixel 7 en] no horizontal page scroll",
+   true,
+   ""
+  ],
+  [
+   "[Pixel 7 en] no page errors",
+   true,
+   ""
+  ],
+  [
+   "[Pixel 7 en] landscape does not break the page",
+   true,
+   ""
+  ]
+ ],
+ "TC-089": [
+  [
+   "[Pixel 7 ar] Add photo offers camera or gallery",
+   true,
+   "accept=image/jpeg,image/png capture=None"
+  ],
+  [
+   "[Pixel 7 en] Add photo offers camera or gallery",
+   true,
+   "accept=image/jpeg,image/png capture=None"
+  ]
+ ],
+ "TC-414": [
+  [
+   "phone map time to clusters (4x CPU slow-down, measured)",
+   true,
+   "{\"ms\": 4925, \"count\": 167}"
+  ]
+ ]
+}

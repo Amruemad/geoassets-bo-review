@@ -75,7 +75,9 @@ export function AssetList() {
   const count = activeFilterCount(filters);
   const total = list.state === 'ready' ? list.data.total : 0;
   const canAdd = canAddAsset(user?.role);
-  const chip = (s: StatusCode | null) => (s === null ? filters.statuses.length === 0 : filters.statuses.length === 1 && filters.statuses[0] === s);
+  // Status chips take several statuses, as the map's filter panel does (TASK-029, QA point in HO-027); All clears them.
+  const chip = (s: StatusCode | null) => (s === null ? filters.statuses.length === 0 : filters.statuses.includes(s));
+  const pickStatus = (s: StatusCode) => set({ statuses: filters.statuses.includes(s) ? filters.statuses.filter((x) => x !== s) : [...filters.statuses, s] });
   const anyFilter = count > 0 || filters.q.trim() !== '';
 
   useEffect(() => {
@@ -142,7 +144,7 @@ export function AssetList() {
             <span>{t('filter.all')}</span>
           </button>
           {STATUS_CODES.map((s) => (
-            <button key={s} type="button" className="chip" aria-pressed={chip(s)} onClick={() => set({ statuses: [s] })}>
+            <button key={s} type="button" className="chip" aria-pressed={chip(s)} onClick={() => pickStatus(s)}>
               <span>{t(statusLabelKey(s))}</span>
             </button>
           ))}

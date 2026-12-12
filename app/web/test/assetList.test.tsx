@@ -138,7 +138,7 @@ describe('search and filters (US-019 to US-022)', () => {
     await waitFor(() => expect(listCalls(calls).some((p) => p.includes('q=GA-000123'))).toBe(true));
   });
 
-  it('chips are a single choice that sets the status filter, and All clears it', async () => {
+  it('chips take several statuses (as the map panel, TASK-029); a second press removes one; All clears them', async () => {
     const calls = installApi(base(ADMIN));
     renderApp('/assets');
     await waitFor(() => expect(screen.getAllByTestId('asset-row').length).toBeGreaterThan(0));
@@ -147,13 +147,17 @@ describe('search and filters (US-019 to US-022)', () => {
     await waitFor(() => expect(listCalls(calls).some((p) => p.includes('status=maint'))).toBe(true));
     expect(chips.getByText('Needs maintenance').closest('button')!.getAttribute('aria-pressed')).toBe('true');
     fireEvent.click(chips.getByText('Out of service'));
+    expect(getFilters().statuses).toEqual(['maint', 'out']);
+    await waitFor(() => expect(listCalls(calls).some((p) => p.includes('status=maint%2Cout') || p.includes('status=maint,out'))).toBe(true));
+    expect(chips.getByText('Needs maintenance').closest('button')!.getAttribute('aria-pressed')).toBe('true');
+    expect(chips.getByText('All').closest('button')!.getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(chips.getByText('Needs maintenance'));
     expect(getFilters().statuses).toEqual(['out']);
-    expect(chips.getByText('Needs maintenance').closest('button')!.getAttribute('aria-pressed')).toBe('false');
     fireEvent.click(chips.getByText('All'));
     expect(getFilters().statuses).toEqual([]);
   });
 
-  it('keeps the chips and the panel in step: the panel can pick two statuses, then no chip is pressed', async () => {
+  it('keeps the chips and the panel in step: two statuses picked in the panel press those two chips', async () => {
     installApi(base(ADMIN));
     renderApp('/assets');
     await waitFor(() => expect(screen.getAllByTestId('asset-row').length).toBeGreaterThan(0));
@@ -163,8 +167,8 @@ describe('search and filters (US-019 to US-022)', () => {
     fireEvent.click(status.getByLabelText('Out of service'));
     expect(getFilters().statuses).toEqual(['good', 'out']);
     const chips = within(screen.getByTestId('chips'));
-    for (const name of ['All', 'Good condition', 'Needs maintenance', 'Out of service']) {
-      expect(chips.getByText(name).closest('button')!.getAttribute('aria-pressed')).toBe('false');
+    for (const [name, on] of [['All', 'false'], ['Good condition', 'true'], ['Needs maintenance', 'false'], ['Out of service', 'true']] as const) {
+      expect(chips.getByText(name).closest('button')!.getAttribute('aria-pressed')).toBe(on);
     }
     expect(screen.getAllByTestId('tag').length).toBe(2);
   });

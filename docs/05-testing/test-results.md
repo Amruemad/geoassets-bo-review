@@ -13,7 +13,7 @@
 
 ## 1. Summary
 
-All 470 test cases have a status. **PASS 266 · PARTIAL 103 · FAIL 0 · BLOCKED 15 · NOT RUN 86** (after the retest of 2026-12-13, section 9; the first pass of 2026-12-12 had PASS 262, PARTIAL 102, NOT RUN 91).
+**Latest totals (§11, 518 cases): PASS 319 · PARTIAL 112 · FAIL 0 · BLOCKED 2 · NOT RUN 85.** All 470 test cases have a status. **PASS 266 · PARTIAL 103 · FAIL 0 · BLOCKED 15 · NOT RUN 86** (after the retest of 2026-12-13, section 9; the first pass of 2026-12-12 had PASS 262, PARTIAL 102, NOT RUN 91).
 PARTIAL means some of the expected result was checked and the rest is named in the evidence column. NOT RUN means no evidence in this pass, with the reason.
 
 ### 1.1 By priority
@@ -786,3 +786,42 @@ No new defect was found in this run. `defect-log.md` is unchanged (DEF-003 is th
 
 For release 1.1.0 QA finds no failing case in CR-01…CR-06 and DEF-005 on the dev build: 43 PASS, 3 PARTIAL (pan follow, cluster rings by eye, popup chevrons not covered by a case), 2 NOT RUN (TC-508 empty state, TC-517 10,000-asset performance). Recommend the Lead accepts the release with the two NOT RUN items recorded as known gaps and the 10,000-asset performance re-run before the reference PC sign-off (Q-058). The Lead decides.
 
+
+## 11. Blocked cases and US-041 run (TASK-029, release 1.2.0)
+
+Run by the Lead on 2026-12-15 on the dev build (`http://localhost:5173`) and on the Docker stack (`https://localhost`, project `geoassets-stack`). Machine: Windows 11, Edge 158.0.4370.61, Excel 2016 (16.0.4927), Playwright Chromium. Evidence: `evidence/p05/blocked/` (logs, JSON, screenshots, Excel files) and `evidence/p05/release-120/`.
+
+### 11.1 Result by case
+
+| TC | Before | Now | How | Evidence |
+|---|---|---|---|---|
+| TC-362 | BLOCKED | PASS | Backup container on the stack, scheduled 3 min ahead (Riyadh time): the backup ran on time with `db.dump` and 3 photos in the archive | `backup-check.log` (`tools/qa/backup_check.ps1`) |
+| TC-363 | BLOCKED | PASS | 9 backups: 7 kept, the oldest removed | `backup-check.log` |
+| TC-364 | BLOCKED | PASS | `drop.ps1 -Force`, clean `start.ps1` (0 assets), `restore.sh` of the newest backup: 3 assets, 3 photo records and files, categories, users and 4 history rows equal before and after | `backup-check.log` |
+| TC-365 | BLOCKED | PASS | Backup folder mounted read-only: the log shows the time and the reason, and the next run is scheduled | `backup-check.log` |
+| TC-239 | BLOCKED | PASS | Excel 2016: template opens with no repair, category and status are drop-down lists, saved as "CSV (Comma delimited)", the CSV imports 3 of 3 rows with the named photo | `excel-check.log`, `excel/` (`tools/qa/excel_check.ps1`) |
+| TC-283 | BLOCKED | PASS | The Arabic import report opened in Excel 2016 shows Arabic reasons, no garbled characters | `excel-check.log` |
+| TC-425 | BLOCKED | PASS | Q-061 settled (D-085): المظهر / تلقائي / فاتح / داكن and Theme / System / Light / Dark | `blocked-browsers.json` |
+| TC-408 | BLOCKED | PARTIAL | Edge 158: log in, add with a photo, map, search, language switch in EN and AR, no errors. Chrome is not installed: that half is open | `TC-408-edge-*.png` |
+| TC-410 | BLOCKED | PARTIAL | Pixel 7 emulation (Chromium, AR and EN): same smoke and landscape pass. Not a real Android phone | `TC-410-pixel7-*.png` |
+| TC-414 | BLOCKED | PARTIAL | Pixel 7 emulation, CPU 4x slower: clusters drawn in 4.9 s (167 assets on the dev data); measured only, no target (NM-04) | `blocked-browsers.json` |
+| TC-089 | BLOCKED | PARTIAL | The photo input takes `image/jpeg,image/png` with no `capture`, so a phone offers camera or gallery; the phone's own chooser was not seen | `blocked-browsers.json` |
+| TC-133 | BLOCKED | PARTIAL | Pixel 7 emulation over HTTPS on the stack: add with a photo and GPS, map, search, no horizontal scroll. Not a real phone or camera | `blocked-browsers-https.json`, `TC-133-*.png` |
+| TC-136 | BLOCKED | PARTIAL | HTTPS, emulated location allowed: coordinates filled; refused: "Location access is off. Set the location on the map." The real browser prompt and camera were not seen | `TC-136-*.png` |
+| TC-409 | BLOCKED | BLOCKED | iPhone Safari: no iPhone and no WebKit on this machine (downloading WebKit needs BO approval) | — |
+| TC-200 | BLOCKED | BLOCKED | The BO map service has 12 provinces (layer 14); Al-Baha needs a second data source (D-087) | — |
+| TC-320 | NOT RUN | PASS | US-041 restored (D-098): a geofenced user (qa110_us041, 2 Dammam districts) sees both districts outlined and named on the add map, AR 375 and EN 1366, 0 console errors | `release-120/TC-320-*.png` (`tools/qa/us041_check.py`) |
+| TC-321 | NOT RUN | PASS | The admin sees no district outline | `us041_check.py` output |
+| TC-322 | NOT RUN | PASS | Phone 375: white outline and labels with a halo, readable over the base map | `release-120/TC-320-us041-ar-375.png` |
+
+Also checked (no case of its own): list status chips take two statuses together (AR 375, EN 1366); recent assets show the Hijri line (`release-120/`).
+
+### 11.2 Totals
+
+Overall after this run: **518 cases · PASS 319 · PARTIAL 112 · FAIL 0 · BLOCKED 2 · NOT RUN 85** (check: 319 + 112 + 0 + 2 + 85 = 518). Previous overall (§10.2): PASS 309, PARTIAL 106, FAIL 0, BLOCKED 15, NOT RUN 88.
+
+### 11.3 Harness notes
+
+- Excel needs the account language set to Arabic for the Arabic template and report; `excel_http.py` sets it for the run and puts it back.
+- `start.ps1` and `drop.ps1` stopped when their output was redirected (Windows PowerShell 5.1 turns Docker's stderr into errors); fixed in TASK-029. The first two backup runs are not counted.
+- No defect found. Test data: assets named QA110 … and QA-BK … (the latter only on the stack); user qa110_us041 is deactivated.

@@ -67,6 +67,8 @@ Type an asset number or name in **Search number or name**.
 2. Choose one or more statuses (**Good condition**, **Needs maintenance**, **Out of service**; **All** clears them), then the **Category**, the **District**, the **Municipality** and a date range (**From** and **To**, **dd/mm/yyyy**). The map and the count of assets change as you choose.
 3. To remove all choices, press **Clear filters**. Press the filter button again, the close button or Esc to hide the panel.
 
+On the **Assets** list the status buttons above the list work the same way: press several to see those statuses together, press one again to remove it, and press **All** to clear them.
+
 The filters are the same on the map and in the asset list. If you change them in one, they change in the other.
 
 ![Filters on the map](../04-implementation/evidence/task-022/map-filters-en-1366-light.png)
@@ -102,6 +104,7 @@ The map controls are **Zoom in**, **Zoom out** and **My location** (moves the ma
 2. **Set the location.** In the **Location** section, press **Set location on map**.
    - Move the map under the pin, or tap a point to put the pin there.
    - Or press **Use my current location** to move the pin to your position. The accuracy appears as "Accuracy ±{m} m".
+   - **Data Entry user with districts:** your districts are outlined in white on the map with their names, and a new asset opens on them, so you can place it inside your area.
    - Press **Use this location**. **Latitude** and **Longitude** appear, and you can type them in decimal degrees instead.
 3. **Fill in the details:**
    - **Asset name**: required, 1 to 150 characters.

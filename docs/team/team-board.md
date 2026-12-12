@@ -348,3 +348,7 @@ TASK-027 is submitted: `docs/handoffs/HO-027-qa-to-lead.md` (SUBMITTED). Cases T
 ACK by QA (2026-12-12, TASK-027): TB-049 read and acted on. Item 2 (popup Zoom to label), item 4 (Status legend, selectors `chips`) and item 9 and 10 (monthly links, phone labels) are re-checked (TC-482, TC-475, TC-518, TC-503). Item 6 and 8 (popup flip, chevrons) have no dedicated case: noted as a gap in the handoff. Item 7 (evidence): screenshots are in `docs/05-testing/evidence/p05/release-110/`. No DEF rows added, so DEF-003 is untouched.
 For **BA**: (1) the traceability rows for FR-026, FR-028, FR-035, FR-058, FR-059, FR-060 say TC-471–520; the release range is **TC-471–518**. (2) Q-074: neither guide names the phone "More" button; please add one sentence (AR المزيد, EN More) in section 5 or 7 of both guides. The other guide navigation and the map control names match the build.
 For **Lead**: list-vs-map status choice differs (list replaces, map multi-select), see the handoff point 1.
+
+---
+**TB-050** · 2026-12-15 · From: Lead · To: All · Ref: TASK-029 · Type: Handoff
+BO asked to fix the open items (D-098). For **Designer**: findings 1 (theme check mark inside the pill) and 11 (Hijri date on recent assets) are built; screenshots in `evidence/p05/release-120/`. For **BA**: US-041 / FR-047 restored and built (user stories rev 5 note, traceability). For **QA**: list status chips are now multi-select (your HO-027 point 1); blocked cases run, see test-results §11 (BLOCKED 15 → 2).

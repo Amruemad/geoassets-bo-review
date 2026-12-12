@@ -1,0 +1,700 @@
+﻿backup check 2026-12-12T23:19:52
+[23:19:52] BACKUP_DIR=C:/Users/Lenovo/AppData/Local/Temp/geoassets-backup-check BACKUP_TIME=00:22 (Riyadh)
+[23:19:52] drop.ps1 -Force, then start.ps1 (a fresh stack)
+docker.exe :  Container geoassets-stack-caddy-1 Stopping 
+At C:\Projects\POC\drop.ps1:29 char:1
++ & docker compose -p $project @envArgs -f $composeFile down --volumes  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container geoa...ddy-1 Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container geoassets-stack-backup-1 Stopping 
+ Container geoassets-stack-caddy-1 Stopped 
+ Container geoassets-stack-caddy-1 Removing 
+ Container geoassets-stack-caddy-1 Removed 
+ Container geoassets-stack-app-1 Stopping 
+ Container geoassets-stack-app-1 Stopped 
+ Container geoassets-stack-app-1 Removing 
+ Container geoassets-stack-app-1 Removed 
+ Container geoassets-stack-backup-1 Stopped 
+ Container geoassets-stack-backup-1 Removing 
+ Container geoassets-stack-backup-1 Removed 
+ Container geoassets-stack-db-1 Stopping 
+ Container geoassets-stack-db-1 Stopped 
+ Container geoassets-stack-db-1 Removing 
+ Container geoassets-stack-db-1 Removed 
+ Volume geoassets-stack_photos Removing 
+ Volume geoassets-stack_caddy-data Removing 
+ Network geoassets-stack_default Removing 
+ Volume geoassets-stack_pgdata Removing 
+ Volume geoassets-stack_photos Removed 
+ Volume geoassets-stack_pgdata Removed 
+ Volume geoassets-stack_caddy-data Removed 
+ Image geoassets-stack-caddy:latest Removing 
+ Image geoassets-stack-app:latest Removing 
+ Image geoassets-stack-backup:latest Removing 
+ Image geoassets-stack-backup:latest Removed 
+ Image geoassets-stack-caddy:latest Removed 
+ Image geoassets-stack-app:latest Removed 
+ Network geoassets-stack_default Removed 
+GeoAssets was removed from Docker. Start again with: .\start.ps1
+Building and starting GeoAssets (the first time takes a few minutes)...
+docker.exe :  Image geoassets-stack-backup Building 
+At C:\Projects\POC\start.ps1:25 char:3
++   & docker compose -p $project --env-file $envFile -f $composeFile @a ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Image geoassets-stack-backup Building :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Image geoassets-stack-app Building 
+ Image geoassets-stack-caddy Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.45kB done
+#1 DONE 0.0s
+
+#2 [backup internal] load build definition from Dockerfile
+#2 transferring dockerfile: 341B done
+#2 DONE 0.0s
+
+#3 [app internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.89kB done
+#3 DONE 0.0s
+
+#4 [caddy internal] load metadata for docker.io/library/node:22-bookworm-slim
+#4 ...
+
+#5 [backup internal] load metadata for docker.io/library/postgres:16-alpine
+#5 DONE 0.6s
+
+#6 [backup internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [backup 1/4] FROM docker.io/library/postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
+#7 resolve docker.io/library/postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6 0.0s done
+#7 DONE 0.0s
+
+#8 [backup internal] load build context
+#8 transferring context: 61B done
+#8 DONE 0.0s
+
+#9 [backup 2/4] RUN apk add --no-cache tzdata
+#9 CACHED
+
+#10 [backup 3/4] COPY backup.sh restore.sh /usr/local/bin/
+#10 CACHED
+
+#11 [backup 4/4] RUN chmod +x /usr/local/bin/backup.sh /usr/local/bin/restore.sh
+#11 CACHED
+
+#12 [backup] exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:6cde8258a2c0a57bd4e69ea07268c03708d5fc80dbfbd0004aa562cd35acb8ba done
+#12 exporting config sha256:d629471a4e1d2dd184c10238beec0488988181b8dd39dbaddab85750ad05e8c9 done
+#12 exporting attestation manifest sha256:51c8200b2f61e85e4a0dfed10dd6a4f69efaf090487111022eda819e0add65ac done
+#12 exporting manifest list sha256:4b4d2061c01ac3a5d2c982fa62bbe940269fbce9df51a8493c8a51902bd19b67 done
+#12 naming to docker.io/library/geoassets-stack-backup:latest done
+#12 unpacking to docker.io/library/geoassets-stack-backup:latest done
+#12 DONE 0.1s
+
+#13 [caddy internal] load metadata for docker.io/library/caddy:2
+#13 ...
+
+#14 [backup] resolving provenance for metadata file
+#14 DONE 0.0s
+
+#13 [caddy internal] load metadata for docker.io/library/caddy:2
+#13 DONE 0.9s
+
+#4 [caddy internal] load metadata for docker.io/library/node:22-bookworm-slim
+#4 DONE 0.9s
+
+#15 [caddy caddy 1/2] FROM docker.io/library/caddy:2@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
+#15 resolve docker.io/library/caddy:2@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7 0.0s done
+#15 DONE 0.0s
+
+#16 [caddy build  1/13] FROM docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+#16 resolve docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 0.0s done
+#16 DONE 0.0s
+
+#17 [app internal] load build context
+#17 transferring context: 13.05kB 0.0s done
+#17 DONE 0.0s
+
+#18 [caddy internal] load build context
+#18 transferring context: 12.85kB 0.0s done
+#18 DONE 0.0s
+
+#19 [caddy build  3/13] COPY package.json package-lock.json ./
+#19 CACHED
+
+#20 [caddy build  5/13] COPY server/package.json server/
+#20 CACHED
+
+#21 [caddy build  6/13] COPY web/package.json web/
+#21 CACHED
+
+#22 [caddy build 10/13] COPY server server
+#22 CACHED
+
+#23 [caddy build  7/13] RUN npm ci
+#23 CACHED
+
+#24 [caddy build  4/13] COPY shared/package.json shared/
+#24 CACHED
+
+#25 [caddy build  8/13] COPY tsconfig.base.json ./
+#25 CACHED
+
+#26 [caddy build  9/13] COPY shared shared
+#26 CACHED
+
+#27 [caddy build 11/13] COPY web web
+#27 CACHED
+
+#28 [caddy build 12/13] COPY docker/precompress.mjs docker/precompress.mjs
+#28 CACHED
+
+#29 [caddy build 13/13] RUN npm exec -w @geoassets/web -- vite build && node docker/precompress.mjs web/dist
+#29 CACHED
+
+#30 [app app 6/9] COPY --from=build /app/server server
+#30 CACHED
+
+#31 [app app 4/9] COPY --from=build /app/node_modules node_modules
+#31 CACHED
+
+#32 [app build 12/13] COPY docker/precompress.mjs docker/precompress.mjs
+#32 CACHED
+
+#33 [app app 5/9] COPY --from=build /app/shared shared
+#33 CACHED
+
+#34 [app app 8/9] RUN mkdir -p /data/photos && chown -R node:node /data
+#34 CACHED
+
+#35 [app build  5/13] COPY server/package.json server/
+#35 CACHED
+
+#36 [app app 7/9] COPY docker/app-start.sh /usr/local/bin/app-start.sh
+#36 CACHED
+
+#37 [app app 3/9] COPY --from=build /app/package.json /app/package-lock.json ./
+#37 CACHED
+
+#38 [app build  2/13] WORKDIR /app
+#38 CACHED
+
+#39 [app build  9/13] COPY shared shared
+#39 CACHED
+
+#40 [app build 11/13] COPY web web
+#40 CACHED
+
+#41 [app build 13/13] RUN npm exec -w @geoassets/web -- vite build && node docker/precompress.mjs web/dist
+#41 CACHED
+
+#42 [app build  7/13] RUN npm ci
+#42 CACHED
+
+#43 [app build  3/13] COPY package.json package-lock.json ./
+#43 CACHED
+
+#44 [app build  8/13] COPY tsconfig.base.json ./
+#44 CACHED
+
+#45 [app build  4/13] COPY shared/package.json shared/
+#45 CACHED
+
+#46 [app build  6/13] COPY web/package.json web/
+#46 CACHED
+
+#47 [app build 10/13] COPY server server
+#47 CACHED
+
+#48 [app app 9/9] WORKDIR /app/server
+#48 CACHED
+
+#49 [caddy caddy 2/2] COPY --from=build /app/web/dist /srv
+#49 CACHED
+
+#50 [caddy] exporting to image
+#50 exporting layers done
+#50 exporting manifest sha256:5f5ae28aca38f29bbfd7c8bdb8f5bd2b808b645f8bfef958f9085e05571791fd done
+#50 exporting config sha256:ea0986b9724e558129f956b6c9cbbdb3d749c4282a8db0171005048e8586a47a done
+#50 exporting attestation manifest sha256:3f2ee1aaed0dba3bac6976706356dcee25c9737788489bf4f05353b19e8af012 0.0s done
+#50 exporting manifest list sha256:3a9ce49e75286ee59d4d6a1c5c6417a47873216399477e4b446e93cecc19e1d7
+#50 ...
+
+#51 [app] exporting to image
+#51 exporting layers done
+#51 exporting manifest sha256:4e639259ecd80da1a52a9bf1da0b2d550c726ad66f3270c2712fe1fcc6f9a4ba done
+#51 exporting config sha256:29c92dfd091567f1679e9c3e1fd207a8cd6814ed2f344cafca3d9d8f8004eb09 done
+#51 exporting attestation manifest sha256:634298ef60c2f6c5d418c88af28a7c2dd880dfd091ba21d6d38b73c6adfad902 0.0s done
+#51 exporting manifest list sha256:645adcffafc06fc2b20aa8a6a89470804ae5aecbb4cfb1bfd333ebed636f84cc 0.0s done
+#51 naming to docker.io/library/geoassets-stack-app:latest done
+#51 unpacking to docker.io/library/geoassets-stack-app:latest 0.1s done
+#51 DONE 0.1s
+
+#50 [caddy] exporting to image
+#50 exporting manifest list sha256:3a9ce49e75286ee59d4d6a1c5c6417a47873216399477e4b446e93cecc19e1d7 0.0s done
+#50 naming to docker.io/library/geoassets-stack-caddy:latest done
+#50 unpacking to docker.io/library/geoassets-stack-caddy:latest
+#50 ...
+
+#52 [app] resolving provenance for metadata file
+#52 DONE 0.0s
+
+#50 [caddy] exporting to image
+#50 unpacking to docker.io/library/geoassets-stack-caddy:latest 0.8s done
+#50 DONE 0.9s
+
+#53 [caddy] resolving provenance for metadata file
+#53 DONE 0.0s
+ Image geoassets-stack-backup Built 
+ Image geoassets-stack-app Built 
+ Image geoassets-stack-caddy Built 
+ Volume geoassets-stack_photos Creating 
+ Volume geoassets-stack_pgdata Creating 
+ Network geoassets-stack_default Creating 
+ Volume geoassets-stack_caddy-data Creating 
+ Volume geoassets-stack_photos Created 
+ Volume geoassets-stack_caddy-data Created 
+ Volume geoassets-stack_pgdata Created 
+ Network geoassets-stack_default Created 
+ Container geoassets-stack-db-1 Creating 
+ Container geoassets-stack-db-1 Created 
+ Container geoassets-stack-app-1 Creating 
+ Container geoassets-stack-backup-1 Creating 
+ Container geoassets-stack-app-1 Created 
+ Container geoassets-stack-caddy-1 Creating 
+ Container geoassets-stack-backup-1 Created 
+ Container geoassets-stack-caddy-1 Created 
+ Container geoassets-stack-db-1 Starting 
+ Container geoassets-stack-db-1 Started 
+ Container geoassets-stack-db-1 Waiting 
+ Container geoassets-stack-db-1 Healthy 
+ Container geoassets-stack-app-1 Starting 
+ Container geoassets-stack-backup-1 Starting 
+ Container geoassets-stack-app-1 Started 
+ Container geoassets-stack-app-1 Waiting 
+ Container geoassets-stack-backup-1 Started 
+ Container geoassets-stack-app-1 Healthy 
+ Container geoassets-stack-caddy-1 Starting 
+ Container geoassets-stack-caddy-1 Started 
+ Container geoassets-stack-app-1 Waiting 
+ Container geoassets-stack-caddy-1 Waiting 
+ Container geoassets-stack-backup-1 Waiting 
+ Container geoassets-stack-db-1 Waiting 
+ Container geoassets-stack-backup-1 Healthy 
+ Container geoassets-stack-db-1 Healthy 
+ Container geoassets-stack-app-1 Healthy 
+ Container geoassets-stack-caddy-1 Healthy 
+No administrator yet: create the first one.
+docker.exe : ../.env not found. Continuing without it.
+At C:\Projects\POC\start.ps1:25 char:3
++   & docker compose -p $project --env-file $envFile -f $composeFile @a ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (../.env not fou...ing without it.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+../.env not found. Continuing without it.
+Administrator "smoke_admin" created.
+Loading the boundaries from the map service...
+docker.exe : ../.env not found. Continuing without it.
+At C:\Projects\POC\start.ps1:25 char:3
++   & docker compose -p $project --env-file $envFile -f $composeFile @a ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (../.env not fou...ing without it.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+../.env not found. Continuing without it.
+province: service 12, loaded 12, merged 0, skipped 0
+municipality: service 23, loaded 23, merged 0, skipped 0
+sub_municipality: service 13, loaded 13, merged 0, skipped 0
+district: service 439, loaded 433, merged 2, skipped 4
+skipped district OBJECTID 2829: no_code
+skipped district OBJECTID 2832: no_code
+skipped district OBJECTID 2837: no_code
+skipped district OBJECTID 5101: no_code
+NAME                       IMAGE                    COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+geoassets-stack-app-1      geoassets-stack-app      "docker-entrypoint.s…"   app       37 seconds ago   Up 30 seconds (healthy)   3000/tcp
+geoassets-stack-backup-1   geoassets-stack-backup   "docker-entrypoint.s…"   backup    37 seconds ago   Up 30 seconds (healthy)   5432/tcp
+geoassets-stack-caddy-1    geoassets-stack-caddy    "caddy run --config …"   caddy     37 seconds ago   Up 25 seconds (healthy)   0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp
+geoassets-stack-db-1       postgis/postgis:16-3.4   "docker-entrypoint.s…"   db        37 seconds ago   Up 36 seconds (healthy)   127.0.0.1:5434->5432/tcp
+
+GeoAssets is running: https://localhost
+Stop it with: docker compose -p geoassets-stack stop   |   Remove everything with: .\drop.ps1
+[23:20:38] seeded: {"assets": [["GA-000001", "QA-BK 1"], ["GA-000002", "QA-BK 2"], ["GA-000003", "QA-BK 3"]], "photos": {"GA-000003": 1, "GA-000002": 1, "GA-000001": 1}, "categories": 3, "users": ["smoke_admin"]}
+[23:20:38] photo files in the app volume: 3
+[23:22:08] TC-362 PASS scheduled backup geoassets-20261213-002206: db.dump=True, photos in tar=3, photo files live=3
+[23:22:08] backup-1  | [2026-12-13 00:20:06 +03] backup service started: daily at 00:22 (Asia/Riyadh), keeping 7 | backup-1  | [2026-12-13 00:22:06 +03] OK backup geoassets-20261213-002206 (3.1M)
+[2026-12-13 00:22:09 +03] OK backup geoassets-20261213-002208 (3.1M)
+[2026-12-13 00:22:12 +03] OK backup geoassets-20261213-002211 (3.1M)
+[2026-12-13 00:22:15 +03] OK backup geoassets-20261213-002214 (3.1M)
+[2026-12-13 00:22:18 +03] OK backup geoassets-20261213-002217 (3.1M)
+[2026-12-13 00:22:21 +03] OK backup geoassets-20261213-002220 (3.1M)
+[2026-12-13 00:22:23 +03] OK backup geoassets-20261213-002223 (3.1M)
+[2026-12-13 00:22:26 +03] OK backup geoassets-20261213-002226 (3.1M)
+[2026-12-13 00:22:26 +03] removed old backup geoassets-20261213-002206
+[2026-12-13 00:22:29 +03] OK backup geoassets-20261213-002229 (3.1M)
+[2026-12-13 00:22:29 +03] removed old backup geoassets-20261213-002208
+[23:22:31] TC-363 PASS after 9 backups: 7 kept, first (geoassets-20261213-002206) removed: True
+[2026-12-13 00:22:32 +03] backup service started: daily at 00:23 (Asia/Riyadh), keeping 7
+[2026-12-13 00:23:12 +03] ERROR backup failed: cannot create /backups/.tmp-geoassets-20261213-002312 (disk full?)
+[2026-12-13 00:23:12 +03] the next backup will be tried tomorrow at 00:23
+mkdir: can't create directory '/backups/.tmp-geoassets-20261213-002312': Read-only file system
+[23:24:22] TC-365 PASS read-only backup folder: error with time and reason in the log, next run scheduled
+[23:24:22] drop.ps1 -Force, then a clean start.ps1; restore geoassets-20261213-002229
+docker.exe :  Container geoassets-stack-backup-1 Stopping 
+At C:\Projects\POC\drop.ps1:29 char:1
++ & docker compose -p $project @envArgs -f $composeFile down --volumes  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container geoa...kup-1 Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container geoassets-stack-caddy-1 Stopping 
+ Container geoassets-stack-caddy-1 Stopped 
+ Container geoassets-stack-caddy-1 Removing 
+ Container geoassets-stack-caddy-1 Removed 
+ Container geoassets-stack-app-1 Stopping 
+ Container geoassets-stack-app-1 Stopped 
+ Container geoassets-stack-app-1 Removing 
+ Container geoassets-stack-app-1 Removed 
+ Container geoassets-stack-backup-1 Stopped 
+ Container geoassets-stack-backup-1 Removing 
+ Container geoassets-stack-backup-1 Removed 
+ Container geoassets-stack-db-1 Stopping 
+ Container geoassets-stack-db-1 Stopped 
+ Container geoassets-stack-db-1 Removing 
+ Container geoassets-stack-db-1 Removed 
+ Volume geoassets-stack_pgdata Removing 
+ Volume geoassets-stack_photos Removing 
+ Volume geoassets-stack_caddy-data Removing 
+ Network geoassets-stack_default Removing 
+ Volume geoassets-stack_pgdata Removed 
+ Volume geoassets-stack_photos Removed 
+ Volume geoassets-stack_caddy-data Removed 
+ Image geoassets-stack-app:latest Removing 
+ Image geoassets-stack-caddy:latest Removing 
+ Image geoassets-stack-backup:latest Removing 
+ Image geoassets-stack-caddy:latest Removed 
+ Image geoassets-stack-app:latest Removed 
+ Image geoassets-stack-backup:latest Removed 
+ Network geoassets-stack_default Removed 
+GeoAssets was removed from Docker. Start again with: .\start.ps1
+Building and starting GeoAssets (the first time takes a few minutes)...
+docker.exe :  Image geoassets-stack-caddy Building 
+At C:\Projects\POC\start.ps1:25 char:3
++   & docker compose -p $project --env-file $envFile -f $composeFile @a ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Image geoassets-stack-caddy Building :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Image geoassets-stack-backup Building 
+ Image geoassets-stack-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.45kB done
+#1 DONE 0.0s
+
+#2 [app internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.89kB done
+#2 DONE 0.0s
+
+#3 [backup internal] load build definition from Dockerfile
+#3 transferring dockerfile: 341B done
+#3 DONE 0.0s
+
+#4 [app internal] load metadata for docker.io/library/node:22-bookworm-slim
+#4 ...
+
+#5 [backup internal] load metadata for docker.io/library/postgres:16-alpine
+#5 DONE 1.4s
+
+#6 [backup internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [backup 1/4] FROM docker.io/library/postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
+#7 resolve docker.io/library/postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6 0.0s done
+#7 DONE 0.0s
+
+#8 [backup internal] load build context
+#8 transferring context: 61B done
+#8 DONE 0.0s
+
+#9 [backup 3/4] COPY backup.sh restore.sh /usr/local/bin/
+#9 CACHED
+
+#10 [backup 2/4] RUN apk add --no-cache tzdata
+#10 CACHED
+
+#11 [backup 4/4] RUN chmod +x /usr/local/bin/backup.sh /usr/local/bin/restore.sh
+#11 CACHED
+
+#4 [caddy internal] load metadata for docker.io/library/node:22-bookworm-slim
+#4 DONE 1.5s
+
+#12 [app build  1/13] FROM docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+#12 resolve docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 0.0s done
+#12 DONE 0.0s
+
+#13 [app internal] load build context
+#13 transferring context: 12.88kB 0.0s done
+#13 DONE 0.0s
+
+#14 [app build 12/13] COPY docker/precompress.mjs docker/precompress.mjs
+#14 CACHED
+
+#15 [app app 8/9] RUN mkdir -p /data/photos && chown -R node:node /data
+#15 CACHED
+
+#16 [app build 13/13] RUN npm exec -w @geoassets/web -- vite build && node docker/precompress.mjs web/dist
+#16 CACHED
+
+#17 [app app 4/9] COPY --from=build /app/node_modules node_modules
+#17 CACHED
+
+#18 [app build  3/13] COPY package.json package-lock.json ./
+#18 CACHED
+
+#19 [app build  2/13] WORKDIR /app
+#19 CACHED
+
+#20 [app app 5/9] COPY --from=build /app/shared shared
+#20 CACHED
+
+#21 [app build  9/13] COPY shared shared
+#21 CACHED
+
+#22 [app build 10/13] COPY server server
+#22 CACHED
+
+#23 [app build  6/13] COPY web/package.json web/
+#23 CACHED
+
+#24 [app app 3/9] COPY --from=build /app/package.json /app/package-lock.json ./
+#24 CACHED
+
+#25 [app build  7/13] RUN npm ci
+#25 CACHED
+
+#26 [app app 6/9] COPY --from=build /app/server server
+#26 CACHED
+
+#27 [app build  8/13] COPY tsconfig.base.json ./
+#27 CACHED
+
+#28 [app app 7/9] COPY docker/app-start.sh /usr/local/bin/app-start.sh
+#28 CACHED
+
+#29 [app build  5/13] COPY server/package.json server/
+#29 CACHED
+
+#30 [app build 11/13] COPY web web
+#30 CACHED
+
+#31 [app build  4/13] COPY shared/package.json shared/
+#31 CACHED
+
+#32 [app app 9/9] WORKDIR /app/server
+#32 CACHED
+
+#33 [app] exporting to image
+#33 exporting layers
+#33 ...
+
+#12 [caddy build  1/13] FROM docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+#12 resolve docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 0.0s done
+#12 DONE 0.0s
+
+#34 [backup] exporting to image
+#34 exporting layers done
+#34 exporting manifest sha256:6cde8258a2c0a57bd4e69ea07268c03708d5fc80dbfbd0004aa562cd35acb8ba done
+#34 exporting config sha256:d629471a4e1d2dd184c10238beec0488988181b8dd39dbaddab85750ad05e8c9 done
+#34 exporting attestation manifest sha256:aec06bdba96e225ff1e799039ddf6b59c9062ee869abec9830d13154019abc9e 0.0s done
+#34 exporting manifest list sha256:0590d074aa6dff4bce9d9d51de13e01b7792ebb3d36e9417066c921af4452f70 0.0s done
+#34 naming to docker.io/library/geoassets-stack-backup:latest done
+#34 unpacking to docker.io/library/geoassets-stack-backup:latest done
+#34 DONE 0.1s
+
+#35 [caddy internal] load metadata for docker.io/library/caddy:2
+#35 DONE 1.6s
+
+#36 [caddy internal] load build context
+#36 transferring context: 12.85kB 0.0s done
+#36 DONE 0.0s
+
+#33 [app] exporting to image
+#33 exporting layers done
+#33 exporting manifest sha256:4e639259ecd80da1a52a9bf1da0b2d550c726ad66f3270c2712fe1fcc6f9a4ba done
+#33 exporting config sha256:29c92dfd091567f1679e9c3e1fd207a8cd6814ed2f344cafca3d9d8f8004eb09 done
+#33 exporting attestation manifest sha256:2428dc77bf18fd9be3cc64ea9371549f13111b240ea9956c1230c837f1c09b91 0.0s done
+#33 exporting manifest list sha256:03c66a3c0f37a768e4511f9cb9ebdfb46d7190aa53740ce2f77edc15fdcab925 0.0s done
+#33 naming to docker.io/library/geoassets-stack-app:latest 0.0s done
+#33 unpacking to docker.io/library/geoassets-stack-app:latest
+#33 unpacking to docker.io/library/geoassets-stack-app:latest 0.1s done
+#33 DONE 0.2s
+
+#37 [caddy caddy 1/2] FROM docker.io/library/caddy:2@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
+#37 resolve docker.io/library/caddy:2@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7 0.0s done
+#37 DONE 0.0s
+
+#38 [caddy build 12/13] COPY docker/precompress.mjs docker/precompress.mjs
+#38 CACHED
+
+#39 [caddy build 11/13] COPY web web
+#39 CACHED
+
+#40 [caddy build 10/13] COPY server server
+#40 CACHED
+
+#41 [caddy build  6/13] COPY web/package.json web/
+#41 CACHED
+
+#19 [caddy build  2/13] WORKDIR /app
+#19 CACHED
+
+#42 [caddy build  7/13] RUN npm ci
+#42 CACHED
+
+#43 [caddy build  5/13] COPY server/package.json server/
+#43 CACHED
+
+#44 [caddy build  4/13] COPY shared/package.json shared/
+#44 CACHED
+
+#45 [caddy build  9/13] COPY shared shared
+#45 CACHED
+
+#46 [caddy build 13/13] RUN npm exec -w @geoassets/web -- vite build && node docker/precompress.mjs web/dist
+#46 CACHED
+
+#47 [caddy build  8/13] COPY tsconfig.base.json ./
+#47 CACHED
+
+#48 [caddy build  3/13] COPY package.json package-lock.json ./
+#48 CACHED
+
+#49 [caddy caddy 2/2] COPY --from=build /app/web/dist /srv
+#49 CACHED
+
+#50 [backup] resolving provenance for metadata file
+#50 DONE 0.0s
+
+#51 [app] resolving provenance for metadata file
+#51 DONE 0.0s
+
+#52 [caddy] exporting to image
+#52 exporting layers done
+#52 exporting manifest sha256:5f5ae28aca38f29bbfd7c8bdb8f5bd2b808b645f8bfef958f9085e05571791fd done
+#52 exporting config sha256:ea0986b9724e558129f956b6c9cbbdb3d749c4282a8db0171005048e8586a47a done
+#52 exporting attestation manifest sha256:358777bfe81aadb414774d7982c2b629b482cf83b01d7124cdbec263e575e244 0.0s done
+#52 exporting manifest list sha256:6285e0202d05197921d8f6d579f6ab33c940215c0c312a6daf6799cb962d7702 done
+#52 naming to docker.io/library/geoassets-stack-caddy:latest done
+#52 unpacking to docker.io/library/geoassets-stack-caddy:latest
+#52 unpacking to docker.io/library/geoassets-stack-caddy:latest 0.8s done
+#52 DONE 0.9s
+
+#53 [caddy] resolving provenance for metadata file
+#53 DONE 0.0s
+ Image geoassets-stack-app Built 
+ Image geoassets-stack-backup Built 
+ Image geoassets-stack-caddy Built 
+ Volume geoassets-stack_photos Creating 
+ Volume geoassets-stack_pgdata Creating 
+ Volume geoassets-stack_caddy-data Creating 
+ Network geoassets-stack_default Creating 
+ Volume geoassets-stack_pgdata Created 
+ Volume geoassets-stack_photos Created 
+ Volume geoassets-stack_caddy-data Created 
+ Network geoassets-stack_default Created 
+ Container geoassets-stack-db-1 Creating 
+ Container geoassets-stack-db-1 Created 
+ Container geoassets-stack-app-1 Creating 
+ Container geoassets-stack-backup-1 Creating 
+ Container geoassets-stack-app-1 Created 
+ Container geoassets-stack-caddy-1 Creating 
+ Container geoassets-stack-backup-1 Created 
+ Container geoassets-stack-caddy-1 Created 
+ Container geoassets-stack-db-1 Starting 
+ Container geoassets-stack-db-1 Started 
+ Container geoassets-stack-db-1 Waiting 
+ Container geoassets-stack-db-1 Healthy 
+ Container geoassets-stack-app-1 Starting 
+ Container geoassets-stack-backup-1 Starting 
+ Container geoassets-stack-app-1 Started 
+ Container geoassets-stack-app-1 Waiting 
+ Container geoassets-stack-backup-1 Started 
+ Container geoassets-stack-app-1 Healthy 
+ Container geoassets-stack-caddy-1 Starting 
+ Container geoassets-stack-caddy-1 Started 
+ Container geoassets-stack-db-1 Waiting 
+ Container geoassets-stack-app-1 Waiting 
+ Container geoassets-stack-caddy-1 Waiting 
+ Container geoassets-stack-backup-1 Waiting 
+ Container geoassets-stack-backup-1 Healthy 
+ Container geoassets-stack-db-1 Healthy 
+ Container geoassets-stack-app-1 Healthy 
+ Container geoassets-stack-caddy-1 Healthy 
+No administrator yet: create the first one.
+docker.exe : ../.env not found. Continuing without it.
+At C:\Projects\POC\start.ps1:25 char:3
++   & docker compose -p $project --env-file $envFile -f $composeFile @a ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (../.env not fou...ing without it.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+../.env not found. Continuing without it.
+Administrator "smoke_admin" created.
+Loading the boundaries from the map service...
+docker.exe : ../.env not found. Continuing without it.
+At C:\Projects\POC\start.ps1:25 char:3
++   & docker compose -p $project --env-file $envFile -f $composeFile @a ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (../.env not fou...ing without it.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+../.env not found. Continuing without it.
+skipped district OBJECTID 2829: no_code
+skipped district OBJECTID 2832: no_code
+skipped district OBJECTID 2837: no_code
+skipped district OBJECTID 5101: no_code
+province: service 12, loaded 12, merged 0, skipped 0
+municipality: service 23, loaded 23, merged 0, skipped 0
+sub_municipality: service 13, loaded 13, merged 0, skipped 0
+district: service 439, loaded 433, merged 2, skipped 4
+NAME                       IMAGE                    COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+geoassets-stack-app-1      geoassets-stack-app      "docker-entrypoint.s…"   app       35 seconds ago   Up 28 seconds (healthy)   3000/tcp
+geoassets-stack-backup-1   geoassets-stack-backup   "docker-entrypoint.s…"   backup    35 seconds ago   Up 28 seconds (healthy)   5432/tcp
+geoassets-stack-caddy-1    geoassets-stack-caddy    "caddy run --config …"   caddy     35 seconds ago   Up 23 seconds (healthy)   0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp
+geoassets-stack-db-1       postgis/postgis:16-3.4   "docker-entrypoint.s…"   db        35 seconds ago   Up 34 seconds (healthy)   127.0.0.1:5434->5432/tcp
+
+GeoAssets is running: https://localhost
+Stop it with: docker compose -p geoassets-stack stop   |   Remove everything with: .\drop.ps1
+[23:25:06] clean install before restore: {"assets": [], "photos": {}, "categories": 3, "users": ["smoke_admin"]}
+docker.exe :  Container geoassets-stack-app-1 Stopping 
+At C:\Projects\POC\tools\qa\backup_check.ps1:16 char:15
++ function Dc { & docker @compose @args }
++               ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container geoa...app-1 Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container geoassets-stack-app-1 Stopped 
+DROP DATABASE
+CREATE DATABASE
+Database geoassets restored from geoassets-20261213-002229
+Photos restored: 3 files
+docker.exe :  Container geoassets-stack-db-1 Waiting 
+At C:\Projects\POC\tools\qa\backup_check.ps1:16 char:15
++ function Dc { & docker @compose @args }
++               ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container geoassets-stack-db-1 Waiting :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container geoassets-stack-db-1 Healthy 
+ Container geoassets-stack-app-1 Starting 
+ Container geoassets-stack-app-1 Started 
+[23:25:17] after restore: {"assets": [["GA-000001", "QA-BK 1"], ["GA-000002", "QA-BK 2"], ["GA-000003", "QA-BK 3"]], "photos": {"GA-000003": 1, "GA-000002": 1, "GA-000001": 1}, "categories": 3, "users": ["smoke_admin"]}; photo files 3; history rows for QA-BK assets 4
+[23:25:17] TC-364 PASS assets, photos, categories, users and history equal before and after
+[23:25:17] done (the stack is left running; remove it with .\drop.ps1)

@@ -19,6 +19,9 @@ $composeFile = Join-Path $app 'docker\compose.yml'
 $project = 'geoassets-stack'
 
 function Invoke-Compose {
+  # Docker writes its progress to stderr. When this script's output is redirected (.\start.ps1 > log.txt), Windows
+  # PowerShell 5.1 turns those lines into errors, which 'Stop' would make fatal; the exit code is what counts.
+  $ErrorActionPreference = 'Continue'
   & docker compose -p $project --env-file $envFile -f $composeFile @args
   if ($LASTEXITCODE -ne 0) { throw "docker compose $($args -join ' ') failed (exit $LASTEXITCODE)." }
 }

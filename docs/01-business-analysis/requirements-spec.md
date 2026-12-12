@@ -174,7 +174,7 @@ Geofencing never limits what any user can view (D-010 limits add and edit only).
 | FR-044 | A geofenced Data Entry user can **add** an asset only if its location is inside or on the border of **any** of their districts; otherwise the save is blocked (`msg.geofence_blocked`, naming the districts). If district boundaries are unavailable, all their saves are blocked (`msg.boundaries_unavailable`). | D-010, D-012, D-019, D-061 |
 | FR-045 | A geofenced Data Entry user can **edit** an asset only if **both** its current location and the location being saved are inside or on the border of any of their districts. Edit is hidden on assets outside their districts and blocked on the server; an outside asset can't be moved in. Without boundaries, edits are blocked as in FR-044. | D-036, D-061 |
 | FR-046 | During CSV import by a geofenced Data Entry user, each row outside all their districts is **rejected** (`import.outside_districts`). | D-012, D-036 |
-| FR-047 | While adding or editing an asset, a geofenced Data Entry user sees their assigned districts outlined on the map. | D-012 |
+| FR-047 | While adding or editing an asset, a geofenced Data Entry user sees their assigned districts outlined on the map. **(rev 5, D-098)** Built in 1.2.0: the outlines and names are drawn live from the BO map service (D-061), filtered by the user's district codes; a new asset opens on them. | D-012, D-098 |
 
 ### 4.9 History and deleted assets (EP-09)
 

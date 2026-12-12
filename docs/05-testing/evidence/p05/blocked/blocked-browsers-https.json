@@ -1,0 +1,51 @@
+{
+ "TC-133": [
+  [
+   "[Pixel 7 HTTPS] log in",
+   true,
+   ""
+  ],
+  [
+   "[Pixel 7 HTTPS] add an asset with 1 photo",
+   true,
+   "GA-000004"
+  ],
+  [
+   "[Pixel 7 HTTPS] open the map",
+   true,
+   ""
+  ],
+  [
+   "[Pixel 7 HTTPS] search finds the asset",
+   true,
+   "assets on the map after search: 1"
+  ],
+  [
+   "[Pixel 7 HTTPS] switch language",
+   true,
+   "ar -> en, dir=ltr"
+  ],
+  [
+   "[Pixel 7 HTTPS] no horizontal page scroll",
+   true,
+   ""
+  ],
+  [
+   "[Pixel 7 HTTPS] no page errors",
+   true,
+   ""
+  ]
+ ],
+ "TC-136": [
+  [
+   "location allowed: Use my current location fills the coordinates",
+   true,
+   "latitude=26.420700"
+  ],
+  [
+   "location refused: a message, coordinates stay empty",
+   true,
+   "latitude='' message=['Location access is off. Set the location on the map.']"
+  ]
+ ]
+}

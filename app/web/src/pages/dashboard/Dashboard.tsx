@@ -6,7 +6,7 @@ import { AssetMap } from '../../map/AssetMap';
 import { decodeMapPayload, type MapPayload } from '../../map/mapData';
 import { useT } from '../../useT';
 import { ErrorBanner, useLoad } from '../assets/common';
-import { formatGregorianOnly } from '../assets/dates';
+import { formatGregorianOnly, formatHijriOnly } from '../assets/dates';
 import type { BoundaryOption } from '../assets/FilterFields';
 import { StatusIcon, statusLabelKey } from '../assets/StatusShape';
 import type { StatusCode } from '../assets/filterStore';
@@ -198,8 +198,10 @@ export function Dashboard() {
                           <bdi dir="ltr">{lang === 'ar' ? a.asset_no.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]!) : a.asset_no}</bdi>
                         </small>
                       </span>
+                      {/* Gregorian, with the Hijri date as a second line so a phone shows it too (TASK-026 finding 11). */}
                       <time dateTime={a.registered_at} title={formatDate(a.registered_at, lang)}>
                         {formatGregorianOnly(a.registered_at, lang)}
+                        <small data-test="recent-hijri">{formatHijriOnly(a.registered_at, lang)}</small>
                       </time>
                     </Link>
                   </li>

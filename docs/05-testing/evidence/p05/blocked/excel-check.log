@@ -1,0 +1,13 @@
+﻿excel check 2026-12-12T23:13:48
+[23:13:48] template: {"status": 200, "bytes": 10319}
+[23:13:49] Excel version 16.0 build 4927
+[23:13:49] opened: sheets=3 first='الأصول' header=name,category,status,latitude,longitude,notes,photo_1,photo_2,photo_3
+[23:13:49] drop-downs: category type=3 list='=Lists!$A$2:$A$12'; status type=3 list='=Lists!$B$2:$B$4' (3 = list)
+[23:13:49] saved as CSV (Comma delimited); photo named in row 2: street-light-01.jpg
+[23:13:51] import: {"status": "done", "result": {"total": null, "saved": 0, "saved_nearby": 3, "duplicate": 0, "rejected": 0}}
+[23:13:51] TC-239 PASS opened without repair, drop-downs=True, rows saved=3 of 3
+  رقم الصف | النتيجة | السبب | رقم الأصل
+  2 | تم الحفظ، قريب | تم الحفظ. قريب من أصل من التصنيف نفسه برقم GA-000001، GA-050343. | GA-050346
+  3 | تم الحفظ، قريب | تم الحفظ. قريب من أصل من التصنيف نفسه برقم GA-050344. | GA-050347
+  4 | تم الحفظ، قريب | تم الحفظ. قريب من أصل من التصنيف نفسه برقم GA-050345. | GA-050348
+[23:13:51] TC-283 PASS Arabic letters in the report=True, garbled characters=False
