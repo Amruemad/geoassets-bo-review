@@ -6,6 +6,17 @@ Status: Tested on a clean clone 2026-12-13 (Windows 11, Docker Desktop 29, Compo
 
 GeoAssets runs on one machine in the office. One command starts four containers: `db` (PostgreSQL + PostGIS), `app` (the server), `caddy` (HTTPS and the web pages) and `backup` (nightly backup). Nothing is sent to anyone outside, except the map pictures and boundary lines, which come from Esri and the BO's map server over the internet (NFR-008).
 
+## Quick start: one command (Windows)
+
+From the project folder in PowerShell, with Docker Desktop installed:
+
+| Command | What it does |
+|---|---|
+| `.\start.ps1` | Starts everything and prints the address (`https://localhost`). First run: makes `app\.env` with random passwords if it is missing, builds the images, starts the four services and waits until they are healthy, asks for the first administrator (section 4) and loads the boundaries. Later runs take seconds and keep all data. Add `-SiteAddress "geoassets.office.local, 192.168.1.50"` for phones and other PCs. |
+| `.\drop.ps1` | Removes everything `start.ps1` made: containers, images, and the volumes with the database, photos, backups kept in Docker and the HTTPS certificate authority. **This deletes all data and cannot be undone.** It asks you to type `DROP` (`-Force` skips the question). A backup folder set in `BACKUP_DIR` and `app\.env` are kept. |
+
+The scripts use their own Docker project, `geoassets-stack` (database on host port 5434), so they never touch a development database. If PowerShell refuses to run scripts, run once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. Tested 2026-12-15: first start 202 s, second start 6 s, HTTPS login, map and 433 districts OK, drop left nothing behind. The sections below are the same steps done by hand (and for Linux).
+
 ## 1. What you need
 
 - A Windows machine that stays on, with a fixed LAN address (ask IT for a DHCP reservation, for example `192.168.1.50`) and, if possible, an internal name such as `geoassets.office.local`. Avoid names ending in `.local` if Android phones are used; a name that ends in `.lan` or your office domain is safer.
