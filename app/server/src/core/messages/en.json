@@ -38,7 +38,7 @@
   "msg.upload_failed": "The upload did not finish. Nothing was saved. Try again.",
   "msg.import_failed": "The import stopped because of an error. Rows saved before the error are kept.",
   "msg.import_reason_too_large": "The CSV file is larger than 10 MB.",
-  "msg.import_reason_upload_too_large": "The files together are larger than 500 MB. Split the survey into several imports.",
+  "msg.import_reason_upload_too_large": "The files together are larger than 500 MB. Split the upload into several imports.",
   "msg.import_reason_too_many_rows": "The file has more than {n} rows. Split it into several files.",
   "msg.import_reason_no_rows": "The file has no data rows.",
   "msg.import_reason_semicolon": "The columns are separated by semicolons. In Excel, choose Save As, then \"CSV UTF-8 (Comma delimited)\" or \"CSV (Comma delimited)\".",

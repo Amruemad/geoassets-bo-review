@@ -244,7 +244,7 @@
   "msg.import_reason_too_large": "The CSV file is larger than 10 MB.",
   "msg.import_reason_too_many_rows": "The file has more than {n} rows. Split it into several files.",
   "msg.import_reason_unreadable": "The file can't be read as CSV. Check the quotation marks.",
-  "msg.import_reason_upload_too_large": "The files together are larger than 500 MB. Split the survey into several imports.",
+  "msg.import_reason_upload_too_large": "The files together are larger than 500 MB. Split the upload into several imports.",
   "msg.import_reason_zip_invalid": "The ZIP file \"{file}\" is damaged or can't be read.",
   "msg.import_result_duplicate": "Duplicate",
   "msg.import_result_rejected": "Rejected",

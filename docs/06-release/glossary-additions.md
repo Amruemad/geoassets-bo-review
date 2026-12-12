@@ -25,7 +25,7 @@ Proposed section: 8 (messages) for `msg.*` keys that appear in the app. Keys als
 | 8 | msg.category_not_found | التصنيف غير موجود. | Category not found. |
 | 9 | msg.import_failed | توقف الاستيراد بسبب خطأ. الصفوف المحفوظة قبل الخطأ باقية. | The import stopped because of an error. Rows saved before the error are kept. |
 | 10 | msg.import_reason_too_large | حجم ملف CSV أكبر من ١٠ ميجابايت. | The CSV file is larger than 10 MB. |
-| 11 | msg.import_reason_upload_too_large | حجم الملفات معًا أكبر من ٥٠٠ ميجابايت. قسّم الاستيراد إلى عدة عمليات. | The files together are larger than 500 MB. Split the survey into several imports. |
+| 11 | msg.import_reason_upload_too_large | حجم الملفات معًا أكبر من ٥٠٠ ميجابايت. قسّم الاستيراد إلى عدة عمليات. | The files together are larger than 500 MB. Split the upload into several imports. |
 | 12 | msg.import_reason_too_many_rows | يحتوي الملف على أكثر من {n} صف. قسّمه إلى عدة ملفات. | The file has more than {n} rows. Split it into several files. |
 | 13 | msg.import_reason_no_rows | لا يحتوي الملف على صفوف بيانات. | The file has no data rows. |
 | 14 | msg.import_reason_semicolon | الأعمدة مفصولة بفواصل منقوطة. في إكسل اختر «حفظ باسم» ثم «CSV UTF-8 (Comma delimited)» أو «CSV (Comma delimited)». | The columns are separated by semicolons. In Excel, choose Save As, then "CSV UTF-8 (Comma delimited)" or "CSV (Comma delimited)". |
