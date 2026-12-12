@@ -2,6 +2,8 @@
 
 Arabic version: [install-guide-ar.md](install-guide-ar.md).
 
+No Docker on the server (for example a Windows Server)? Use the native path instead: [deployment-windows-native.md](deployment-windows-native.md) (D-099, proposed).
+
 Status: Tested on a clean clone 2026-12-13 (Windows 11, Docker Desktop 29, Compose v5; first install about 3 minutes). The Arabic version and the one-page restore sheet (US-051 AC5) are Phase 06 work.
 
 GeoAssets runs on one machine in the office. One command starts four containers: `db` (PostgreSQL + PostGIS), `app` (the server), `caddy` (HTTPS and the web pages) and `backup` (nightly backup). Nothing is sent to anyone outside, except the map pictures and boundary lines, which come from Esri and the BO's map server over the internet (NFR-008).

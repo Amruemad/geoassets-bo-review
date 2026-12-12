@@ -1,0 +1,32 @@
+# GeoAssets web front for the native Windows path (no Docker; docs/06-release/deployment-windows-native.md).
+# Same rules as app/docker/Caddyfile; only the API address, the web folder and the log are different.
+# The GeoAssets-Web service sets SITE_ADDRESS, GEO_WEB_ROOT and GEO_LOG_DIR (install-services.ps1).
+{$SITE_ADDRESS:localhost} {
+	tls internal
+	encode zstd gzip
+
+	# The API and the photos: the Node service on this machine.
+	handle /api/* {
+		reverse_proxy 127.0.0.1:3000
+	}
+
+	# Everything else is the built web app. Unknown paths fall back to index.html (client-side routes).
+	handle {
+		root * {$GEO_WEB_ROOT}
+		@assets path /assets/* /arcgis-assets/* /fonts/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		@pages not path /assets/* /arcgis-assets/* /fonts/*
+		header @pages Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server {
+			precompressed br gzip
+		}
+	}
+
+	log {
+		output file {$GEO_LOG_DIR}/web-access.log {
+			roll_size 10MiB
+			roll_keep 10
+		}
+	}
+}
