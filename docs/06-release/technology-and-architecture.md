@@ -1,5 +1,7 @@
 # GeoAssets: technologies and architecture, and why we chose them
 
+Arabic version: [technology-and-architecture-ar.md](technology-and-architecture-ar.md).
+
 | Field | Value |
 |---|---|
 | Audience | Business Owner (BO), for the technology discussion |
