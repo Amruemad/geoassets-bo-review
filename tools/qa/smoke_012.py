@@ -225,6 +225,22 @@ def map_page(browser, lang: str, width: int, theme: str) -> None:
         check(f"[{tag}] map: the popup is anchored on the map (it carries a side and stays inside the map)", pop.get_attribute("data-side") in ("above", "below") and pop.bounding_box()["y"] >= 60)
         check(f"[{tag}] map: popup actions: View details, Edit (admin) and Zoom to", card.get_by_test_id("popup-edit").is_visible() and card.get_by_test_id("popup-zoom").is_visible())
         shot(page, f"06-map-card-{tag}")
+        # CR-03 retest: a click on the asset's marker itself opens the popup, not only a click in the list.
+        # One asset only (its number), so its marker stands alone and is not drawn inside a cluster.
+        asset_no = re.search(r"GA-\d+", card.inner_text()).group(0)
+        page.get_by_test_id("search").first.locator("input").fill(asset_no)
+        page.wait_for_timeout(1200)
+        page.get_by_test_id("result-row").first.click()
+        page.wait_for_timeout(2500)
+        ax, ay = int(pop.get_attribute("data-ax")), int(pop.get_attribute("data-ay"))
+        box = page.locator(".mapview").bounding_box()
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(600)
+        closed = page.locator(".mp-pop").count() == 0
+        page.mouse.click(box["x"] + ax, box["y"] + ay)
+        page.wait_for_timeout(1500)
+        check(f"[{tag}] map: a click on the marker on the map opens its popup", closed and page.locator("[data-test=popup]:visible").count() == 1)
+        page.keyboard.press("Escape")
         page.get_by_test_id("search").first.locator("input").fill("")
         page.wait_for_timeout(600)
     else:

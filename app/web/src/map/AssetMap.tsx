@@ -50,6 +50,8 @@ interface Props {
 }
 
 const STATUS_ORDER = ['good', 'maint', 'out'] as const;
+// How far from a marker's centre, in screen pixels, a click still opens it (a 40 px marker plus a finger's margin).
+const HIT_RADIUS = 30;
 const EASTERN_PROVINCE_VIEW = { center: [49.6, 26.2] as [number, number], zoom: 6 };
 
 // The ArcGIS map for screen 06: the Esri hybrid base map without a key (D-059), the four service layers live from the
@@ -150,12 +152,28 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
       v.on('click', (event) => {
         const layer = assetLayer.current;
         if (!layer) return;
-        void v.hitTest(event, { include: [layer] }).then((hit) => {
-          const g = hit.results.find((r) => r.type === 'graphic')?.graphic;
-          if (!g) return latest.current.onSelect(null);
-          if (g.isAggregate) void v.goTo({ target: g.geometry, zoom: Math.min((v.zoom ?? 6) + 2, 19) }, { duration: 300 }).catch(() => undefined);
-          else latest.current.onSelect(Number(g.attributes.id));
-        });
+        const zoomTo = (target: unknown) => void v.goTo({ target: target as never, zoom: Math.min((v.zoom ?? 6) + 2, 19) }, { duration: 300 }).catch(() => undefined);
+        void v
+          .hitTest(event, { include: [layer] })
+          .then((hit) => {
+            const g = hit.results.find((r) => r.type === 'graphic')?.graphic;
+            if (g?.isAggregate) return zoomTo(g.geometry!);
+            const id = Number(g?.attributes?.id);
+            if (g && Number.isFinite(id)) return latest.current.onSelect(id);
+            // The layer's GPU hit test can come back empty on the client-side clustered layer (CR-03 retest): the click is
+            // matched on the screen instead, to the markers within reach of the pointer.
+            const near = latest.current.assets
+              .map((a) => ({ a, p: v.toScreen(new s.Point({ longitude: a.longitude, latitude: a.latitude })) }))
+              .filter((x): x is { a: MapAsset; p: { x: number; y: number } } => !!x.p && Math.hypot(x.p.x - event.x, x.p.y - event.y) <= HIT_RADIUS)
+              .sort((x, y) => Math.hypot(x.p.x - event.x, x.p.y - event.y) - Math.hypot(y.p.x - event.x, y.p.y - event.y));
+            const first = near[0];
+            if (!first) return latest.current.onSelect(null);
+            const spread = near.some((x) => Math.hypot(x.p.x - first.p.x, x.p.y - first.p.y) > 2);
+            // Several markers drawn as one cluster: zoom in on them; at the closest zoom, or when they share one spot, open the nearest.
+            if (near.length > 1 && spread && (v.zoom ?? 0) < 18) return zoomTo(near.map((x) => new s.Point({ longitude: x.a.longitude, latitude: x.a.latitude })));
+            latest.current.onSelect(first.a.id);
+          })
+          .catch(() => undefined);
       });
       // Theme change (System follows the device): the marker pictures are rebuilt with the new colours.
       const mo = new MutationObserver(() => {
@@ -312,6 +330,7 @@ function makeAssetLayer(s: Sdk, assets: MapAsset[], lang: Lang, tk: MapTokens, t
     title,
     source: graphics,
     objectIdField: 'oid',
+    outFields: ['*'], // a click reads the asset's id from the hit graphic; without this only the renderer's fields come back
     geometryType: 'point',
     spatialReference: { wkid: 4326 },
     fields: [

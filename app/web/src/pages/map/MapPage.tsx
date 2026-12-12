@@ -280,6 +280,8 @@ export function MapPage() {
     el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
     el.style.setProperty('--px', `${Math.round(Math.min(Math.max(a.x - x, 28), w - 28))}px`);
     el.dataset.side = below ? 'below' : 'above';
+    el.dataset.ax = String(Math.round(a.x)); // the marker's place on the map, read by the smoke test that clicks it
+    el.dataset.ay = String(Math.round(a.y));
     el.style.visibility = 'visible';
   }, []);
   const onAnchor = useCallback(

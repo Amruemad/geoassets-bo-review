@@ -10,6 +10,7 @@ Defects go to the Developer through the Lead (team board entry TB-042). DEF-003 
 | DEF-002 | Minor | CLOSED (QA verified 2026-12-13) | Developer | Boundary layer switches stay disabled after the map loads, in some runs | `evidence/p05/logs/probe_network_17_run1.log`, `probe_network_17_run2.log`; retest `evidence/p05/logs/probe_network_retest_1..5.log`, `retest-17.json` |
 | DEF-003 | Minor | OPEN | BA and BO (map service) | English name of the Eastern Province is "Eastren Province" | `MapServer/14?f=json` on the BO map service (codedValues, code 105) |
 | DEF-004 | Minor | VERIFIED (Lead rerun 2026-12-13) | Developer (fixed by Lead) | Uncaught page error `_s` on /map after a theme or language switch: the asset layer is replaced before its layer view exists and `whenLayerView` rejects with no handler | `evidence/p05/logs/def004_fix_run_1..3.log`, `smoke_012_def004.log` |
+| DEF-005 | Major | VERIFIED (Lead fix 2026-12-12) | Lead | BO retest of 1.1.0: a click on an asset's marker on the map does not open the popup (the list does). The view's hit test returns nothing for the client-side clustered asset layer, so the click is now also matched on screen to the markers within 30 px (one marker opens its popup, a spread cluster zooms in); the layer returns all fields. New smoke_012 check clicks the marker itself | `tools/qa/smoke_012.py` (196/0) |
 
 ## DEF-001 — Esri basemap console error on the map
 
