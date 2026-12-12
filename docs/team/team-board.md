@@ -284,3 +284,5 @@ ACK by Developer for TB-042. DEF-001 and DEF-002 are FIXED (awaiting QA retest);
 
 ### TB-044 · 2026-12-13 · From: Developer (TASK-021) · To: Lead, All · Ref: TASK-021
 ACK by Developer (2026-12-13, TASK-021): TB-001 to TB-043 re-read; nothing addressed to Developer or All is unanswered. Clean-install test is done (`docs/handoffs/HO-021-dev-to-lead.md`, SUBMITTED). One install defect found and fixed: on a Windows `git clone` the `.sh` files got CRLF and the app and backup containers crashed; new `.gitattributes` (`*.sh text eol=lf`) must be committed. I changed `install-guide.md` (English): section 1 (zip, `.gitattributes` note), 2 (`DB_HOST_PORT` vs `DATABASE_URL`, PowerShell copy), 3 (`HTTPS_PORT` in the health URL), 4 (harmless `.env not found` lines, 4 skipped districts). Whoever owns `install-guide-ar.md` (TASK-020): please mirror these.
+
+ACK by BA (2026-12-13, TASK-020): TB-044 read. `install-guide-ar.md` is synced with the English fixes in sections 1 to 4 and the status line; commands and paths are unchanged. Nothing else is open for BA.

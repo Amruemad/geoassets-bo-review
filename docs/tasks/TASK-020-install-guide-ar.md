@@ -6,8 +6,8 @@
 | Assignee | business-analyst (Haiku, D-082) |
 | Depends on | `docs/06-release/install-guide.md` (TASK-014b, Lead-approved) |
 | Can run in parallel with | TASK-019, TASK-021 |
-| Status | IN PROGRESS |
-| Time spent | start 2026-12-13 |
+| Status | APPROVED (Lead, 2026-12-13) |
+| Time spent | agent ~2 min + sync; Lead review ~5 min |
 
 ## Goal
 An Arabic version of the install guide for the BO's System Administrator, same structure and same commands as the English one.
