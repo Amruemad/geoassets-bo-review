@@ -1,16 +1,16 @@
 # GeoAssets: final report
 
-**Author:** Technical Lead (Claude Opus 5.5) for the Business Owner · **Period:** 2026-12-10 → 2026-12-15 · **Status:** SIGNED OFF by the BO (D-090)
+**Author:** Technical Lead (Claude Opus 5.5) for the Business Owner · **Period:** 2026-12-10 → 2026-12-15 · **Status:** SIGNED OFF by the BO (D-090); release 1.1.0 SIGNED OFF (D-094)
 
 ## 1. What was delivered
 
 | Deliverable | Where |
 |---|---|
 | Runnable app (web + API + PostgreSQL/PostGIS, Docker Compose with HTTPS and nightly backup) | `app/`, install: `docs/06-release/install-guide.md` (+ `-ar`) |
-| Release package and notes | `dist/geoassets-1.0.0.zip` (built from the release commit), `docs/06-release/release-notes.md` |
+| Release package and notes | `dist/geoassets-1.1.0.zip` (tag `v1.1.0`; 1.0.0 before it), `docs/06-release/release-notes.md` |
 | Phase outputs 01–06 | `docs/01-business-analysis/` … `docs/06-release/` |
 | AI skills, instructions, workflows | `CLAUDE.md` (Lead), `ai-team/agents/` (4 agents), `ai-team/skills/` (11 skills), `docs/tasks/_TEMPLATE.md`, team board, handoffs |
-| Decisions, questions, approvals (full history) | `docs/decisions/decision-log.md` (D-001…D-089), `docs/questions/open-questions.md`, `docs/approvals/approval-log.md`, Git history (~80 commits) |
+| Decisions, questions, approvals (full history) | `docs/decisions/decision-log.md` (D-001…D-094), `docs/questions/open-questions.md`, `docs/approvals/approval-log.md`, Git history (~80 commits) |
 | Project tracking | Private GitHub repo: 11 epics, 52 stories, tasks as issues, milestones per phase, project board |
 | User guides | `docs/06-release/user-guide-ar.md`, `user-guide-en.md` |
 
@@ -35,15 +35,16 @@
 | 04 Implementation | 12-11 20:59 – 12-12 01:28 | ~4.5 h | 10 build tasks, 929 automated tests, packaging |
 | 05 Testing and QA | 12-12 01:28 – 12-13 | ~5.5 h | 470 test cases, 3 defects, fixes and retest |
 | 06 Release | 12-13 – 12-15 | ~3 h | Clean install test, Arabic install guide, release package, this report |
+| 1.1.0 change requests | 12-15 | ~3 h | BO CR-01…05 (map filter panel, asset popup, split login, ArcGIS-style dashboard), BO retest fixes DEF-005 and D-093 |
 
 Agent time per task is recorded in each brief under `docs/tasks/`. Most elapsed time is BO review and waiting, not agent work.
 
 ## 4. Results
 
 - **Requirements coverage:** all Must and Should stories built. One Could story (US-041, own districts on the picker map) cut by the BO (D-089).
-- **Automated tests:** 941 (shared 15, server 534, web 392); lint and build clean.
+- **Automated tests:** 941 at 1.0.0 (shared 15, server 534, web 392); 992 at 1.1.0 (shared 15, server 545, web 432); lint and build clean.
 - **Test execution:** 470 test cases: PASS 266, PARTIAL 103, FAIL 0, BLOCKED 15, NOT RUN 86. Priority 1 (278): PASS 220, PARTIAL 48, FAIL 0, BLOCKED 9 (need phones, Excel 2016, the backup host or Chrome/Edge), NOT RUN 1 (time-of-day case). PARTIAL means verified in part, with the gap written down per case.
-- **Defects:** 4 found. DEF-001, DEF-002, DEF-004 fixed and verified; DEF-003 is data in the BO's map service.
+- **Defects:** 5 found. DEF-001, DEF-002, DEF-004 and DEF-005 (found by the BO in the 1.1.0 retest: a marker click did not open the popup) fixed and verified; DEF-003 is data in the BO's map service.
 - **Performance (NFR-006, 10,000 assets, dev PC):** list 0.21 s, search 0.35 s, map 1.19 s, dashboard 0.21 s (targets 2–3 s).
 - **Clean install:** a fresh clone installed by following only the install guide: 4 services healthy, first build 138 s, admin and 481 boundaries loaded, backup and restore tested, asset added with a photo through the browser. It found one real problem (shell scripts got Windows line endings on a Windows clone), fixed with `.gitattributes`.
 

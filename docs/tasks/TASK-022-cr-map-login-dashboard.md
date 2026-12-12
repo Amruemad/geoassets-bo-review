@@ -5,7 +5,7 @@
 | Phase | 04 (change after 1.0.0 sign-off) |
 | Assignee | developer (Sonnet, D-085) |
 | Depends on | D-091 (BO change requests), D-092 (Lead design rules) |
-| Status | APPROVED (Lead, 2026-12-15) — awaiting BO |
+| Status | SIGNED OFF by the BO (D-094, 2026-12-15); BO retest follow-ups DEF-005 and D-093 included |
 | Time spent | agent ~37 min; Lead brief + review ~25 min |
 
 ## Goal

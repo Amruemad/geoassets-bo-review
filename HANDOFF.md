@@ -14,7 +14,7 @@ Then follow **"Next steps"** below. Report to the user (the BO) in English.
 
 ---
 
-## 0. Latest status (2026-12-13, end of build) — this section wins over older sections below
+## 0. Latest status (2026-12-15, release 1.1.0 signed off) — this section wins over older sections below
 
 | Phase / item | Status | Evidence |
 |---|---|---|
@@ -23,10 +23,11 @@ Then follow **"Next steps"** below. Report to the user (the BO) in English.
 | 05 Testing | DONE, Lead-approved (TASK-017, TASK-019): 470 TCs PASS 266 / PARTIAL 103 / FAIL 0 / BLOCKED 15 / NOT RUN 86; DEF-001/002/004 closed or verified, DEF-003 is BO data | `docs/05-testing/`, HO-017 |
 | 06 Release | DONE, Lead-approved: user guides AR/EN, install guides AR/EN (clean clone tested), release notes, final report, `dist/geoassets-1.0.0.zip` | `docs/06-release/`, TASK-018/020/021 |
 
+- **Release 1.1.0 SIGNED OFF by the BO (D-094):** CR-01…05 (TASK-022), DEF-005 (marker click opens the popup), D-093 (no clustering from 1:50,000; a cluster click lists its assets). Tag `v1.1.0` on the sign-off commit (local only), `dist/geoassets-1.1.0.zip`, `main` pushed.
 - **Decisions:** BO delegated the open items to the Lead (D-089): US-041 cut, glossary revision 5 = `glossary-additions.md`.
 - **BO signed off Phases 05 and 06 and approved the push (D-090).** Code is on `origin/main` (private repo); GitHub issues, milestones and board closed out (only US-041 backlog and DEF-003 open). Still open: DEF-003 in the map service; Q-058 reference machine.
 - **Cleanup the BO may run:** `docker compose -p geoassets-pkg --env-file ../.env down -v` (in `app/docker`) and `docker rm pkg-sched-test`. The dev DB holds smoke test assets.
-- **Rebuild the zip after any new commit:** `git archive --format=zip --prefix=geoassets-1.0.0/ -o dist/geoassets-1.0.0.zip HEAD`.
+- **Rebuild the zip after any new commit:** `git archive --format=zip --prefix=geoassets-1.1.0/ -o dist/geoassets-1.1.0.zip HEAD`.
 
 ## 1. Context in one paragraph
 
