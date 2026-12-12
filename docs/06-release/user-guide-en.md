@@ -59,16 +59,17 @@ The **Map** opens after you log in. It is the main screen.
 
 ### Find an asset
 
-- Type an asset number or name in **Search number or name**.
-- Choose a status chip: **All**, **Good condition**, **Needs maintenance** or **Out of service**.
+Type an asset number or name in **Search number or name**.
 
-### Filter
+### Filters
 
-1. Press **Filter**.
-2. Choose the **Category**, the **Status**, the **District**, the **Municipality**, and a date range (**From** and **To**, in the format **dd/mm/yyyy**).
-3. Press **Show results** (or the button that shows the number of results). To remove all choices, press **Clear filters**.
+1. Press the filter button at the end of the search box. The **Filters** panel opens on the map; the button shows how many filters are on.
+2. Choose one or more statuses (**Good condition**, **Needs maintenance**, **Out of service**; **All** clears them), then the **Category**, the **District**, the **Municipality** and a date range (**From** and **To**, **dd/mm/yyyy**). The map and the count of assets change as you choose.
+3. To remove all choices, press **Clear filters**. Press the filter button again, the close button or Esc to hide the panel.
 
 The filters are the same on the map and in the asset list. If you change them in one, they change in the other.
+
+![Filters on the map](../04-implementation/evidence/task-022/map-filters-en-1366-light.png)
 
 ### Boundary layers
 
@@ -85,11 +86,11 @@ Press **Legend**:
 
 ### Open an asset from the map
 
-Press an asset marker, then press **View details**.
+Zoom in and press an asset marker (pressing a group of assets zooms in). A popup opens on the asset with its photo, number, name, status, category, district, municipality, registration date, coordinates and last edit. Press **View details**, **Edit** (if your role allows it) or **Zoom to asset**. On a phone the same information opens at the bottom of the screen.
 
 The map controls are **Zoom in**, **Zoom out** and **My location** (moves the map to your current position).
 
-![Map](../05-testing/evidence/p04/task-012/06-map-en-1366-light.png)
+![Asset popup](../04-implementation/evidence/task-022/map-popup-en-1366-light.png)
 
 ---
 
@@ -255,9 +256,14 @@ Other actions on a user:
 
 ### Dashboard
 
-Open **Dashboard**. It shows **Total assets**, **Assets by status** with the **Share of the total for each status**, and **Assets by category**. Press **View** next to a status or a category to open the asset list with that filter already set.
+Open **Dashboard**. It shows:
 
-![Dashboard](../05-testing/evidence/p04/task-014a/08-dashboard-en-1366-light.png)
+- Tiles: **Total assets**, each status with its share of the total, and the assets added in the last 30 days.
+- A donut chart of the assets by status, a map of the assets coloured by status (**Open map**), the assets by category, the top municipalities, **Registrations per month** for the last 12 months and **Recent assets**.
+
+Press a tile, a slice of the donut, a bar or **View** to open the asset list with that filter already set. Press a recent asset to open it.
+
+![Dashboard](../04-implementation/evidence/task-022/dash-en-1366-light.png)
 
 ---
 

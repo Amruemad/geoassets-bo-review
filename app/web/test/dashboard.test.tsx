@@ -1,8 +1,17 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { forwardRef } from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ADMIN, DE, VIEWER, installApi, me, renderApp, useLang } from './helpers';
 
+// The map panel is the real map page's component; jsdom cannot draw it, so the mock shows what the dashboard hands to it.
+vi.mock('../src/map/AssetMap', () => ({
+  AssetMap: forwardRef(function AssetMapMock(props: { assets: unknown[]; fit?: boolean; layers: Record<string, boolean> }) {
+    return <div data-test="map" data-assets={props.assets.length} data-fit={props.fit ? 'yes' : 'no'} data-layers={Object.values(props.layers).filter(Boolean).length} />;
+  }),
+}));
+
+const MONTHS = ['2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12'].slice(1);
 const DATA = {
   total: 10,
   by_status: { good: 5, maint: 3, out: 2 },
@@ -11,8 +20,19 @@ const DATA = {
     { id: 2, name_ar: 'الأشجار', name_en: 'Trees', count: 4 },
     { id: 3, name_ar: 'اللوحات الإرشادية', name_en: 'Guide signs', count: 0 },
   ],
+  by_municipality: [
+    { id: 31, name_ar: 'الدمام', name_en: 'Dammam', count: 7 },
+    { id: 32, name_ar: 'الخبر', name_en: 'Khobar', count: 3 },
+  ],
+  monthly: MONTHS.map((m, i) => ({ month: m, count: i === 11 ? 4 : i === 10 ? 2 : 0 })),
+  added_30d: 6,
+  recent: [
+    { id: 11, asset_no: 'GA-000011', name: 'Pole <b>11</b>', category: { id: 1, name_ar: 'أعمدة الإنارة', name_en: 'Street lights' }, status: 'good', registered_at: '2026-12-10T09:00:00Z' },
+    { id: 10, asset_no: 'GA-000010', name: 'Tree 10', category: { id: 2, name_ar: 'الأشجار', name_en: 'Trees' }, status: 'out', registered_at: '2026-12-09T09:00:00Z' },
+  ],
 };
-const dash = (json: unknown = DATA, status = 200) => ({ 'GET /api/dashboard': () => ({ status, json }) });
+const MAP = { columns: ['id', 'asset_no', 'name', 'category_id', 'status', 'longitude', 'latitude'], rows: [[1, 'GA-000001', 'A', 1, 'good', 50.1, 26.4], [2, 'GA-000002', 'B', 1, 'maint', 50.2, 26.3]], total: 2 };
+const dash = (json: unknown = DATA, status = 200) => ({ 'GET /api/dashboard': () => ({ status, json }), 'GET /api/assets/map': () => ({ json: MAP }) });
 
 beforeEach(async () => {
   window.localStorage.clear();
@@ -21,34 +41,86 @@ beforeEach(async () => {
 });
 afterEach(cleanup);
 
-// US-032, D-080
-describe('dashboard (US-032)', () => {
-  it('shows the total and the three statuses, each a link into the asset list (drill-down)', async () => {
+const bar = (el: Element) => el.querySelector('svg .f') as SVGRectElement;
+
+// US-032, D-080, CR-05 (D-091, D-092)
+describe('dashboard KPI tiles (US-032)', () => {
+  it('shows the total and the three statuses with their share, each a link into the asset list (drill-down)', async () => {
     installApi({ ...me(ADMIN), ...dash() });
     renderApp('/dashboard');
     const total = await screen.findByTestId('kpi-total');
     expect(total.textContent).toContain('10');
     expect(total.getAttribute('href')).toBe('/assets#status=all');
-    for (const [id, n, code] of [['kpi-good', '5', 'good'], ['kpi-maint', '3', 'maint'], ['kpi-out', '2', 'out']] as const) {
+    for (const [id, n, pct, code] of [['kpi-good', '5', '50%', 'good'], ['kpi-maint', '3', '30%', 'maint'], ['kpi-out', '2', '20%', 'out']] as const) {
       const k = screen.getByTestId(id);
       expect(k.textContent).toContain(n);
+      expect(k.textContent).toContain(pct);
       expect(k.getAttribute('href')).toBe(`/assets#status=${code}`);
     }
     expect(screen.getByTestId('kpi-good').textContent).toContain('Good condition');
     expect(screen.getByTestId('kpi-good').querySelector('svg.sy')).toBeTruthy(); // the status shape, not colour alone
   });
 
-  it('shows the status share as percentages next to shape, label and count', async () => {
+  it('shows how many assets were added in the last 30 days, linking to the list from that day', async () => {
+    installApi({ ...me(ADMIN), ...dash() });
+    renderApp('/dashboard');
+    const added = await screen.findByTestId('kpi-added');
+    expect(added.textContent).toContain('+6');
+    expect(added.textContent).toContain('Added in the last 30 days');
+    expect(added.getAttribute('href')).toMatch(/^\/assets#from=\d{4}-\d{2}-\d{2}$/);
+  });
+});
+
+describe('status donut (CR-05)', () => {
+  it('is one image with the figures in its label, and a legend of links with shape, label, share and count', async () => {
     installApi({ ...me(ADMIN), ...dash() });
     renderApp('/dashboard');
     const chart = await screen.findByTestId('chart-status');
-    expect(within(chart).getByText('50%')).toBeTruthy();
-    expect(within(chart).getByText('30%')).toBeTruthy();
-    expect(within(chart).getByText('20%')).toBeTruthy();
-    expect(chart.querySelectorAll('.db-sgm').length).toBe(3);
+    const svg = within(chart).getByTestId('donut-svg');
+    expect(svg.getAttribute('role')).toBe('img');
+    expect(svg.getAttribute('aria-label')).toBe('Assets by status: Good condition 5 (50%), Needs maintenance 3 (30%), Out of service 2 (20%)');
+    const items = within(chart).getAllByTestId('drill-status');
+    expect(items.map((i) => i.getAttribute('href'))).toEqual(['/assets#status=good', '/assets#status=maint', '/assets#status=out']);
+    expect(items[0]!.textContent).toContain('50%');
+    expect(items[1]!.textContent).toContain('3');
+    expect(items[2]!.querySelector('svg.sy')).toBeTruthy();
+    expect(within(chart).getAllByTestId('donut-slice')).toHaveLength(3);
   });
 
-  it('lists every category, including 0, as a link carrying the category id', async () => {
+  it('shows the total in the middle, and the value of a status while its legend row is focused or hovered', async () => {
+    installApi({ ...me(ADMIN), ...dash() });
+    renderApp('/dashboard');
+    const chart = await screen.findByTestId('chart-status');
+    const middle = () => chart.querySelector('.dn-c')!.textContent;
+    expect(middle()).toBe('10Total');
+    const [good, maint] = within(chart).getAllByTestId('drill-status');
+    fireEvent.focus(good!);
+    expect(middle()).toBe('5Good condition · 50%');
+    fireEvent.blur(good!);
+    fireEvent.mouseEnter(maint!);
+    expect(middle()).toBe('3Needs maintenance · 30%');
+    fireEvent.mouseLeave(maint!);
+    expect(middle()).toBe('10Total');
+  });
+
+  it('a slice is a link as well: clicking it opens the list with that status', async () => {
+    installApi({ ...me(ADMIN), ...dash() });
+    renderApp('/dashboard');
+    const chart = await screen.findByTestId('chart-status');
+    expect(within(chart).getAllByTestId('donut-slice').map((s) => s.getAttribute('href'))).toEqual(['/assets#status=good', '/assets#status=maint', '/assets#status=out']);
+  });
+
+  it('draws only the statuses that have assets', async () => {
+    installApi({ ...me(ADMIN), ...dash({ ...DATA, by_status: { good: 10, maint: 0, out: 0 } }) });
+    renderApp('/dashboard');
+    const chart = await screen.findByTestId('chart-status');
+    expect(within(chart).getAllByTestId('donut-slice')).toHaveLength(1);
+    expect(within(chart).getAllByTestId('drill-status')).toHaveLength(3); // the legend still lists all three
+  });
+});
+
+describe('bar charts (CR-05)', () => {
+  it('lists every category, including 0, as a link carrying the category id, with a bar relative to the largest', async () => {
     installApi({ ...me(ADMIN), ...dash() });
     renderApp('/dashboard');
     const rows = await screen.findAllByTestId('drill-category');
@@ -56,19 +128,106 @@ describe('dashboard (US-032)', () => {
     expect(rows[0]!.textContent).toContain('Street lights');
     expect(rows[2]!.textContent).toContain('Guide signs');
     expect(rows[2]!.textContent).toContain('0');
-    // the bar is the category's share of the total
-    expect((rows[0]!.querySelector('.db-fl') as HTMLElement).style.inlineSize).toBe('60%');
-    expect((rows[2]!.querySelector('.db-fl') as HTMLElement).style.inlineSize).toBe('0%');
+    expect(bar(rows[0]!).getAttribute('width')).toBe('100');
+    expect(Number(bar(rows[1]!).getAttribute('width'))).toBeCloseTo(66.67, 1);
+    expect(bar(rows[2]!).getAttribute('width')).toBe('0');
   });
 
-  it('uses the category name of the language in use', async () => {
+  it('bars grow from the start side: the left in English, the right in Arabic', async () => {
+    installApi({ ...me(ADMIN), ...dash() });
+    renderApp('/dashboard');
+    const en = await screen.findAllByTestId('drill-category');
+    expect(bar(en[1]!).getAttribute('x')).toBe('0');
+    cleanup();
+    await useLang('ar');
+    installApi({ ...me(ADMIN), ...dash() });
+    renderApp('/dashboard');
+    const ar = await screen.findAllByTestId('drill-category');
+    expect(Number(bar(ar[1]!).getAttribute('x'))).toBeCloseTo(33.33, 1);
+    expect(bar(ar[0]!).getAttribute('x')).toBe('0'); // the full bar fills the whole width
+  });
+
+  it('shows the top municipalities as links carrying the municipality id', async () => {
+    installApi({ ...me(ADMIN), ...dash() });
+    renderApp('/dashboard');
+    const rows = await screen.findAllByTestId('drill-municipality');
+    expect(rows.map((r) => r.getAttribute('href'))).toEqual(['/assets#municipality=31', '/assets#municipality=32']);
+    expect(rows[0]!.textContent).toContain('Dammam');
+    expect(rows[0]!.textContent).toContain('7');
+    expect(screen.getByTestId('chart-municipality').textContent).toContain('Top 10 municipalities');
+  });
+
+  it('says so when no asset falls inside a municipality', async () => {
+    installApi({ ...me(ADMIN), ...dash({ ...DATA, by_municipality: [] }) });
+    renderApp('/dashboard');
+    expect((await screen.findByTestId('chart-municipality')).textContent).toContain('No assets fall inside a municipality boundary yet.');
+    expect(screen.queryAllByTestId('drill-municipality')).toHaveLength(0);
+  });
+
+  it('uses the name of the language in use', async () => {
     await useLang('ar');
     installApi({ ...me(ADMIN), ...dash() });
     renderApp('/dashboard');
     const rows = await screen.findAllByTestId('drill-category');
     expect(rows[0]!.textContent).toContain('أعمدة الإنارة');
+    expect((await screen.findAllByTestId('drill-municipality'))[0]!.textContent).toContain('الدمام');
+  });
+});
+
+describe('registrations per month (CR-05)', () => {
+  it('draws 12 columns with a label that carries every figure, and the month names', async () => {
+    installApi({ ...me(ADMIN), ...dash() });
+    renderApp('/dashboard');
+    const chart = await screen.findByTestId('chart-monthly');
+    expect(chart.querySelectorAll('[data-test=month-bar]')).toHaveLength(12);
+    const label = chart.querySelector('[role=img]')!.getAttribute('aria-label')!;
+    expect(label).toContain('Registrations per month: January 2026 0');
+    expect(label).toContain('November 2026 2, December 2026 4');
+    expect(chart.querySelector('.cc-m')!.textContent).toContain('Dec');
+    expect(chart.querySelector('.cc-m')!.textContent).toContain('2026'); // the year on the first column
   });
 
+  it('in Arabic: Arabic-Indic digits, the Hijri month under the Gregorian one, and the oldest month on the right', async () => {
+    await useLang('ar');
+    installApi({ ...me(ADMIN), ...dash() });
+    renderApp('/dashboard');
+    const chart = await screen.findByTestId('chart-monthly');
+    expect(chart.querySelector('.cc-m')!.textContent).toContain('ديسمبر');
+    expect(chart.querySelector('.cc-m')!.textContent).toContain('رجب'); // 15 December 2026 is in Rajab 1448
+    expect(chart.querySelector('.cc-v')!.textContent).toBe('٢٤');
+    const bars = [...chart.querySelectorAll('[data-test=month-bar]')] as SVGRectElement[];
+    expect(Number(bars[11]!.getAttribute('x'))).toBeLessThan(Number(bars[0]!.getAttribute('x')));
+  });
+});
+
+describe('recent assets and the map panel (CR-05)', () => {
+  it('lists the recent assets as links to their details, with the name as text', async () => {
+    installApi({ ...me(ADMIN), ...dash() });
+    renderApp('/dashboard');
+    const rows = await screen.findAllByTestId('recent-asset');
+    expect(rows.map((r) => r.getAttribute('href'))).toEqual(['/assets/11', '/assets/10']);
+    expect(rows[0]!.textContent).toContain('Pole <b>11</b>');
+    expect(rows[0]!.querySelector('b b')).toBeNull();
+    expect(rows[0]!.textContent).toContain('GA-000011');
+    expect(rows[0]!.textContent).toContain('10 December 2026');
+    expect(rows[0]!.querySelector('svg.sy')).toBeTruthy();
+    expect(rows[0]!.querySelector('time')!.getAttribute('title')).toContain('AH'); // the Hijri date in the tooltip
+  });
+
+  it('shows every asset on a read-only map that fits them all, and the map is a link to the map page', async () => {
+    installApi({ ...me(ADMIN), ...dash() });
+    renderApp('/dashboard');
+    const panel = await screen.findByTestId('panel-map');
+    const map = await within(panel).findByTestId('map');
+    await waitFor(() => expect(map.getAttribute('data-assets')).toBe('2'));
+    expect(map.getAttribute('data-fit')).toBe('yes');
+    expect(map.getAttribute('data-layers')).toBe('0'); // no boundary layers on the dashboard
+    expect(within(panel).getByTestId('dash-map-link').getAttribute('href')).toBe('/map');
+    expect(within(panel).getByTestId('dash-map-open').getAttribute('href')).toBe('/map');
+  });
+});
+
+describe('dashboard states', () => {
   it('shows Arabic-Indic digits in Arabic', async () => {
     await useLang('ar');
     installApi({ ...me(ADMIN), ...dash() });
@@ -76,24 +235,33 @@ describe('dashboard (US-032)', () => {
     const total = await screen.findByTestId('kpi-total');
     expect(total.textContent).toContain('١٠');
     expect(total.textContent).not.toMatch(/[0-9]/);
-    expect(screen.getByTestId('chart-status').textContent).toContain('٥٠٪');
+    for (const id of ['kpi-good', 'kpi-added', 'chart-status', 'chart-category', 'chart-municipality']) {
+      expect(screen.getByTestId(id).textContent, id).not.toMatch(/[0-9]/);
+    }
+    const recent = screen.getAllByTestId('recent-asset')[0]!; // the name is as the user typed it; the number and the date follow the interface
+    expect(recent.querySelector('small')!.textContent).toBe('GA-٠٠٠٠١١');
+    expect(recent.querySelector('time')!.textContent).not.toMatch(/[0-9]/);
+    expect(screen.getByTestId('kpi-good').textContent).toContain('٥٠٪');
+    expect(screen.getByTestId('kpi-added').textContent).toContain('+٦');
   });
 
   it('the zero state shows all zeros and a note, and no error', async () => {
-    const zero = { total: 0, by_status: { good: 0, maint: 0, out: 0 }, categories: DATA.categories.map((c) => ({ ...c, count: 0 })) };
+    const zero = { ...DATA, total: 0, by_status: { good: 0, maint: 0, out: 0 }, categories: DATA.categories.map((c) => ({ ...c, count: 0 })), by_municipality: [], monthly: DATA.monthly.map((m) => ({ ...m, count: 0 })), added_30d: 0, recent: [] };
     installApi({ ...me(ADMIN), ...dash(zero) });
     renderApp('/dashboard');
     expect(await screen.findByTestId('state-empty')).toBeTruthy();
     expect(screen.queryByTestId('state-error')).toBeNull();
     expect(screen.getByTestId('kpi-total').textContent).toContain('0');
+    expect(screen.getByTestId('kpi-good').textContent).toContain('0%');
     expect(screen.getAllByTestId('drill-category')).toHaveLength(3);
-    expect(screen.getByTestId('chart-status').textContent).toContain('0%');
-    expect(screen.getByTestId('chart-status').querySelectorAll('.db-sgm').length).toBe(0);
+    expect(screen.getByTestId('chart-status').querySelector('.dn-c')!.textContent).toBe('0Total');
+    expect(within(screen.getByTestId('chart-status')).queryAllByTestId('donut-slice')).toHaveLength(0);
+    expect(screen.getByTestId('panel-recent').textContent).toContain('No assets registered yet.');
   });
 
   it('shows a loading state, then an error with Try again that loads again', async () => {
     let n = 0;
-    installApi({ ...me(ADMIN), 'GET /api/dashboard': () => (n++ === 0 ? { status: 500, json: { code: 'msg.server_error' } } : { json: DATA }) });
+    installApi({ ...me(ADMIN), 'GET /api/dashboard': () => (n++ === 0 ? { status: 500, json: { code: 'msg.server_error' } } : { json: DATA }), 'GET /api/assets/map': () => ({ json: MAP }) });
     renderApp('/dashboard');
     expect(await screen.findByTestId('state-error')).toBeTruthy();
     expect(screen.queryByTestId('kpi-total')).toBeNull();

@@ -35,7 +35,7 @@ export function AssetList() {
   // Dashboard drill-down (D-080): the hash is read once, on load, and becomes the filters.
   useEffect(() => {
     const fromHash = readHashFilters(location.hash);
-    if (fromHash) set({ statuses: [], categories: [], ...fromHash });
+    if (fromHash) set({ statuses: [], categories: [], municipalities: [], from: '', to: '', ...fromHash });
   }, []); // run once on load: the hash is only a way in
 
   // Search text: the field keeps what was typed; the store (and the request) follows after a short pause.

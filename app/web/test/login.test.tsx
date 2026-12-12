@@ -108,4 +108,34 @@ describe('login (US-001, US-008)', () => {
     expect(screen.getByTestId('language-switch')).toBeTruthy();
     expect(screen.getByTestId('theme-switch')).toBeTruthy();
   });
+
+  // CR-04 (D-091, D-092)
+  it('shows the hero image with the app name, a one-line tagline and the Esri credit, in English', async () => {
+    installApi(loggedOut);
+    renderApp('/login');
+    await screen.findByTestId('login-form');
+    const hero = screen.getByTestId('login-hero');
+    const img = hero.querySelector('img')!;
+    expect(img.getAttribute('alt')).toBe(''); // decoration
+    expect(img.getAttribute('srcset')).toMatch(/login-hero-1200.*1200w.*login-hero.*2400w/);
+    expect(screen.getByTestId('login-tagline').textContent).toBe('Know where every asset is.');
+    expect(screen.getByTestId('login-credit').textContent).toBe('Imagery © Esri');
+    expect(hero.textContent).toContain('GeoAssets');
+  });
+
+  it('shows the tagline and the credit in Arabic', async () => {
+    await useLang('ar');
+    installApi(loggedOut);
+    renderApp('/login');
+    await screen.findByTestId('login-form');
+    expect(screen.getByTestId('login-tagline').textContent).toBe('اعرف أين يقع كل أصل.');
+    expect(screen.getByTestId('login-credit').textContent).toBe('الصور © Esri');
+  });
+
+  it('is a public page: it asks the server for nothing but the session, so no asset data is on it', async () => {
+    const calls = installApi(loggedOut);
+    renderApp('/login');
+    await screen.findByTestId('login-form');
+    expect(calls.map((c) => c.path)).toEqual(['/api/auth/me']);
+  });
 });

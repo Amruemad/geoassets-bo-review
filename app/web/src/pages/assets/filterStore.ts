@@ -66,7 +66,13 @@ export function activeFilterCount(f: AssetFilters): number {
   return [f.categories, f.statuses, f.districts, f.municipalities].filter((a) => a.length > 0).length + (f.from || f.to ? 1 : 0);
 }
 
-// Dashboard drill-down (D-080): `#status=good|maint|out|all` and `#category=<id>` are read on load.
+const isRealDay = (v: string): boolean => {
+  const d = new Date(`${v}T00:00:00Z`);
+  return /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
+};
+
+// Dashboard drill-down (D-080, CR-05): `#status=good|maint|out|all`, `#category=<id>`, `#municipality=<id>`,
+// `#from=YYYY-MM-DD` and `#to=YYYY-MM-DD` are read on load.
 // Returns null when the hash carries nothing usable.
 export function readHashFilters(hash: string): Partial<AssetFilters> | null {
   const params = new URLSearchParams(hash.replace(/^#/, ''));
@@ -82,6 +88,18 @@ export function readHashFilters(hash: string): Partial<AssetFilters> | null {
   if (category && /^\d{1,9}$/.test(category)) {
     out.categories = [Number(category)];
     found = true;
+  }
+  const municipality = params.get('municipality');
+  if (municipality && /^\d{1,9}$/.test(municipality)) {
+    out.municipalities = [Number(municipality)];
+    found = true;
+  }
+  for (const key of ['from', 'to'] as const) {
+    const day = params.get(key);
+    if (day && isRealDay(day)) {
+      out[key] = day;
+      found = true;
+    }
   }
   return found ? out : null;
 }

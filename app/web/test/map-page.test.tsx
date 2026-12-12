@@ -13,12 +13,13 @@ import { ADMIN, DE, VIEWER } from './helpers';
 // selected asset) and lets a test click an asset the way a click on the map does. Everything else is the real page.
 let boundariesAvailable = true;
 let basemapFails = false;
+const focused: number[] = [];
 vi.mock('../src/map/AssetMap', () => ({
   AssetMap: forwardRef(function AssetMapMock(
     props: { assets: { id: number; name: string }[]; layers: Record<string, boolean>; selectedId: number | null; onSelect: (id: number | null) => void; onBoundaries: (ok: boolean) => void; onBasemapFailed: () => void },
     ref,
   ) {
-    useImperativeHandle(ref, () => ({ zoomIn() {}, zoomOut() {}, focus() {}, locate: () => Promise.resolve(null) }));
+    useImperativeHandle(ref, () => ({ zoomIn() {}, zoomOut() {}, focus: (a: { latitude: number }) => void focused.push(a.latitude), reveal: () => Promise.resolve(), locate: () => Promise.resolve(null) }));
     useEffect(() => props.onBoundaries(boundariesAvailable), []);
     useEffect(() => {
       if (basemapFails) props.onBasemapFailed();
@@ -46,6 +47,19 @@ const CATS = [
   { id: 2, name_ar: 'اللوحات', name_en: 'Guide signs', nearby_distance_m: 10, asset_count: 1 },
 ];
 
+let canEdit = true;
+const DETAILS_1 = {
+  id: 1,
+  photos: [{ id: 9, url: '/api/photos/x.jpg' }],
+  district: { name_ar: 'العليا', name_en: 'Al Olaya' },
+  municipality: { name_ar: 'الدمام', name_en: 'Dammam' },
+  registered_at: '2026-12-10T09:00:00Z',
+  latitude: 26.4207,
+  longitude: 50.0888,
+  updated_by: { full_name: 'Noura Al-Otaibi' },
+  updated_at: '2026-12-11T10:30:00Z',
+};
+
 interface Seen {
   path: string;
 }
@@ -60,8 +74,11 @@ function stub(user: unknown, map: (path: string) => { status?: number; json?: un
     if (method === 'GET' && path === '/api/auth/me') out = { json: { user } };
     else if (path === '/api/categories') out = { json: { categories: CATS } };
     else if (path.startsWith('/api/assets/map')) out = map(path);
-    else if (path === '/api/assets/1') out = { json: { asset: { id: 1, photos: [{ id: 9, url: '/api/photos/x.jpg' }] } } };
-    else if (path.startsWith('/api/assets/')) out = { json: { asset: { id: 2, photos: [] } } };
+    else if (path === '/api/boundaries/status') out = { json: { loaded: true } };
+    else if (path.startsWith('/api/boundaries?layer=district')) out = { json: { boundaries: [{ id: 21, name_ar: 'العليا', name_en: 'Al Olaya' }] } };
+    else if (path.startsWith('/api/boundaries?layer=municipality')) out = { json: { boundaries: [{ id: 31, name_ar: 'الدمام', name_en: 'Dammam' }] } };
+    else if (path === '/api/assets/1') out = { json: { asset: { ...DETAILS_1, can_edit: canEdit } } };
+    else if (path.startsWith('/api/assets/')) out = { json: { asset: { id: 2, photos: [], district: null, municipality: null, can_edit: canEdit, registered_at: '2026-12-10T09:00:00Z', latitude: 26.2794, longitude: 50.2083, updated_by: null, updated_at: null } } };
     else out = { status: 404, json: { code: 'msg.route_not_found' } };
     const status = out.status ?? 200;
     return { ok: status < 300, status, json: async () => out.json ?? {} } as Response;
@@ -84,6 +101,8 @@ beforeEach(async () => {
   window.matchMedia = (() => ({ matches: false, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia;
   boundariesAvailable = true;
   basemapFails = false;
+  canEdit = true;
+  focused.length = 0;
   clearFilters();
   await i18n.changeLanguage('en');
 });
@@ -120,27 +139,111 @@ describe('map page, assets and clusters (US-024)', () => {
   });
 });
 
-describe('search and status chips share the filters with the asset list (US-020 AC4, US-026)', () => {
-  it('a status chip filters the map and the shared store; All clears it', async () => {
+const openPanel = async () => {
+  fireEvent.click((await screen.findAllByTestId('filter-button'))[0]!);
+  return screen.findByTestId('filter-panel');
+};
+
+describe('filter panel on the map (CR-01, CR-02)', () => {
+  it('the filter button is a toggle button, not a link, with no chips outside the panel', async () => {
     stub(ADMIN);
     open();
     await waitFor(() => expect(map().getAttribute('data-assets')).toBe('3'));
-    const chips = screen.getAllByTestId('chips')[0]!;
-    fireEvent.click(within(chips).getByText('Needs maintenance'));
-    await waitFor(() => expect(mapCalls().at(-1)).toBe('/api/assets/map?status=maint'));
-    expect(getFilters().statuses).toEqual(['maint']);
-    expect(within(chips).getByText('Needs maintenance').closest('button')!.getAttribute('aria-pressed')).toBe('true');
-    fireEvent.click(within(chips).getByText('All'));
-    await waitFor(() => expect(mapCalls().at(-1)).toBe('/api/assets/map'));
+    const button = screen.getAllByTestId('filter-button')[0]!;
+    expect(button.tagName).toBe('BUTTON');
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.queryByTestId('chips')).toBeNull();
+    expect(screen.queryByTestId('filter-panel')).toBeNull();
   });
 
-  it('shows what the list page already filtered', async () => {
-    setFilters({ statuses: ['out'] });
+  it('opens the panel on the map (no navigation) and a second press closes it', async () => {
     stub(ADMIN);
     open();
-    await waitFor(() => expect(mapCalls()).toContain('/api/assets/map?status=out'));
-    const chips = screen.getAllByTestId('chips')[0]!;
+    const button = (await screen.findAllByTestId('filter-button'))[0]!;
+    fireEvent.click(button);
+    const panel = await screen.findByTestId('filter-panel');
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByTestId('map-page')).toBeTruthy(); // still the map page
+    expect(within(panel).getByTestId('chips')).toBeTruthy();
+    fireEvent.click(button);
+    expect(screen.queryByTestId('filter-panel')).toBeNull();
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('Esc and the close button close it, and the focus goes back to the filter button', async () => {
+    stub(ADMIN);
+    open();
+    const button = (await screen.findAllByTestId('filter-button'))[0]!;
+    fireEvent.click(button);
+    const panel = await screen.findByTestId('filter-panel');
+    await waitFor(() => expect(document.activeElement).toBe(panel)); // the focus moves into the panel
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByTestId('filter-panel')).toBeNull();
+    expect(document.activeElement).toBe(button);
+    fireEvent.click(button);
+    fireEvent.click(within(await screen.findByTestId('filter-panel')).getByTestId('filter-close'));
+    expect(screen.queryByTestId('filter-panel')).toBeNull();
+    expect(document.activeElement).toBe(button);
+  });
+
+  it('holds the three statuses as multi-select chips; a chip filters the map and the shared store, All clears', async () => {
+    stub(ADMIN);
+    open();
+    await waitFor(() => expect(map().getAttribute('data-assets')).toBe('3'));
+    const chips = within(await openPanel()).getByTestId('chips');
+    const chip = (label: string) => within(chips).getByText(label).closest('button')!;
+    expect(chip('All').getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(chip('Needs maintenance'));
+    await waitFor(() => expect(mapCalls().at(-1)).toBe('/api/assets/map?status=maint'));
+    fireEvent.click(chip('Out of service'));
+    await waitFor(() => expect(mapCalls().at(-1)).toBe('/api/assets/map?status=maint%2Cout'));
+    expect(getFilters().statuses).toEqual(['maint', 'out']);
+    expect(chip('Needs maintenance').getAttribute('aria-pressed')).toBe('true');
+    expect(chip('Out of service').getAttribute('aria-pressed')).toBe('true');
+    expect(chip('All').getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(chip('Needs maintenance')); // a second press turns one off
+    expect(getFilters().statuses).toEqual(['out']);
+    fireEvent.click(chip('All'));
+    await waitFor(() => expect(mapCalls().at(-1)).toBe('/api/assets/map'));
+    expect(getFilters().statuses).toEqual([]);
+  });
+
+  it('shows what the list page already filtered, and the number of active filter groups on the button', async () => {
+    setFilters({ statuses: ['out'], categories: [1] });
+    stub(ADMIN);
+    open();
+    await waitFor(() => expect(mapCalls().at(-1)).toBe('/api/assets/map?category=1&status=out'));
+    const button = screen.getAllByTestId('filter-button')[0]!;
+    expect(button.textContent).toBe('2');
+    const chips = within(await openPanel()).getByTestId('chips');
     expect(within(chips).getByText('Out of service').closest('button')!.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('has the same fields as the list (category, district, municipality, dates) and no second status list', async () => {
+    stub(ADMIN);
+    open();
+    const panel = await openPanel();
+    expect(within(panel).getByTestId('category')).toBeTruthy();
+    await waitFor(() => expect(within(panel).getByTestId('district').querySelectorAll('option').length).toBe(2));
+    expect(within(panel).getByTestId('municipality').querySelectorAll('option').length).toBe(2);
+    expect(within(panel).getByTestId('date-from')).toBeTruthy();
+    expect(within(panel).queryByTestId('status')).toBeNull();
+    fireEvent.click(within(within(panel).getByTestId('category')).getByLabelText('Guide signs'));
+    await waitFor(() => expect(mapCalls().at(-1)).toBe('/api/assets/map?category=2'));
+    fireEvent.change(within(panel).getByTestId('district'), { target: { value: '21' } });
+    await waitFor(() => expect(mapCalls().at(-1)).toBe('/api/assets/map?category=2&district=21'));
+  });
+
+  it('shows the live count and Clear filters empties every filter', async () => {
+    stub(ADMIN);
+    open();
+    await waitFor(() => expect(map().getAttribute('data-assets')).toBe('3'));
+    const panel = await openPanel();
+    expect(within(panel).getByTestId('filter-count').textContent).toBe('3 assets');
+    setFilters({ statuses: ['maint'], categories: [1] });
+    fireEvent.click(within(panel).getByTestId('filter-clear'));
+    expect(getFilters()).toMatchObject({ statuses: [], categories: [], districts: [] });
+    await waitFor(() => expect(mapCalls().at(-1)).toBe('/api/assets/map'));
   });
 
   it('search text goes to the store with digits as typed and to the server with Western digits (D-025)', async () => {
@@ -154,27 +257,100 @@ describe('search and status chips share the filters with the asset list (US-020 
   });
 });
 
-describe('asset card (US-025)', () => {
-  it('clicking an asset opens its card with number, name, category, status, photo and View details', async () => {
+describe('asset popup (CR-03)', () => {
+  const popup = async (index = 0) => (await screen.findAllByTestId('popup'))[index]!;
+
+  it('clicking an asset opens a popup with number, name, category, status, photo, place, date, coordinates and last edit', async () => {
     stub(ADMIN);
     open();
     fireEvent.click((await screen.findAllByTestId('mock-marker'))[0]!);
-    const card = (await screen.findAllByTestId('popup'))[0]!;
+    const card = await popup();
     expect(card.textContent).toContain('Street light A');
     expect(card.textContent).toContain('GA-000001');
     expect(card.textContent).toContain('Street lights');
     expect(card.textContent).toContain('Good condition');
     await waitFor(() => expect(card.querySelector('img')?.getAttribute('src')).toBe('/api/photos/x.jpg'));
+    await waitFor(() => expect(within(card).getByTestId('popup-district').textContent).toBe('Al Olaya'));
+    expect(within(card).getByTestId('popup-municipality').textContent).toBe('Dammam');
+    expect(within(card).getByTestId('popup-registered').textContent).toContain('10 December 2026'); // Gregorian
+    expect(within(card).getByTestId('popup-registered').textContent).toContain('AH'); // and Hijri
+    expect(within(card).getByTestId('popup-coordinates').textContent).toBe('26.420700, 50.088800');
+    expect(within(card).getByTestId('popup-edited').textContent).toContain('Noura Al-Otaibi');
     expect(within(card).getByTestId('view-details').getAttribute('href')).toBe('/assets/1');
+    expect(within(card).getByTestId('popup-photo').getAttribute('href')).toBe('/assets/1');
     expect(map().getAttribute('data-selected')).toBe('1');
   });
 
-  it('an imported asset without a photo says "No photo"', async () => {
+  it('shows the asset name as text, never as markup', async () => {
+    stub(ADMIN, () => ({ json: { columns: COLUMNS, rows: [[1, 'GA-000001', '<img src=x onerror=alert(1)>', 1, 'good', 50.0888, 26.4207]], total: 1 } }));
+    open();
+    fireEvent.click((await screen.findAllByTestId('mock-marker'))[0]!);
+    const card = await popup();
+    expect(within(card).getByTestId('popup-name').textContent).toBe('<img src=x onerror=alert(1)>');
+    expect(card.querySelector('img[src="x"]')).toBeNull();
+  });
+
+  it('an imported asset without a photo says "No photo", and an asset not edited yet shows a dash', async () => {
     stub(ADMIN);
     open();
     fireEvent.click((await screen.findAllByTestId('mock-marker'))[1]!);
-    const card = (await screen.findAllByTestId('popup'))[0]!;
+    const card = await popup();
     expect(card.textContent).toContain('No photo');
+    await waitFor(() => expect(within(card).getByTestId('popup-edited').textContent).toBe('—'));
+    expect(within(card).getByTestId('popup-district').textContent).toBe('—'); // no district covers it
+  });
+
+  it('Edit is offered only when the server says this user may edit this asset (role and geofence)', async () => {
+    stub(ADMIN);
+    open();
+    fireEvent.click((await screen.findAllByTestId('mock-marker'))[0]!);
+    let card = await popup();
+    await waitFor(() => expect(within(card).getByTestId('popup-edit').getAttribute('href')).toBe('/assets/1/edit'));
+    cleanup();
+    canEdit = false;
+    stub(VIEWER);
+    open();
+    fireEvent.click((await screen.findAllByTestId('mock-marker'))[0]!);
+    card = await popup();
+    await waitFor(() => expect(within(card).getByTestId('popup-district').textContent).toBe('Al Olaya'));
+    expect(within(card).queryByTestId('popup-edit')).toBeNull();
+    expect(within(card).getByTestId('view-details')).toBeTruthy();
+  });
+
+  it('Zoom to moves the map to the asset; the close button and Esc close the popup', async () => {
+    stub(ADMIN);
+    open();
+    fireEvent.click((await screen.findAllByTestId('mock-marker'))[0]!);
+    const card = await popup();
+    fireEvent.click(within(card).getByTestId('popup-zoom'));
+    expect(focused).toEqual([26.4207]);
+    fireEvent.click(within(card).getByTestId('popup-close'));
+    expect(screen.queryAllByTestId('popup')).toHaveLength(0);
+    fireEvent.click((await screen.findAllByTestId('mock-marker'))[0]!);
+    await popup();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryAllByTestId('popup')).toHaveLength(0);
+  });
+
+  it('Esc closes the filter panel first and keeps the popup', async () => {
+    stub(ADMIN);
+    open();
+    fireEvent.click((await screen.findAllByTestId('mock-marker'))[0]!);
+    await popup();
+    await openPanel();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByTestId('filter-panel')).toBeNull();
+    expect(screen.queryAllByTestId('popup').length).toBeGreaterThan(0);
+  });
+
+  it('the popup is shown both anchored on the map (desktop) and in the phone sheet, with the same fields', async () => {
+    stub(ADMIN);
+    open();
+    fireEvent.click((await screen.findAllByTestId('mock-marker'))[0]!);
+    const cards = await screen.findAllByTestId('popup');
+    expect(cards).toHaveLength(2);
+    await waitFor(() => expect(within(cards[1]!).getByTestId('popup-district').textContent).toBe('Al Olaya'));
+    expect(within(screen.getByTestId('sheet')).getByTestId('popup-fields')).toBeTruthy();
   });
 });
 

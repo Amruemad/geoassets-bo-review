@@ -17,18 +17,19 @@ export async function loadSdk(lang: Lang) {
   }
   const { setLocale } = await import('@arcgis/core/intl.js');
   await setLocale(lang);
-  const [Map, Basemap, MapView, FeatureLayer, GraphicsLayer, Graphic, Attribution, reactiveUtils] = await Promise.all([
+  const [Map, Basemap, MapView, FeatureLayer, GraphicsLayer, Graphic, Point, Attribution, reactiveUtils] = await Promise.all([
     import('@arcgis/core/Map.js').then((m) => m.default),
     import('@arcgis/core/Basemap.js').then((m) => m.default),
     import('@arcgis/core/views/MapView.js').then((m) => m.default),
     import('@arcgis/core/layers/FeatureLayer.js').then((m) => m.default),
     import('@arcgis/core/layers/GraphicsLayer.js').then((m) => m.default),
     import('@arcgis/core/Graphic.js').then((m) => m.default),
+    import('@arcgis/core/geometry/Point.js').then((m) => m.default),
     import('@arcgis/core/widgets/Attribution.js').then((m) => m.default),
     import('@arcgis/core/core/reactiveUtils.js'),
     import('@arcgis/core/assets/esri/themes/light/main.css'),
   ]);
-  return { Map, Basemap, MapView, FeatureLayer, GraphicsLayer, Graphic, Attribution, reactiveUtils };
+  return { Map, Basemap, MapView, FeatureLayer, GraphicsLayer, Graphic, Point, Attribution, reactiveUtils };
 }
 export type Sdk = Awaited<ReturnType<typeof loadSdk>>;
 

@@ -256,27 +256,3 @@ html[lang="en"] .n-en { order: -1; }
 .savebar .btn.pri { flex: 1; }
 .fa { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-block-start: 8px; }
 .form { max-width: 640px; }
-
-/* ===== 01 login ===== */
-.lgn-app { min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
-.lgn { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
-.bd { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
-.coast-land { fill: var(--coast-land); }
-.coast-sea { fill: var(--coast-sea); }
-.coast-line { stroke: var(--coast-line); stroke-opacity: var(--coast-line-o); }
-.card { position: relative; z-index: 1; width: 100%; max-width: 400px; padding: 16px 24px 32px; border-radius: 24px; }
-.card .top { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 8px; margin-inline-end: -8px; }
-.card .brand { display: flex; align-items: center; gap: 16px; margin-block: 8px 32px; }
-.card .brand .mk { width: 48px; height: 48px; flex: none; }
-.card .brand h1 { font-size: 1.25em; font-weight: 700; color: var(--text-accent); }
-.card .brand span { display: block; color: var(--text-2); font-size: .85em; }
-.pw { position: relative; display: block; }
-.pw .in { padding-inline-end: 56px; }
-.pw .btn { position: absolute; inset-block-start: 2px; inset-inline-end: 2px; }
-.go { margin-block-start: 24px; }
-.card .hint { margin: 24px 0 0; }
-.card .theme { margin-block-start: 24px; }
-.card .theme .seg { display: grid; width: 100%; }
-.card .ban:not([hidden]) { animation: gin .25s var(--ease); }
-.card .ban.e, .card .ban.inf { margin-block: 0 16px; }
-@media (min-width: 1024px) { .lgn { justify-content: flex-start; padding-inline: 112px; } .card { max-width: 432px; padding: 16px 40px 40px; } }

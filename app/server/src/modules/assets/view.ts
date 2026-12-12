@@ -15,6 +15,11 @@ export function parseRef(raw: string): AssetRef {
   throw new AppError(404, 'msg.not_found');
 }
 
+export interface PlaceName {
+  name_ar: string;
+  name_en: string;
+}
+
 export interface AssetView {
   id: number;
   asset_no: string;
@@ -29,11 +34,25 @@ export interface AssetView {
   updated_by: { id: number; full_name: string } | null;
   updated_at: Date | null;
   version: number;
+  /** The district and municipality that cover the location (CR-03). Null when no boundary does. */
+  district: PlaceName | null;
+  municipality: PlaceName | null;
   photos: { id: number; position: number; width: number; height: number; url: string }[];
   deleted: boolean;
   deleted_at?: Date;
   deleted_by?: { id: number; full_name: string };
   can_edit: boolean;
+}
+
+// The boundary of a layer that covers the point (a point on a border counts as inside), by id when two touch.
+async function placeAt(db: Db, layer: 'district' | 'municipality', assetId: number | string): Promise<PlaceName | null> {
+  const { rows } = await db.query<{ name_ar: string; name_en: string | null }>(
+    `SELECT b.name_ar, b.name_en FROM boundary b JOIN asset a ON a.id = $1
+      WHERE b.layer = $2 AND ST_Covers(b.geom, a.location) ORDER BY b.id LIMIT 1`,
+    [assetId, layer],
+  );
+  const r = rows[0];
+  return r ? { name_ar: r.name_ar, name_en: r.name_en ?? r.name_ar } : null; // no English name: the Arabic one (D-064)
 }
 
 const person = (id: string | null, full_name: string | null) => (id === null ? null : { id: Number(id), full_name: full_name! });
@@ -83,6 +102,8 @@ export async function loadAssetView(db: Db, ref: AssetRef, user: SessionUser): P
     updated_by: person(r.ub_id, r.ub_name),
     updated_at: r.updated_at,
     version: r.version,
+    district: await placeAt(db, 'district', r.id),
+    municipality: await placeAt(db, 'municipality', r.id),
     photos: photos.rows.map((p) => ({ id: Number(p.id), position: p.position, width: p.width, height: p.height, url: `/api/photos/${p.file_name}` })),
     deleted,
     can_edit: canEdit,

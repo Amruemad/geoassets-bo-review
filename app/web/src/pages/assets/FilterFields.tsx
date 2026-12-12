@@ -19,6 +19,8 @@ interface Props {
   districts: BoundaryOption[];
   municipalities: BoundaryOption[];
   boundariesOk: boolean;
+  /** The map shows the status as chips of its own above these fields. */
+  hideStatus?: boolean;
   /** Reports whether the two dates make a valid range (the sheet disables "Show results" when not). */
   onValid?: (valid: boolean) => void;
 }
@@ -26,7 +28,7 @@ interface Props {
 const toggle = <T,>(list: T[], value: T): T[] => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
 
 // The filter fields of design 03: one set for the phone sheet and the desktop panel. Changes apply at once.
-export function FilterFields({ filters, set, categories, districts, municipalities, boundariesOk, onValid }: Props) {
+export function FilterFields({ filters, set, categories, districts, municipalities, boundariesOk, hideStatus, onValid }: Props) {
   const { t, lang } = useT();
   const [fromText, setFromText] = useState(isoToUi(filters.from, lang));
   const [toText, setToText] = useState(isoToUi(filters.to, lang));
@@ -104,16 +106,18 @@ export function FilterFields({ filters, set, categories, districts, municipaliti
           </label>
         ))}
       </fieldset>
-      <fieldset data-test="status">
-        <legend>{t('asset.status')}</legend>
-        {STATUS_CODES.map((s: StatusCode) => (
-          <label key={s} className="opt">
-            <input type="checkbox" checked={filters.statuses.includes(s)} onChange={() => set({ statuses: toggle(filters.statuses, s) })} />
-            <StatusIcon status={s} />
-            <span>{t(statusLabelKey(s))}</span>
-          </label>
-        ))}
-      </fieldset>
+      {!hideStatus && (
+        <fieldset data-test="status">
+          <legend>{t('asset.status')}</legend>
+          {STATUS_CODES.map((s: StatusCode) => (
+            <label key={s} className="opt">
+              <input type="checkbox" checked={filters.statuses.includes(s)} onChange={() => set({ statuses: toggle(filters.statuses, s) })} />
+              <StatusIcon status={s} />
+              <span>{t(statusLabelKey(s))}</span>
+            </label>
+          ))}
+        </fieldset>
+      )}
       {!boundariesOk && (
         <div className="ban w" role="status" data-test="boundaries-unavailable">
           <Icon name="ph-warning" />

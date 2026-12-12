@@ -5,8 +5,8 @@
 | Phase | 04 (change after 1.0.0 sign-off) |
 | Assignee | developer (Sonnet, D-085) |
 | Depends on | D-091 (BO change requests), D-092 (Lead design rules) |
-| Status | IN PROGRESS |
-| Time spent | start 2026-12-15 |
+| Status | APPROVED (Lead, 2026-12-15) — awaiting BO |
+| Time spent | agent ~37 min; Lead brief + review ~25 min |
 
 ## Goal
 Build CR-01…CR-05 to a polished, modern standard (BO: "innovate and do the best"), in Arabic RTL and English LTR, light and dark, phone and desktop, without breaking anything that was accepted.

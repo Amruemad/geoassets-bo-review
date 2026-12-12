@@ -58,6 +58,11 @@ describe('dashboard drill-down hashes (D-080)', () => {
   it('reads #status= and #category= on load', () => {
     expect(readHashFilters('#status=maint&category=4')).toEqual({ statuses: ['maint'], categories: [4] });
   });
+  it('reads #municipality= and #from= / #to= (CR-05: municipality bars, the 30-day tile)', () => {
+    expect(readHashFilters('#municipality=12')).toEqual({ municipalities: [12] });
+    expect(readHashFilters('#from=2026-11-15&to=2026-12-15')).toEqual({ from: '2026-11-15', to: '2026-12-15' });
+    expect(readHashFilters('#municipality=x&from=15/11/2026&to=2026-02-30')).toBeNull();
+  });
   it('treats status=all as no status filter and ignores unknown values', () => {
     expect(readHashFilters('#status=all')).toEqual({});
     expect(readHashFilters('#status=bogus&category=abc')).toBeNull();

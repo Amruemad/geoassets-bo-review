@@ -1,16 +1,18 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { api, ApiError } from '../../api';
 import { useAuth } from '../../auth';
 import { Icon } from '../../components/Icon';
 import { Toast } from '../../components/Toast';
-import { AssetMap, type AssetMapHandle } from '../../map/AssetMap';
+import { AssetMap, type AssetMapHandle, type ScreenAnchor } from '../../map/AssetMap';
 import { decodeMapPayload, type MapAsset, type MapPayload } from '../../map/mapData';
 import type { BoundaryKey } from '../../map/sdk';
 import { canAddAsset } from '../../permissions';
 import { useT } from '../../useT';
 import { StatusIcon, statusLabelKey } from '../assets/StatusShape';
-import { activeFilterCount, filtersToParams, useFilters, type StatusCode } from '../assets/filterStore';
+import { activeFilterCount, filtersToParams, useFilters } from '../assets/filterStore';
+import { MapAssetCard, type MapDetails } from './MapAssetCard';
+import { MapFilters } from './MapFilters';
 import '../../map/map.css';
 import './map-page.css';
 
@@ -19,17 +21,11 @@ interface Category {
   name_ar: string;
   name_en: string;
 }
-interface Details {
-  photos: { id: number; url: string }[];
-}
 
 const LIST_LIMIT = 100;
-const CHIPS: { key: 'all' | StatusCode; label: string }[] = [
-  { key: 'all', label: 'filter.all' },
-  { key: 'good', label: 'status.good' },
-  { key: 'maint', label: 'status.needs_maintenance' },
-  { key: 'out', label: 'status.out_of_service' },
-];
+// The popup sits above the marker (the selected marker is 56 px wide); the pointer is 8 px.
+const POPUP_GAP = 38;
+const POPUP_MARGIN = 12;
 const LAYER_SWITCHES: { key: BoundaryKey; label: string; test: string }[] = [
   { key: 'province', label: 'layer.provinces', test: 'layer-province' },
   { key: 'municipality', label: 'layer.municipalities', test: 'layer-municipality' },
@@ -39,8 +35,8 @@ const LAYER_SWITCHES: { key: BoundaryKey; label: string; test: string }[] = [
 
 type Load = 'loading' | 'ok' | 'error';
 
-// Screen 06: the map, search and status chips (sharing the filters with the asset list), the layers panel, the legend,
-// the asset card, and on a phone the bottom sheet (US-024 to US-027).
+// Screen 06: the map, search and the filter panel (sharing the filters with the asset list, CR-01, CR-02), the layers panel,
+// the legend, the popup anchored on the selected asset (CR-03), and on a phone the bottom sheet (US-024 to US-027).
 export function MapPage() {
   const { t, lang, n, digits } = useT();
   const { user } = useAuth();
@@ -48,6 +44,9 @@ export function MapPage() {
   const map = useRef<AssetMapHandle>(null);
   const root = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
+  const popup = useRef<HTMLDivElement | null>(null);
+  const anchor = useRef<ScreenAnchor | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
 
   const [assets, setAssets] = useState<MapAsset[]>([]);
   const [total, setTotal] = useState(0);
@@ -55,13 +54,15 @@ export function MapPage() {
   const [attempt, setAttempt] = useState(0);
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
-  const [details, setDetails] = useState<Details | null>(null);
+  const [details, setDetails] = useState<MapDetails | null>(null);
   const [layers, setLayers] = useState<Record<BoundaryKey, boolean>>({ province: false, municipality: false, sub_municipality: false, district: false });
   const [boundariesOk, setBoundariesOk] = useState(true);
   const [layersOpen, setLayersOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [legendOpen, setLegendOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [sheetH, setSheetH] = useState(0);
 
   // Search text: typed freely, sent to the shared filters after a short pause.
   const [text, setText] = useState(filters.q);
@@ -116,7 +117,7 @@ export function MapPage() {
     setDetails(null);
     if (selectedId === null) return;
     let current = true;
-    void api<{ asset: Details }>(`/api/assets/${selectedId}`)
+    void api<{ asset: MapDetails }>(`/api/assets/${selectedId}`)
       .then((r) => current && setDetails(r.asset))
       .catch(() => undefined);
     return () => {
@@ -124,11 +125,34 @@ export function MapPage() {
     };
   }, [selectedId]);
 
+  const filtersOpenRef = useRef(false);
+  const legendOpenRef = useRef(false);
+  const layersOpenRef = useRef(false);
+  filtersOpenRef.current = filtersOpen;
+  legendOpenRef.current = legendOpen;
+  layersOpenRef.current = layersOpen;
+  // Closing the filters gives the focus back to the button that opened them.
+  const closeFilters = useCallback(() => {
+    setFiltersOpen(false);
+    opener.current?.focus();
+  }, []);
+  const toggleFilters = (e: { currentTarget: HTMLElement }) => {
+    opener.current = e.currentTarget;
+    if (filtersOpenRef.current) return closeFilters();
+    setFiltersOpen(true);
+    setLayersOpen(false);
+    setLegendOpen(false);
+  };
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      setLegendOpen(false);
-      setLayersOpen(false);
+      // Esc closes the panel that is open first; with none open it closes the popup.
+      if (filtersOpenRef.current) closeFilters();
+      else if (legendOpenRef.current || layersOpenRef.current) {
+        setLegendOpen(false);
+        setLayersOpen(false);
+      } else setSelectedId(null);
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
@@ -138,7 +162,11 @@ export function MapPage() {
   useEffect(() => {
     const el = sheet.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
-    const ro = new ResizeObserver(() => root.current?.style.setProperty('--sh', el.offsetParent === null ? '0px' : `${el.offsetHeight}px`));
+    const ro = new ResizeObserver(() => {
+      const h = el.offsetParent === null ? 0 : el.offsetHeight;
+      root.current?.style.setProperty('--sh', `${h}px`);
+      setSheetH(Math.round(h / 8) * 8); // coarse, so the map is not moved for every few pixels
+    });
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -151,10 +179,8 @@ export function MapPage() {
     [categories, lang],
   );
 
-  const chip = filters.statuses.length === 1 ? filters.statuses[0]! : filters.statuses.length === 0 ? 'all' : null;
-  const pickChip = (key: 'all' | StatusCode) => set({ statuses: key === 'all' ? [] : [key] });
   const badge = activeFilterCount(filters);
-    const empty = load === 'ok' && assets.length === 0;
+  const empty = load === 'ok' && assets.length === 0;
   const canAdd = canAddAsset(user?.role);
 
   const select = (a: MapAsset) => {
@@ -166,24 +192,14 @@ export function MapPage() {
       if (why) setToast(t(why === 'denied' ? 'msg.location_denied' : 'msg.location_timeout'));
     });
 
-  const chipsRow = (
-    <div className="mp-chips" role="group" aria-label={t('filter')} data-test="chips">
-      {CHIPS.map((c) => (
-        <button key={c.key} type="button" className="mp-chip" aria-pressed={chip === c.key} data-chip={c.key} onClick={() => pickChip(c.key)}>
-          {c.key !== 'all' && <StatusIcon status={c.key} />}
-          <span>{t(c.label)}</span>
-        </button>
-      ))}
-    </div>
-  );
   const searchBox = (cls = '') => (
     <label className={`mp-sbox ${cls}`} data-test="search">
       <Icon name="ph-magnifying-glass" />
       <input type="search" value={text} dir={text ? 'ltr' : 'auto'} placeholder={t('search.placeholder')} aria-label={t('search')} autoComplete="off" onChange={(e) => setText(e.target.value)} />
-      <Link className="btn ic" to="/assets" aria-label={t('filter')} data-test="filter-button">
+      <button type="button" className="btn ic" aria-label={t('filter')} aria-expanded={filtersOpen} aria-controls="mp-filters" aria-haspopup="dialog" data-test="filter-button" onClick={toggleFilters}>
         <Icon name="ph-funnel" />
         {badge > 0 && <span className="badge">{n(badge)}</span>}
-      </Link>
+      </button>
     </label>
   );
 
@@ -240,39 +256,75 @@ export function MapPage() {
     return null;
   };
 
+  const zoomToSelected = () => selected && map.current?.focus(selected);
   const card = selected && (
-    <div className="mp-card" data-test="popup" role="dialog" aria-label={selected.name}>
-      <div className="top">
-        {details?.photos[0] ? <img className="mp-thumb" src={details.photos[0].url} alt="" /> : <span className="mp-thumb none">{t('import.no_photo')}</span>}
-        <span className="grow">
-          <b>
-            <bdi>{selected.name}</bdi>
-          </b>
-          <small>
-            <bdi dir="ltr">{digits(selected.asset_no)}</bdi>
-          </small>
-          <small>{categoryName(selected.category_id)}</small>
-          <span className="st">
-            <StatusIcon status={selected.status} />
-            <span>{t(statusLabelKey(selected.status))}</span>
-          </span>
-        </span>
-        <button type="button" className="btn ic" aria-label={t('action.close')} onClick={() => setSelectedId(null)}>
-          <Icon name="ph-x" />
-        </button>
-      </div>
-      <Link className="btn pri bk" to={`/assets/${selected.id}`} data-test="view-details">
-        <span>{t('action.view_details')}</span>
-      </Link>
-    </div>
+    <MapAssetCard asset={selected} details={details} category={categoryName(selected.category_id)} onClose={() => setSelectedId(null)} onZoom={zoomToSelected} />
   );
+
+  // The desktop popup stands above the asset's marker and follows it while the map moves; below it when there is no room above.
+  const place = useCallback(() => {
+    const el = popup.current;
+    const a = anchor.current;
+    if (!el) return;
+    if (!a || a.x < -24 || a.x > a.w + 24 || a.y < -24 || a.y > a.h + 24) {
+      el.style.visibility = 'hidden';
+      return;
+    }
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+    const top = POPUP_MARGIN + (Number.parseFloat(getComputedStyle(el).getPropertyValue('--t')) || 0); // under the top bar
+    const roomBelow = a.y + POPUP_GAP + h <= a.h - POPUP_MARGIN;
+    const below = a.y - POPUP_GAP - h < top && roomBelow;
+    const x = Math.min(Math.max(a.x - w / 2, POPUP_MARGIN), Math.max(POPUP_MARGIN, a.w - w - POPUP_MARGIN));
+    const y = below ? a.y + POPUP_GAP : Math.max(top, a.y - POPUP_GAP - h);
+    el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+    el.style.setProperty('--px', `${Math.round(Math.min(Math.max(a.x - x, 28), w - 28))}px`);
+    el.dataset.side = below ? 'below' : 'above';
+    el.style.visibility = 'visible';
+  }, []);
+  const onAnchor = useCallback(
+    (a: ScreenAnchor | null) => {
+      anchor.current = a;
+      place();
+    },
+    [place],
+  );
+  const popupRef = useCallback(
+    (el: HTMLDivElement | null) => {
+      popup.current = el;
+      if (el) place();
+    },
+    [place],
+  );
+  useLayoutEffect(place, [place, selected, details, lang]);
+
+  // A newly opened popup is moved into view: when it does not fit above the marker, the map slides down under it (once per asset).
+  const panned = useRef<number | null>(null);
+  useEffect(() => {
+    if (selectedId === null) panned.current = null;
+    if (selectedId === null || !selected || !details || panned.current === selectedId) return;
+    const id = requestAnimationFrame(() => {
+      const el = popup.current;
+      if (!el || el.offsetParent === null) return; // phone: the sheet is used, not the popup
+      panned.current = selectedId;
+      const top = POPUP_MARGIN + (Number.parseFloat(getComputedStyle(el).getPropertyValue('--t')) || 0);
+      void map.current?.reveal(selected, top + el.offsetHeight + POPUP_GAP);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [selectedId, selected, details]);
+  useEffect(() => {
+    const el = popup.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(place);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [place, selectedId]);
 
   return (
     <div className="mp" ref={root} data-test="map-page">
       <aside className="mp-panel on-desk" aria-label={t('list.results')}>
         <div className="mp-pt">
           {searchBox('f')}
-          {chipsRow}
         </div>
         {load === 'ok' && !empty && (
           <>
@@ -287,12 +339,18 @@ export function MapPage() {
       </aside>
 
       <div className="mp-map">
-        <AssetMap ref={map} assets={assets} selectedId={selectedId} layers={layers} lang={lang} label={t('interactive_map')} onSelect={setSelectedId} onBoundaries={setBoundariesOk} onBasemapFailed={() => setToast(t('msg.basemap_unavailable'))} />
+        <AssetMap ref={map} assets={assets} selectedId={selectedId} layers={layers} lang={lang} label={t('interactive_map')} onSelect={setSelectedId} onBoundaries={setBoundariesOk} onBasemapFailed={() => setToast(t('msg.basemap_unavailable'))} onAnchor={onAnchor} bottomInset={selected ? sheetH : 0} />
+        {selected && (
+          <div className="mp-anchor on-desk">
+            <div className="mp-pop" ref={popupRef} data-side="above">
+              {card}
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="mp-top on-phone">
         {searchBox()}
-        {chipsRow}
       </div>
 
       <div className="mctl" role="group" aria-label={t('map.controls')} data-test="ctrl-stack">
@@ -316,6 +374,7 @@ export function MapPage() {
           onClick={() => {
             setLayersOpen((v) => !v);
             setLegendOpen(false);
+            setFiltersOpen(false);
           }}
         >
           <Icon name="ph-stack" />
@@ -353,6 +412,8 @@ export function MapPage() {
         )}
       </div>
 
+      {filtersOpen && <MapFilters categories={categories} total={total} loading={load === 'loading'} onClose={closeFilters} />}
+
       {layersOpen && (
         <section className="mp-lyr gl2" id="mp-layers" role="dialog" aria-labelledby="mp-lyh" data-test="layers-panel">
           <div className="lh">
@@ -376,11 +437,7 @@ export function MapPage() {
         </section>
       )}
 
-      <div className="mp-pop gl2 on-desk" hidden={!selected} data-hidden={selected ? undefined : 'true'}>
-        {card}
-      </div>
-
-      <div className="mp-sheet gl2 on-phone" ref={sheet} hidden={layersOpen} data-test="sheet">
+      <div className="mp-sheet gl2 on-phone" ref={sheet} hidden={layersOpen || filtersOpen} data-test="sheet">
         <button type="button" className="mp-grab" aria-label={t('sheet.toggle')} aria-expanded={expanded} onClick={() => setExpanded((v) => !v)} />
         {selected ? (
           card

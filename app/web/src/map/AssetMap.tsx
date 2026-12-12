@@ -18,6 +18,16 @@ export interface AssetMapHandle {
   /** Moves to the user's position. Resolves with why it could not, or null. */
   locate: () => Promise<LocateFailure | null>;
   focus: (asset: Pick<MapAsset, 'longitude' | 'latitude'>) => void;
+  /** Slides the map down when the asset is closer than `above` pixels to the top of the map, so its popup has room. Waits for a move in progress. */
+  reveal: (asset: Pick<MapAsset, 'longitude' | 'latitude'>, above: number) => Promise<void>;
+}
+
+export interface ScreenAnchor {
+  x: number;
+  y: number;
+  /** The size of the map view, so the popup can stay inside it. */
+  w: number;
+  h: number;
 }
 
 interface Props {
@@ -29,6 +39,12 @@ interface Props {
   onSelect: (id: number | null) => void;
   /** false when a service layer could not be reached (US-027 AC7). */
   onBoundaries: (available: boolean) => void;
+  /** Where the selected asset is on the screen, kept up to date while the map moves (the popup follows it, CR-03). Null when none. */
+  onAnchor?: (anchor: ScreenAnchor | null) => void;
+  /** Pixels at the bottom of the map that a sheet covers (phone): the view's centre is the centre of what is left, so the selected asset stays in sight. */
+  bottomInset?: number;
+  /** The dashboard's map: the view fits all the assets once they are drawn. */
+  fit?: boolean;
   /** The base map did not load, even after a retry: the map works without it (DEF-001). */
   onBasemapFailed: () => void;
 }
@@ -39,7 +55,7 @@ const EASTERN_PROVINCE_VIEW = { center: [49.6, 26.2] as [number, number], zoom: 
 // The ArcGIS map for screen 06: the Esri hybrid base map without a key (D-059), the four service layers live from the
 // BO's service and all off at start (D-061, US-027), and every matching asset in one clustered client-side layer (D-051).
 // The map is never mirrored; only the controls around it are (they are plain page buttons placed by the page).
-export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ assets, selectedId, layers, lang, label, onSelect, onBoundaries, onBasemapFailed }, ref) {
+export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ assets, selectedId, layers, lang, label, onSelect, onBoundaries, onBasemapFailed, onAnchor, fit, bottomInset = 0 }, ref) {
   const host = useRef<HTMLDivElement>(null);
   const sdk = useRef<Sdk | null>(null);
   const view = useRef<MapViewType | null>(null);
@@ -48,8 +64,9 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
   const boundaryLayers = useRef<Partial<Record<BoundaryKey, FeatureLayerType>>>({});
   const tokens = useRef<MapTokens | null>(null);
   const loader = useRef<ReturnType<typeof createBoundaryLoader<FeatureLayerType>> | null>(null);
-  const latest = useRef({ assets, selectedId, layers, lang, onSelect, onBoundaries, onBasemapFailed });
-  latest.current = { assets, selectedId, layers, lang, onSelect, onBoundaries, onBasemapFailed };
+  const moving = useRef<Promise<unknown>>(Promise.resolve());
+  const latest = useRef({ assets, selectedId, layers, lang, onSelect, onBoundaries, onBasemapFailed, onAnchor, fit });
+  latest.current = { assets, selectedId, layers, lang, onSelect, onBoundaries, onBasemapFailed, onAnchor, fit };
   // The map objects live in refs; this counter re-runs the effects below once the map exists or the theme changes.
   const [tick, setTick] = useState(0);
   const force = () => setTick((n) => n + 1);
@@ -58,7 +75,21 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
   useImperativeHandle(ref, () => ({
     zoomIn: () => void view.current?.goTo({ zoom: (view.current.zoom ?? 6) + 1 }, { duration: 200 }).catch(() => undefined),
     zoomOut: () => void view.current?.goTo({ zoom: (view.current.zoom ?? 6) - 1 }, { duration: 200 }).catch(() => undefined),
-    focus: (a) => void view.current?.goTo({ center: [a.longitude, a.latitude], zoom: Math.max(view.current.zoom ?? 0, 16) }, { duration: 300 }).catch(() => undefined),
+    focus: (a) => {
+      moving.current = view.current?.goTo({ center: [a.longitude, a.latitude], zoom: Math.max(view.current.zoom ?? 0, 16) }, { duration: 300 }).catch(() => undefined) ?? Promise.resolve();
+    },
+    reveal: async (a, above) => {
+      await moving.current;
+      const v = view.current;
+      const s = sdk.current;
+      if (!v || !s) return;
+      const p = v.toScreen(new s.Point({ longitude: a.longitude, latitude: a.latitude }));
+      if (!p) return;
+      const need = above - p.y;
+      if (need <= 0 || p.y + need > v.height - 40) return;
+      const c = v.toMap({ x: v.width / 2, y: v.height / 2 - need });
+      if (c) moving.current = v.goTo({ center: c }, { duration: 250 }).catch(() => undefined);
+    },
     locate: () =>
       getPosition().then(
         (p) => {
@@ -168,6 +199,7 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
         // NFR-006: the time until the clusters are drawn is a mark on the page's own timeline (the performance test reads it).
         return s.reactiveUtils.whenOnce(() => !lv.updating).then(() => {
           if (assetLayer.current !== layer) return;
+          if (latest.current.fit && assets.length > 0) void v.goTo(assets.map((a) => new s.Point({ longitude: a.longitude, latitude: a.latitude })), { animate: false }).then(() => void (v.zoom -= 0.6)).catch(() => undefined);
           performance.mark('ga-clusters-ready', { detail: { count: assets.length } });
           host.current?.setAttribute('data-clusters-ready', String(assets.length));
         });
@@ -191,6 +223,44 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
       }),
     );
   }, [selectedId, assets, tick]);
+
+  // The popup follows the selected asset: its screen position is sent on every change of the view, one per frame (CR-03).
+  useEffect(() => {
+    const s = sdk.current;
+    const v = view.current;
+    const a = assets.find((x) => x.id === selectedId);
+    if (!s || !v || !a) {
+      latest.current.onAnchor?.(null);
+      return;
+    }
+    const point = new s.Point({ longitude: a.longitude, latitude: a.latitude });
+    let frame = 0;
+    const emit = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const p = v.ready ? v.toScreen(point) : null;
+        latest.current.onAnchor?.(p ? { x: p.x, y: p.y, w: v.width, h: v.height } : null);
+      });
+    };
+    const watch = s.reactiveUtils.watch(() => [v.center, v.zoom, v.width, v.height, v.ready], emit, { initial: true });
+    return () => {
+      watch.remove();
+      cancelAnimationFrame(frame);
+      latest.current.onAnchor?.(null);
+    };
+  }, [selectedId, assets, tick]);
+
+  // A sheet over the bottom of the map (phone): the selected asset is brought to the middle of what stays visible.
+  useEffect(() => {
+    const v = view.current;
+    if (!v) return;
+    v.padding = { bottom: bottomInset, top: 0, left: 0, right: 0 };
+    const a = latest.current.assets.find((x) => x.id === latest.current.selectedId);
+    if (a && bottomInset > 0) {
+      // after a move that is still running (the zoom to the asset), so that one is not cancelled
+      moving.current = moving.current.then(() => v.goTo({ center: [a.longitude, a.latitude] }, { duration: 250 })).catch(() => undefined);
+    }
+  }, [bottomInset, tick]);
 
   // Boundary switches and label language.
   useEffect(() => {

@@ -1,0 +1,67 @@
+/* Screen 01 login (CR-04, D-091, D-092). Phone: the form with a short image band above it. Tablet: the image fills the page and the
+   card sits over it. Desktop (1024 px and up): split screen, the form on the start side and the image on the end side, full height.
+   Tokens only; logical properties only (bilingual-rtl). The image is a still of the Eastern Province coast from the app's own
+   Esri base map, so it is the same in both themes; only the overlay follows the theme. No asset data is on this public page. */
+.lgn-app { min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
+.lgn { position: relative; flex: 1; display: flex; flex-direction: column; }
+
+/* ===== the image ===== */
+.lgn-hero { position: relative; order: -1; block-size: 176px; overflow: hidden; border-radius: 0 0 32px 32px; isolation: isolate; background: var(--bar-solid); color: var(--on-bar); }
+.lgn-hero img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 78% 50%; z-index: -2; }
+.lgn-hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--bar-solid) 88%, transparent) 0%, color-mix(in srgb, var(--bar-solid) 46%, transparent) 55%, color-mix(in srgb, var(--bar-solid) 24%, transparent) 100%); }
+.lgn-copy { display: none; }
+.lgn-credit { position: absolute; inset-block-end: 10px; inset-inline-end: 16px; margin: 0; font-size: .75em; line-height: 1.4; opacity: .85; }
+
+/* ===== the form ===== */
+.lgn-form { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 8px 16px 32px; }
+.card { position: relative; width: 100%; max-width: 400px; padding: 8px 8px 24px; }
+.card .top { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 8px; }
+.card .brand { display: flex; align-items: center; gap: 16px; margin-block: 8px 28px; }
+.card .brand .mk { width: 48px; height: 48px; flex: none; }
+.card .brand h1 { font-size: 1.35em; font-weight: 700; color: var(--text-accent); }
+.card .brand span { display: block; color: var(--text-2); font-size: .85em; }
+.pw { position: relative; display: block; }
+.pw .in { padding-inline-end: 56px; }
+.pw .btn { position: absolute; inset-block-start: 2px; inset-inline-end: 2px; }
+.lgn .go { margin-block-start: 24px; }
+.card .hint { margin: 24px 0 0; }
+.card .theme { margin-block-start: 24px; }
+.card .theme .seg { display: grid; width: 100%; }
+.card .ban:not([hidden]) { animation: gin .25s var(--ease); }
+.card .ban.e, .card .ban.inf { margin-block: 0 16px; }
+
+/* tablet: the image fills the page, the card is glass over it */
+@media (min-width: 768px) {
+  .lgn { align-items: center; justify-content: center; padding: 32px 16px; }
+  .lgn-hero { position: absolute; inset: 0; block-size: auto; border-radius: 0; order: 0; }
+  .lgn-hero img { object-position: 82% 50%; }
+  .lgn-hero::before { background: color-mix(in srgb, var(--bar-solid) 52%, transparent); }
+  .lgn-hero { z-index: 0; }
+  .lgn-form { position: relative; z-index: 1; flex: none; inline-size: 100%; padding: 0; justify-content: center; align-items: center; }
+  .card { max-width: 432px; padding: 16px 40px 40px; border-radius: 28px; color: var(--text);
+    background: var(--g-spec), var(--plate-2); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); border: 1px solid var(--g-edge); box-shadow: 0 24px 56px color-mix(in srgb, var(--bar-solid) 40%, transparent), var(--g-hi); }
+  .lgn-credit { inset-inline-end: 20px; inset-block-end: 14px; }
+}
+
+/* desktop: split screen, 42 / 58; the form column is the start side (right in Arabic, left in English) */
+@media (min-width: 1024px) {
+  .lgn { display: grid; grid-template-columns: 42fr 58fr; padding: 0; align-items: stretch; }
+  .lgn-form { align-items: center; padding: 32px 48px; }
+  .lgn-hero { position: relative; inset: auto; min-block-size: 100dvh; }
+  .lgn-hero img { object-position: 74% 50%; }
+  .lgn-hero::before {
+    background:
+      linear-gradient(0deg, color-mix(in srgb, var(--bar-solid) 90%, transparent) 0%, color-mix(in srgb, var(--bar-solid) 38%, transparent) 46%, color-mix(in srgb, var(--bar-solid) 18%, transparent) 100%),
+      linear-gradient(90deg, color-mix(in srgb, var(--bar-solid) 28%, transparent), transparent 40%);
+  }
+  .card { max-width: 400px; padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; }
+  .card .top { margin-block-end: 8px; }
+  .lgn-copy { position: absolute; inset-inline: 56px; inset-block-end: 72px; display: grid; gap: 20px; justify-items: start; max-inline-size: 30em; }
+  .lgn-copy .lgn-brand { display: flex; align-items: center; gap: 14px; font-size: 1.15em; font-weight: 700; }
+  .lgn-copy .bm { inline-size: 44px; block-size: 44px; }
+  .lgn-copy .bm.l { display: none; }
+  .lgn-copy .bm.d { display: inline; }
+  .lgn-copy .lgn-tag { margin: 0; font-size: clamp(1.9rem, 3vw, 2.75rem); font-weight: 700; line-height: 1.3; text-wrap: balance; }
+  .lgn-credit { inset-inline-end: 24px; inset-block-end: 20px; }
+}

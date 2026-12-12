@@ -1,28 +1,50 @@
+import { useMemo, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Icon } from '../../components/Icon';
+import { formatDate } from '../../format';
+import { AssetMap } from '../../map/AssetMap';
+import { decodeMapPayload, type MapPayload } from '../../map/mapData';
 import { useT } from '../../useT';
 import { ErrorBanner, useLoad } from '../assets/common';
+import { formatGregorianOnly } from '../assets/dates';
 import { StatusIcon, statusLabelKey } from '../assets/StatusShape';
 import type { StatusCode } from '../assets/filterStore';
+import { BarChart, ColumnChart, DonutChart, type DonutSlice } from './charts';
+import { share } from './chartMath';
 import './dashboard.css';
 
-// GET /api/dashboard (US-032, D-080): totals only, deleted assets are never counted.
+// GET /api/dashboard (US-032, D-080, CR-05): totals and figures only, deleted assets are never counted.
+interface Named {
+  id: number;
+  name_ar: string;
+  name_en: string;
+}
 interface DashboardData {
   total: number;
   by_status: Record<StatusCode, number>;
-  categories: { id: number; name_ar: string; name_en: string; count: number }[];
+  categories: (Named & { count: number })[];
+  by_municipality: (Named & { count: number })[];
+  monthly: { month: string; count: number }[];
+  added_30d: number;
+  recent: { id: number; asset_no: string; name: string; category: Omit<Named, 'id'> & { id: number }; status: string; registered_at: string }[];
 }
 
 const STATUSES: StatusCode[] = ['good', 'maint', 'out'];
-const SEGMENT: Record<StatusCode, string> = { good: 'g', maint: 'm', out: 'o' };
-const share = (n: number, total: number): number => (total > 0 ? Math.round((n / total) * 100) : 0);
+const COLOR: Record<StatusCode, string> = { good: 'var(--good)', maint: 'var(--maint)', out: 'var(--out)' };
+const DAYS = 30;
 
-// Screen 08. Admin only: the shell shows the no-permission page to anyone else, and the server answers 403.
-// Every number is a link into the asset list with that filter in the hash (the list reads it on load).
+// The first of the last 30 Riyadh days (today and the 29 before it), as the list's From filter takes it.
+const sinceDay = (): string => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Riyadh' }).format(new Date(Date.now() - (DAYS - 1) * 86_400_000));
+
+// Screen 08 (CR-05): panels in the style of an operations dashboard. Admin only: the shell shows the no-permission page to
+// anyone else, and the server answers 403. Every figure is a link into the asset list with that filter in the hash (the
+// list reads it on load).
 export function Dashboard() {
   const { t, lang, n } = useT();
   const [load, reload] = useLoad<DashboardData>('/api/dashboard');
-  const pct = (value: number) => (lang === 'ar' ? `${n(value)}٪` : `${value}%`);
+  const [mapLoad] = useLoad<MapPayload>('/api/assets/map');
+  const mapAssets = useMemo(() => (mapLoad.state === 'ready' ? decodeMapPayload(mapLoad.data) : []), [mapLoad]);
+  const name = (x: Named) => (lang === 'ar' ? x.name_ar : x.name_en);
 
   return (
     <>
@@ -30,19 +52,20 @@ export function Dashboard() {
       {load.state === 'error' && <ErrorBanner onRetry={reload} />}
       {load.state === 'loading' && <Skeleton />}
       {load.state === 'ready' && (
-        <div className="db-grid">
+        <div className="db">
           {load.data.total === 0 && (
-            <div className="ban i" role="status" data-test="state-empty">
+            <div className="ban i db-zero" role="status" data-test="state-empty">
               <Icon name="ph-chart-bar" />
               <p>{t('dash.zero')}</p>
             </div>
           )}
 
           <div className="db-kpis">
-            <Kpi testId="kpi-total" to="/assets#status=all" label={<span>{t('total_assets')}</span>} value={n(load.data.total)} />
+            <Kpi cls="total" testId="kpi-total" to="/assets#status=all" label={<span>{t('total_assets')}</span>} icon="ph-squares-four" value={n(load.data.total)} />
             {STATUSES.map((s) => (
               <Kpi
                 key={s}
+                cls={s}
                 testId={`kpi-${s}`}
                 to={`/assets#status=${s}`}
                 label={
@@ -52,70 +75,146 @@ export function Dashboard() {
                   </>
                 }
                 value={n(load.data.by_status[s])}
+                pct={share(load.data.by_status[s], load.data.total)}
               />
             ))}
+            <Kpi
+              cls="added"
+              testId="kpi-added"
+              to={`/assets#from=${sinceDay()}`}
+              label={<span>{t('dash.added_30d', { n: DAYS })}</span>}
+              icon="ph-plus"
+              value={n(load.data.added_30d)}
+            />
           </div>
 
-          <section className="db-card" aria-labelledby="db-t2" data-test="chart-status">
-            <h2 id="db-t2">{t('assets_by_status')}</h2>
-            <div className="db-stk" role="img" aria-label={t('dash.share')}>
-              {STATUSES.filter((s) => load.data.by_status[s] > 0).map((s) => (
-                <span key={s} className={`db-sgm ${SEGMENT[s]}`} style={{ flexGrow: load.data.by_status[s] }}>
-                  <StatusIcon status={s} />
-                </span>
-              ))}
-            </div>
-            <ul className="db-leg">
-              {STATUSES.map((s) => (
-                <li key={s}>
-                  <span className="st">
-                    <StatusIcon status={s} />
-                    <span>{t(statusLabelKey(s))}</span>
-                  </span>
-                  <span className="pc">{pct(share(load.data.by_status[s], load.data.total))}</span>
-                  <span className="vl">{n(load.data.by_status[s])}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <Panel cls="status" id="db-status" title={t('assets_by_status')} testId="chart-status">
+            <DonutChart
+              title={t('assets_by_status')}
+              totalLabel={t('dash.total')}
+              slices={STATUSES.map<DonutSlice>((s) => ({ key: s, label: t(statusLabelKey(s)), value: load.data.by_status[s], color: COLOR[s], status: s, to: `/assets#status=${s}` }))}
+            />
+          </Panel>
 
-          <section className="db-card" aria-labelledby="db-t3" data-test="chart-category">
-            <h2 id="db-t3">{t('assets_by_category')}</h2>
-            <ul className="db-bl">
-              {load.data.categories.map((c, i) => (
-                <li key={c.id}>
-                  <Link className="db-br" to={`/assets#category=${c.id}`} data-test="drill-category">
-                    <span className="tp">
-                      <span className="nm">
-                        <bdi>{lang === 'ar' ? c.name_ar : c.name_en}</bdi>
+          <Panel
+            cls="map"
+            id="db-map"
+            title={t('dash.map')}
+            testId="panel-map"
+            action={
+              <Link className="btn" to="/map" data-test="dash-map-open">
+                <span>{t('dash.map_open')}</span>
+                <Icon name="ph-caret-right" flip />
+              </Link>
+            }
+          >
+            <div className="db-mapbox">
+              <AssetMap
+                assets={mapAssets}
+                selectedId={null}
+                layers={{ province: false, municipality: false, sub_municipality: false, district: false }}
+                lang={lang}
+                label={t('dash.map')}
+                fit
+                onSelect={() => undefined}
+                onBoundaries={() => undefined}
+                onBasemapFailed={() => undefined}
+              />
+              <Link className="db-maplink" to="/map" aria-label={t('dash.map_open')} data-test="dash-map-link" />
+            </div>
+          </Panel>
+
+          <Panel cls="monthly" id="db-monthly" title={t('dash.monthly')} testId="panel-monthly">
+            <ColumnChart title={t('dash.monthly')} columns={load.data.monthly.map((m) => ({ key: m.month, value: m.count }))} />
+          </Panel>
+
+          <Panel cls="recent" id="db-recent" title={t('dash.recent')} testId="panel-recent">
+            {load.data.recent.length === 0 ? (
+              <p className="db-none">{t('dash.no_recent')}</p>
+            ) : (
+              <ul className="rc">
+                {load.data.recent.map((a) => (
+                  <li key={a.id}>
+                    <Link className="rc-r" to={`/assets/${a.id}`} data-test="recent-asset">
+                      <span className="ic">
+                        <StatusIcon status={a.status} />
                       </span>
-                      <span className="vl">{n(c.count)}</span>
-                    </span>
-                    <Icon name="ph-caret-right" flip />
-                    <span className="trk">
-                      <span className={`db-fl p${(i % 4) + 1}`} style={{ inlineSize: `${share(c.count, load.data.total)}%` }} />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+                      <span className="tx">
+                        <b>
+                          <bdi>{a.name}</bdi>
+                        </b>
+                        <small>
+                          <bdi dir="ltr">{lang === 'ar' ? a.asset_no.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]!) : a.asset_no}</bdi>
+                        </small>
+                      </span>
+                      <time dateTime={a.registered_at} title={formatDate(a.registered_at, lang)}>
+                        {formatGregorianOnly(a.registered_at, lang)}
+                      </time>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Panel>
+
+          <Panel cls="category" id="db-category" title={t('assets_by_category')} testId="chart-category">
+            <BarChart
+              tone="a"
+              rows={load.data.categories.map((c) => ({ key: c.id, label: <bdi>{name(c)}</bdi>, value: c.count, to: `/assets#category=${c.id}`, testId: 'drill-category' }))}
+            />
+          </Panel>
+
+          <Panel cls="muni" id="db-muni" title={t('dash.top_municipalities', { n: 10 })} testId="chart-municipality">
+            {load.data.by_municipality.length === 0 ? (
+              <p className="db-none">{t('dash.no_municipalities')}</p>
+            ) : (
+              <BarChart
+                tone="b"
+                rows={load.data.by_municipality.map((m) => ({ key: m.id, label: <bdi>{name(m)}</bdi>, value: m.count, to: `/assets#municipality=${m.id}`, testId: 'drill-municipality' }))}
+              />
+            )}
+          </Panel>
         </div>
       )}
     </>
   );
 }
 
-function Kpi({ testId, to, label, value }: { testId: string; to: string; label: React.ReactNode; value: string }) {
-  const { t } = useT();
+function Panel({ cls, id, title, testId, action, children }: { cls: string; id: string; title: string; testId: string; action?: ReactNode; children: ReactNode }) {
   return (
-    <Link className="db-card db-kpi" to={to} data-test={testId}>
-      <span className="lab">{label}</span>
-      <span className="num">{value}</span>
-      <span className="go">
-        <span>{t('dash.view')}</span>
-        <Icon name="ph-caret-right" flip />
+    <section className={`db-card db-p ${cls}`} aria-labelledby={id} data-test={testId}>
+      <header className="db-ph">
+        <h2 id={id}>{title}</h2>
+        {action}
+      </header>
+      <div className="db-pb">{children}</div>
+    </section>
+  );
+}
+
+function Kpi({ cls, testId, to, label, value, icon, pct }: { cls: string; testId: string; to: string; label: ReactNode; value: string; icon?: string; pct?: number }) {
+  const { t, lang, n } = useT();
+  return (
+    <Link className={`db-card db-kpi ${cls}`} to={to} data-test={testId}>
+      <span className="lab">
+        {icon && <Icon name={icon} />}
+        {label}
       </span>
+      <span className="num">{cls === 'added' ? <bdi dir="ltr">{`+${value}`}</bdi> : value}</span>
+      {pct !== undefined ? (
+        <span className="sh">
+          <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <rect className="t" width="100" height="6" />
+            <rect className="f" x={lang === 'ar' ? 100 - pct : 0} width={pct} height="6" />
+          </svg>
+          <span className="pc">{lang === 'ar' ? `${n(pct)}٪` : `${pct}%`}</span>
+        </span>
+      ) : (
+        <span className="go">
+          <span>{t('dash.view')}</span>
+          <Icon name="ph-caret-right" flip />
+        </span>
+      )}
     </Link>
   );
 }
@@ -123,27 +222,22 @@ function Kpi({ testId, to, label, value }: { testId: string; to: string; label: 
 function Skeleton() {
   const { t } = useT();
   return (
-    <div className="db-grid" aria-busy="true" aria-label={t('loading')} data-test="state-loading">
+    <div className="db" aria-busy="true" aria-label={t('loading')} data-test="state-loading">
       <div className="db-kpis">
-        {[0, 1, 2, 3].map((i) => (
-          <section key={i} className="db-card">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <section key={i} className="db-card db-kpi">
             <span className="sk" style={{ width: '60%' }} />
             <span className="sk" style={{ height: 32, width: '40%' }} />
           </section>
         ))}
       </div>
-      <section className="db-card">
-        <span className="sk" style={{ width: '35%' }} />
-        <span className="sk" style={{ height: 32, borderRadius: 16 }} />
-        <span className="sk" />
-        <span className="sk" />
-      </section>
-      <section className="db-card">
-        <span className="sk" style={{ width: '40%' }} />
-        <span className="sk" />
-        <span className="sk" />
-        <span className="sk" />
-      </section>
+      {['status', 'map', 'monthly', 'recent', 'category', 'muni'].map((c) => (
+        <section key={c} className={`db-card db-p ${c}`}>
+          <span className="sk" style={{ width: '35%' }} />
+          <span className="sk" style={{ height: 120, borderRadius: 16 }} />
+          <span className="sk" />
+        </section>
+      ))}
     </div>
   );
 }

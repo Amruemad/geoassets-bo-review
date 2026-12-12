@@ -161,7 +161,9 @@ def map_page(browser, lang: str, width: int, theme: str) -> None:
     check(f"[{tag}] map: clusters or markers drawn on a canvas", page.locator(".mapview canvas").count() >= 1)
     check(f"[{tag}] map: no horizontal scroll", not overflow(page))
     check(f"[{tag}] map: map container is not mirrored", page.evaluate("getComputedStyle(document.querySelector('.mapview')).direction") == "ltr")
-    check(f"[{tag}] map: four status chips", page.locator("[data-test=chips]:visible").first.locator("button").count() == 4)
+    check(f"[{tag}] map: no status chips outside the filter panel (CR-02)", page.locator("[data-test=chips]:visible").count() == 0)
+    fb = page.locator("[data-test=filter-button]:visible").first
+    check(f"[{tag}] map: the filter button is a toggle button, not a link (CR-01)", fb.evaluate("e => e.tagName") == "BUTTON" and fb.get_attribute("aria-expanded") == "false")
     # the tool stack is on the start side: right in Arabic, left in English
     box = page.get_by_test_id("ctrl-stack").bounding_box()
     start_ok = (box["x"] + box["width"] / 2 > width / 2) if lang == "ar" else (box["x"] + box["width"] / 2 < width / 2)
@@ -218,6 +220,10 @@ def map_page(browser, lang: str, width: int, theme: str) -> None:
         card.wait_for()
         check(f"[{tag}] map: asset card has View details", card.get_by_test_id("view-details").is_visible())
         page.wait_for_timeout(1500)
+        check(f"[{tag}] map: popup shows the district, municipality, registration date, coordinates and last edit", all(card.get_by_test_id(t).is_visible() for t in ("popup-district", "popup-municipality", "popup-registered", "popup-coordinates", "popup-edited")))
+        pop = page.locator(".mp-pop")
+        check(f"[{tag}] map: the popup is anchored on the map (it carries a side and stays inside the map)", pop.get_attribute("data-side") in ("above", "below") and pop.bounding_box()["y"] >= 60)
+        check(f"[{tag}] map: popup actions: View details, Edit (admin) and Zoom to", card.get_by_test_id("popup-edit").is_visible() and card.get_by_test_id("popup-zoom").is_visible())
         shot(page, f"06-map-card-{tag}")
         page.get_by_test_id("search").first.locator("input").fill("")
         page.wait_for_timeout(600)
@@ -230,14 +236,40 @@ def map_page(browser, lang: str, width: int, theme: str) -> None:
             row.click()
             page.locator("[data-test=sheet] [data-test=popup]").wait_for()
             page.wait_for_timeout(1500)
+            check(f"[{tag}] map: the phone sheet card has the same fields", all(page.locator("[data-test=sheet]").get_by_test_id(t).is_visible() for t in ("popup-district", "popup-municipality", "popup-registered", "popup-coordinates", "popup-edited")))
             shot(page, f"06-map-card-{tag}")
-    # status chip drives the map
-    chips = page.locator("[data-test=chips]:visible").first
+    # CR-01, CR-02: the filter button opens the filter panel on the map, and a status chip inside it drives the map
+    url_before = page.url
+    fb = page.locator("[data-test=filter-button]:visible").first
+    fb.click()
+    panel = page.get_by_test_id("filter-panel")
+    panel.wait_for()
+    check(f"[{tag}] map: the filter button opens the panel on the map, no navigation", page.url == url_before and fb.get_attribute("aria-expanded") == "true")
+    chips = panel.get_by_test_id("chips")
+    check(f"[{tag}] map: the panel holds four status chips (All and the three statuses)", chips.locator("button").count() == 4)
+    check(f"[{tag}] map: the panel has category, district, municipality and date fields", panel.get_by_test_id("category").count() == 1 and panel.get_by_test_id("district").count() == 1 and panel.get_by_test_id("municipality").count() == 1 and panel.get_by_test_id("date-from").count() == 1)
+    check(f"[{tag}] map: the panel shows the live count", bool(re.search(r"\d|[٠-٩]", panel.get_by_test_id("filter-count").inner_text())))
     chips.locator("button").nth(2).click()
     page.wait_for_timeout(1200)
     check(f"[{tag}] map: a status chip is pressed", chips.locator("button").nth(2).get_attribute("aria-pressed") == "true")
-    if theme == "light":
-        shot(page, f"06-map-chip-{tag}")
+    chips.locator("button").nth(3).click()
+    page.wait_for_timeout(800)
+    check(f"[{tag}] map: statuses are multi-select", chips.locator("button[aria-pressed=true]").count() == 2)
+    check(f"[{tag}] map: the filter button shows the active-filter count", fb.locator(".badge").count() == 1)
+    shot(page, f"06-map-filters-{tag}")
+    page.keyboard.press("Escape")
+    check(f"[{tag}] map: Esc closes the panel and the focus returns to the filter button", panel.count() == 0 and page.evaluate("document.activeElement && document.activeElement.getAttribute('data-test')") == "filter-button")
+    fb.click()
+    panel.wait_for()
+    fb.click()
+    check(f"[{tag}] map: a second press of the filter button closes the panel", panel.count() == 0)
+    fb.click()
+    panel.wait_for()
+    panel.get_by_test_id("filter-clear").click()
+    page.wait_for_timeout(800)
+    check(f"[{tag}] map: Clear filters empties the chips", panel.get_by_test_id("chips").locator("button[aria-pressed=true]").count() == 1)
+    panel.get_by_test_id("filter-close").click()
+    check(f"[{tag}] map: the close button closes the panel", panel.count() == 0)
     ctx.close()
 
 

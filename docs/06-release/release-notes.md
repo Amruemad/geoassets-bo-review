@@ -1,4 +1,16 @@
-# GeoAssets 1.0.0: release notes
+# GeoAssets 1.1.0: what changed since 1.0.0
+
+Release date: 2026-12-15. Package: `geoassets-1.1.0.zip`. BO change requests CR-01…CR-05 (D-091, D-092, TASK-022).
+
+- **Map filters on the map (CR-01, CR-02):** the filter button opens and closes a filter panel on the map (status multi-select, category, district, municipality, dates, live count) instead of opening the asset list. The status chips live inside the panel.
+- **Asset popup (CR-03):** selecting an asset opens a popup anchored on it with photo, number, name, status, category, district, municipality, registration date (Hijri and Gregorian), coordinates and last edit; actions View details, Edit (role-aware), Zoom to. Phones keep the bottom sheet with the same fields.
+- **Login (CR-04):** split screen on computers (form + satellite image of the Eastern Province coast), centred card on tablets, image band on phones; light and dark.
+- **Dashboard (CR-05):** panel layout in the style of ArcGIS Dashboards: KPI tiles, status donut chart, status-coloured map, assets by category, top 10 municipalities, registrations per month, recent assets. Every figure opens the filtered asset list. API `GET /api/dashboard` adds `by_municipality`, `monthly`, `added_30d`, `recent`.
+- Known data note: some municipality names in the BO map service have no or misspelt English names (for example "Damam Municipality"); the app shows the service data, falling back to Arabic (see DEF-003).
+
+---
+
+# GeoAssets 1.0.0: release notes (original)
 
 Release date: 2026-12-13. Package: `geoassets-1.0.0.zip`.
 
