@@ -24,8 +24,8 @@ Proposed section: 8 (messages) for `msg.*` keys that appear in the app. Keys als
 | 7 | msg.geofence_role_invalid | التقييد الجغرافي متاح لمستخدمي إدخال البيانات فقط | Geofencing applies to Data Entry users only |
 | 8 | msg.category_not_found | التصنيف غير موجود. | Category not found. |
 | 9 | msg.import_failed | توقف الاستيراد بسبب خطأ. الصفوف المحفوظة قبل الخطأ باقية. | The import stopped because of an error. Rows saved before the error are kept. |
-| 10 | msg.import_reason_too_large | حجم ملف CSV أكبر من ١٠ ميغابايت. | The CSV file is larger than 10 MB. |
-| 11 | msg.import_reason_upload_too_large | حجم الملفات معًا أكبر من ٥٠٠ ميغابايت. قسّم الاستيراد إلى عدة عمليات. | The files together are larger than 500 MB. Split the survey into several imports. |
+| 10 | msg.import_reason_too_large | حجم ملف CSV أكبر من ١٠ ميجابايت. | The CSV file is larger than 10 MB. |
+| 11 | msg.import_reason_upload_too_large | حجم الملفات معًا أكبر من ٥٠٠ ميجابايت. قسّم الاستيراد إلى عدة عمليات. | The files together are larger than 500 MB. Split the survey into several imports. |
 | 12 | msg.import_reason_too_many_rows | يحتوي الملف على أكثر من {n} صف. قسّمه إلى عدة ملفات. | The file has more than {n} rows. Split it into several files. |
 | 13 | msg.import_reason_no_rows | لا يحتوي الملف على صفوف بيانات. | The file has no data rows. |
 | 14 | msg.import_reason_semicolon | الأعمدة مفصولة بفواصل منقوطة. في إكسل اختر «حفظ باسم» ثم «CSV UTF-8 (Comma delimited)» أو «CSV (Comma delimited)». | The columns are separated by semicolons. In Excel, choose Save As, then "CSV UTF-8 (Comma delimited)" or "CSV (Comma delimited)". |
@@ -47,7 +47,7 @@ Proposed section: 8 (messages) for `msg.*` keys that appear in the app. Keys als
 | 30 | msg.import_outside_districts | الموقع خارج أحيائك المعيّنة: {districts}. | The location is outside your assigned districts: {districts}. |
 | 31 | msg.import_photo_missing | لم تُرفع الصورة «{file}». | The photo "{file}" was not uploaded. |
 | 32 | msg.import_photo_type | الصورة يجب أن تكون بصيغة JPG أو PNG. | The photo must be a JPG or PNG image. |
-| 33 | msg.import_photo_size | حجم الصورة أكبر من ١٠ ميغابايت. | The photo is larger than 10 MB. |
+| 33 | msg.import_photo_size | حجم الصورة أكبر من ١٠ ميجابايت. | The photo is larger than 10 MB. |
 | 34 | msg.import_duplicate | موجود مسبقًا برقم {assets}. لم يُحفظ. | Already exists as {assets}. Not saved. |
 | 35 | msg.import_saved_nearby | تم الحفظ. قريب من أصل من التصنيف نفسه برقم {assets}. | Saved. Near the same category asset {assets}. |
 | 36 | msg.import_no_photo | تم الحفظ بدون صورة. | Saved without a photo. |
@@ -104,6 +104,6 @@ Note: `msg.nearby_warning` in the glossary has a `{distance}` placeholder; the a
 
 ## D. Other terminology points found while writing the guide
 
-- **Unit spelling:** the app uses both "ميغابايت" (server messages, e.g. `msg.photo_size`) and "ميجابايت" (web labels, e.g. `import.size_mb`, `photo.rules`). The glossary uses "ميجابايت". Proposal: one form, "ميجابايت", everywhere, in both files. Raised as Q-072.
+- **Unit spelling:** resolved. The app now uses "ميجابايت" everywhere, as in the glossary (commit `9ffd9a2`, Q-072 closed).
 - **Geofencing message key:** Q-070 named `msg.geofence_role` with different text. Decision D-083 names `msg.geofence_role_invalid` with the text in section A row 7, and the app uses that. This proposal follows D-083 (the decision log wins).
 - **English labels in the switch:** the glossary lists `lang.en` "English" and `lang.ar` "العربية". The app shows both names on the switch; no key is needed.

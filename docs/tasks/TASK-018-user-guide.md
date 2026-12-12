@@ -6,8 +6,8 @@
 | Assignee | business-analyst (Haiku, D-082) |
 | Depends on | Phase 04 complete |
 | Can run in parallel with | TASK-017 |
-| Status | IN PROGRESS |
-| Time spent | start 2026-12-12 |
+| Status | APPROVED (Lead, 2026-12-13) |
+| Time spent | start 2026-12-12; Lead review ~0.4 h on 2026-12-13 |
 
 ## Goal
 A short task-based user guide for the three roles, in Arabic (primary) and English, using the built app's real wording.
@@ -29,7 +29,7 @@ Approved stories and glossary (`docs/01-business-analysis/`); screens README and
 - Handoff `docs/handoffs/HO-018b-ba-to-lead.md` (SUBMITTED).
 
 ## Acceptance checklist
-- [ ] Both languages complete and consistent; labels match the app exactly.
-- [ ] Every role's tasks covered; permissions stated correctly.
-- [ ] Screenshots referenced exist.
-- [ ] Short and task-based (no requirement IDs in the guide body).
+- [x] Both languages complete and consistent; labels match the app exactly.
+- [x] Every role's tasks covered; permissions stated correctly.
+- [x] Screenshots referenced exist.
+- [x] Short and task-based (no requirement IDs in the guide body).
