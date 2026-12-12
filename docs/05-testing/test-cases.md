@@ -351,7 +351,7 @@ Boundary fixture loaded (plan §5.4).
 | TC-182 | AC2 | viewer | — | Zoom in to street level over a cluster | Clusters split into single markers | E2E | P2 |
 | TC-183 (rev D-077) | AC3 | viewer | One asset per status | View markers on the map; open the legend with its small button (the `legend` area); in Arabic and English | 3 different colours **and** 3 different filled shapes; the legend card lists the 3 statuses (shape + label) in the UI language, with the marker and cluster explanations; the layers panel does not contain the legend | E2E | P1 |
 | TC-184 | AC4 | viewer | 1 soft-deleted asset | Map data `GET /api/assets/map`; view map | Deleted asset absent | API + E2E | P1 |
-| TC-185 | AC5 | viewer | Boundary layers off (the map-service host is checked in TC-198, TC-407) | HAR capture while panning, zooming, opening a popup, filtering | External hosts only Esri (basemap/SDK services) and none other; no request URL or body contains an asset number, name or coordinates of an asset; `Referer` = app origin only | E2E | P1 |
+| TC-185 | AC5 | viewer | Boundary layers off (the map-service host is checked in TC-198, TC-407) | HAR capture while panning, zooming, opening a popup, filtering | External hosts only Esri (basemap/SDK services) and none other; **with all four switches off, no request to the BO map service** (rev D-088: the layers are created on the first switch-on); after one switch is turned on, the BO host is requested; no request URL or body contains an asset number, name or coordinates of an asset; `Referer` = app origin only | E2E | P1 |
 | TC-186 (rev D-077) | AC6 | viewer | — | AC-UI for the map screen (both themes) | Map not mirrored; the tool stack (zoom in, zoom out, my location, layers) on the start side; the legend button and card translated and not overlapping the stack, chips or sheet at 360 px; filter chips show names only | E2E | P2 |
 
 ### US-025 · See an asset's data by selecting it on the map (Must)
@@ -384,7 +384,7 @@ Boundary fixture loaded (plan §5.4).
 | TC-200 | AC4 | viewer | — | Turn on Provinces; zoom to the Kingdom | 13 provinces outlined, incl. Al-Baha | E2E | P2 |
 | TC-201 | AC5 | viewer | English UI; a district with no English name in the service (pick one from the loader log) | Turn on Districts, zoom to it | Label shows its Arabic name | E2E | P2 |
 | TC-202 | AC6 | all | — | Look for any boundary edit tool on the map as each role; `POST`/`PUT`/`DELETE` on `/api/boundaries` | No edit tool; no write route except admin `POST /api/boundaries/refresh` (TC-401) | E2E + API | P2 |
-| TC-203 | AC7 | viewer | Block the map-service host (`page.route` abort) | Open the map; toggle layers; filter by district; `de2` saves at B-OL | Toggles show `msg.boundaries_unavailable`; assets, filters and geofence checks keep working | E2E | P1 |
+| TC-203 | AC7 | viewer | Block the map-service host (`page.route` abort) | Open the map; toggle layers; filter by district; `de2` saves at B-OL | Toggles show `msg.boundaries_unavailable` (rev D-088: the switches stay enabled and the retry happens on the next switch-on); assets, filters and geofence checks keep working | E2E | P1 |
 | TC-204 (rev D-077) | AC8 | viewer | — | AC-UI for the layers panel: bottom sheet on a phone, popover from its button on desktop, separate from the legend; both themes | Checklist passes | E2E | P2 |
 
 ---
@@ -819,7 +819,7 @@ Traces: FR-057, NFR-016, NFR-014. Playwright sets the device with `color_scheme=
 | TC-442 | NFR-003, D-077 | viewer | ENV-1, ENV-2 (touch) | For zoom in, zoom out, my location, layers button and legend button measure the visual box and the tap area (box or `::before`; `elementFromPoint` 21 px from the centre) | Tools visually about 36–40 px and the legend button 28–32 px; every tap area ≥ 44 × 44 px. (Phase 02 wireframe: legend hit area 42 px, see HO-019) | E2E | P2 |
 | TC-443 | NFR-014, D-077 | viewer | One asset per status | Read the chip row in AR and EN; press each chip | Chips: All, Good condition, Needs maintenance, Out of service; names only, no icon inside; pressed state by fill and `aria-pressed`; markers, list rows and legend still show shapes | E2E | P2 |
 | TC-444 | RC-12, D-077 | viewer | ENV-1…ENV-4, both themes | AC-UI of the tool stack, legend button and attribution | Stack on the start side (right in Arabic, left in English); no overlap with chips, sheet or the Esri attribution at 360 px; map not mirrored | E2E | P2 |
-| TC-445 | US-027 AC7, D-077 | viewer | Map-service host blocked (`page.route` abort) | Open the layers panel; open the legend | Panel shows `msg.boundaries_unavailable` with the switches disabled; the legend still works; assets and chips still work | E2E | P2 |
+| TC-445 | US-027 AC7, D-077 | viewer | Map-service host blocked (`page.route` abort) | Open the layers panel; open the legend | Panel shows `msg.boundaries_unavailable` (rev D-088: the switches stay enabled, a switch-on retries the load once after 2 s, the notice is not a block); the legend still works; assets and chips still work | E2E | P2 |
 
 ### Location picker (D-079) · US-010, US-014, US-016, US-017, US-039
 

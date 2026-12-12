@@ -6,8 +6,8 @@
 | Assignee | qa-engineer (Haiku, D-082) |
 | Depends on | HO-019b fixes (commit `9ffd9a2`), approved by Lead |
 | Can run in parallel with | TASK-020 (Arabic install guide), TASK-021 (release package) |
-| Status | IN PROGRESS |
-| Time spent | start 2026-12-13 |
+| Status | APPROVED (Lead, 2026-12-13) |
+| Time spent | agent ~34 min; Lead review + DEF-004 fix ~20 min |
 
 ## Goal
 Close Phase 05: retest the two fixed defects, run the P1 cases that were NOT RUN or BLOCKED by them, and update the results so the Lead can ask the BO for Phase 05 acceptance.

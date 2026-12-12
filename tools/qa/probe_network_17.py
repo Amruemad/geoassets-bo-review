@@ -5,7 +5,7 @@ Scenario A (TC-185, TC-198, TC-406, TC-407, TC-230-style console check): English
   Records every request host, the Referer sent to external hosts, any request URL that carries an asset number
   or a coordinate, every console error and page error, and every response >= 500.
 Scenario B (TC-203, TC-445): the BO map-service host is blocked (route abort). Map and list must keep working and
-  the boundary switches must show msg.boundaries_unavailable.
+  the boundary switches stay enabled and msg.boundaries_unavailable shows after a switch-on (D-088).
 
 Run:  PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe tools/qa/probe_network_17.py
 Evidence: docs/05-testing/evidence/p05/network-probe.json and TC-203-*.png screenshots.
@@ -129,8 +129,12 @@ def scenario_b(browser):
     page.locator('[data-test="map-page"]:visible').first.wait_for(timeout=20000)
     page.locator('[data-test="layers-button"]:visible').first.click()
     page.wait_for_timeout(3000)
+    # D-088: the layers are created on the first switch-on, so the blocked request happens when a switch is turned on;
+    # the switch stays enabled, the retry runs once after 2 s and then the notice shows (not a block)
+    page.locator('[data-test="layer-district"]:visible').first.click()
+    page.wait_for_timeout(7000)
     switch_disabled = page.locator('[data-test="layer-district"]:visible').first.is_disabled()
-    check("TC-203: district switch is disabled when the map service is blocked", switch_disabled)
+    check("TC-203 (D-088): district switch stays enabled when the map service is blocked", not switch_disabled)
     msg_text = "حدود الأحياء والبلديات غير متاحة حاليًا."
     en_text = "District and municipality boundaries are not available."
     shown = any(page.get_by_text(t).count() > 0 for t in (msg_text, en_text))

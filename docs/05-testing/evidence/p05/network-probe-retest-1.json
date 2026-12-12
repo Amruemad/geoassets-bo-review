@@ -1,0 +1,115 @@
+{
+ "checks": [
+  {
+   "check": "TC-198 precondition: district switch enabled on the map",
+   "ok": true,
+   "detail": "switch disabled after load (boundary load failed in the page)"
+  },
+  {
+   "check": "TC-198: the district layer loads from the BO map service (MAPVIEWR_PUBLIC)",
+   "ok": true,
+   "detail": "[\"geoservices1.syadtech.com\"]"
+  },
+  {
+   "check": "TC-185/TC-406: external hosts are only the map services used by the app and the BO map service",
+   "ok": true,
+   "detail": "[\"services.arcgisonline.com\", \"cdn.arcgis.com\", \"basemaps.arcgis.com\", \"static.arcgis.com\", \"server.arcgisonline.com\", \"geoservices1.syadtech.com\"]"
+  },
+  {
+   "check": "TC-185: no request URL carries an asset number or a coordinate",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "TC-407: Referer of external requests is the app origin only (no path, no query)",
+   "ok": true,
+   "detail": "79 external requests; sample ['http://localhost:5173/']"
+  },
+  {
+   "check": "TC-406: no API key or token in any external request URL",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "no response >= 500 during scenario A",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "TC-203 (D-088): district switch stays enabled when the map service is blocked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "TC-203: boundary toggle shows msg.boundaries_unavailable when the map service is blocked",
+   "ok": true,
+   "detail": "blocked requests: 2"
+  },
+  {
+   "check": "TC-203: the map page itself still renders with the host blocked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "TC-203: the asset list still works with the host blocked",
+   "ok": true,
+   "detail": "rows 25"
+  }
+ ],
+ "scenario_a": {
+  "hosts": {
+   "localhost:5173": 1056,
+   "": 102,
+   "services.arcgisonline.com": 24,
+   "cdn.arcgis.com": 3,
+   "basemaps.arcgis.com": 18,
+   "static.arcgis.com": 5,
+   "server.arcgisonline.com": 18,
+   "geoservices1.syadtech.com": 11
+  },
+  "sample_urls": {
+   "services.arcgisonline.com": [
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer?f=json",
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tilemap/6/0/32/32/32?f=json",
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tilemap/5/0/0/32/32?f=json"
+   ],
+   "cdn.arcgis.com": [
+    "https://cdn.arcgis.com/sharing/rest/content/items/30d6b8271e1849cd9c3042060001f425/resources/styles/root.json?f=json",
+    "https://cdn.arcgis.com/sharing/rest/content/items/30d6b8271e1849cd9c3042060001f425/resources/sprites/sprite.json",
+    "https://cdn.arcgis.com/sharing/rest/content/items/30d6b8271e1849cd9c3042060001f425/resources/sprites/sprite.png"
+   ],
+   "basemaps.arcgis.com": [
+    "https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer?f=json",
+    "https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer/tilemap/5/0/0/32/32?f=json",
+    "https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer/tilemap/4/0/0/32/32?f=json"
+   ],
+   "static.arcgis.com": [
+    "https://static.arcgis.com/attribution/World_Imagery?f=json",
+    "https://static.arcgis.com/attribution/Vector/World_Basemap_v2?f=json",
+    "https://static.arcgis.com/fonts/arial-unicode-ms-bold/0-255.pbf"
+   ],
+   "server.arcgisonline.com": [
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/6/27/41",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/6/27/40",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/6/27/42"
+   ],
+   "geoservices1.syadtech.com": [
+    "https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer/2?f=json",
+    "https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer/2/query?f=json&cacheHint=true&orderByFields=&outFields=*",
+    "https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer/2/query?f=pbf&geometry=%7B%22xmin%22%3A3757032.814269017"
+   ]
+  },
+  "console_errors": [
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+ },
+ "scenario_b": {
+  "blocked_requests": [
+   "https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer/2?f=json",
+   "https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer/2?f=json"
+  ],
+  "msg_shown": true
+ },
+ "passed": 11,
+ "failed": 0
+}

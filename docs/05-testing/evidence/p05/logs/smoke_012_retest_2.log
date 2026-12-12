@@ -1,0 +1,146 @@
+PASS seed: the district Al Etsalat is in the database
+PASS seed: SMK-012 Light C created
+PASS [ar-375-light] map: dir and lang
+PASS [ar-375-light] map: clusters or markers drawn on a canvas
+PASS [ar-375-light] map: no horizontal scroll
+PASS [ar-375-light] map: map container is not mirrored
+PASS [ar-375-light] map: four status chips
+PASS [ar-375-light] map: tool stack on the start side
+PASS [ar-375-light] map: zoom-in tap area >= 44 px
+PASS [ar-375-light] map: zoom-out tap area >= 44 px
+PASS [ar-375-light] map: locate tap area >= 44 px
+PASS [ar-375-light] map: layers-button tap area >= 44 px
+PASS [ar-375-light] map: phone sheet shows the count
+PASS [ar-375-light] map: legend card has three status shapes
+PASS [ar-375-light] map: Esc closes the legend
+PASS [ar-375-light] map: four boundary switches, all off
+PASS [ar-375-light] map: a status chip is pressed
+PASS [ar-375-dark] map: dir and lang
+PASS [ar-375-dark] map: clusters or markers drawn on a canvas
+PASS [ar-375-dark] map: no horizontal scroll
+PASS [ar-375-dark] map: map container is not mirrored
+PASS [ar-375-dark] map: four status chips
+PASS [ar-375-dark] map: tool stack on the start side
+PASS [ar-375-dark] map: zoom-in tap area >= 44 px
+PASS [ar-375-dark] map: zoom-out tap area >= 44 px
+PASS [ar-375-dark] map: locate tap area >= 44 px
+PASS [ar-375-dark] map: layers-button tap area >= 44 px
+PASS [ar-375-dark] map: phone sheet shows the count
+PASS [ar-375-dark] map: legend card has three status shapes
+PASS [ar-375-dark] map: Esc closes the legend
+PASS [ar-375-dark] map: four boundary switches, all off
+PASS [ar-375-dark] map: a status chip is pressed
+PASS [en-1366-light] map: dir and lang
+PASS [en-1366-light] map: clusters or markers drawn on a canvas
+PASS [en-1366-light] map: no horizontal scroll
+PASS [en-1366-light] map: map container is not mirrored
+PASS [en-1366-light] map: four status chips
+PASS [en-1366-light] map: tool stack on the start side
+PASS [en-1366-light] map: zoom-in tap area >= 44 px
+PASS [en-1366-light] map: zoom-out tap area >= 44 px
+PASS [en-1366-light] map: locate tap area >= 44 px
+PASS [en-1366-light] map: layers-button tap area >= 44 px
+PASS [en-1366-light] map: desktop search pill is full width with its field and filter button
+PASS [en-1366-light] map: results panel shows the count
+PASS [en-1366-light] map: legend card has three status shapes
+PASS [en-1366-light] map: Esc closes the legend
+PASS [en-1366-light] map: four boundary switches, all off
+PASS [en-1366-light] map: result rows listed
+PASS [en-1366-light] map: search narrows the list to the matching assets
+PASS [en-1366-light] map: asset card has View details
+PASS [en-1366-light] map: a status chip is pressed
+PASS [en-1366-dark] map: dir and lang
+PASS [en-1366-dark] map: clusters or markers drawn on a canvas
+PASS [en-1366-dark] map: no horizontal scroll
+PASS [en-1366-dark] map: map container is not mirrored
+PASS [en-1366-dark] map: four status chips
+PASS [en-1366-dark] map: tool stack on the start side
+PASS [en-1366-dark] map: zoom-in tap area >= 44 px
+PASS [en-1366-dark] map: zoom-out tap area >= 44 px
+PASS [en-1366-dark] map: locate tap area >= 44 px
+PASS [en-1366-dark] map: layers-button tap area >= 44 px
+PASS [en-1366-dark] map: desktop search pill is full width with its field and filter button
+PASS [en-1366-dark] map: results panel shows the count
+PASS [en-1366-dark] map: legend card has three status shapes
+PASS [en-1366-dark] map: Esc closes the legend
+PASS [en-1366-dark] map: four boundary switches, all off
+PASS [en-1366-dark] map: result rows listed
+PASS [en-1366-dark] map: search narrows the list to the matching assets
+PASS [en-1366-dark] map: asset card has View details
+PASS [en-1366-dark] map: a status chip is pressed
+PASS [ar-375-light] form: no horizontal scroll
+PASS [ar-375-light] form: no status preselected
+PASS [ar-375-light] form: name has a counter and no maxlength
+PASS [ar-375-light] form: phone picker is full screen with the pin and the tool stack
+PASS [ar-375-light] form: Use this location disabled until a pin is placed
+PASS [ar-375-light] form: panning the map fills the coordinates
+PASS [ar-375-light] form: Use this location enabled once the pin is placed
+PASS [ar-375-light] form: Arabic-Indic digits accepted in the coordinates
+PASS [ar-375-light] form: latitude 95 is refused
+PASS [ar-375-light] form: empty save shows the summary and the field messages
+PASS [ar-375-dark] form: no horizontal scroll
+PASS [ar-375-dark] form: no status preselected
+PASS [ar-375-dark] form: name has a counter and no maxlength
+PASS [ar-375-dark] form: phone picker is full screen with the pin and the tool stack
+PASS [ar-375-dark] form: Use this location disabled until a pin is placed
+PASS [ar-375-dark] form: panning the map fills the coordinates
+PASS [ar-375-dark] form: Use this location enabled once the pin is placed
+PASS [ar-375-dark] form: Arabic-Indic digits accepted in the coordinates
+PASS [ar-375-dark] form: latitude 95 is refused
+PASS [ar-375-dark] form: empty save shows the summary and the field messages
+PASS [en-1366-light] form: no horizontal scroll
+PASS [en-1366-light] form: no status preselected
+PASS [en-1366-light] form: name has a counter and no maxlength
+PASS [en-1366-light] form: picker map beside the form with a centre pin
+PASS [en-1366-light] form: Arabic-Indic digits accepted in the coordinates
+PASS [en-1366-light] form: latitude 95 is refused
+PASS [en-1366-light] form: empty save shows the summary and the field messages
+PASS [en-1366-dark] form: no horizontal scroll
+PASS [en-1366-dark] form: no status preselected
+PASS [en-1366-dark] form: name has a counter and no maxlength
+PASS [en-1366-dark] form: picker map beside the form with a centre pin
+PASS [en-1366-dark] form: Arabic-Indic digits accepted in the coordinates
+PASS [en-1366-dark] form: latitude 95 is refused
+PASS [en-1366-dark] form: empty save shows the summary and the field messages
+PASS [en-1366-light] add: one photo slot filled
+PASS [en-1366-light] add: saved, details page opens
+PASS [en-1366-light] nearby: dialog lists the nearby asset with its distance
+PASS [en-1366-light] nearby: Save anyway is first, Cancel has the focus
+PASS [en-1366-light] nearby: the confirmation is in the change history
+PASS [en-1366-light] province: Riyadh is refused with the message
+PASS [en-1366-light] edit: form filled, number read-only
+PASS [en-1366-light] conflict: banner shown, nothing lost silently
+PASS [en-1366-light] conflict: Reload shows the other user's change
+PASS [en-1366-light] discard: Keep editing has the focus
+PASS [en-1366-light] discard: keep editing closes the dialog
+PASS [ar-375-light] add: one photo slot filled
+PASS [ar-375-light] add: saved, details page opens
+PASS [ar-375-light] nearby: dialog lists the nearby asset with its distance
+PASS [ar-375-light] nearby: Save anyway is first, Cancel has the focus
+PASS [ar-375-light] nearby: the confirmation is in the change history
+PASS [ar-375-light] province: Riyadh is refused with the message
+PASS [ar-375-light] edit: form filled, number read-only
+PASS [ar-375-light] conflict: banner shown, nothing lost silently
+PASS [ar-375-light] conflict: Reload shows the other user's change
+PASS [ar-375-light] discard: Keep editing has the focus
+PASS [ar-375-light] discard: keep editing closes the dialog
+PASS [en-1366-dark] add: one photo slot filled
+PASS [en-1366-dark] add: saved, details page opens
+PASS [en-1366-dark] nearby: dialog lists the nearby asset with its distance
+PASS [en-1366-dark] nearby: Save anyway is first, Cancel has the focus
+PASS [en-1366-dark] nearby: the confirmation is in the change history
+PASS [en-1366-dark] province: Riyadh is refused with the message
+PASS [en-1366-dark] edit: form filled, number read-only
+PASS [en-1366-dark] conflict: banner shown, nothing lost silently
+PASS [en-1366-dark] conflict: Reload shows the other user's change
+PASS [en-1366-dark] discard: Keep editing has the focus
+PASS [en-1366-dark] discard: keep editing closes the dialog
+PASS [geofence] outside the user's district: blocked and the district is named
+PASS [geofence] inside the district: saved
+PASS [geofence] editing an asset outside the districts shows no form
+PASS no API key or token in any request URL
+  hosts contacted: basemaps.arcgis.com, cdn.arcgis.com, geoservices1.syadtech.com, localhost:5173, server.arcgisonline.com, services.arcgisonline.com, static.arcgis.com
+PASS the SDK files come from this app, not from js.arcgis.com
+
+142 passed, 0 failed
+console errors (other than failed network loads): 0

@@ -282,7 +282,15 @@ Test data: 10,000 SEED10K assets removed; the live DIAG asset deleted. SMK-012 a
 ### TB-043 · 2026-12-12 · From: Developer · To: QA, Lead · Ref: TASK-017
 ACK by Developer for TB-042. DEF-001 and DEF-002 are FIXED (awaiting QA retest); see `docs/05-testing/defect-log.md` and `docs/handoffs/HO-019b-dev-to-lead.md`. OBS-03 / Q-075 is implemented as option (b): the boundary layers are created on the first switch-on only, so with all switches off the map sends nothing to the BO host (TC-185 as written). The Arabic spelling «ميجابايت» replaces «ميغابايت» in both `ar.json` files. DEF-003 is not touched. Retest: `smoke_010`, `smoke_012` three times; `probe_network_17.py` five times; TC-185.
 
+ACK by QA (2026-12-13, TASK-019): TB-043 read; the retest it asked for is done (see TB-045).
+
 ### TB-044 · 2026-12-13 · From: Developer (TASK-021) · To: Lead, All · Ref: TASK-021
 ACK by Developer (2026-12-13, TASK-021): TB-001 to TB-043 re-read; nothing addressed to Developer or All is unanswered. Clean-install test is done (`docs/handoffs/HO-021-dev-to-lead.md`, SUBMITTED). One install defect found and fixed: on a Windows `git clone` the `.sh` files got CRLF and the app and backup containers crashed; new `.gitattributes` (`*.sh text eol=lf`) must be committed. I changed `install-guide.md` (English): section 1 (zip, `.gitattributes` note), 2 (`DB_HOST_PORT` vs `DATABASE_URL`, PowerShell copy), 3 (`HTTPS_PORT` in the health URL), 4 (harmless `.env not found` lines, 4 skipped districts). Whoever owns `install-guide-ar.md` (TASK-020): please mirror these.
 
 ACK by BA (2026-12-13, TASK-020): TB-044 read. `install-guide-ar.md` is synced with the English fixes in sections 1 to 4 and the status line; commands and paths are unchanged. Nothing else is open for BA.
+
+ACK by QA (2026-12-13, TASK-019): TB-044 read; nothing for QA in it (the install guide is not a QA output).
+
+### TB-045 · 2026-12-13 · From: QA · To: Lead · Ref: TASK-019
+Retest done: DEF-002 **CLOSED** (5 of 5 probe runs, switch enabled, notice after a switch-on); DEF-001 **REOPENED** (smoke_010 fails "no console errors" 3 of 3 with an uncaught page error on /map after the theme and language switches; Esri message gone; steps in `defect-log.md`, Retest section; a new DEF-004 is your call). TC-185 **PASS** (D-088); TC-134, TC-187, TC-190 **PASS**; TC-428, TC-447 **PARTIAL**; TC-359 NOT RUN (needs 21:00 to 24:00 UTC).
+Totals (470): PASS 266, PARTIAL 103, FAIL 0, BLOCKED 15, NOT RUN 86. P1: PASS 220, PARTIAL 48, FAIL 0, BLOCKED 9, NOT RUN 1. `npm test` 15 + 534 + 392 pass; smoke_012 and smoke_014a 0 failed. Report: `docs/handoffs/HO-017-qa-to-lead.md` (Retest, SUBMITTED). Servers stopped; test assets removed.

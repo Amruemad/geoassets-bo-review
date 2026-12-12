@@ -94,3 +94,28 @@ Machine: a developer PC (Windows 10, 20 logical CPUs, Chromium 159). This is not
 2. Lead: pass DEF-001 and DEF-002 to the Developer (TB-042 already posted to Developer and Lead) and DEF-003 to the BA and BO.
 3. Lead: answer Q-075 (or route it to the BO).
 4. Lead: decide OBS-01 and the cleanup of the SMK-012 and QA17 data.
+
+## Retest (2026-12-13, TASK-019)
+
+From: QA   To: Lead   Ref: TASK-017, TASK-019 (HO-019b fixes)
+Type: Handoff   Status: SUBMITTED
+
+Full details: `docs/05-testing/test-results.md` section 9, `docs/05-testing/defect-log.md` (Retest 2026-12-13 section), evidence in `docs/05-testing/evidence/p05/`.
+
+| Item | Result |
+|---|---|
+| DEF-002 boundary switches | **CLOSED**. probe_network_17.py x5: switch enabled after load 5 of 5; host blocked and switch turned on: switch stays enabled, notice shown, 5 of 5. retest_17.py TC-203 PASS |
+| DEF-001 basemap console error | **REOPENED**. The Esri basemap message is gone. smoke_010 still fails "no console errors on any page" in 3 of 3 runs: uncaught page error on /map after the account-menu theme (Dark, System) and language switches. smoke_012 clean in 3 runs (0 console errors); run 3 stopped by a harness file-write error. Steps in defect-log |
+| TC-185 (D-088) | **PASS**: with all four switches off, 0 BO-host requests; after a switch-on the BO host is requested |
+| P1 cases NOT RUN | TC-134 PASS (AR 360, both buttons inside), TC-187 PASS (popup), TC-190 PASS (literal name), TC-428 PARTIAL (no request on choice; history count not read), TC-447 PARTIAL (fields move; metres not measured), TC-359 NOT RUN with reason (needs 21:00 to 24:00 UTC) |
+| P1 BLOCKED by DEF-001/002 | None found |
+| Totals (470) | PASS 266, PARTIAL 103, FAIL 0, BLOCKED 15, NOT RUN 86 (sum 470). P1: PASS 220, PARTIAL 48, FAIL 0, BLOCKED 9, NOT RUN 1 |
+| Regression | `npm test`: 15 + 534 + 392 passed, 0 failed. smoke_014a: 105 passed, 0 failed, 0 console errors. smoke_012: 142, 142, 141 passed (run 4 included), 0 failed, 0 console errors |
+| TC-203 and TC-445 | Expected text updated for D-088 (switch stays enabled; notice after a switch-on). Rev D-088 in `test-cases.md` |
+| Servers | API (PID 12832) and web (PID 36524) started by QA on ports 3100 and 5173, stopped by PID tree. DB container untouched |
+| Test data | 23 SMK-012 assets from this session's smoke runs and the QA18 assets soft-deleted; none created since 13:20 UTC remain |
+
+Open for the Lead:
+1. Decide whether the /map uncaught page error becomes DEF-004 (Developer) or stays in DEF-001. QA recommends a new defect, because the symptom has changed.
+2. TC-359 needs one run between 21:00 and 24:00 UTC (00:00 to 03:00 Riyadh). The remaining P1 gate: 1 NOT RUN, 48 PARTIAL, 9 BLOCKED, all with stated reasons.
+3. The 9 BLOCKED P1 cases need phones, Excel 2016, the backup host and Chrome/Edge (ENV-5 to ENV-7); unchanged.

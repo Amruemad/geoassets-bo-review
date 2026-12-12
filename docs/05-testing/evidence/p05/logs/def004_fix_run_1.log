@@ -1,0 +1,139 @@
+PASS [ar-375-light] login: dir and lang
+PASS [ar-375-light] login: theme applied
+PASS [ar-375-light] login: language and theme switches visible
+PASS [ar-375-light] login: no horizontal scroll
+PASS [ar-375-light] login: wrong password message
+PASS [ar-375-light] login: lands on the map
+PASS [ar-375-light] users: list shows rows
+PASS [ar-375-light] users: one set of rows per layout
+PASS [ar-375-light] users: name with HTML is literal text
+PASS [ar-375-light] users: no horizontal scroll
+PASS [ar-375-light] users: admin sees all menu items (desktop) or More (phone)
+PASS [ar-375-light] user form: no geofence section before a role is chosen
+PASS [ar-375-light] user form: geofence section for Data Entry
+PASS [ar-375-light] user form: district list loaded or unavailable warning shown
+PASS [ar-375-light] user form: chips for chosen districts
+PASS [ar-375-light] user form: no horizontal scroll
+PASS [ar-375-light] user form: required errors shown
+PASS [ar-375-light] categories: three seed categories listed
+PASS [ar-375-light] categories: no horizontal scroll
+PASS [ar-375-light] category dialog: Save disabled over 60 with the message
+PASS [ar-375-light] category dialog: Esc closes it
+PASS [ar-375-light] account menu: theme, language and logout
+PASS [ar-375-light] logout: back at login without the session-ended message
+PASS [ar-375-dark] login: dir and lang
+PASS [ar-375-dark] login: theme applied
+PASS [ar-375-dark] login: language and theme switches visible
+PASS [ar-375-dark] login: no horizontal scroll
+PASS [ar-375-dark] login: wrong password message
+PASS [ar-375-dark] login: lands on the map
+PASS [ar-375-dark] users: list shows rows
+PASS [ar-375-dark] users: one set of rows per layout
+PASS [ar-375-dark] users: name with HTML is literal text
+PASS [ar-375-dark] users: no horizontal scroll
+PASS [ar-375-dark] users: admin sees all menu items (desktop) or More (phone)
+PASS [ar-375-dark] user form: no geofence section before a role is chosen
+PASS [ar-375-dark] user form: geofence section for Data Entry
+PASS [ar-375-dark] user form: district list loaded or unavailable warning shown
+PASS [ar-375-dark] user form: chips for chosen districts
+PASS [ar-375-dark] user form: no horizontal scroll
+PASS [ar-375-dark] user form: required errors shown
+PASS [ar-375-dark] categories: three seed categories listed
+PASS [ar-375-dark] categories: no horizontal scroll
+PASS [ar-375-dark] category dialog: Save disabled over 60 with the message
+PASS [ar-375-dark] category dialog: Esc closes it
+PASS [ar-375-dark] account menu: theme, language and logout
+PASS [ar-375-dark] logout: back at login without the session-ended message
+PASS [en-1366-light] login: dir and lang
+PASS [en-1366-light] login: theme applied
+PASS [en-1366-light] login: language and theme switches visible
+PASS [en-1366-light] login: no horizontal scroll
+PASS [en-1366-light] login: wrong password message
+PASS [en-1366-light] login: lands on the map
+PASS [en-1366-light] users: list shows rows
+PASS [en-1366-light] users: one set of rows per layout
+PASS [en-1366-light] users: name with HTML is literal text
+PASS [en-1366-light] users: no horizontal scroll
+PASS [en-1366-light] users: admin sees all menu items (desktop) or More (phone)
+PASS [en-1366-light] user form: no geofence section before a role is chosen
+PASS [en-1366-light] user form: geofence section for Data Entry
+PASS [en-1366-light] user form: district list loaded or unavailable warning shown
+PASS [en-1366-light] user form: chips for chosen districts
+PASS [en-1366-light] user form: no horizontal scroll
+PASS [en-1366-light] user form: required errors shown
+PASS [en-1366-light] categories: three seed categories listed
+PASS [en-1366-light] categories: no horizontal scroll
+PASS [en-1366-light] category dialog: Save disabled over 60 with the message
+PASS [en-1366-light] category dialog: Esc closes it
+PASS [en-1366-light] account menu: theme, language and logout
+PASS [en-1366-light] logout: back at login without the session-ended message
+PASS [en-1366-dark] login: dir and lang
+PASS [en-1366-dark] login: theme applied
+PASS [en-1366-dark] login: language and theme switches visible
+PASS [en-1366-dark] login: no horizontal scroll
+PASS [en-1366-dark] login: wrong password message
+PASS [en-1366-dark] login: lands on the map
+PASS [en-1366-dark] users: list shows rows
+PASS [en-1366-dark] users: one set of rows per layout
+PASS [en-1366-dark] users: name with HTML is literal text
+PASS [en-1366-dark] users: no horizontal scroll
+PASS [en-1366-dark] users: admin sees all menu items (desktop) or More (phone)
+PASS [en-1366-dark] user form: no geofence section before a role is chosen
+PASS [en-1366-dark] user form: geofence section for Data Entry
+PASS [en-1366-dark] user form: district list loaded or unavailable warning shown
+PASS [en-1366-dark] user form: chips for chosen districts
+PASS [en-1366-dark] user form: no horizontal scroll
+PASS [en-1366-dark] user form: required errors shown
+PASS [en-1366-dark] categories: three seed categories listed
+PASS [en-1366-dark] categories: no horizontal scroll
+PASS [en-1366-dark] category dialog: Save disabled over 60 with the message
+PASS [en-1366-dark] category dialog: Esc closes it
+PASS [en-1366-dark] account menu: theme, language and logout
+PASS [en-1366-dark] logout: back at login without the session-ended message
+PASS [Viewer-ar-375-light] phone: More tab absent
+PASS [Viewer-ar-375-light] /users shows the no-permission page
+PASS [Viewer-ar-375-light] /categories shows the no-permission page
+PASS [Viewer-ar-375-light] /import shows the no-permission page
+PASS [Viewer-ar-375-light] /assets/new shows the no-permission page
+PASS [Viewer-ar-375-light] /dashboard shows the no-permission page
+PASS [Viewer-ar-375-light] GET /api/users is 403
+PASS [Viewer-en-1366-dark] menu shows only allowed items
+PASS [Viewer-en-1366-dark] /users shows the no-permission page
+PASS [Viewer-en-1366-dark] /categories shows the no-permission page
+PASS [Viewer-en-1366-dark] /import shows the no-permission page
+PASS [Viewer-en-1366-dark] /assets/new shows the no-permission page
+PASS [Viewer-en-1366-dark] /dashboard shows the no-permission page
+PASS [Viewer-en-1366-dark] GET /api/users is 403
+PASS [Data Entry-ar-375-light] phone: More tab present
+PASS [Data Entry-ar-375-light] /users shows the no-permission page
+PASS [Data Entry-ar-375-light] /dashboard shows the no-permission page
+PASS [Data Entry-ar-375-light] /deleted shows the no-permission page
+PASS [Data Entry-ar-375-light] GET /api/users is 403
+PASS [Data Entry-en-1366-dark] menu shows only allowed items
+PASS [Data Entry-en-1366-dark] /users shows the no-permission page
+PASS [Data Entry-en-1366-dark] /dashboard shows the no-permission page
+PASS [Data Entry-en-1366-dark] /deleted shows the no-permission page
+PASS [Data Entry-en-1366-dark] GET /api/users is 403
+PASS logged out: /users goes to login with the session-ended message
+PASS logged out: after login the user lands on the page they asked for
+PASS flow: new geofenced user is created and the list shows it with a toast
+PASS flow: list shows geofencing on with 1 district
+PASS flow: edit form keeps the district chip
+PASS flow: weak new password is refused in the dialog
+PASS flow: password reset saved
+PASS flow: user deactivated
+PASS flow: user reactivated
+PASS flow: last active admin has the role lock and no Deactivate
+PASS flow: new category listed with 25 m
+PASS flow: duplicate name shows msg.category_exists
+PASS flow: distance typed in Arabic digits saved as 30
+PASS flow: delete confirmation focuses Cancel
+PASS flow: unused category deleted
+PASS theme: dark applied and saved on the device
+PASS theme: System follows the device (light here)
+PASS language: switch to English flips to ltr
+PASS language: remembered after reload
+RAW []
+PASS no console errors on any page
+
+136 passed, 0 failed; screenshots in C:\Projects\POC\docs\05-testing\evidence\p04\task-010

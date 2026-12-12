@@ -1,0 +1,9 @@
+
+> geoassets@0.1.0 db:reset:test
+> npm run db:reset:test -w @geoassets/server
+
+
+> @geoassets/server@0.1.0 db:reset:test
+> tsx --env-file-if-exists=../.env.test src/cli/reset-test-db.ts
+
+geoassets_test reset. Applied: 001_init.sql, 002_login_throttle.sql

@@ -1,0 +1,13 @@
+PASS setup: QA18 assets created (base, popup, literal name)  [201 201 201]
+PASS TC-185: switches off: no request to the BO map service  [0 requests; hosts ['basemaps.arcgis.com', 'cdn.arcgis.com', 'localhost:5173', 'server.arcgisonline.com', 'services.arcgisonline.com', 'static.arcgis.com']]
+PASS TC-185: no URL carries an asset number or a coordinate
+PASS TC-185: Referer is the app origin for external requests  [0 other referers]
+PASS TC-203: switch turned on with the host blocked: notice shown (msg.boundaries_unavailable)  [blocked requests 2, notice True]
+FAIL TC-203 (spec text): switch is disabled when unavailable  [enabled before True, enabled after the retries True: DEF-002 fix keeps it enabled; TC-203/TC-445 say disabled. Spec conflict for the Lead]
+PASS TC-134: Save anyway and Cancel fully inside the 360x740 viewport, no horizontal scroll  [boxes {'save-anyway': {'x': 25, 'y': 668, 'width': 144.25, 'height': 48}, 'cancel-nearby': {'x': 177.25, 'y': 670, 'width': 98.390625, 'height': 44}}; scroll 360 vs 360]
+PASS TC-187: popup shows asset number, name, category, status and thumbnail  [text: 'QA18 popup 152456\nGA-050240\nStreet lights\nGood condition\nView details'; images 1 (category and status text checked by reading the popup)]
+PASS TC-190: literal name shown as text, no injected img, no dialog  [text has literal True; injected img 0; dialogs []]
+PASS TC-428: choosing Dark sends no API write or theme request  [requests after the choice: []; device A theme dark; device B (light device, no saved choice) theme light]
+PASS TC-447: a tap changes the fields to a new point (east tap then north-west tap)  [start ,; after east tap 26.420000,50.172397; after north-west tap 26.456890,50.090000. Offset in metres not measured (pixel to coordinate not exposed)]
+
+10 passed, 1 failed

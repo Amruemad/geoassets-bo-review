@@ -6,9 +6,10 @@ Defects go to the Developer through the Lead (team board entry TB-042). DEF-003 
 
 | ID | Severity | Status | Owner | Summary | Evidence |
 |---|---|---|---|---|---|
-| DEF-001 | Minor | FIXED (awaiting QA retest) | Developer | Esri basemap "Imagery with Labels" (hybrid) fails to load and logs a console error on the map page | `evidence/p05/logs/smoke_010.log`, `smoke_012.log`, `console-probe.json` |
-| DEF-002 | Minor | FIXED (awaiting QA retest) | Developer | Boundary layer switches stay disabled after the map loads, in some runs | `evidence/p05/logs/probe_network_17_run1.log`, `probe_network_17_run2.log` |
+| DEF-001 | Minor | CLOSED (Lead decision 2026-12-13: basemap error gone in all runs; remaining page error split to DEF-004) | Developer | Esri basemap "Imagery with Labels" (hybrid) error on the map page. The basemap message is gone, but smoke_010 still fails "no console errors on any page" in 3 of 3 runs with an uncaught page error on /map | `evidence/p05/logs/smoke_010_retest_1..3.log`, `smoke_012_retest_1,2,4.log`, `diag_pageerror_010.log` |
+| DEF-002 | Minor | CLOSED (QA verified 2026-12-13) | Developer | Boundary layer switches stay disabled after the map loads, in some runs | `evidence/p05/logs/probe_network_17_run1.log`, `probe_network_17_run2.log`; retest `evidence/p05/logs/probe_network_retest_1..5.log`, `retest-17.json` |
 | DEF-003 | Minor | OPEN | BA and BO (map service) | English name of the Eastern Province is "Eastren Province" | `MapServer/14?f=json` on the BO map service (codedValues, code 105) |
+| DEF-004 | Minor | VERIFIED (Lead rerun 2026-12-13) | Developer (fixed by Lead) | Uncaught page error `_s` on /map after a theme or language switch: the asset layer is replaced before its layer view exists and `whenLayerView` rejects with no handler | `evidence/p05/logs/def004_fix_run_1..3.log`, `smoke_012_def004.log` |
 
 ## DEF-001 — Esri basemap console error on the map
 
@@ -61,3 +62,52 @@ Defects go to the Developer through the Lead (team board entry TB-042). DEF-003 
 ## Observations (not defects, for the Lead)
 
 These are recorded in `test-results.md` §7: OBS-01 (anonymous PATCH answers 405 instead of 401, TC-386), OBS-03 (the map reads the BO map-service metadata even with the boundary switches off; decision needed, see Q-075 in `open-questions.md`), and OBS-04 (the list total is 10,087 because earlier smoke assets remain).
+
+---
+
+## Retest 2026-12-13 (TASK-019, QA Engineer)
+
+Build: `app/` with the HO-019b fixes, dev servers on API port 3100 and web port 5173 (both started and stopped by QA). Test data: QA18 assets created by `tools/qa/retest_17.py` and soft-deleted again; SMK-012 assets created by this session's smoke_012 runs soft-deleted (23 assets). Nothing committed.
+
+### DEF-002 (boundary switches): CLOSED
+
+| Run | Check | Result |
+|---|---|---|
+| probe_network_17.py, runs 1 to 5 (scenario A, TC-198 precondition) | District switch enabled after the map loads | 5 of 5 enabled |
+| probe_network_17.py, runs 1 to 5 (scenario B, BO host blocked, switch turned on) | Switch stays enabled; `msg.boundaries_unavailable` shown after the retry | 5 of 5 (11 of 11 checks each run, 0 failed) |
+| retest_17.py (TC-203) | Same as scenario B, English 1366, with blocked-host request count | PASS (2 blocked requests, notice shown, switch enabled) |
+
+Note: the first batch of 5 runs had an out-of-date scenario B check (it expected a disabled switch and no switch-on). That check was updated to D-088 (the request happens on the first switch-on) and the 5 runs were repeated. Scenario A results of the first batch were 5 of 5 enabled as well.
+
+### DEF-001 (basemap console error): REOPENED
+
+| Run | Script | Result | Evidence |
+|---|---|---|---|
+| 1 | smoke_010.py | 135 passed, 1 failed: "no console errors on any page" | `logs/smoke_010_retest_1.log` |
+| 2 | smoke_010.py | 135 passed, 1 failed (same check) | `logs/smoke_010_retest_2.log` |
+| 3 | smoke_010.py | 135 passed, 1 failed (same check) | `logs/smoke_010_retest_3.log` |
+| 1 | smoke_012.py | 142 passed, 0 failed; 0 console errors | `logs/smoke_012_retest_1.log` |
+| 2 | smoke_012.py | 142 passed, 0 failed; 0 console errors | `logs/smoke_012_retest_2.log` |
+| 3 | smoke_012.py | Stopped before the end: a screenshot could not be written (`OSError: [Errno 22]` on `evidence/p04/task-012/06-map-sheet-list-ar-375-light.png`). Not a result; file-system error in the harness | `logs/smoke_012_retest_3.log` |
+| 4 | smoke_012.py | 141 passed, 0 failed; 0 console errors | `logs/smoke_012_retest_4.log` |
+
+What changed: the Esri message "Failed to load basemap" no longer appears in any run. What remains: smoke_010 fails in 3 of 3 runs on an uncaught page error with the message `_s` and no stack. `tools/qa/diag_pageerror_010.py` (a copy of smoke_010 that prints the page URL) shows that it is raised on **/map**, right after the account-menu theme switch to Dark and to System, and at the language switch (`PAGEERR-AT http://localhost:5173/map`, three times per run). The same three actions in a separate check (AR, 1366, 3 runs, `scratchpad` only) raised no error, so the trigger depends on the session state that smoke_010 has built up before the map steps. This is a different symptom from the one logged on 2026-12-12; the Lead can decide whether it becomes a new defect (DEF-004). Impact seen: none; the map and the switches keep working in every run.
+
+Steps to reproduce for the Developer:
+1. Run `.venv/Scripts/python.exe tools/qa/diag_pageerror_010.py` (dev servers up, `app/.env` with the smoke admin).
+2. Read the lines `PAGEERR-AT ... /map`. Each one follows a `theme:` or `language:` check of the switches check.
+3. Expected: no uncaught page error. Actual: one per theme or language switch on the map page.
+
+### Other observations of this retest (for the Lead)
+
+- The TC-203 expected note said "switch disabled" (written before D-088). The TC is updated in `test-cases.md` (rev D-088): the switch stays enabled and the notice shows. TC-445 (P2) is updated the same way.
+- TC-185 was run with all four switches off (0 BO-host requests) and with one switch turned on (BO host requested, see TC-203). Two script faults were fixed in `tools/qa/retest_17.py` (not app code): the login helper returned before the redirect to /map, so the first runs timed out on the map; and the cleanup searched with a parameter the API does not read, so leftovers from earlier runs caused 409 on setup. The canvas locator is now `[data-test="map"] canvas` (the element smoke_012 uses). The servers were up for every run.
+- TC-447: after two taps the latitude and longitude show `26.420000,50.172397` and then `26.456890,50.090000`. The value `50.090000` has no decimals beyond the first two. Not a defect by itself; the Developer may confirm this value is what the tap produced.
+- DEF-003 (BO map service, "Eastren Province") is unchanged and stays OPEN with the BO.
+
+## Lead decision and DEF-004 fix (2026-12-13)
+
+- **DEF-001 CLOSED.** Its symptom (Esri "Failed to load basemap") is gone in every retest run. The remaining page error has a different cause, so it is logged as **DEF-004**.
+- **DEF-004 cause:** in `app/web/src/map/AssetMap.tsx` a theme or language change rebuilds the asset layer; the promise `view.whenLayerView(oldLayer)` then rejects and had no `catch`. Every other map promise in the file already had one.
+- **Fix (Lead, 2 lines):** the chain now ends with `.catch(() => undefined)`; the inner wait is returned so it is covered too. Typecheck clean; web unit tests 392/392.
+- **Verification:** `diag_pageerror_010.py` ×3 → 136 passed, 0 failed, 0 page errors each (was 135/1 in 3 of 3 before); `smoke_012.py` ×1 → 142 passed, 0 console errors.

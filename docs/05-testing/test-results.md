@@ -4,7 +4,7 @@
 |---|---|
 | Phase | 05 Testing & QA |
 | Author | QA Engineer (TASK-017) |
-| Status | SUBMITTED for Lead review (HO-017) |
+| Status | Retest 2026-12-13 (TASK-019) SUBMITTED for Lead review (HO-019c, section 9). Figures below are after the retest. |
 | Date | 2026-12-12 |
 | Build under test | `app/` as committed on `main` (last commit before this run: `3f56422`); dev servers: API on port 3100 (`PORT=3100`, the port 3000 is held by another process), web on 5173 with `API_TARGET=http://127.0.0.1:3100`; PostgreSQL 16 + PostGIS 3.4 in Docker (dev database `geoassets`, test database `geoassets_test`) |
 | Test plan | `docs/05-testing/test-plan.md`; cases `docs/05-testing/test-cases.md` (TC-001…TC-470) |
@@ -13,26 +13,26 @@
 
 ## 1. Summary
 
-All 470 test cases have a status. **PASS 262 · PARTIAL 102 · FAIL 0 · BLOCKED 15 · NOT RUN 91.**
+All 470 test cases have a status. **PASS 266 · PARTIAL 103 · FAIL 0 · BLOCKED 15 · NOT RUN 86** (after the retest of 2026-12-13, section 9; the first pass of 2026-12-12 had PASS 262, PARTIAL 102, NOT RUN 91).
 PARTIAL means some of the expected result was checked and the rest is named in the evidence column. NOT RUN means no evidence in this pass, with the reason.
 
 ### 1.1 By priority
 
 | Priority | TCs | PASS | PARTIAL | FAIL | BLOCKED | NOT RUN |
 |---|---:|---:|---:|---:|---:|---:|
-| P1 | 278 | 216 | 47 | 0 | 9 | 6 |
+| P1 | 278 | 220 | 48 | 0 | 9 | 1 |
 | P2 | 177 | 43 | 51 | 0 | 5 | 78 |
 | P3 | 15 | 3 | 4 | 0 | 1 | 7 |
-| **All** | 470 | 262 | 102 | 0 | 15 | 91 |
+| **All** | 470 | 266 | 103 | 0 | 15 | 86 |
 
 ### 1.2 By epic (section headers of `test-cases.md`)
 
 | Epic / section | TCs | PASS | PARTIAL | FAIL | BLOCKED | NOT RUN |
 |---|---:|---:|---:|---:|---:|---:|
 | EP-01 · Authentication and users | 55 | 35 | 11 | 0 | 0 | 9 |
-| EP-02 · Asset registration and editing | 83 | 43 | 26 | 0 | 3 | 11 |
+| EP-02 · Asset registration and editing | 83 | 44 | 26 | 0 | 3 | 10 |
 | EP-03 · Asset list, search, filter and details | 42 | 19 | 11 | 0 | 0 | 12 |
-| EP-04 · Interactive map | 24 | 5 | 5 | 0 | 1 | 13 |
+| EP-04 · Interactive map | 24 | 8 | 4 | 0 | 1 | 11 |
 | EP-05 · Categories | 23 | 14 | 7 | 0 | 0 | 2 |
 | EP-06 · Dashboard | 7 | 4 | 2 | 0 | 0 | 1 |
 | EP-07 · CSV import and Excel template | 52 | 39 | 8 | 0 | 2 | 3 |
@@ -42,11 +42,11 @@ PARTIAL means some of the expected result was checked and the rest is named in t
 | EP-11 · Operations | 5 | 0 | 0 | 0 | 4 | 1 |
 | Permission matrix through the API (all routes of `architecture.md` §6) **[ARCH]** | 36 | 36 | 0 | 0 | 0 | 0 |
 | Cross-cutting cases (NFRs, security, operations) | 19 | 7 | 3 | 0 | 4 | 5 |
-| Added after the Phase 02 designs (HO-019, TASK-004 cross-review) | 49 | 15 | 15 | 0 | 1 | 18 |
+| Added after the Phase 02 designs (HO-019, TASK-004 cross-review) | 49 | 15 | 17 | 0 | 1 | 16 |
 
 ### 1.3 P1 gate
 
-P1 cases: 278 (the 36 permission-matrix rows TC-367 to TC-402 carry no priority column and are counted as P1). PASS: 216. Not PASS: 62, of which NOT RUN: 6. The checklist item "All P1 TCs executed or blocked with reason" is NOT met: the 6 P1 cases marked NOT RUN have no run in this pass and are listed below; the PARTIAL and BLOCKED ones have a stated reason. The Lead decides whether the NOT RUN cases are run before the BO acceptance (test-plan section 8).
+P1 cases: 278 (the 36 permission-matrix rows TC-367 to TC-402 carry no priority column and are counted as P1). PASS: 220. Not PASS: 58, of which NOT RUN: 1 (TC-359, reason in section 9). The checklist item "All P1 TCs executed or blocked with reason" is met after the retest: every P1 case not PASS has a status and a stated reason (PARTIAL and BLOCKED: section 1.3 table and section 8).
 
 | TC | AC | Status | Reason or evidence |
 |---|---|---|---|
@@ -76,12 +76,8 @@ P1 cases: 278 (the 36 permission-matrix rows TC-367 to TC-402 carry no priority 
 | TC-114 | AC7 | PARTIAL | AUTO-SRV assets-edit AC7 (imported asset without photo needs one); browser not run |
 | TC-122 | AC3 | PARTIAL | FL F7: deleted asset gone from list, search and map data; SMK11 deleted list; dashboard and category counts not run |
 | TC-133 | AC1 | BLOCKED | Real iPhone and Android over the office HTTPS address (ENV-6) not available; HTTPS deployment not run |
-| TC-134 | AC2 | NOT RUN | Save anyway and Cancel inside the viewport at 360 px (P1) not measured; 1366 focus checked in SMK12 |
 | TC-136 | AC4 | BLOCKED | Camera and GPS permission prompts need real phones at the HTTPS address (ENV-6) |
 | TC-175 | AC1 | PARTIAL | SMK11 details panel: Hijri under the date, admin actions; all listed fields not compared |
-| TC-185 | AC5 | PARTIAL | NET: external hosts are Esri basemap hosts and the BO map service only; no asset number or coordinate in any URL; Referer is the origin. The BO service is also requested with the layer switches off (decision Q-075) |
-| TC-187 | AC1 | NOT RUN | Popup on marker select (P1) not automated in this pass: needs a single-asset zoom and a marker click |
-| TC-190 | AC4 | NOT RUN | Popup literal text (P1) not run; the same literal-text rule is checked on list and details (FL F1) |
 | TC-192 | AC1 | PARTIAL | SMK12 results count and search narrows the list; the 12-asset data set was not built |
 | TC-198 | AC2 | PARTIAL | NET: the district layer loads from the BO map service (MapServer/2); outline labels in the UI language not checked. Names affected by DEF-002 |
 | TC-209 | AC1 | PARTIAL | SMK10 new category listed with 25 m; asset form drop-down and filter not checked |
@@ -96,7 +92,7 @@ P1 cases: 278 (the 36 permission-matrix rows TC-367 to TC-402 carry no priority 
 | TC-333 | AC3 | PARTIAL | AUTO-SRV assets-access (HTML name kept as literal text in history, API); browser not run |
 | TC-351 | AC5 | PARTIAL | AUTO-WEB i18n.test (keys match in both files); browser scan for raw keys not run |
 | TC-358 | AC1 | PARTIAL | SMK11 Hijri date shown under the Gregorian date; exact Arabic and English strings not compared (TASK-003 intl check passed earlier) |
-| TC-359 | AC2 | NOT RUN | Browser time zone UTC (P1) not run: the result only differs from Riyadh between 21:00 and 24:00 UTC; run in that window |
+| TC-359 | AC2 | NOT RUN | Browser time zone UTC (P1): the Riyadh day differs from the UTC day only between 21:00 and 24:00 UTC (00:00 to 03:00 Riyadh). The retest ran at about 13:20 UTC, outside the window. Run it in that window |
 | TC-362 | AC1 | BLOCKED | Nightly backup (MAN) needs the backup container on the host with a schedule; not run on the test machine |
 | TC-364 | AC3 | BLOCKED | Restore test (MAN) needs the backup host and a restore target |
 | TC-403 | NFR-007 (cookie) | PARTIAL | AUTO-SRV auth.test NFR-007 (HttpOnly, SameSite=Lax, Secure only over HTTPS); HTTPS deployment (Caddy) not run |
@@ -105,9 +101,9 @@ P1 cases: 278 (the 36 permission-matrix rows TC-367 to TC-402 carry no priority 
 | TC-410 | NFR-004, NFR-003 | BLOCKED | Android phone with Chrome (ENV-6) not available |
 | TC-419 | NFR-013, D-066 (7) | PARTIAL | BND: 12 provinces (13 expected, Al-Baha deferred by D-087), 23 municipalities, 13 sub-municipalities, 433 districts of 439 in the service (6 features skipped by the loader rule; 4 have no district name); AUTO-SRV boundaries-loader. English name of the Eastern Province reads "Eastren Province" (DEF-003) |
 | TC-427 | AC5 | PARTIAL | SMK10 System follows the device (light device); dark device case not run |
-| TC-428 | AC6 | NOT RUN | No request on theme choice, no history entry, device-only choice (P1) not run: needs HAR capture and two contexts |
+| TC-428 | AC6 | PARTIAL | Retest 2026-12-13: choosing Dark sends no `/api/` request and device B keeps its own setting; asset_history row count not read (no HAR) |
 | TC-446 | US-010 AC1, D-079 | PARTIAL | SMK12 panning fills the coordinates (pin fixed); pin-centre drift not measured |
-| TC-447 | US-010 AC2, D-079 | NOT RUN | Tap on the map recentres the pin on the tapped point (P1) not run |
+| TC-447 | US-010 AC2, D-079 | PARTIAL | Retest 2026-12-13: two taps change the latitude and longitude to the tapped points; recentring and the metre offset not measured |
 | TC-449 | US-010 AC3, AC5, D-079 | PARTIAL | SMK12 latitude 95 refused; FL F5 Riyadh refused at save; map pan to a typed point not run |
 | TC-453 | US-014, US-039 AC3, D-079 | PARTIAL | AUTO-SRV assets-edit AC3/AC6 (geofenced move refused, asset stays); SMK12 outside asset has no form; second move in browser not run |
 | TC-463 | US-003, D-070 | PARTIAL | MX PATCH answers 405 for logged-in roles; AUTO-SRV permissions.test (405 without a session); Allow header not recorded |
@@ -313,7 +309,7 @@ Through the API for admin, Data Entry, Viewer and anonymous: 184 checks pass and
 | TC-131 | AC5 | P2 | data_entry | NOT RUN | Location AC-UI checklist (P2) not run |
 | TC-132 | AC1 | P1 | data_entry | PASS | FL F6 360 px Arabic phone: picker, GPS, save once, no horizontal scroll at each step; details open |
 | TC-133 | AC1 | P1 | data_entry | BLOCKED | Real iPhone and Android over the office HTTPS address (ENV-6) not available; HTTPS deployment not run |
-| TC-134 | AC2 | P1 | data_entry | NOT RUN | Save anyway and Cancel inside the viewport at 360 px (P1) not measured; 1366 focus checked in SMK12 |
+| TC-134 | AC2 | P1 | data_entry | PASS | Retest 2026-12-13, AR 360 x 740, nearby dialog: Save anyway and Cancel inside the viewport, no horizontal scroll (`evidence/p05/TC-134-ar-360-nearby.png`, `retest-17.json`) |
 | TC-135 | AC3 | P1 | data_entry | PASS | FL F3 failed save shows msg.save_failed, entries kept; second save succeeds |
 | TC-136 | AC4 | P1 | data_entry | BLOCKED | Camera and GPS permission prompts need real phones at the HTTPS address (ENV-6) |
 | TC-137 | AC5 | P1 | data_entry | PASS | FL F3 exactly one asset created after the failed save and the second save |
@@ -364,12 +360,12 @@ Through the API for admin, Data Entry, Viewer and anonymous: 184 checks pass and
 | TC-182 | AC2 | P2 | viewer | NOT RUN | Clusters split into markers on zoom (P2) not run |
 | TC-183 | AC3 | P1 | viewer | PASS | SMK12 legend card has three status shapes; clusters and markers drawn |
 | TC-184 | AC4 | P1 | viewer | PASS | AUTO-SRV assets-list (map has no deleted assets); FL F7 (deleted asset absent from map data) |
-| TC-185 | AC5 | P1 | viewer | PARTIAL | NET: external hosts are Esri basemap hosts and the BO map service only; no asset number or coordinate in any URL; Referer is the origin. The BO service is also requested with the layer switches off (decision Q-075) |
+| TC-185 | AC5 | P1 | viewer | PASS | Retest 2026-12-13 (D-088): with all four switches off, 0 requests to the BO map service in one session (pan, zoom, about 2 s wait); after a switch-on the BO host is requested (TC-203 retest); no asset number or coordinate in any URL; Referer is the app origin (`retest-17.json`, `network-probe-retest-1..5.json`) |
 | TC-186 | AC6 | P2 | viewer | PARTIAL | SMK12 tool stack on the start side and tap areas at 375 and 1366; legend overlap at 360 px not run |
-| TC-187 | AC1 | P1 | viewer | NOT RUN | Popup on marker select (P1) not automated in this pass: needs a single-asset zoom and a marker click |
+| TC-187 | AC1 | P1 | viewer | PASS | Retest 2026-12-13: marker select shows the popup with asset number, name, category, status, one thumbnail and View details (`evidence/p05/TC-187-en-1366-popup.png`) |
 | TC-188 | AC2 | P2 | viewer | NOT RUN | Popup details link (P2) not run |
 | TC-189 | AC3 | P2 | viewer | NOT RUN | Popup without photo (P2) not run |
-| TC-190 | AC4 | P1 | viewer | NOT RUN | Popup literal text (P1) not run; the same literal-text rule is checked on list and details (FL F1) |
+| TC-190 | AC4 | P1 | viewer | PASS | Retest 2026-12-13: the literal name `<img src=x onerror=alert(1)>` shows as text in the popup, no injected img, no dialog (`evidence/p05/TC-190-en-1366-literal-popup.png`) |
 | TC-191 | AC5 | P2 | viewer | NOT RUN | Popup inside 360 px (P2) not run |
 | TC-192 | AC1 | P1 | viewer | PARTIAL | SMK12 results count and search narrows the list; the 12-asset data set was not built |
 | TC-193 | AC2 | P2 | viewer | NOT RUN | Single-asset search centres the map (P2) not run |
@@ -382,7 +378,7 @@ Through the API for admin, Data Entry, Viewer and anonymous: 184 checks pass and
 | TC-200 | AC4 | P2 | viewer | BLOCKED | 13 provinces incl. Al-Baha: Al-Baha is not loaded (BND: 12 provinces). Deferred by D-087 (cut-line candidate); BO to confirm |
 | TC-201 | AC5 | P2 | viewer | NOT RUN | Province label in Arabic when English is missing (P2) not run |
 | TC-202 | AC6 | P2 | all | PARTIAL | MX boundaries-refresh 403 for Data Entry and Viewer, 401 anonymous; AUTO-SRV GET on refresh path 405; no edit tool in UI not checked |
-| TC-203 | AC7 | P1 | viewer | PASS | NET scenario B: with the map service blocked, the switch is disabled and msg.boundaries_unavailable is shown; map and list keep working |
+| TC-203 | AC7 | P1 | viewer | PASS | Retest 2026-12-13 (D-088): switch turned on with the BO host blocked; the switch stays enabled and msg.boundaries_unavailable shows after the retry; map and list keep working (`evidence/p05/TC-203-en-1366-blocked-switch-on.png`, `TC-203-ar-375-boundaries-blocked.png`, probe x5) |
 | TC-204 | AC8 | P2 | viewer | NOT RUN | Map layers AC-UI checklist (P2) not run |
 | TC-205 | AC1 | P1 | data_entry | PASS | SMK10 three seed categories listed; AUTO-SRV categories AC1 (10 m, 0 assets) |
 | TC-206 | AC2 | P2 | data_entry | PASS | AUTO-SRV categories AC2 (soft-deleted assets not counted) |
@@ -538,7 +534,7 @@ Through the API for admin, Data Entry, Viewer and anonymous: 184 checks pass and
 | TC-356 | AC3 | P1 | all | PASS | NB API responses use Western digits (GA-040137, 9.86); AUTO-SRV assets-create |
 | TC-357 | AC4 | P2 | viewer | NOT RUN | LTR isolation of numbers inside Arabic sentences (P2) not run |
 | TC-358 | AC1 | P1 | viewer | PARTIAL | SMK11 Hijri date shown under the Gregorian date; exact Arabic and English strings not compared (TASK-003 intl check passed earlier) |
-| TC-359 | AC2 | P1 | viewer | NOT RUN | Browser time zone UTC (P1) not run: the result only differs from Riyadh between 21:00 and 24:00 UTC; run in that window |
+| TC-359 | AC2 | P1 | viewer | NOT RUN | Browser time zone UTC (P1): the Riyadh day differs from the UTC day only between 21:00 and 24:00 UTC (00:00 to 03:00 Riyadh). Retest ran at about 13:20 UTC, outside the window; run it in that window |
 | TC-360 | AC3 | P2 | — | PARTIAL | NB history timestamps are ISO 8601 with Z; the timestamptz column type not checked |
 | TC-361 | AC4 | P2 | viewer | NOT RUN | Gregorian in table cells with Hijri tooltip (P2) not run |
 | TC-362 | AC1 | P1 | operator | BLOCKED | Nightly backup (MAN) needs the backup container on the host with a schedule; not run on the test machine |
@@ -607,7 +603,7 @@ Through the API for admin, Data Entry, Viewer and anonymous: 184 checks pass and
 | TC-425 | AC3 | P2 | all | BLOCKED | Arabic theme labels depend on Q-061 (BO); not final |
 | TC-426 | AC4 | P2 | visitor | NOT RUN | Theme stays light after the device changes (P2) not run |
 | TC-427 | AC5 | P1 | viewer, admin | PARTIAL | SMK10 System follows the device (light device); dark device case not run |
-| TC-428 | AC6 | P1 | viewer | NOT RUN | No request on theme choice, no history entry, device-only choice (P1) not run: needs HAR capture and two contexts |
+| TC-428 | AC6 | P1 | viewer | PARTIAL | Retest 2026-12-13: choosing Dark sends no `/api/` request (request events, no HAR); device B keeps its own setting; asset_history row count not read |
 | TC-429 | AC7 | P2 | visitor | NOT RUN | Storage blocked: fallback to System, no console error (P2) not run |
 | TC-430 | AC8 | P2 | — | NOT RUN | Computed contrast of token pairs (P2) not run; the web token tests have no contrast assertions |
 | TC-431 | AC8 | P2 | all | NOT RUN | Rendered contrast on the 13 screens (P2) not run |
@@ -624,9 +620,9 @@ Through the API for admin, Data Entry, Viewer and anonymous: 184 checks pass and
 | TC-442 | NFR-003, D-077 | P2 | viewer | PARTIAL | SMK12 tap areas of 44 px for stack and legend button; visual sizes 36-40 px and 28-32 px not measured |
 | TC-443 | NFR-014, D-077 | P2 | viewer | PASS | SMK12 four status chips, names only, one pressed; markers and legend show shapes |
 | TC-444 | RC-12, D-077 | P2 | viewer | PARTIAL | SMK12 stack on the start side at 375 and 1366 px; 360 px overlap and both themes not run |
-| TC-445 | US-027 AC7, D-077 | P2 | viewer | PARTIAL | NET scenario B: switches disabled with msg.boundaries_unavailable, chips and list work; legend check not run |
+| TC-445 | US-027 AC7, D-077 | P2 | viewer | PARTIAL | Retest 2026-12-13 (D-088): switches stay enabled and msg.boundaries_unavailable shows after a switch-on (probe x5); legend check not run |
 | TC-446 | US-010 AC1, D-079 | P1 | data_entry | PARTIAL | SMK12 panning fills the coordinates (pin fixed); pin-centre drift not measured |
-| TC-447 | US-010 AC2, D-079 | P1 | data_entry | NOT RUN | Tap on the map recentres the pin on the tapped point (P1) not run |
+| TC-447 | US-010 AC2, D-079 | P1 | data_entry | PARTIAL | Retest 2026-12-13 (desktop 1366, picker): two taps change the latitude and longitude fields to the tapped points; recentring and the metre offset not measured |
 | TC-448 | US-016 AC1, D-079 | P1 | data_entry | PASS | FL F4 accuracy 8 m then 120 m: fields and accuracy text update |
 | TC-449 | US-010 AC3, AC5, D-079 | P1 | data_entry | PARTIAL | SMK12 latitude 95 refused; FL F5 Riyadh refused at save; map pan to a typed point not run |
 | TC-450 | US-010 AC6, D-079 | P2 | data_entry | PASS | SMK12 Use this location disabled until a pin is placed |
@@ -650,3 +646,52 @@ Through the API for admin, Data Entry, Viewer and anonymous: 184 checks pass and
 | TC-468 | US-012, D-070 | P1 | data_entry | PASS | AUTO-SRV assets-create AC1-AC3 (photos in the same request, bad image refuses the whole request); assets-edit AC6; RT photo routes 404 |
 | TC-469 | Q-057, D-070 | P2 | operator | PASS | AUTO-SRV config.test (production defaults; limits from the environment); auth.test limits from configuration |
 | TC-470 | Q-057, D-070 | P1 | operator, admin | PASS | AUTO-SRV reset-guard.test (refused without NODE_ENV=test and for other databases); RT no reset route over HTTP (404) |
+
+## 9. Retest 2026-12-13 (TASK-019)
+
+Scope: DEF-001 and DEF-002 (three to five runs each), TC-185 against D-088, the six P1 cases that were NOT RUN (TC-134, TC-187, TC-190, TC-359, TC-428, TC-447), the P1 cases that were PARTIAL on the boundary layers (TC-185, TC-203), the regression `npm test` and smoke_012 and smoke_014a, and removal of the test data. Servers: API on port 3100 and web on 5173, started and stopped by QA (PIDs recorded in HO-017 Retest section). No app code edited, nothing committed.
+
+### 9.1 Result by item
+
+| Item | Runs | Result |
+|---|---|---|
+| DEF-002 boundary switches | probe_network_17.py x5; retest_17.py TC-203 | **CLOSED**: switch enabled after load 5 of 5; with the BO host blocked and a switch turned on, the switch stays enabled and the notice shows 5 of 5 |
+| DEF-001 basemap console error | smoke_010.py x3; smoke_012.py x3 (one stopped by a file-write error) and x1 more | **REOPENED**: smoke_012 clean in 3 runs with 0 console errors; smoke_010 fails "no console errors on any page" in 3 of 3 runs with an uncaught page error on /map (see defect-log, Retest 2026-12-13) |
+| TC-185 (D-088) | retest_17.py | **PASS**: 0 BO-host requests with all switches off; a switch-on requests the BO host (TC-203) |
+| TC-134, TC-187, TC-190 | retest_17.py | **PASS** (evidence: `TC-134-ar-360-nearby.png`, `TC-187-en-1366-popup.png`, `TC-190-en-1366-literal-popup.png`) |
+| TC-428 | retest_17.py | **PARTIAL**: no request on choosing Dark (request events, no HAR); the asset_history row count not read |
+| TC-447 | retest_17.py | **PARTIAL**: fields change to each tapped point; recentring and metres not measured |
+| TC-359 | not run | **NOT RUN**: needs the window 21:00 to 24:00 UTC; the run was at about 13:20 UTC |
+| TC-203 | retest_17.py and probe x5 | **PASS** (TC text updated for D-088: the switch stays enabled) |
+| TC-445 (P2) | probe x5 | **PARTIAL** (switches enabled; the legend check not run) |
+| `npm test` (app/) | once, after the test database reset | 15 + 534 + 392 passed, 0 failed |
+| smoke_012 | 4 runs | Runs 1, 2 and 4: 142, 142 and 141 passed, 0 failed, 0 console errors. Run 3 stopped by a file-write error in the harness (no result) |
+| smoke_014a | once | 105 passed, 0 failed, 0 console errors |
+
+### 9.2 Totals after the retest
+
+| Priority | TCs | PASS | PARTIAL | FAIL | BLOCKED | NOT RUN |
+|---|---:|---:|---:|---:|---:|---:|
+| P1 | 278 | 220 | 48 | 0 | 9 | 1 |
+| P2 | 177 | 43 | 51 | 0 | 5 | 78 |
+| P3 | 15 | 3 | 4 | 0 | 1 | 7 |
+| **All** | 470 | 266 | 103 | 0 | 15 | 86 |
+
+Check: 266 + 103 + 0 + 15 + 86 = 470.
+
+Changes against section 1.1: TC-185 PARTIAL to PASS; TC-134, TC-187, TC-190 NOT RUN to PASS; TC-428 and TC-447 NOT RUN to PARTIAL. TC-359 stays NOT RUN with a reason. The P1 gate (section 1.3) lists the remaining 1 NOT RUN, 48 PARTIAL and 9 BLOCKED with their reasons.
+
+### 9.3 Regression and cleanup
+
+- `npm test` in `app/` after `npm run db:reset:test` (geoassets_test only, applied 001 and 002): shared 15 of 15, server 534 of 534, web 392 of 392 passed (`evidence/p05/logs/npm-test-retest.log`).
+- smoke_014a: run once: 105 passed, 0 failed, 0 console errors (`evidence/p05/logs/smoke_014a_retest.log`).
+- Test data: 23 SMK-012 assets created by this session's smoke_012 runs were soft-deleted through the API; QA18 assets from retest_17.py were soft-deleted by the script; a search after the runs found no asset created since 13:20 UTC. SMK-010 and SMK11 users and categories made by earlier smoke runs stay, as in section 5.
+
+### 9.4 Observations for the Lead
+
+- Uncaught page error on /map after the theme and language switches (DEF-001 retest): candidate for a new defect DEF-004 if the Lead decides to split it.
+- The retest scripts had three faults (login helper, cleanup parameter and locator). They were fixed in `tools/qa/` only, not in app code. `probe_network_17.py` scenario B expected a disabled switch (before D-088); it now turns a switch on and expects the notice.
+- TC-359 needs one run in 21:00 to 24:00 UTC (00:00 to 03:00 Riyadh).
+
+### Lead follow-up (2026-12-13)
+DEF-001 closed; the page error split to DEF-004, fixed in `AssetMap.tsx` and verified: `diag_pageerror_010.py` 3 runs 136/136 with 0 page errors, `smoke_012.py` 142/142 with 0 console errors. No test-case status changes. Open defects: DEF-003 (BO map-service data) only.

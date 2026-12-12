@@ -1,0 +1,41 @@
+PASS seed: the district Al Etsalat is in the database
+PASS [ar-375-light] map: dir and lang
+PASS [ar-375-light] map: clusters or markers drawn on a canvas
+PASS [ar-375-light] map: no horizontal scroll
+PASS [ar-375-light] map: map container is not mirrored
+PASS [ar-375-light] map: four status chips
+PASS [ar-375-light] map: tool stack on the start side
+PASS [ar-375-light] map: zoom-in tap area >= 44 px
+PASS [ar-375-light] map: zoom-out tap area >= 44 px
+PASS [ar-375-light] map: locate tap area >= 44 px
+PASS [ar-375-light] map: layers-button tap area >= 44 px
+PASS [ar-375-light] map: phone sheet shows the count
+PASS [ar-375-light] map: legend card has three status shapes
+PASS [ar-375-light] map: Esc closes the legend
+PASS [ar-375-light] map: four boundary switches, all off
+Traceback (most recent call last):
+  File "C:\Projects\POC\tools\qa\smoke_012.py", line 510, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Projects\POC\tools\qa\smoke_012.py", line 490, in main
+    map_page(browser, lang, width, theme)
+  File "C:\Projects\POC\tools\qa\smoke_012.py", line 227, in map_page
+    shot(page, f"06-map-sheet-list-{tag}")
+  File "C:\Projects\POC\tools\qa\smoke_012.py", line 103, in shot
+    page.screenshot(path=str(OUT / f"{name}.png"))
+  File "C:\Projects\POC\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 20272, in screenshot
+    self._sync(
+  File "C:\Projects\POC\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Projects\POC\.venv\Lib\site-packages\playwright\_impl\page.py", line 1074, in screenshot
+    await _write_file(path, binary)
+  File "C:\Projects\POC\.venv\Lib\site-packages\playwright\_impl\page.py", line 1934, in _write_file
+    await asyncio.get_running_loop().run_in_executor(None, write)
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\POC\.venv\Lib\site-packages\playwright\_impl\page.py", line 1931, in write
+    with open(path, "wb") as file:
+         ^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument: 'C:\\Projects\\POC\\docs\\05-testing\\evidence\\p04\\task-012\\06-map-sheet-list-ar-375-light.png'

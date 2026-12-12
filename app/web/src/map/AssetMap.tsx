@@ -161,14 +161,18 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
     assetLayer.current = layer;
     v.map?.add(layer, v.map.layers.length - 1); // below the selection layer
     if (old) v.map?.remove(old);
-    void v.whenLayerView(layer).then((lv) => {
-      // NFR-006: the time until the clusters are drawn is a mark on the page's own timeline (the performance test reads it).
-      void s.reactiveUtils.whenOnce(() => !lv.updating).then(() => {
-        if (assetLayer.current !== layer) return;
-        performance.mark('ga-clusters-ready', { detail: { count: assets.length } });
-        host.current?.setAttribute('data-clusters-ready', String(assets.length));
-      });
-    });
+    // A theme or language change replaces the layer before its view exists; the old promise then rejects (DEF-004).
+    void v
+      .whenLayerView(layer)
+      .then((lv) => {
+        // NFR-006: the time until the clusters are drawn is a mark on the page's own timeline (the performance test reads it).
+        return s.reactiveUtils.whenOnce(() => !lv.updating).then(() => {
+          if (assetLayer.current !== layer) return;
+          performance.mark('ga-clusters-ready', { detail: { count: assets.length } });
+          host.current?.setAttribute('data-clusters-ready', String(assets.length));
+        });
+      })
+      .catch(() => undefined);
   }, [assets, lang, label, tick]);
 
   // The selected asset gets the larger ringed marker.

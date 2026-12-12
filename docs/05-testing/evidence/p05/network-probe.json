@@ -13,7 +13,7 @@
   {
    "check": "TC-185/TC-406: external hosts are only the map services used by the app and the BO map service",
    "ok": true,
-   "detail": "[\"geoservices1.syadtech.com\", \"services.arcgisonline.com\", \"cdn.arcgis.com\", \"basemaps.arcgis.com\", \"static.arcgis.com\", \"server.arcgisonline.com\"]"
+   "detail": "[\"services.arcgisonline.com\", \"cdn.arcgis.com\", \"basemaps.arcgis.com\", \"static.arcgis.com\", \"server.arcgisonline.com\", \"geoservices1.syadtech.com\"]"
   },
   {
    "check": "TC-185: no request URL carries an asset number or a coordinate",
@@ -23,7 +23,7 @@
   {
    "check": "TC-407: Referer of external requests is the app origin only (no path, no query)",
    "ok": true,
-   "detail": "81 external requests; sample ['http://localhost:5173/']"
+   "detail": "79 external requests; sample ['http://localhost:5173/']"
   },
   {
    "check": "TC-406: no API key or token in any external request URL",
@@ -36,14 +36,14 @@
    "detail": "[]"
   },
   {
-   "check": "TC-203: district switch is disabled when the map service is blocked",
+   "check": "TC-203 (D-088): district switch stays enabled when the map service is blocked",
    "ok": true,
    "detail": ""
   },
   {
    "check": "TC-203: boundary toggle shows msg.boundaries_unavailable when the map service is blocked",
    "ok": true,
-   "detail": "blocked requests: 4"
+   "detail": "blocked requests: 2"
   },
   {
    "check": "TC-203: the map page itself still renders with the host blocked",
@@ -58,21 +58,16 @@
  ],
  "scenario_a": {
   "hosts": {
-   "localhost:5173": 1114,
+   "localhost:5173": 1056,
    "": 102,
-   "geoservices1.syadtech.com": 17,
    "services.arcgisonline.com": 24,
    "cdn.arcgis.com": 3,
-   "basemaps.arcgis.com": 14,
+   "basemaps.arcgis.com": 18,
    "static.arcgis.com": 5,
-   "server.arcgisonline.com": 18
+   "server.arcgisonline.com": 18,
+   "geoservices1.syadtech.com": 11
   },
   "sample_urls": {
-   "geoservices1.syadtech.com": [
-    "https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer/0?f=json",
-    "https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer/1?f=json",
-    "https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer/14?f=json"
-   ],
    "services.arcgisonline.com": [
     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer?f=json",
     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tilemap/6/0/32/32/32?f=json",
@@ -86,7 +81,7 @@
    "basemaps.arcgis.com": [
     "https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer?f=json",
     "https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer/tilemap/5/0/0/32/32?f=json",
-    "https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer/tile/5/14/20.pbf"
+    "https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer/tilemap/4/0/0/32/32?f=json"
    ],
    "static.arcgis.com": [
     "https://static.arcgis.com/attribution/World_Imagery?f=json",
@@ -97,6 +92,11 @@
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/6/27/41",
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/6/27/40",
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/6/27/42"
+   ],
+   "geoservices1.syadtech.com": [
+    "https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer/2?f=json",
+    "https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer/2/query?f=json&cacheHint=true&orderByFields=&outFields=*",
+    "https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer/2/query?f=pbf&geometry=%7B%22xmin%22%3A6261721.357117023"
    ]
   },
   "console_errors": [
@@ -106,9 +106,7 @@
  "scenario_b": {
   "blocked_requests": [
    "https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer/2?f=json",
-   "https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer/14?f=json",
-   "https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer/0?f=json",
-   "https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer/1?f=json"
+   "https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer/2?f=json"
   ],
   "msg_shown": true
  },
