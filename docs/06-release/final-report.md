@@ -1,6 +1,6 @@
 # GeoAssets: final report
 
-**Author:** Technical Lead (Claude Opus 5.5) for the Business Owner · **Period:** 2026-12-10 → 2026-12-15 · **Status:** DRAFT — awaiting BO sign-off
+**Author:** Technical Lead (Claude Opus 5.5) for the Business Owner · **Period:** 2026-12-10 → 2026-12-15 · **Status:** SIGNED OFF by the BO (D-090)
 
 ## 1. What was delivered
 
@@ -62,7 +62,7 @@ Agent time per task is recorded in each brief under `docs/tasks/`. Most elapsed 
 - DEF-003: English province name in the BO map service.
 - Al-Baha boundaries need a second public source (D-087).
 - Performance measured on a dev PC only; reference machine still open (Q-058).
-- Code is in a local Git repository; pushing to GitHub waits for BO approval (D-021).
+- Code pushed to the private GitHub repository after BO approval (D-090).
 
 ## 7. Lessons
 
