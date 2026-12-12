@@ -14,37 +14,19 @@ Then follow **"Next steps"** below. Report to the user (the BO) in English.
 
 ---
 
-## 0. Latest status (2026-12-13) — this section wins over older sections below
+## 0. Latest status (2026-12-13, end of build) — this section wins over older sections below
 
 | Phase / item | Status | Evidence |
 |---|---|---|
-| 01 Business analysis | BO APPROVED rev. 4 (adds US-052 theme) | approval log 2026-12-11 |
-| 02 Product design (TASK-004, 13 screens) | BO APPROVED 2026-12-11 | GitHub #66 closed |
-| 03 Architecture + plan | BO APPROVED 2026-12-11 (D-085) | `docs/03-engineering/` |
-| 04 Build TASK-006…014b | DONE, all Lead-approved | approval log; commits `bbaba6c`…`c7afbae` |
-| 05 Test run TASK-017 | DONE: 470 TCs → PASS 262, PARTIAL 102, FAIL 0, BLOCKED 15, NOT RUN 91 (P1: 216/47/0/9/6) | `docs/05-testing/test-results.md`, HO-017 |
-| 05 Defects | DEF-001, DEF-002 FIXED (awaiting QA retest); DEF-003 is BO map-service data ("Eastren Province"); D-088 lazy service layers | `defect-log.md`, HO-019b, commit `9ffd9a2` |
-| 05/06 User guide AR + EN (TASK-018) | DONE, Lead not yet reviewed in detail | `docs/06-release/user-guide-*.md` |
-| 06 Install guide | Draft (English only) | `docs/06-release/install-guide.md` |
+| 01–03 | BO APPROVED | approval log 2026-12-11 |
+| 04 Build | DONE, Lead-approved | approval log |
+| 05 Testing | DONE, Lead-approved (TASK-017, TASK-019): 470 TCs PASS 266 / PARTIAL 103 / FAIL 0 / BLOCKED 15 / NOT RUN 86; DEF-001/002/004 closed or verified, DEF-003 is BO data | `docs/05-testing/`, HO-017 |
+| 06 Release | DONE, Lead-approved: user guides AR/EN, install guides AR/EN (clean clone tested), release notes, final report, `dist/geoassets-1.0.0.zip` | `docs/06-release/`, TASK-018/020/021 |
 
-- **Tests:** `npm test` 941/941 (shared 15, server 534, web 392); lint and build clean. NFR-006 with 10k assets: list 0.21 s, search 0.35 s, map 1.19 s, dashboard 0.21 s (dev PC, indicative).
-- **Models:** Lead on Opus; BA, Designer, QA on **Haiku** (D-082); Developer on **Sonnet** (D-085, pass `model: sonnet` explicitly at launch). Don't relaunch an agent whose phase is finished.
-- **QA retest was interrupted** (session ended). Partial, uncommitted evidence is in `docs/05-testing/evidence/p05/` (`console-probe-retest-*`, `logs/*retest*`). `defect-log.md` and `test-results.md` were **not** yet updated. BO said: do not resume for now.
-- **Dev servers:** API on 3100 via `API_TARGET` (port 3000 is held by another process), web on 5173. Dev DB container on 127.0.0.1:5433.
-- **Cleanup the BO may run** (blocked for agents): `docker compose -p geoassets-pkg --env-file ../.env down -v` (in `app/docker`) and `docker rm pkg-sched-test`. Dev DB holds ~87 `SMK-012` smoke assets and two QA17 categories.
-- **GitHub:** private repo issues/board only; code **not pushed** (no remote) — BO has not approved a push.
-
-### Waiting for the BO
-1. **US-041 (Could) cut?** Show a Data Entry user's own districts on the picker map — first item on the cut line; not built.
-2. **Glossary revision 5** (Q-071/Q-073): approve the app's wording for 63 missing and 15 differing message keys (`docs/06-release/glossary-additions.md`).
-3. **Phase 05 acceptance** after the QA retest.
-4. DEF-003: fix the English province name in the BO map service.
-5. Q-058 (reference performance machine / devices), push approval.
-
-### Next steps
-1. When the BO says so: resume QA retest (DEF-001/002 three runs each, TC-185 per D-088, the 6 NOT RUN P1 TCs) → update `defect-log.md`, `test-results.md`, HO-017 "Retest".
-2. Lead reviews the user guides; present Phase 05 to the BO with items 1–2 above.
-3. Phase 06: release package, clean-machine install test, Arabic install guide, final report (time per task from the briefs, challenges, results); BO sign-off by **Tue 2026-12-15**.
+- **Decisions:** BO delegated the open items to the Lead (D-089): US-041 cut, glossary revision 5 = `glossary-additions.md`.
+- **Waiting for the BO:** Phase 05 acceptance and Phase 06 sign-off (one answer); push to GitHub (D-021); DEF-003 in the map service; Q-058 reference machine.
+- **Cleanup the BO may run:** `docker compose -p geoassets-pkg --env-file ../.env down -v` (in `app/docker`) and `docker rm pkg-sched-test`. The dev DB holds smoke test assets.
+- **Rebuild the zip after any new commit:** `git archive --format=zip --prefix=geoassets-1.0.0/ -o dist/geoassets-1.0.0.zip HEAD`.
 
 ## 1. Context in one paragraph
 
