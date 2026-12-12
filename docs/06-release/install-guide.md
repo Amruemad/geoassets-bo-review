@@ -1,6 +1,8 @@
-# GeoAssets: install guide (DRAFT, TASK-014b)
+# GeoAssets: install guide
 
-Status: DRAFT for the Phase 06 release. Written and tested on Windows 11 with Docker Desktop 29 (Compose v5). The Arabic version and the one-page restore sheet (US-051 AC5) are Phase 06 work.
+Arabic version: [install-guide-ar.md](install-guide-ar.md).
+
+Status: Tested on a clean clone 2026-12-13 (Windows 11, Docker Desktop 29, Compose v5; first install about 3 minutes). The Arabic version and the one-page restore sheet (US-051 AC5) are Phase 06 work.
 
 GeoAssets runs on one machine in the office. One command starts four containers: `db` (PostgreSQL + PostGIS), `app` (the server), `caddy` (HTTPS and the web pages) and `backup` (nightly backup). Nothing is sent to anyone outside, except the map pictures and boundary lines, which come from Esri and the BO's map server over the internet (NFR-008).
 
@@ -8,7 +10,7 @@ GeoAssets runs on one machine in the office. One command starts four containers:
 
 - A Windows machine that stays on, with a fixed LAN address (ask IT for a DHCP reservation, for example `192.168.1.50`) and, if possible, an internal name such as `geoassets.office.local`. Avoid names ending in `.local` if Android phones are used; a name that ends in `.lan` or your office domain is safer.
 - Docker Desktop, running.
-- The `app/` folder of this project (copy it to the machine, for example to `D:\GeoAssets\app`).
+- The release package `geoassets-1.0.0.zip`: unzip it, for example to `D:\GeoAssets`, and work in its `app` folder. (If you use `git clone` on Windows instead, keep the file `.gitattributes`: without it Git gives the `.sh` scripts Windows line endings and the `app` and `backup` containers fail to start with `set: Illegal option -` or `bad interpreter`.)
 - Node.js 22 is **not** needed to run the system. It is needed only for the optional test-data seed (section 9).
 
 Nothing is installed system-wide by these steps.
@@ -18,15 +20,15 @@ Nothing is installed system-wide by these steps.
 In the `app` folder:
 
 ```bash
-cp .env.example .env
+cp .env.example .env     # PowerShell: copy .env.example .env
 ```
 
-Open `.env` and set:
+Open `.env` in a text editor and set:
 
 | Setting | Value |
 |---|---|
-| `POSTGRES_PASSWORD` | A long random value (24 or more letters and digits, no spaces, no `@ : / # ?`). Example: `openssl rand -hex 24`. |
-| `DATABASE_URL` | Only used on this machine for tools; use the same password: `postgres://geo:<password>@127.0.0.1:5433/geoassets`. |
+| `POSTGRES_PASSWORD` | A long random value (24 or more letters and digits, no spaces, no `@ : / # ?`). Example: `openssl rand -hex 24`, or any password generator. |
+| `DATABASE_URL` | Only used on this machine for tools; use the same password: `postgres://geo:<password>@127.0.0.1:5433/geoassets` (change `5433` if you set `DB_HOST_PORT`). |
 | `APP_DB_PASSWORD` | Another long random value (the password of the database role the server uses). |
 | `SITE_ADDRESS` | The name and the fixed address people will type, comma separated: `geoassets.office.local, 192.168.1.50`. The certificate is made for exactly these. Leave it out to use `localhost` (this machine only). |
 | `BACKUP_DIR` | Folder for the backups, with forward slashes: `D:/GeoAssets-backup`. The folder must exist. Without it the backups stay in a Docker volume (not safe if the disk fails). |
@@ -43,9 +45,9 @@ docker compose --env-file ../.env up -d --build
 docker compose --env-file ../.env ps
 ```
 
-The first build takes about 3 minutes (it downloads the images and builds the web pages). Wait until all four services show `healthy`. The database tables are created automatically when the server starts.
+The first build takes about 3 minutes (it downloads the images and builds the web pages). Wait until all four services show `healthy` (`caddy` may need another 10 seconds). The database tables are created automatically when the server starts.
 
-Check it: open `https://<SITE_ADDRESS>/api/health` on this machine. It must show `{"ok":true,"db":true}`. The browser warns about the certificate until you trust it (section 5).
+Check it: open `https://<SITE_ADDRESS>/api/health` on this machine (add `:<HTTPS_PORT>` if you changed the port). It must show `{"ok":true,"db":true}`. The browser warns about the certificate until you trust it (section 5).
 
 Ports: 443 and 80 (80 only redirects to 443) are open to the office network. The database is published on `127.0.0.1:5433` only, so it is not reachable from other machines. The server container has no published port at all.
 
@@ -60,9 +62,9 @@ docker compose --env-file ../.env exec -e ADMIN_USERNAME=admin -e ADMIN_FULL_NAM
 docker compose --env-file ../.env exec app npm run db:load-boundaries
 ```
 
-The second command copies the province, municipality, sub-municipality and district boundaries from the BO's map service into the database (about 10 seconds, needs the internet). Until it has run, adding assets is refused because the Eastern Province check has no boundary. Run it again whenever the BO says the boundaries changed. It can also be run by an admin from the app.
+The second command copies the province, municipality, sub-municipality and district boundaries from the BO's map service into the database (about 10 seconds, needs the internet). It lists a few districts as `skipped ... no_code`: these service entries have no code and are expected (districts: 433 of 439 loaded). Until it has run, adding assets is refused because the Eastern Province check has no boundary. Run it again whenever the BO says the boundaries changed. It can also be run by an admin from the app.
 
-Then open `https://<SITE_ADDRESS>` and log in. Create the other users in the Users page.
+The line `../.env not found. Continuing without it.` printed by both commands is harmless. Then open `https://<SITE_ADDRESS>` and log in. Create the other users in the Users page.
 
 ## 5. Trust the HTTPS certificate (phones and PCs)
 
