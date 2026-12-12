@@ -11,7 +11,7 @@
 | Technology and architecture rationale (for the BO discussion) | `docs/06-release/technology-and-architecture.md` (+ `-ar`) |
 | Phase outputs 01–06 | `docs/01-business-analysis/` … `docs/06-release/` |
 | AI skills, instructions, workflows | `CLAUDE.md` (Lead), `ai-team/agents/` (4 agents), `ai-team/skills/` (11 skills), `docs/tasks/_TEMPLATE.md`, team board, handoffs |
-| Decisions, questions, approvals (full history) | `docs/decisions/decision-log.md` (D-001…D-098), `docs/questions/open-questions.md`, `docs/approvals/approval-log.md`, Git history (~95 commits) |
+| Decisions, questions, approvals (full history) | `docs/decisions/decision-log.md` (D-001…D-099), `docs/questions/open-questions.md`, `docs/approvals/approval-log.md`, Git history (~95 commits) |
 | Project tracking | Private GitHub repo: 11 epics with their 52 stories as sub-issues, tasks with change requests and defects as sub-issues, every issue with a Links section (documents, commits, test cases), milestones per phase and per release, project board, tags and releases (D-095) |
 | User guides | `docs/06-release/user-guide-ar.md`, `user-guide-en.md` |
 
@@ -39,6 +39,7 @@
 | 1.1.0 change requests | 12-15 | ~3 h | BO CR-01…06 (map filter panel, asset popup, split login, ArcGIS-style dashboard), BO retest fixes DEF-005 and CR-06 (D-093); Phase 01, 02 and 05 documents brought up to 1.1.0 (TASK-025…027) |
 | 1.2.0 change request | 12-15 | ~1 h | BO CR-07: dashboard filtered by one or more municipalities (D-096); review fixes (D-097) |
 | 1.2.0 open items | 12-15 | ~3 h | TASK-029 (D-098): US-041 restored and built, list status chips take several statuses, Designer findings 1 and 11, blocked test cases run on Edge, Excel 2016, the Docker backup host and phone emulation |
+| Native Windows path | 12-15 | ~1.5 h | TASK-030 (D-099): backup deployment for a Windows Server without Docker (PostgreSQL + PostGIS, Node API and Caddy as Windows services, nightly backup), README section; not yet run on a real server |
 
 Agent time per task is recorded in each brief under `docs/tasks/`. Most elapsed time is BO review and waiting, not agent work.
 

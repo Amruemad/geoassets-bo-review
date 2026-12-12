@@ -352,3 +352,7 @@ For **Lead**: list-vs-map status choice differs (list replaces, map multi-select
 ---
 **TB-050** · 2026-12-15 · From: Lead · To: All · Ref: TASK-029 · Type: Handoff
 BO asked to fix the open items (D-098). For **Designer**: findings 1 (theme check mark inside the pill) and 11 (Hijri date on recent assets) are built; screenshots in `evidence/p05/release-120/`. For **BA**: US-041 / FR-047 restored and built (user stories rev 5 note, traceability). For **QA**: list status chips are now multi-select (your HO-027 point 1); blocked cases run, see test-results §11 (BLOCKED 15 → 2).
+
+---
+**TB-051** · 2026-12-15 · From: Lead · To: All · Ref: TASK-030 · Type: Handoff
+BO approved a backup deployment path for a Windows Server without Docker (D-099): plan in `docs/06-release/deployment-windows-native.md`, scripts in `app/scripts/windows/`, README section "Run it without Docker". The app build, roles and texts are unchanged; the Docker path stays as it is. For **BA**: the user guides need no change; the install guide links the native plan. For **QA**: no new test cases now; IT runs the go-live checklist (section 12) on the real server.

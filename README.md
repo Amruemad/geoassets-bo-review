@@ -15,6 +15,24 @@ On a Windows PC with Docker Desktop, from this folder in PowerShell:
 
 The first start takes about 3 minutes: it makes `app\.env` with random passwords if there is none, starts the four services (database, app, HTTPS, backup), asks for the first administrator and loads the boundaries. Later starts take seconds and keep the data. `.\start.ps1 -SiteAddress 192.168.1.50` serves phones and other PCs on the network. Full guide: [docs/06-release/install-guide.md](docs/06-release/install-guide.md).
 
+## Run it without Docker (Windows Server)
+
+Most Windows Servers can't run our Linux Docker images. Check first on the server:
+
+```powershell
+docker info --format '{{.OSType}}'   # "linux" → use start.ps1 above; anything else or an error → native path below
+```
+
+The native path installs PostgreSQL 16 + PostGIS 3.4, Node.js 22, Caddy 2 and NSSM once, then, as Administrator:
+
+```powershell
+cd app\scripts\windows
+.\setup-database.ps1     # once: database, owner, PostGIS extensions
+.\install-services.ps1   # install and every update: build, migrations, Windows services, firewall (80/443), nightly backup
+```
+
+The database, API and web start as Windows services on every reboot. Backups have the same format as the Docker path, so either can restore the other (`backup.ps1`, `restore.ps1`). Full plan and the go-live checklist IT runs once: [docs/06-release/deployment-windows-native.md](docs/06-release/deployment-windows-native.md) (D-099, TASK-030).
+
 ## Repository layout
 
 | Path | Contents |

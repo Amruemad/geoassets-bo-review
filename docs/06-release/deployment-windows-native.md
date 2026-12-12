@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Owner | Technical Lead |
-| Status | **APPROVED by the BO (D-099, 2026-12-13).** Scripts not yet run on a real Windows Server: run the go-live checklist (section 12) first |
+| Status | **APPROVED by the BO (D-099, 2026-12-15).** Scripts not yet run on a real Windows Server: run the go-live checklist (section 12) first |
 | Release | 1.2.0 |
 | Scripts | `app/scripts/windows/` (new; the Docker files are not changed) |
 | Main path | still Docker: `start.ps1` and [install-guide.md](install-guide.md) |
