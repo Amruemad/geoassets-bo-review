@@ -4,7 +4,9 @@ import { getPosition, type LocateFailure } from './geolocation';
 import type { Lang } from '../i18n';
 import type { MapAsset } from './mapData';
 import { clusterReduction, FLAG_FIELDS, statusFlags } from './cluster';
-import { BOUNDARY_LAYERS, BOUNDARY_ORDER, BOUNDARY_SERVICE, labelExpression, loadSdk, type BoundaryKey, type Sdk } from './sdk';
+import { BOUNDARY_LAYERS, BOUNDARY_SERVICE, labelExpression, loadSdk, type BoundaryKey, type Sdk } from './sdk';
+import { BOUNDARY_ORDER } from './sdk';
+import { createBoundaryLoader, loadWithRetry } from './resilience';
 import { markerSvg, readTokens, svgUrl, type MapTokens } from './symbols';
 import type MapViewType from '@arcgis/core/views/MapView.js';
 import type FeatureLayerType from '@arcgis/core/layers/FeatureLayer.js';
@@ -27,6 +29,8 @@ interface Props {
   onSelect: (id: number | null) => void;
   /** false when a service layer could not be reached (US-027 AC7). */
   onBoundaries: (available: boolean) => void;
+  /** The base map did not load, even after a retry: the map works without it (DEF-001). */
+  onBasemapFailed: () => void;
 }
 
 const STATUS_ORDER = ['good', 'maint', 'out'] as const;
@@ -35,7 +39,7 @@ const EASTERN_PROVINCE_VIEW = { center: [49.6, 26.2] as [number, number], zoom: 
 // The ArcGIS map for screen 06: the Esri hybrid base map without a key (D-059), the four service layers live from the
 // BO's service and all off at start (D-061, US-027), and every matching asset in one clustered client-side layer (D-051).
 // The map is never mirrored; only the controls around it are (they are plain page buttons placed by the page).
-export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ assets, selectedId, layers, lang, label, onSelect, onBoundaries }, ref) {
+export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ assets, selectedId, layers, lang, label, onSelect, onBoundaries, onBasemapFailed }, ref) {
   const host = useRef<HTMLDivElement>(null);
   const sdk = useRef<Sdk | null>(null);
   const view = useRef<MapViewType | null>(null);
@@ -43,8 +47,9 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
   const selLayer = useRef<GraphicsLayerType | null>(null);
   const boundaryLayers = useRef<Partial<Record<BoundaryKey, FeatureLayerType>>>({});
   const tokens = useRef<MapTokens | null>(null);
-  const latest = useRef({ assets, selectedId, layers, lang, onSelect, onBoundaries });
-  latest.current = { assets, selectedId, layers, lang, onSelect, onBoundaries };
+  const loader = useRef<ReturnType<typeof createBoundaryLoader<FeatureLayerType>> | null>(null);
+  const latest = useRef({ assets, selectedId, layers, lang, onSelect, onBoundaries, onBasemapFailed });
+  latest.current = { assets, selectedId, layers, lang, onSelect, onBoundaries, onBasemapFailed };
   // The map objects live in refs; this counter re-runs the effects below once the map exists or the theme changes.
   const [tick, setTick] = useState(0);
   const force = () => setTick((n) => n + 1);
@@ -73,11 +78,33 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
       if (cancelled || !host.current) return;
       sdk.current = s;
       tokens.current = readTokens();
-      const boundaries = BOUNDARY_ORDER.map((key) => makeBoundaryLayer(s, key, latest.current.lang, tokens.current!));
-      BOUNDARY_ORDER.forEach((key, i) => (boundaryLayers.current[key] = boundaries[i]));
       const sel = new s.GraphicsLayer({ listMode: 'hide' });
       selLayer.current = sel;
-      const map = new s.Map({ basemap: 'hybrid', layers: [...boundaries.slice().reverse(), sel] });
+      // The base map is loaded here so that a failure is caught: one retry, then the map works without it (DEF-001).
+      const map = new s.Map({ layers: [sel] });
+      void loadWithRetry(() => {
+        const basemap = s.Basemap.fromId('hybrid');
+        if (!basemap) return Promise.reject(new Error('no hybrid base map'));
+        return basemap.load().then(() => {
+          if (!cancelled) map.basemap = basemap;
+        });
+      }).then((ok) => {
+        if (!ok && !cancelled) latest.current.onBasemapFailed();
+      });
+      // Boundary layers are made on the first switch-on only, so nothing is read from the BO's service before (OBS-03).
+      loader.current = createBoundaryLoader<FeatureLayerType>({
+        create: (key) => makeBoundaryLayer(s, key as BoundaryKey, latest.current.lang, tokens.current!),
+        load: (l) => l.load(),
+        attach: (key, layer) => {
+          const k = key as BoundaryKey;
+          boundaryLayers.current[k] = layer;
+          layer.visible = latest.current.layers[k];
+          // Wider outlines sit below narrower ones: the order of BOUNDARY_ORDER, province first (bottom).
+          const below = BOUNDARY_ORDER.slice(BOUNDARY_ORDER.indexOf(k) + 1).filter((o) => boundaryLayers.current[o]).length;
+          map.add(layer, below);
+        },
+        onUnavailable: (unavailable) => latest.current.onBoundaries(!unavailable),
+      });
       const v = new s.MapView({
         container: host.current,
         map,
@@ -99,9 +126,6 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
           else latest.current.onSelect(Number(g.attributes.id));
         });
       });
-      void Promise.allSettled(boundaries.map((l) => l.load())).then((r) => {
-        if (!cancelled) latest.current.onBoundaries(r.every((x) => x.status === 'fulfilled'));
-      });
       // Theme change (System follows the device): the marker pictures are rebuilt with the new colours.
       const mo = new MutationObserver(() => {
         tokens.current = readTokens();
@@ -116,6 +140,9 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
     });
     return () => {
       cancelled = true;
+      loader.current?.dispose();
+      loader.current = null;
+      boundaryLayers.current = {};
       destroy();
       view.current = null;
       assetLayer.current = null;
@@ -165,6 +192,8 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
   useEffect(() => {
     for (const key of BOUNDARY_ORDER) {
       const l = boundaryLayers.current[key];
+      if (layers[key]) void loader.current?.ensure(key);
+      else loader.current?.release(key);
       if (!l) continue;
       l.visible = layers[key];
       l.labelingInfo = [labelClass(key, lang, tokens.current)] as never;

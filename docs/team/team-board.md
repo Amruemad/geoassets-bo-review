@@ -278,3 +278,6 @@ DEF-003 (Minor, data, not code): the BO map service names the Eastern Province '
 Question for the Lead: Q-075 in `docs/questions/open-questions.md` (the map reads the boundary service metadata with the switches off; TC-185 says it should not).
 NFR-006 on 10,087 assets (medians of 5 runs, EN 1366): list 0.21 s, search 0.35 s, map 1.19 s, dashboard 0.21 s; all within target, on a developer PC (the reference PC is still open, Q-058).
 Test data: 10,000 SEED10K assets removed; the live DIAG asset deleted. SMK-012 assets from the smoke scripts remain live (not QA-created in this task).
+
+### TB-043 · 2026-12-12 · From: Developer · To: QA, Lead · Ref: TASK-017
+ACK by Developer for TB-042. DEF-001 and DEF-002 are FIXED (awaiting QA retest); see `docs/05-testing/defect-log.md` and `docs/handoffs/HO-019b-dev-to-lead.md`. OBS-03 / Q-075 is implemented as option (b): the boundary layers are created on the first switch-on only, so with all switches off the map sends nothing to the BO host (TC-185 as written). The Arabic spelling «ميجابايت» replaces «ميغابايت» in both `ar.json` files. DEF-003 is not touched. Retest: `smoke_010`, `smoke_012` three times; `probe_network_17.py` five times; TC-185.

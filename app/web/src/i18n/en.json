@@ -195,6 +195,7 @@
   "msg.asset_saved": "Asset saved.",
   "msg.bad_request": "The request is not valid.",
   "msg.boundaries_unavailable": "District and municipality boundaries are not available.",
+  "msg.basemap_unavailable": "The satellite base map could not be loaded. The map still works without it.",
   "msg.category_exists": "A category with this name already exists.",
   "msg.category_in_use": "This category is used by {count} assets and can't be deleted.",
   "msg.category_not_found": "Category not found.",

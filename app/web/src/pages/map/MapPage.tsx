@@ -287,7 +287,7 @@ export function MapPage() {
       </aside>
 
       <div className="mp-map">
-        <AssetMap ref={map} assets={assets} selectedId={selectedId} layers={layers} lang={lang} label={t('interactive_map')} onSelect={setSelectedId} onBoundaries={setBoundariesOk} />
+        <AssetMap ref={map} assets={assets} selectedId={selectedId} layers={layers} lang={lang} label={t('interactive_map')} onSelect={setSelectedId} onBoundaries={setBoundariesOk} onBasemapFailed={() => setToast(t('msg.basemap_unavailable'))} />
       </div>
 
       <div className="mp-top on-phone">
@@ -370,7 +370,7 @@ export function MapPage() {
           {LAYER_SWITCHES.map((s) => (
             <label className="mp-sw" key={s.key}>
               <span>{t(s.label)}</span>
-              <input type="checkbox" role="switch" data-test={s.test} checked={layers[s.key]} disabled={!boundariesOk} onChange={(e) => setLayers((l) => ({ ...l, [s.key]: e.target.checked }))} />
+              <input type="checkbox" role="switch" data-test={s.test} checked={layers[s.key]} onChange={(e) => setLayers((l) => ({ ...l, [s.key]: e.target.checked }))} />
             </label>
           ))}
         </section>

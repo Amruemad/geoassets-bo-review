@@ -12,13 +12,17 @@ import { ADMIN, DE, VIEWER } from './helpers';
 // The map is a canvas that jsdom cannot draw. The mock shows what the page hands to it (assets, layer switches, the
 // selected asset) and lets a test click an asset the way a click on the map does. Everything else is the real page.
 let boundariesAvailable = true;
+let basemapFails = false;
 vi.mock('../src/map/AssetMap', () => ({
   AssetMap: forwardRef(function AssetMapMock(
-    props: { assets: { id: number; name: string }[]; layers: Record<string, boolean>; selectedId: number | null; onSelect: (id: number | null) => void; onBoundaries: (ok: boolean) => void },
+    props: { assets: { id: number; name: string }[]; layers: Record<string, boolean>; selectedId: number | null; onSelect: (id: number | null) => void; onBoundaries: (ok: boolean) => void; onBasemapFailed: () => void },
     ref,
   ) {
     useImperativeHandle(ref, () => ({ zoomIn() {}, zoomOut() {}, focus() {}, locate: () => Promise.resolve(null) }));
     useEffect(() => props.onBoundaries(boundariesAvailable), []);
+    useEffect(() => {
+      if (basemapFails) props.onBasemapFailed();
+    }, []);
     return (
       <div data-test="map" data-assets={props.assets.length} data-layers={Object.keys(props.layers).filter((k) => props.layers[k]).join(',')} data-selected={props.selectedId ?? ''}>
         {props.assets.map((a) => (
@@ -79,6 +83,7 @@ beforeEach(async () => {
   window.localStorage.clear();
   window.matchMedia = (() => ({ matches: false, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia;
   boundariesAvailable = true;
+  basemapFails = false;
   clearFilters();
   await i18n.changeLanguage('en');
 });
@@ -199,13 +204,24 @@ describe('boundary layers (US-027)', () => {
     expect(map().getAttribute('data-layers')).toBe('province,district');
   });
 
-  it('when the service cannot be reached it says so and disables the switches', async () => {
+  it('when the service cannot be reached it says so and keeps the switches enabled, so a switch can try again (DEF-002)', async () => {
     boundariesAvailable = false;
     stub(ADMIN);
     open();
     const panel = await openPanel();
     expect(panel.textContent).toContain('District and municipality boundaries are not available.');
-    expect((within(panel).getByTestId('layer-district') as HTMLInputElement).disabled).toBe(true);
+    expect((within(panel).getByTestId('layer-district') as HTMLInputElement).disabled).toBe(false);
+  });
+});
+
+describe('base map failure (DEF-001)', () => {
+  it('shows a short notice and the map page stays usable', async () => {
+    basemapFails = true;
+    stub(ADMIN);
+    open();
+    const toast = await screen.findByTestId('toast');
+    expect(toast.textContent).toContain('The satellite base map could not be loaded');
+    expect(await screen.findByTestId('map')).toBeTruthy();
   });
 });
 
