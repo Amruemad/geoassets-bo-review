@@ -1,0 +1,53 @@
+PASS TC-198 precondition: district switch enabled on the map
+PASS TC-198: the district layer loads from the BO map service (MAPVIEWR_PUBLIC)
+PASS TC-185/TC-406: external hosts are only the map services used by the app and the BO map service
+PASS TC-185: no request URL carries an asset number or a coordinate
+PASS TC-407: Referer of external requests is the app origin only (no path, no query)
+PASS TC-406: no API key or token in any external request URL
+PASS no response >= 500 during scenario A
+Traceback (most recent call last):
+  File "C:\Projects\POC\tools\qa\probe_network_17.py", line 156, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Projects\POC\tools\qa\probe_network_17.py", line 146, in main
+    b = scenario_b(browser)
+        ^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\POC\tools\qa\probe_network_17.py", line 128, in scenario_b
+    page.locator('[data-test="layer-district"]:visible').first.click()
+  File "C:\Projects\POC\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 11045, in click
+    self._sync(
+  File "C:\Projects\POC\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Projects\POC\.venv\Lib\site-packages\playwright\_impl\locator.py", line 222, in click
+    return await self._frame.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\POC\.venv\Lib\site-packages\playwright\_impl\frame.py", line 587, in click
+    return await self._channel.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\POC\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "C:\Projects\POC\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\POC\.venv\Lib\site-packages\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("[data-test=\"layer-district\"]:visible").first
+    - locator resolved to <input disabled role="switch" type="checkbox" data-test="layer-district"/>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is not enabled
+     - retrying click action
+       - waiting 500ms
+

@@ -1,0 +1,100 @@
+PASS [AR-375-light] list: rows load
+PASS [AR-375-light] list: no horizontal overflow
+PASS [AR-375-light] list: total shown with the right digits
+PASS [AR-375-light] list: search narrows the list
+PASS [AR-375-light] list: one chip pressed
+PASS [AR-375-light] list: filter tag shown
+PASS [AR-375-light] sheet: range error shown
+PASS [AR-375-light] sheet: show-results disabled
+PASS [AR-375-light] details: no horizontal overflow
+PASS [AR-375-light] details: admin has Edit, History, Delete
+PASS [AR-375-light] delete dialog: Cancel has the focus
+PASS [AR-375-light] delete dialog: closes on Cancel
+PASS [AR-375-light] history: one entry or more
+PASS [AR-375-light] history: no horizontal overflow
+PASS [AR-375-light] history: before/after block shown
+PASS [AR-375-light] history: no horizontal overflow
+PASS [AR-375-light] deleted: row listed
+PASS [AR-375-light] deleted: no horizontal overflow
+PASS [AR-375-light] deleted: search by number finds exactly that asset
+PASS [AR-375-light] restore dialog: Cancel has the focus
+PASS [AR-375-light] restore: toast shown
+PASS [AR-375-light] restore: asset is live again with the same number
+PASS [AR-375-dark] list: rows load
+PASS [AR-375-dark] list: no horizontal overflow
+PASS [AR-375-dark] list: total shown with the right digits
+PASS [AR-375-dark] list: search narrows the list
+PASS [AR-375-dark] list: one chip pressed
+PASS [AR-375-dark] list: filter tag shown
+PASS [AR-375-dark] sheet: range error shown
+PASS [AR-375-dark] sheet: show-results disabled
+PASS [AR-375-dark] details: no horizontal overflow
+PASS [AR-375-dark] details: admin has Edit, History, Delete
+PASS [AR-375-dark] delete dialog: Cancel has the focus
+PASS [AR-375-dark] delete dialog: closes on Cancel
+PASS [AR-375-dark] history: one entry or more
+PASS [AR-375-dark] history: no horizontal overflow
+PASS [AR-375-dark] history: before/after block shown
+PASS [AR-375-dark] history: no horizontal overflow
+PASS [AR-375-dark] deleted: row listed
+PASS [AR-375-dark] deleted: no horizontal overflow
+PASS [EN-1366-light] list: rows load
+PASS [EN-1366-light] list: no horizontal overflow
+PASS [EN-1366-light] list: total shown with the right digits
+PASS [EN-1366-light] list: search narrows the list
+PASS [EN-1366-light] list: one chip pressed
+PASS [EN-1366-light] list: filter tag shown
+PASS [EN-1366-light] panel: visible on desktop
+PASS [EN-1366-light] panel: Hijri date under the date
+PASS [EN-1366-light] details: no horizontal overflow
+PASS [EN-1366-light] details: admin has Edit, History, Delete
+PASS [EN-1366-light] delete dialog: Cancel has the focus
+PASS [EN-1366-light] delete dialog: closes on Cancel
+PASS [EN-1366-light] history: one entry or more
+PASS [EN-1366-light] history: no horizontal overflow
+PASS [EN-1366-light] history: before/after block shown
+PASS [EN-1366-light] history: no horizontal overflow
+PASS [EN-1366-light] deleted: row listed
+PASS [EN-1366-light] deleted: no horizontal overflow
+PASS [EN-1366-dark] list: rows load
+PASS [EN-1366-dark] list: no horizontal overflow
+PASS [EN-1366-dark] list: total shown with the right digits
+PASS [EN-1366-dark] list: search narrows the list
+PASS [EN-1366-dark] list: one chip pressed
+PASS [EN-1366-dark] list: filter tag shown
+PASS [EN-1366-dark] panel: visible on desktop
+PASS [EN-1366-dark] panel: Hijri date under the date
+PASS [EN-1366-dark] details: no horizontal overflow
+PASS [EN-1366-dark] details: admin has Edit, History, Delete
+PASS [EN-1366-dark] delete dialog: Cancel has the focus
+PASS [EN-1366-dark] delete dialog: closes on Cancel
+PASS [EN-1366-dark] history: one entry or more
+PASS [EN-1366-dark] history: no horizontal overflow
+PASS [EN-1366-dark] history: before/after block shown
+PASS [EN-1366-dark] history: no horizontal overflow
+PASS [EN-1366-dark] deleted: row listed
+PASS [EN-1366-dark] deleted: no horizontal overflow
+PASS [EN-1366-dark] deleted: search by number finds exactly that asset
+PASS [EN-1366-dark] restore dialog: Cancel has the focus
+PASS [EN-1366-dark] restore: toast shown
+PASS [EN-1366-dark] restore: asset is live again with the same number
+PASS roles: Viewer sees the right actions on details
+PASS roles: Viewer gets the no-permission page on /deleted
+PASS roles: Viewer gets the no-permission page on history
+PASS roles: Viewer API deleted list is 403
+PASS roles: Viewer API history is 403
+PASS roles: Viewer API details of a deleted asset is 404
+PASS roles: Viewer menu has no Deleted assets item
+PASS roles: Viewer Add asset on the list is hidden
+PASS roles: Data Entry sees the right actions on details
+PASS roles: Data Entry gets the no-permission page on /deleted
+PASS roles: Data Entry gets the no-permission page on history
+PASS roles: Data Entry API deleted list is 403
+PASS roles: Data Entry API history is 403
+PASS roles: Data Entry API details of a deleted asset is 404
+PASS roles: Data Entry menu has no Deleted assets item
+PASS roles: Data Entry Add asset on the list is shown
+PASS details: not found page in Arabic
+PASS no console errors
+
+98 passed, 0 failed

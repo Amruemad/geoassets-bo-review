@@ -1,0 +1,1452 @@
+{
+ "base": "http://localhost:5173",
+ "checks": [
+  {
+   "check": "login admin (account in app/.env or smoke_*)",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "check": "login data_entry (account in app/.env or smoke_*)",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "check": "login viewer (account in app/.env or smoke_*)",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "check": "auth-me GET /api/auth/me as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "auth-me GET /api/auth/me as data_entry: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "auth-me GET /api/auth/me as viewer: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "auth-me GET /api/auth/me as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "auth-language PUT /api/auth/me/language as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "422 msg.required"
+  },
+  {
+   "check": "auth-language PUT /api/auth/me/language as admin: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "auth-language PUT /api/auth/me/language as data_entry: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "422 msg.required"
+  },
+  {
+   "check": "auth-language PUT /api/auth/me/language as data_entry: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "auth-language PUT /api/auth/me/language as viewer: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "422 msg.required"
+  },
+  {
+   "check": "auth-language PUT /api/auth/me/language as viewer: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "auth-language PUT /api/auth/me/language as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "auth-language PUT /api/auth/me/language as anon: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "users-list GET /api/users as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "users-list GET /api/users as data_entry: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "users-list GET /api/users as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "users-list GET /api/users as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "users-create POST /api/users as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "422 msg.username_rule"
+  },
+  {
+   "check": "users-create POST /api/users as admin: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "users-create POST /api/users as data_entry: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "users-create POST /api/users as data_entry: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "users-create POST /api/users as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "users-create POST /api/users as viewer: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "users-create POST /api/users as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "users-create POST /api/users as anon: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "users-update PUT /api/users/999999 as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.user_not_found"
+  },
+  {
+   "check": "users-update PUT /api/users/999999 as admin: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "users-update PUT /api/users/999999 as data_entry: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "users-update PUT /api/users/999999 as data_entry: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "users-update PUT /api/users/999999 as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "users-update PUT /api/users/999999 as viewer: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "users-update PUT /api/users/999999 as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "users-update PUT /api/users/999999 as anon: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "users-password POST /api/users/999999/password as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "422 msg.password_rule"
+  },
+  {
+   "check": "users-password POST /api/users/999999/password as admin: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "users-password POST /api/users/999999/password as data_entry: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "users-password POST /api/users/999999/password as data_entry: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "users-password POST /api/users/999999/password as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "users-password POST /api/users/999999/password as viewer: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "users-password POST /api/users/999999/password as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "users-password POST /api/users/999999/password as anon: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "categories-list GET /api/categories as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "categories-list GET /api/categories as data_entry: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "categories-list GET /api/categories as viewer: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "categories-list GET /api/categories as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "categories-create POST /api/categories as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "422 msg.required"
+  },
+  {
+   "check": "categories-create POST /api/categories as admin: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "categories-create POST /api/categories as data_entry: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "422 msg.required"
+  },
+  {
+   "check": "categories-create POST /api/categories as data_entry: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "categories-create POST /api/categories as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "categories-create POST /api/categories as viewer: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "categories-create POST /api/categories as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "categories-create POST /api/categories as anon: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "categories-update PUT /api/categories/999999 as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.category_not_found"
+  },
+  {
+   "check": "categories-update PUT /api/categories/999999 as admin: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "categories-update PUT /api/categories/999999 as data_entry: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.category_not_found"
+  },
+  {
+   "check": "categories-update PUT /api/categories/999999 as data_entry: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "categories-update PUT /api/categories/999999 as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "categories-update PUT /api/categories/999999 as viewer: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "categories-update PUT /api/categories/999999 as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "categories-update PUT /api/categories/999999 as anon: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "categories-delete DELETE /api/categories/999999 as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.category_not_found"
+  },
+  {
+   "check": "categories-delete DELETE /api/categories/999999 as admin: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "categories-delete DELETE /api/categories/999999 as data_entry: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.category_not_found"
+  },
+  {
+   "check": "categories-delete DELETE /api/categories/999999 as data_entry: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "categories-delete DELETE /api/categories/999999 as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "categories-delete DELETE /api/categories/999999 as viewer: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "categories-delete DELETE /api/categories/999999 as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "categories-delete DELETE /api/categories/999999 as anon: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-list GET /api/assets as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "assets-list GET /api/assets as data_entry: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "assets-list GET /api/assets as viewer: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "assets-list GET /api/assets as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "assets-map GET /api/assets/map as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "assets-map GET /api/assets/map as data_entry: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "assets-map GET /api/assets/map as viewer: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "assets-map GET /api/assets/map as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "assets-deleted GET /api/assets/deleted as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "assets-deleted GET /api/assets/deleted as data_entry: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "assets-deleted GET /api/assets/deleted as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "assets-deleted GET /api/assets/deleted as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "assets-create POST /api/assets as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "422 msg.required"
+  },
+  {
+   "check": "assets-create POST /api/assets as admin: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-create POST /api/assets as data_entry: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "422 msg.required"
+  },
+  {
+   "check": "assets-create POST /api/assets as data_entry: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-create POST /api/assets as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "assets-create POST /api/assets as viewer: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-create POST /api/assets as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "assets-create POST /api/assets as anon: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-details GET /api/assets/999999 as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.not_found"
+  },
+  {
+   "check": "assets-details GET /api/assets/999999 as data_entry: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.not_found"
+  },
+  {
+   "check": "assets-details GET /api/assets/999999 as viewer: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.not_found"
+  },
+  {
+   "check": "assets-details GET /api/assets/999999 as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "assets-update PUT /api/assets/999999 as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.not_found"
+  },
+  {
+   "check": "assets-update PUT /api/assets/999999 as admin: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-update PUT /api/assets/999999 as data_entry: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.not_found"
+  },
+  {
+   "check": "assets-update PUT /api/assets/999999 as data_entry: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-update PUT /api/assets/999999 as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "assets-update PUT /api/assets/999999 as viewer: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-update PUT /api/assets/999999 as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "assets-update PUT /api/assets/999999 as anon: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-delete DELETE /api/assets/999999 as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.not_found"
+  },
+  {
+   "check": "assets-delete DELETE /api/assets/999999 as admin: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-delete DELETE /api/assets/999999 as data_entry: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "assets-delete DELETE /api/assets/999999 as data_entry: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-delete DELETE /api/assets/999999 as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "assets-delete DELETE /api/assets/999999 as viewer: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-delete DELETE /api/assets/999999 as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "assets-delete DELETE /api/assets/999999 as anon: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-restore POST /api/assets/999999/restore as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.not_found"
+  },
+  {
+   "check": "assets-restore POST /api/assets/999999/restore as admin: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-restore POST /api/assets/999999/restore as data_entry: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "assets-restore POST /api/assets/999999/restore as data_entry: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-restore POST /api/assets/999999/restore as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "assets-restore POST /api/assets/999999/restore as viewer: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-restore POST /api/assets/999999/restore as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "assets-restore POST /api/assets/999999/restore as anon: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-history GET /api/assets/999999/history as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.not_found"
+  },
+  {
+   "check": "assets-history GET /api/assets/999999/history as data_entry: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "assets-history GET /api/assets/999999/history as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "assets-history GET /api/assets/999999/history as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "boundaries-list GET /api/boundaries?layer=district as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "boundaries-list GET /api/boundaries?layer=district as data_entry: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "boundaries-list GET /api/boundaries?layer=district as viewer: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "boundaries-list GET /api/boundaries?layer=district as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "boundaries-status GET /api/boundaries/status as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "boundaries-status GET /api/boundaries/status as data_entry: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "boundaries-status GET /api/boundaries/status as viewer: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "boundaries-status GET /api/boundaries/status as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "dashboard GET /api/dashboard as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "dashboard GET /api/dashboard as data_entry: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "dashboard GET /api/dashboard as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "dashboard GET /api/dashboard as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "imports-template GET /api/imports/template.xlsx as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "imports-template GET /api/imports/template.xlsx as data_entry: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "200 "
+  },
+  {
+   "check": "imports-template GET /api/imports/template.xlsx as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "imports-template GET /api/imports/template.xlsx as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "imports-create POST /api/imports as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "422 msg.import_file_invalid"
+  },
+  {
+   "check": "imports-create POST /api/imports as admin: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "imports-create POST /api/imports as data_entry: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "422 msg.import_file_invalid"
+  },
+  {
+   "check": "imports-create POST /api/imports as data_entry: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "imports-create POST /api/imports as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "imports-create POST /api/imports as viewer: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "imports-create POST /api/imports as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "imports-create POST /api/imports as anon: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "imports-job GET /api/imports/999999 as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.not_found"
+  },
+  {
+   "check": "imports-job GET /api/imports/999999 as data_entry: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.not_found"
+  },
+  {
+   "check": "imports-job GET /api/imports/999999 as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "imports-job GET /api/imports/999999 as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "imports-report GET /api/imports/999999/report.csv as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.not_found"
+  },
+  {
+   "check": "imports-report GET /api/imports/999999/report.csv as data_entry: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.not_found"
+  },
+  {
+   "check": "imports-report GET /api/imports/999999/report.csv as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "imports-report GET /api/imports/999999/report.csv as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "photos GET /api/photos/nope.jpg as admin: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.not_found"
+  },
+  {
+   "check": "photos GET /api/photos/nope.jpg as data_entry: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.not_found"
+  },
+  {
+   "check": "photos GET /api/photos/nope.jpg as viewer: permitted (not 401/403, no 5xx)",
+   "ok": true,
+   "detail": "404 msg.not_found"
+  },
+  {
+   "check": "photos GET /api/photos/nope.jpg as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "boundaries-refresh POST /api/boundaries/refresh as data_entry: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "boundaries-refresh POST /api/boundaries/refresh as data_entry: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "boundaries-refresh POST /api/boundaries/refresh as viewer: 403 msg.forbidden",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "boundaries-refresh POST /api/boundaries/refresh as viewer: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "boundaries-refresh POST /api/boundaries/refresh as anon: 401 msg.unauthorized",
+   "ok": true,
+   "detail": "401 msg.unauthorized"
+  },
+  {
+   "check": "boundaries-refresh POST /api/boundaries/refresh as anon: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-patch PATCH /api/assets/999999 as admin: 405 for a logged-in role (401 when anonymous)",
+   "ok": true,
+   "detail": "405 msg.method_not_allowed"
+  },
+  {
+   "check": "assets-patch PATCH /api/assets/999999 as admin: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-patch PATCH /api/assets/999999 as data_entry: 405 for a logged-in role (401 when anonymous)",
+   "ok": true,
+   "detail": "405 msg.method_not_allowed"
+  },
+  {
+   "check": "assets-patch PATCH /api/assets/999999 as data_entry: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-patch PATCH /api/assets/999999 as viewer: 405 for a logged-in role (401 when anonymous)",
+   "ok": true,
+   "detail": "405 msg.method_not_allowed"
+  },
+  {
+   "check": "assets-patch PATCH /api/assets/999999 as viewer: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "assets-patch PATCH /api/assets/999999 as anon: 405 for a logged-in role (401 when anonymous)",
+   "ok": false,
+   "detail": "405 msg.method_not_allowed"
+  },
+  {
+   "check": "assets-patch PATCH /api/assets/999999 as anon: admin-visible state unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Origin check: POST /api/categories with a foreign Origin as admin: 403",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "Origin check: POST /api/categories with a foreign Origin as data_entry: 403",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "Origin check: POST /api/categories with a foreign Origin as viewer: 403",
+   "ok": true,
+   "detail": "403 msg.forbidden"
+  },
+  {
+   "check": "login admin (account in app/.env or smoke_*)",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "check": "logout as admin: 2xx",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "check": "logout as admin: old session cookie now 401",
+   "ok": true,
+   "detail": "401"
+  },
+  {
+   "check": "login data_entry (account in app/.env or smoke_*)",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "check": "logout as data_entry: 2xx",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "check": "logout as data_entry: old session cookie now 401",
+   "ok": true,
+   "detail": "401"
+  },
+  {
+   "check": "login viewer (account in app/.env or smoke_*)",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "check": "logout as viewer: 2xx",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "check": "logout as viewer: old session cookie now 401",
+   "ok": true,
+   "detail": "401"
+  }
+ ],
+ "matrix": {
+  "auth-me": {
+   "admin": {
+    "status": 200,
+    "code": ""
+   },
+   "data_entry": {
+    "status": 200,
+    "code": ""
+   },
+   "viewer": {
+    "status": 200,
+    "code": ""
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "auth-language": {
+   "admin": {
+    "status": 422,
+    "code": "msg.required"
+   },
+   "data_entry": {
+    "status": 422,
+    "code": "msg.required"
+   },
+   "viewer": {
+    "status": 422,
+    "code": "msg.required"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "users-list": {
+   "admin": {
+    "status": 200,
+    "code": ""
+   },
+   "data_entry": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "users-create": {
+   "admin": {
+    "status": 422,
+    "code": "msg.username_rule"
+   },
+   "data_entry": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "users-update": {
+   "admin": {
+    "status": 404,
+    "code": "msg.user_not_found"
+   },
+   "data_entry": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "users-password": {
+   "admin": {
+    "status": 422,
+    "code": "msg.password_rule"
+   },
+   "data_entry": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "categories-list": {
+   "admin": {
+    "status": 200,
+    "code": ""
+   },
+   "data_entry": {
+    "status": 200,
+    "code": ""
+   },
+   "viewer": {
+    "status": 200,
+    "code": ""
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "categories-create": {
+   "admin": {
+    "status": 422,
+    "code": "msg.required"
+   },
+   "data_entry": {
+    "status": 422,
+    "code": "msg.required"
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "categories-update": {
+   "admin": {
+    "status": 404,
+    "code": "msg.category_not_found"
+   },
+   "data_entry": {
+    "status": 404,
+    "code": "msg.category_not_found"
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "categories-delete": {
+   "admin": {
+    "status": 404,
+    "code": "msg.category_not_found"
+   },
+   "data_entry": {
+    "status": 404,
+    "code": "msg.category_not_found"
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "assets-list": {
+   "admin": {
+    "status": 200,
+    "code": ""
+   },
+   "data_entry": {
+    "status": 200,
+    "code": ""
+   },
+   "viewer": {
+    "status": 200,
+    "code": ""
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "assets-map": {
+   "admin": {
+    "status": 200,
+    "code": ""
+   },
+   "data_entry": {
+    "status": 200,
+    "code": ""
+   },
+   "viewer": {
+    "status": 200,
+    "code": ""
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "assets-deleted": {
+   "admin": {
+    "status": 200,
+    "code": ""
+   },
+   "data_entry": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "assets-create": {
+   "admin": {
+    "status": 422,
+    "code": "msg.required"
+   },
+   "data_entry": {
+    "status": 422,
+    "code": "msg.required"
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "assets-details": {
+   "admin": {
+    "status": 404,
+    "code": "msg.not_found"
+   },
+   "data_entry": {
+    "status": 404,
+    "code": "msg.not_found"
+   },
+   "viewer": {
+    "status": 404,
+    "code": "msg.not_found"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "assets-update": {
+   "admin": {
+    "status": 404,
+    "code": "msg.not_found"
+   },
+   "data_entry": {
+    "status": 404,
+    "code": "msg.not_found"
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "assets-delete": {
+   "admin": {
+    "status": 404,
+    "code": "msg.not_found"
+   },
+   "data_entry": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "assets-restore": {
+   "admin": {
+    "status": 404,
+    "code": "msg.not_found"
+   },
+   "data_entry": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "assets-history": {
+   "admin": {
+    "status": 404,
+    "code": "msg.not_found"
+   },
+   "data_entry": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "boundaries-list": {
+   "admin": {
+    "status": 200,
+    "code": ""
+   },
+   "data_entry": {
+    "status": 200,
+    "code": ""
+   },
+   "viewer": {
+    "status": 200,
+    "code": ""
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "boundaries-status": {
+   "admin": {
+    "status": 200,
+    "code": ""
+   },
+   "data_entry": {
+    "status": 200,
+    "code": ""
+   },
+   "viewer": {
+    "status": 200,
+    "code": ""
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "dashboard": {
+   "admin": {
+    "status": 200,
+    "code": ""
+   },
+   "data_entry": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "imports-template": {
+   "admin": {
+    "status": 200,
+    "code": ""
+   },
+   "data_entry": {
+    "status": 200,
+    "code": ""
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "imports-create": {
+   "admin": {
+    "status": 422,
+    "code": "msg.import_file_invalid"
+   },
+   "data_entry": {
+    "status": 422,
+    "code": "msg.import_file_invalid"
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "imports-job": {
+   "admin": {
+    "status": 404,
+    "code": "msg.not_found"
+   },
+   "data_entry": {
+    "status": 404,
+    "code": "msg.not_found"
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "imports-report": {
+   "admin": {
+    "status": 404,
+    "code": "msg.not_found"
+   },
+   "data_entry": {
+    "status": 404,
+    "code": "msg.not_found"
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "photos": {
+   "admin": {
+    "status": 404,
+    "code": "msg.not_found"
+   },
+   "data_entry": {
+    "status": 404,
+    "code": "msg.not_found"
+   },
+   "viewer": {
+    "status": 404,
+    "code": "msg.not_found"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "boundaries-refresh": {
+   "data_entry": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "viewer": {
+    "status": 403,
+    "code": "msg.forbidden"
+   },
+   "anon": {
+    "status": 401,
+    "code": "msg.unauthorized"
+   }
+  },
+  "assets-patch": {
+   "admin": {
+    "status": 405,
+    "code": "msg.method_not_allowed"
+   },
+   "data_entry": {
+    "status": 405,
+    "code": "msg.method_not_allowed"
+   },
+   "viewer": {
+    "status": 405,
+    "code": "msg.method_not_allowed"
+   },
+   "anon": {
+    "status": 405,
+    "code": "msg.method_not_allowed"
+   }
+  }
+ },
+ "passed": 184,
+ "failed": 1
+}

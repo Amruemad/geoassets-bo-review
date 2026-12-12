@@ -1,0 +1,25 @@
+PASS F1 TC-063: the HTML name shows as literal text in the list
+PASS F1 TC-063: no img element with that source was created
+PASS F1 TC-063/TC-252: no dialog fired
+PASS F1 TC-063: details page shows the name as text (escaped in the DOM)
+PASS F2 TC-092: nearby dialog lists QA17 base
+PASS F2 TC-098: Cancel keeps name and coordinates
+PASS F2 TC-098: nothing saved after Cancel
+PASS F2 TC-099: Save anyway saves the asset (one row in the search)
+PASS F2 TC-099: Save anyway opens its details
+PASS F3 TC-135: msg.save_failed shown
+PASS F3 TC-135: entries kept after the failed save
+PASS F3 TC-137: exactly one asset created after the second save
+PASS F4 TC-127: fix fills 26.420700 / 50.088800
+PASS F4 TC-127: accuracy reads 8 m
+PASS F4 TC-448: a 120 m fix updates the accuracy to 120 m
+PASS F5 TC-130: msg.outside_province shown for the Riyadh fix
+PASS F5 TC-130: nothing saved
+PASS F6 TC-132: no horizontal scroll on the Add form (360 px)
+PASS F6 TC-132: no horizontal scroll with the picker closed (360 px)
+PASS F6 TC-132: saved on the phone, details open
+PASS F7 TC-122: admin DELETE answers 200
+PASS F7 TC-122: deleted asset gone from list and search (count before 1, after 0)
+PASS F7 TC-122: deleted asset gone from the map data
+
+23 passed, 0 failed

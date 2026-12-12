@@ -1,0 +1,24 @@
+PASS login as the admin test account  [200]
+PASS category created with the default radius 10 m  [{"category": {"id": 16, "name_ar": "\u0641\u0626\u0629 \u0627\u062e\u062a\u0628\u0627\u0631 013938", "name_en": "QA17 Nearby 013938", "nearby_distance_m": 10, "asset_count": 0}}]
+PASS P saved (no other asset nearby)  [201 {"asset":{"id":40149,"asset_no":"GA-040149","name":"QA17 P","category":{"id":16,"name_ar":"فئة اختبار 013938","name_en":]
+PASS 9.86 m (inside 10 m): 409 msg.nearby_warning  [409 msg.nearby_warning]
+PASS 9.86 m: list names P with distance about 9.86 m  [[{"id": 40149, "asset_no": "GA-040149", "name": "QA17 P", "distance_m": 9.86}]]
+PASS 9.86 m warning: nothing saved (count 1 = 1)
+PASS 9.97 m (inside 10 m): 409 msg.nearby_warning  [409]
+PASS 9.97 m warning: nothing saved (count 1 = 1)
+PASS 10.08 m (outside 10 m): 201, no warning  [201 None]
+PASS 0.89 m from P, other category (Trees): 201, no warning  [201 None]
+PASS 9.86 m with confirm_nearby=true: 201 (Save anyway)  [201 None]
+PASS Save anyway: history entry records the confirmed nearby asset  [[{"id": 275, "at": "2026-12-11T23:39:38.524Z", "action": "create", "user": {"id": 1, "full_name": "System Administrator"}, "changes": {"name": {"new": "QA17 N-09 confirmed", "old": null}, "notes": {"n]
+PASS edit P without moving it: 200, no warning about itself  [200 None]
+PASS category radius changed to 25 m  [200 {"category":{"id":16,"name_ar":"فئة اختبار 013938","name_en":"QA17 Nearby 013938","nearby_distance_m":25,"asset_count":3]
+PASS 24.93 m with 25 m radius: 409 msg.nearby_warning  [409]
+PASS 25.04 m south of P with 25 m radius: 201, no warning  [201 null]
+PASS Riyadh: 422 msg.outside_province  [422 msg.outside_province]
+PASS Riyadh: nothing saved (count 4 = 4)
+PASS Bahrain: 422 msg.outside_province  [422 msg.outside_province]
+PASS Bahrain: nothing saved (count 4 = 4)
+PASS swapped lat/lng of P: 422 msg.outside_province  [422 msg.outside_province]
+PASS swapped lat/lng of P: nothing saved (count 4 = 4)
+
+22 passed, 0 failed

@@ -1,0 +1,6 @@
+
+> geoassets@0.1.0 seed:10k
+> node ../tools/seed/seed-10k.mjs seed
+
+Seeded 10000 assets (replaced 0 earlier seed assets) in 1.0 s
+Inside the Eastern Province: 10000 of 10000; districts used: 394

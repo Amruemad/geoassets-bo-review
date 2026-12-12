@@ -1,0 +1,9 @@
+PASS login as admin
+PASS 1 m: base asset at P saved
+PASS 1 m radius: N-01 0.89 m warns (409 msg.nearby_warning)
+PASS 1 m radius: N-01x 1.11 m saves with no warning (201)
+PASS 100 m: base asset at P saved
+PASS 100 m radius: N-100 99.94 m warns (409 msg.nearby_warning)
+PASS 100 m radius: N-100x 100.05 m saves with no warning (201)
+
+7 passed, 0 failed

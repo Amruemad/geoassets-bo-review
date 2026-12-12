@@ -1,0 +1,5 @@
+
+> geoassets@0.1.0 seed:10k:remove
+> node ../tools/seed/seed-10k.mjs remove
+
+Removed 10000 seed assets

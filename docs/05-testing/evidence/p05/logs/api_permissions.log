@@ -1,0 +1,187 @@
+PASS login admin (account in app/.env or smoke_*)
+PASS login data_entry (account in app/.env or smoke_*)
+PASS login viewer (account in app/.env or smoke_*)
+PASS auth-me GET /api/auth/me as admin: permitted (not 401/403, no 5xx)
+PASS auth-me GET /api/auth/me as data_entry: permitted (not 401/403, no 5xx)
+PASS auth-me GET /api/auth/me as viewer: permitted (not 401/403, no 5xx)
+PASS auth-me GET /api/auth/me as anon: 401 msg.unauthorized
+PASS auth-language PUT /api/auth/me/language as admin: permitted (not 401/403, no 5xx)
+PASS auth-language PUT /api/auth/me/language as admin: admin-visible state unchanged
+PASS auth-language PUT /api/auth/me/language as data_entry: permitted (not 401/403, no 5xx)
+PASS auth-language PUT /api/auth/me/language as data_entry: admin-visible state unchanged
+PASS auth-language PUT /api/auth/me/language as viewer: permitted (not 401/403, no 5xx)
+PASS auth-language PUT /api/auth/me/language as viewer: admin-visible state unchanged
+PASS auth-language PUT /api/auth/me/language as anon: 401 msg.unauthorized
+PASS auth-language PUT /api/auth/me/language as anon: admin-visible state unchanged
+PASS users-list GET /api/users as admin: permitted (not 401/403, no 5xx)
+PASS users-list GET /api/users as data_entry: 403 msg.forbidden
+PASS users-list GET /api/users as viewer: 403 msg.forbidden
+PASS users-list GET /api/users as anon: 401 msg.unauthorized
+PASS users-create POST /api/users as admin: permitted (not 401/403, no 5xx)
+PASS users-create POST /api/users as admin: admin-visible state unchanged
+PASS users-create POST /api/users as data_entry: 403 msg.forbidden
+PASS users-create POST /api/users as data_entry: admin-visible state unchanged
+PASS users-create POST /api/users as viewer: 403 msg.forbidden
+PASS users-create POST /api/users as viewer: admin-visible state unchanged
+PASS users-create POST /api/users as anon: 401 msg.unauthorized
+PASS users-create POST /api/users as anon: admin-visible state unchanged
+PASS users-update PUT /api/users/999999 as admin: permitted (not 401/403, no 5xx)
+PASS users-update PUT /api/users/999999 as admin: admin-visible state unchanged
+PASS users-update PUT /api/users/999999 as data_entry: 403 msg.forbidden
+PASS users-update PUT /api/users/999999 as data_entry: admin-visible state unchanged
+PASS users-update PUT /api/users/999999 as viewer: 403 msg.forbidden
+PASS users-update PUT /api/users/999999 as viewer: admin-visible state unchanged
+PASS users-update PUT /api/users/999999 as anon: 401 msg.unauthorized
+PASS users-update PUT /api/users/999999 as anon: admin-visible state unchanged
+PASS users-password POST /api/users/999999/password as admin: permitted (not 401/403, no 5xx)
+PASS users-password POST /api/users/999999/password as admin: admin-visible state unchanged
+PASS users-password POST /api/users/999999/password as data_entry: 403 msg.forbidden
+PASS users-password POST /api/users/999999/password as data_entry: admin-visible state unchanged
+PASS users-password POST /api/users/999999/password as viewer: 403 msg.forbidden
+PASS users-password POST /api/users/999999/password as viewer: admin-visible state unchanged
+PASS users-password POST /api/users/999999/password as anon: 401 msg.unauthorized
+PASS users-password POST /api/users/999999/password as anon: admin-visible state unchanged
+PASS categories-list GET /api/categories as admin: permitted (not 401/403, no 5xx)
+PASS categories-list GET /api/categories as data_entry: permitted (not 401/403, no 5xx)
+PASS categories-list GET /api/categories as viewer: permitted (not 401/403, no 5xx)
+PASS categories-list GET /api/categories as anon: 401 msg.unauthorized
+PASS categories-create POST /api/categories as admin: permitted (not 401/403, no 5xx)
+PASS categories-create POST /api/categories as admin: admin-visible state unchanged
+PASS categories-create POST /api/categories as data_entry: permitted (not 401/403, no 5xx)
+PASS categories-create POST /api/categories as data_entry: admin-visible state unchanged
+PASS categories-create POST /api/categories as viewer: 403 msg.forbidden
+PASS categories-create POST /api/categories as viewer: admin-visible state unchanged
+PASS categories-create POST /api/categories as anon: 401 msg.unauthorized
+PASS categories-create POST /api/categories as anon: admin-visible state unchanged
+PASS categories-update PUT /api/categories/999999 as admin: permitted (not 401/403, no 5xx)
+PASS categories-update PUT /api/categories/999999 as admin: admin-visible state unchanged
+PASS categories-update PUT /api/categories/999999 as data_entry: permitted (not 401/403, no 5xx)
+PASS categories-update PUT /api/categories/999999 as data_entry: admin-visible state unchanged
+PASS categories-update PUT /api/categories/999999 as viewer: 403 msg.forbidden
+PASS categories-update PUT /api/categories/999999 as viewer: admin-visible state unchanged
+PASS categories-update PUT /api/categories/999999 as anon: 401 msg.unauthorized
+PASS categories-update PUT /api/categories/999999 as anon: admin-visible state unchanged
+PASS categories-delete DELETE /api/categories/999999 as admin: permitted (not 401/403, no 5xx)
+PASS categories-delete DELETE /api/categories/999999 as admin: admin-visible state unchanged
+PASS categories-delete DELETE /api/categories/999999 as data_entry: permitted (not 401/403, no 5xx)
+PASS categories-delete DELETE /api/categories/999999 as data_entry: admin-visible state unchanged
+PASS categories-delete DELETE /api/categories/999999 as viewer: 403 msg.forbidden
+PASS categories-delete DELETE /api/categories/999999 as viewer: admin-visible state unchanged
+PASS categories-delete DELETE /api/categories/999999 as anon: 401 msg.unauthorized
+PASS categories-delete DELETE /api/categories/999999 as anon: admin-visible state unchanged
+PASS assets-list GET /api/assets as admin: permitted (not 401/403, no 5xx)
+PASS assets-list GET /api/assets as data_entry: permitted (not 401/403, no 5xx)
+PASS assets-list GET /api/assets as viewer: permitted (not 401/403, no 5xx)
+PASS assets-list GET /api/assets as anon: 401 msg.unauthorized
+PASS assets-map GET /api/assets/map as admin: permitted (not 401/403, no 5xx)
+PASS assets-map GET /api/assets/map as data_entry: permitted (not 401/403, no 5xx)
+PASS assets-map GET /api/assets/map as viewer: permitted (not 401/403, no 5xx)
+PASS assets-map GET /api/assets/map as anon: 401 msg.unauthorized
+PASS assets-deleted GET /api/assets/deleted as admin: permitted (not 401/403, no 5xx)
+PASS assets-deleted GET /api/assets/deleted as data_entry: 403 msg.forbidden
+PASS assets-deleted GET /api/assets/deleted as viewer: 403 msg.forbidden
+PASS assets-deleted GET /api/assets/deleted as anon: 401 msg.unauthorized
+PASS assets-create POST /api/assets as admin: permitted (not 401/403, no 5xx)
+PASS assets-create POST /api/assets as admin: admin-visible state unchanged
+PASS assets-create POST /api/assets as data_entry: permitted (not 401/403, no 5xx)
+PASS assets-create POST /api/assets as data_entry: admin-visible state unchanged
+PASS assets-create POST /api/assets as viewer: 403 msg.forbidden
+PASS assets-create POST /api/assets as viewer: admin-visible state unchanged
+PASS assets-create POST /api/assets as anon: 401 msg.unauthorized
+PASS assets-create POST /api/assets as anon: admin-visible state unchanged
+PASS assets-details GET /api/assets/999999 as admin: permitted (not 401/403, no 5xx)
+PASS assets-details GET /api/assets/999999 as data_entry: permitted (not 401/403, no 5xx)
+PASS assets-details GET /api/assets/999999 as viewer: permitted (not 401/403, no 5xx)
+PASS assets-details GET /api/assets/999999 as anon: 401 msg.unauthorized
+PASS assets-update PUT /api/assets/999999 as admin: permitted (not 401/403, no 5xx)
+PASS assets-update PUT /api/assets/999999 as admin: admin-visible state unchanged
+PASS assets-update PUT /api/assets/999999 as data_entry: permitted (not 401/403, no 5xx)
+PASS assets-update PUT /api/assets/999999 as data_entry: admin-visible state unchanged
+PASS assets-update PUT /api/assets/999999 as viewer: 403 msg.forbidden
+PASS assets-update PUT /api/assets/999999 as viewer: admin-visible state unchanged
+PASS assets-update PUT /api/assets/999999 as anon: 401 msg.unauthorized
+PASS assets-update PUT /api/assets/999999 as anon: admin-visible state unchanged
+PASS assets-delete DELETE /api/assets/999999 as admin: permitted (not 401/403, no 5xx)
+PASS assets-delete DELETE /api/assets/999999 as admin: admin-visible state unchanged
+PASS assets-delete DELETE /api/assets/999999 as data_entry: 403 msg.forbidden
+PASS assets-delete DELETE /api/assets/999999 as data_entry: admin-visible state unchanged
+PASS assets-delete DELETE /api/assets/999999 as viewer: 403 msg.forbidden
+PASS assets-delete DELETE /api/assets/999999 as viewer: admin-visible state unchanged
+PASS assets-delete DELETE /api/assets/999999 as anon: 401 msg.unauthorized
+PASS assets-delete DELETE /api/assets/999999 as anon: admin-visible state unchanged
+PASS assets-restore POST /api/assets/999999/restore as admin: permitted (not 401/403, no 5xx)
+PASS assets-restore POST /api/assets/999999/restore as admin: admin-visible state unchanged
+PASS assets-restore POST /api/assets/999999/restore as data_entry: 403 msg.forbidden
+PASS assets-restore POST /api/assets/999999/restore as data_entry: admin-visible state unchanged
+PASS assets-restore POST /api/assets/999999/restore as viewer: 403 msg.forbidden
+PASS assets-restore POST /api/assets/999999/restore as viewer: admin-visible state unchanged
+PASS assets-restore POST /api/assets/999999/restore as anon: 401 msg.unauthorized
+PASS assets-restore POST /api/assets/999999/restore as anon: admin-visible state unchanged
+PASS assets-history GET /api/assets/999999/history as admin: permitted (not 401/403, no 5xx)
+PASS assets-history GET /api/assets/999999/history as data_entry: 403 msg.forbidden
+PASS assets-history GET /api/assets/999999/history as viewer: 403 msg.forbidden
+PASS assets-history GET /api/assets/999999/history as anon: 401 msg.unauthorized
+PASS boundaries-list GET /api/boundaries?layer=district as admin: permitted (not 401/403, no 5xx)
+PASS boundaries-list GET /api/boundaries?layer=district as data_entry: permitted (not 401/403, no 5xx)
+PASS boundaries-list GET /api/boundaries?layer=district as viewer: permitted (not 401/403, no 5xx)
+PASS boundaries-list GET /api/boundaries?layer=district as anon: 401 msg.unauthorized
+PASS boundaries-status GET /api/boundaries/status as admin: permitted (not 401/403, no 5xx)
+PASS boundaries-status GET /api/boundaries/status as data_entry: permitted (not 401/403, no 5xx)
+PASS boundaries-status GET /api/boundaries/status as viewer: permitted (not 401/403, no 5xx)
+PASS boundaries-status GET /api/boundaries/status as anon: 401 msg.unauthorized
+PASS dashboard GET /api/dashboard as admin: permitted (not 401/403, no 5xx)
+PASS dashboard GET /api/dashboard as data_entry: 403 msg.forbidden
+PASS dashboard GET /api/dashboard as viewer: 403 msg.forbidden
+PASS dashboard GET /api/dashboard as anon: 401 msg.unauthorized
+PASS imports-template GET /api/imports/template.xlsx as admin: permitted (not 401/403, no 5xx)
+PASS imports-template GET /api/imports/template.xlsx as data_entry: permitted (not 401/403, no 5xx)
+PASS imports-template GET /api/imports/template.xlsx as viewer: 403 msg.forbidden
+PASS imports-template GET /api/imports/template.xlsx as anon: 401 msg.unauthorized
+PASS imports-create POST /api/imports as admin: permitted (not 401/403, no 5xx)
+PASS imports-create POST /api/imports as admin: admin-visible state unchanged
+PASS imports-create POST /api/imports as data_entry: permitted (not 401/403, no 5xx)
+PASS imports-create POST /api/imports as data_entry: admin-visible state unchanged
+PASS imports-create POST /api/imports as viewer: 403 msg.forbidden
+PASS imports-create POST /api/imports as viewer: admin-visible state unchanged
+PASS imports-create POST /api/imports as anon: 401 msg.unauthorized
+PASS imports-create POST /api/imports as anon: admin-visible state unchanged
+PASS imports-job GET /api/imports/999999 as admin: permitted (not 401/403, no 5xx)
+PASS imports-job GET /api/imports/999999 as data_entry: permitted (not 401/403, no 5xx)
+PASS imports-job GET /api/imports/999999 as viewer: 403 msg.forbidden
+PASS imports-job GET /api/imports/999999 as anon: 401 msg.unauthorized
+PASS imports-report GET /api/imports/999999/report.csv as admin: permitted (not 401/403, no 5xx)
+PASS imports-report GET /api/imports/999999/report.csv as data_entry: permitted (not 401/403, no 5xx)
+PASS imports-report GET /api/imports/999999/report.csv as viewer: 403 msg.forbidden
+PASS imports-report GET /api/imports/999999/report.csv as anon: 401 msg.unauthorized
+PASS photos GET /api/photos/nope.jpg as admin: permitted (not 401/403, no 5xx)
+PASS photos GET /api/photos/nope.jpg as data_entry: permitted (not 401/403, no 5xx)
+PASS photos GET /api/photos/nope.jpg as viewer: permitted (not 401/403, no 5xx)
+PASS photos GET /api/photos/nope.jpg as anon: 401 msg.unauthorized
+PASS boundaries-refresh POST /api/boundaries/refresh as data_entry: 403 msg.forbidden
+PASS boundaries-refresh POST /api/boundaries/refresh as data_entry: admin-visible state unchanged
+PASS boundaries-refresh POST /api/boundaries/refresh as viewer: 403 msg.forbidden
+PASS boundaries-refresh POST /api/boundaries/refresh as viewer: admin-visible state unchanged
+PASS boundaries-refresh POST /api/boundaries/refresh as anon: 401 msg.unauthorized
+PASS boundaries-refresh POST /api/boundaries/refresh as anon: admin-visible state unchanged
+PASS assets-patch PATCH /api/assets/999999 as admin: 405 for a logged-in role (401 when anonymous)
+PASS assets-patch PATCH /api/assets/999999 as admin: admin-visible state unchanged
+PASS assets-patch PATCH /api/assets/999999 as data_entry: 405 for a logged-in role (401 when anonymous)
+PASS assets-patch PATCH /api/assets/999999 as data_entry: admin-visible state unchanged
+PASS assets-patch PATCH /api/assets/999999 as viewer: 405 for a logged-in role (401 when anonymous)
+PASS assets-patch PATCH /api/assets/999999 as viewer: admin-visible state unchanged
+FAIL assets-patch PATCH /api/assets/999999 as anon: 405 for a logged-in role (401 when anonymous)  [405 msg.method_not_allowed]
+PASS assets-patch PATCH /api/assets/999999 as anon: admin-visible state unchanged
+PASS Origin check: POST /api/categories with a foreign Origin as admin: 403
+PASS Origin check: POST /api/categories with a foreign Origin as data_entry: 403
+PASS Origin check: POST /api/categories with a foreign Origin as viewer: 403
+PASS login admin (account in app/.env or smoke_*)
+PASS logout as admin: 2xx
+PASS logout as admin: old session cookie now 401
+PASS login data_entry (account in app/.env or smoke_*)
+PASS logout as data_entry: 2xx
+PASS logout as data_entry: old session cookie now 401
+PASS login viewer (account in app/.env or smoke_*)
+PASS logout as viewer: 2xx
+PASS logout as viewer: old session cookie now 401
+
+184 passed, 1 failed; evidence C:\Projects\POC\docs\05-testing\evidence\p05\api-permission-matrix.json

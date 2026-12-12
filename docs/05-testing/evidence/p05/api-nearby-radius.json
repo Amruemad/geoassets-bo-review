@@ -1,0 +1,41 @@
+{
+ "checks": [
+  {
+   "check": "login as admin",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "1 m: base asset at P saved",
+   "ok": true,
+   "detail": "201"
+  },
+  {
+   "check": "1 m radius: N-01 0.89 m warns (409 msg.nearby_warning)",
+   "ok": true,
+   "detail": "409"
+  },
+  {
+   "check": "1 m radius: N-01x 1.11 m saves with no warning (201)",
+   "ok": true,
+   "detail": "201 {\"asset\":{\"id\":50168,\"asset_no\":\"GA-050168\",\"name\":\"QA17 N-01x 1.11 m\",\"category\":{\"id\":17,\"name_ar\":\"فئة نصف القطر 1 02"
+  },
+  {
+   "check": "100 m: base asset at P saved",
+   "ok": true,
+   "detail": "201"
+  },
+  {
+   "check": "100 m radius: N-100 99.94 m warns (409 msg.nearby_warning)",
+   "ok": true,
+   "detail": "409"
+  },
+  {
+   "check": "100 m radius: N-100x 100.05 m saves with no warning (201)",
+   "ok": true,
+   "detail": "201 {\"asset\":{\"id\":50170,\"asset_no\":\"GA-050170\",\"name\":\"QA17 N-100x 100.05 m\",\"category\":{\"id\":18,\"name_ar\":\"فئة نصف القطر 1"
+  }
+ ],
+ "passed": 7,
+ "failed": 0
+}

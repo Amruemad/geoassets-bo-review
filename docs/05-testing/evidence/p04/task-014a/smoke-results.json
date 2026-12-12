@@ -5,19 +5,19 @@
   "detail": ""
  },
  {
-  "check": "seed: SMK14 inside b49e59 created",
+  "check": "seed: SMK14 inside cae207 created",
   "pass": true,
-  "detail": "201 {\"asset\":{\"id\":40110,\"asset_no\":\"GA-040110\",\"name\":\"SMK14 inside b49e59\",\"category\":{\"id\":10,\"name_ar\":\"أعمدة إنارة اختبار ١٢\",\"name_en\":\"Smoke 012 lights\"},\"status\":\"maint\",\"latitude\":26.4207,\"longit"
+  "detail": "201 {\"asset\":{\"id\":40127,\"asset_no\":\"GA-040127\",\"name\":\"SMK14 inside cae207\",\"category\":{\"id\":10,\"name_ar\":\"أعمدة إنارة اختبار ١٢\",\"name_en\":\"Smoke 012 lights\"},\"status\":\"maint\",\"latitude\":26.4207,\"longit"
  },
  {
-  "check": "seed: SMK14 outside b49e59 created",
+  "check": "seed: SMK14 outside cae207 created",
   "pass": true,
-  "detail": "201 {\"asset\":{\"id\":40111,\"asset_no\":\"GA-040111\",\"name\":\"SMK14 outside b49e59\",\"category\":{\"id\":10,\"name_ar\":\"أعمدة إنارة اختبار ١٢\",\"name_en\":\"Smoke 012 lights\"},\"status\":\"out\",\"latitude\":26.2794,\"longitu"
+  "detail": "201 {\"asset\":{\"id\":40128,\"asset_no\":\"GA-040128\",\"name\":\"SMK14 outside cae207\",\"category\":{\"id\":10,\"name_ar\":\"أعمدة إنارة اختبار ١٢\",\"name_en\":\"Smoke 012 lights\"},\"status\":\"out\",\"latitude\":26.2794,\"longitu"
  },
  {
-  "check": "[ar-375-light] dashboard: total matches the API (82)",
+  "check": "[ar-375-light] dashboard: total matches the API (89)",
   "pass": true,
-  "detail": "إجمالي عدد الأصول\n٨٢\nعرض"
+  "detail": "إجمالي عدد الأصول\n٨٩\nعرض"
  },
  {
   "check": "[ar-375-light] dashboard: Arabic-Indic digits only",
@@ -55,9 +55,9 @@
   "detail": "http://localhost:5173/assets#category=10"
  },
  {
-  "check": "[ar-375-dark] dashboard: total matches the API (82)",
+  "check": "[ar-375-dark] dashboard: total matches the API (89)",
   "pass": true,
-  "detail": "إجمالي عدد الأصول\n٨٢\nعرض"
+  "detail": "إجمالي عدد الأصول\n٨٩\nعرض"
  },
  {
   "check": "[ar-375-dark] dashboard: Arabic-Indic digits only",
@@ -85,9 +85,9 @@
   "detail": ""
  },
  {
-  "check": "[en-1366-light] dashboard: total matches the API (82)",
+  "check": "[en-1366-light] dashboard: total matches the API (89)",
   "pass": true,
-  "detail": "Total assets\n82\nView"
+  "detail": "Total assets\n89\nView"
  },
  {
   "check": "[en-1366-light] dashboard: total = good + maint + out",
@@ -120,9 +120,9 @@
   "detail": "http://localhost:5173/assets#category=10"
  },
  {
-  "check": "[en-1366-dark] dashboard: total matches the API (82)",
+  "check": "[en-1366-dark] dashboard: total matches the API (89)",
   "pass": true,
-  "detail": "Total assets\n82\nView"
+  "detail": "Total assets\n89\nView"
  },
  {
   "check": "[en-1366-dark] dashboard: total = good + maint + out",
@@ -412,7 +412,7 @@
  {
   "check": "[en-1366-dark-smoke_geo] report: the row outside the districts is rejected and names the district",
   "pass": true,
-  "detail": "2\t\nSaved – nearby\n\tSaved. Near the same category asset GA-000009, GA-000020, GA-000027, GA-010034, GA-010035.\tGA-040118 3\t\nDuplicate\n\tAlready exists as GA-040118. Not saved.\t 4\t\nSaved – nearby\n\tSaved. Near the same category asset GA-000009, GA-000020, GA-000027, GA-010034, GA-010035.\tGA-040119 5\t\nRe"
+  "detail": "2\t\nSaved – nearby\n\tSaved. Near the same category asset GA-000009, GA-000020, GA-000027, GA-010034, GA-010035.\tGA-040135 3\t\nDuplicate\n\tAlready exists as GA-040135. Not saved.\t 4\t\nSaved – nearby\n\tSaved. Near the same category asset GA-000009, GA-000020, GA-000027, GA-010034, GA-010035.\tGA-040136 5\t\nRe"
  },
  {
   "check": "[en-1366-dark-smoke_geo] report: step 3 is current",

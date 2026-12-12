@@ -1,0 +1,109 @@
+PASS seed: the district Al Etsalat is in the database
+PASS seed: SMK14 inside cae207 created
+PASS seed: SMK14 outside cae207 created
+PASS [ar-375-light] dashboard: total matches the API (89)
+PASS [ar-375-light] dashboard: Arabic-Indic digits only
+PASS [ar-375-light] dashboard: total = good + maint + out
+PASS [ar-375-light] dashboard: every category is listed (with 0)
+PASS [ar-375-light] dashboard: no horizontal scroll
+PASS [ar-375-light] dashboard: the stacked bar has a shape on each segment
+PASS [ar-375-light] drill-down: the Needs maintenance chip is pressed on the list
+PASS [ar-375-light] drill-down: a category row opens the list with that category
+PASS [ar-375-dark] dashboard: total matches the API (89)
+PASS [ar-375-dark] dashboard: Arabic-Indic digits only
+PASS [ar-375-dark] dashboard: total = good + maint + out
+PASS [ar-375-dark] dashboard: every category is listed (with 0)
+PASS [ar-375-dark] dashboard: no horizontal scroll
+PASS [ar-375-dark] dashboard: the stacked bar has a shape on each segment
+PASS [en-1366-light] dashboard: total matches the API (89)
+PASS [en-1366-light] dashboard: total = good + maint + out
+PASS [en-1366-light] dashboard: every category is listed (with 0)
+PASS [en-1366-light] dashboard: no horizontal scroll
+PASS [en-1366-light] dashboard: the stacked bar has a shape on each segment
+PASS [en-1366-light] drill-down: the Needs maintenance chip is pressed on the list
+PASS [en-1366-light] drill-down: a category row opens the list with that category
+PASS [en-1366-dark] dashboard: total matches the API (89)
+PASS [en-1366-dark] dashboard: total = good + maint + out
+PASS [en-1366-dark] dashboard: every category is listed (with 0)
+PASS [en-1366-dark] dashboard: no horizontal scroll
+PASS [en-1366-dark] dashboard: the stacked bar has a shape on each segment
+PASS Data Entry: /dashboard shows the no-permission page
+PASS Data Entry: no Dashboard in the menu
+PASS Data Entry: GET /api/dashboard is 403
+PASS Viewer: /dashboard shows the no-permission page
+PASS Viewer: no Dashboard in the menu
+PASS Viewer: GET /api/dashboard is 403
+PASS anonymous: GET /api/dashboard is 401
+PASS Viewer: /import shows the no-permission page
+PASS Viewer: POST /api/imports is 403
+PASS Viewer: GET /api/imports/template.xlsx is 403
+PASS import: a CSV with a missing column is refused with the reason and the file stays chosen
+PASS [en-1366-light-smoke_de] import: the template button points at the server file
+PASS [en-1366-light-smoke_de] import: Import is disabled until a CSV is chosen
+PASS [en-1366-light-smoke_de] import: no horizontal scroll
+PASS [en-1366-light-smoke_de] import: the template downloads as an Excel file (zip header)
+PASS [en-1366-light-smoke_de] import: both files are shown, and Import is enabled
+PASS [en-1366-light-smoke_de] report: the five counts are right
+PASS [en-1366-light-smoke_de] report: only the rows that need a look are listed (not the plain saved rows)
+PASS [en-1366-light-smoke_de] report: step 3 is current
+PASS [en-1366-light-smoke_de] report: no horizontal scroll
+PASS [en-1366-light-smoke_de] report: the report downloads as a CSV with a BOM
+PASS [en-1366-light-smoke_de] report: View assets goes to the list
+PASS [ar-375-light-smoke_de] import: the template button points at the server file
+PASS [ar-375-light-smoke_de] import: Import is disabled until a CSV is chosen
+PASS [ar-375-light-smoke_de] import: no horizontal scroll
+PASS [ar-375-light-smoke_de] import: the template downloads as an Excel file (zip header)
+PASS [ar-375-light-smoke_de] import: both files are shown, and Import is enabled
+PASS [ar-375-light-smoke_de] report: the five counts are right
+PASS [ar-375-light-smoke_de] report: Arabic-Indic digits only
+PASS [ar-375-light-smoke_de] report: only the rows that need a look are listed (not the plain saved rows)
+PASS [ar-375-light-smoke_de] report: step 3 is current
+PASS [ar-375-light-smoke_de] report: no horizontal scroll
+PASS [ar-375-light-smoke_de] report: the report downloads as a CSV with a BOM
+PASS [ar-375-light-smoke_de] report: View assets goes to the list
+PASS [ar-375-dark-smoke_admin] import: the template button points at the server file
+PASS [ar-375-dark-smoke_admin] import: Import is disabled until a CSV is chosen
+PASS [ar-375-dark-smoke_admin] import: no horizontal scroll
+PASS [ar-375-dark-smoke_admin] import: the template downloads as an Excel file (zip header)
+PASS [ar-375-dark-smoke_admin] import: both files are shown, and Import is enabled
+PASS [ar-375-dark-smoke_admin] report: the five counts are right
+PASS [ar-375-dark-smoke_admin] report: Arabic-Indic digits only
+PASS [ar-375-dark-smoke_admin] report: only the rows that need a look are listed (not the plain saved rows)
+PASS [ar-375-dark-smoke_admin] report: step 3 is current
+PASS [ar-375-dark-smoke_admin] report: no horizontal scroll
+PASS [ar-375-dark-smoke_admin] report: the report downloads as a CSV with a BOM
+PASS [ar-375-dark-smoke_admin] report: View assets goes to the list
+PASS [en-1366-dark-smoke_geo] import: the template button points at the server file
+PASS [en-1366-dark-smoke_geo] import: Import is disabled until a CSV is chosen
+PASS [en-1366-dark-smoke_geo] import: no horizontal scroll
+PASS [en-1366-dark-smoke_geo] import: the template downloads as an Excel file (zip header)
+PASS [en-1366-dark-smoke_geo] import: both files are shown, and Import is enabled
+PASS [en-1366-dark-smoke_geo] report: the five counts are right
+PASS [en-1366-dark-smoke_geo] report: only the rows that need a look are listed (not the plain saved rows)
+PASS [en-1366-dark-smoke_geo] report: the row outside the districts is rejected and names the district
+PASS [en-1366-dark-smoke_geo] report: step 3 is current
+PASS [en-1366-dark-smoke_geo] report: no horizontal scroll
+PASS [en-1366-dark-smoke_geo] report: the report downloads as a CSV with a BOM
+PASS [en-1366-dark-smoke_geo] report: View assets goes to the list
+PASS item 3: the Good shape has the white ring (stroke is the --st-ring token)
+PASS item 3: the tokens are defined in tokens.css
+PASS [ar-375-light] item 4: the details page draws the small map and keeps the coordinates text
+PASS [ar-375-light] item 4: the small map is about 160 px high
+PASS [ar-375-light] item 4: no horizontal scroll
+PASS [en-1366-dark] item 4: the details page draws the small map and keeps the coordinates text
+PASS [en-1366-dark] item 4: the small map is about 160 px high
+PASS [en-1366-dark] item 4: no horizontal scroll
+PASS [ar-375-light] item 5: the outside-districts note names the district (الأتصالات)
+PASS [ar-375-light] item 5: the geofence message names the district (الأتصالات)
+PASS [en-1366-light] item 5: the outside-districts note names the district (Al Etsalat)
+PASS [en-1366-light] item 5: the geofence message names the district (Al Etsalat)
+PASS item 7: English search placeholder is 'Search number or name'
+PASS item 7: the search text is gone after logout and a new login
+PASS [ar-375-light] item 6: the map with the cluster ring draws
+PASS [en-1366-dark] item 6: the map with the cluster ring draws
+PASS no API key or token in any request URL
+  hosts contacted: basemaps.arcgis.com, cdn.arcgis.com, geoservices1.syadtech.com, localhost:5173, server.arcgisonline.com, services.arcgisonline.com, static.arcgis.com
+PASS the SDK files come from this app, not from js.arcgis.com
+
+105 passed, 0 failed
+console errors (other than failed network loads): 0

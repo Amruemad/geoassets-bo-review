@@ -1,0 +1,219 @@
+
+> geoassets@0.1.0 test
+> npm run test --workspaces --if-present
+
+
+> @geoassets/shared@0.1.0 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Projects/POC/app/shared[39m
+
+ [32m✓[39m test/digits.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m test/arabic.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m test/enums.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m   Start at [22m 01:29:27
+[2m   Duration [22m 514ms[2m (transform 90ms, setup 0ms, collect 166ms, tests 8ms, environment 0ms, prepare 502ms)[22m
+
+
+> @geoassets/server@0.1.0 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Projects/POC/app/server[39m
+
+ [32m✓[39m test/assets-access.test.ts [2m([22m[2m60 tests[22m[2m)[22m[33m 17848[2mms[22m[39m
+   [33m[2m✓[22m[39m delete and restore (US-015, US-044, US-045)[2m > [22mUS-015 AC3/AC4 a delete hides the asset everywhere and keeps the record, photos and history [33m 377[2mms[22m[39m
+   [33m[2m✓[22m[39m delete and restore (US-015, US-044, US-045)[2m > [22mUS-015 AC5 and US-023 AC4 non-admins get 404 for the asset and its photos; admins still see them [33m 315[2mms[22m[39m
+   [33m[2m✓[22m[39m delete and restore (US-015, US-044, US-045)[2m > [22mUS-044 lists deleted assets with who and when, and finds one by number [33m 356[2mms[22m[39m
+   [33m[2m✓[22m[39m delete and restore (US-015, US-044, US-045)[2m > [22mUS-045 restore brings back the same asset with its data and a history entry, without a nearby check [33m 337[2mms[22m[39m
+   [33m[2m✓[22m[39m permission matrix for the asset routes (role-permissions, TC-367…TC-376 style)[2m > [22mGET /photos/:file as anon: 401 [33m 321[2mms[22m[39m
+   [33m[2m✓[22m[39m permission matrix for the asset routes (role-permissions, TC-367…TC-376 style)[2m > [22mPUT /assets/:id as viewer: 403 [33m 314[2mms[22m[39m
+   [33m[2m✓[22m[39m permission matrix for the asset routes (role-permissions, TC-367…TC-376 style)[2m > [22mGET /assets/deleted as viewer: 403 [33m 302[2mms[22m[39m
+   [33m[2m✓[22m[39m permission matrix for the asset routes (role-permissions, TC-367…TC-376 style)[2m > [22mGET /assets/deleted as anon: 401 [33m 323[2mms[22m[39m
+   [33m[2m✓[22m[39m history is read only (US-042 AC8, US-043)[2m > [22mkeeps HTML in a name as literal text [33m 302[2mms[22m[39m
+   [33m[2m✓[22m[39m photo route safety (US-012 AC9)[2m > [22ma well-formed name that is not stored is 404 and never touches another file [33m 311[2mms[22m[39m
+   [33m[2m✓[22m[39m details (US-023)[2m > [22mcan be opened by asset number and 404s for unknown references [33m 307[2mms[22m[39m
+ [32m✓[39m test/assets-create.test.ts [2m([22m[2m51 tests[22m[2m)[22m[33m 15263[2mms[22m[39m
+   [33m[2m✓[22m[39m create an asset (US-009)[2m > [22mAC1 saves with a GA- number, the creator, today and no last editor, and writes one history entry [33m 359[2mms[22m[39m
+   [33m[2m✓[22m[39m create an asset (US-009)[2m > [22mAC2 two saves get two different numbers, even at the same moment [33m 306[2mms[22m[39m
+   [33m[2m✓[22m[39m coordinates (US-010)[2m > [22mAC4 rounds to 6 decimals, half up [33m 303[2mms[22m[39m
+   [33m[2m✓[22m[39m geofence on add (US-038, D-012, D-019)[2m > [22mAC1-AC3 allows inside, on a district vertex, and in the second district [33m 336[2mms[22m[39m
+   [33m[2m✓[22m[39m geofence on add (US-038, D-012, D-019)[2m > [22mAC8 admins and Data Entry users with geofencing off can save anywhere in the province [33m 300[2mms[22m[39m
+   [33m[2m✓[22m[39m geofence on add (US-038, D-012, D-019)[2m > [22mAC10 with no district boundaries loaded a geofenced user gets 503; others can still save [33m 358[2mms[22m[39m
+   [33m[2m✓[22m[39m photos (US-012, D-037)[2m > [22mAC2 saves 1 photo and 3 photos [33m 326[2mms[22m[39m
+   [33m[2m✓[22m[39m photos (US-012, D-037)[2m > [22mAC4 a JPG of exactly 10,485,760 bytes is accepted and 10,485,761 is refused with msg.photo_size [33m 307[2mms[22m[39m
+   [33m[2m✓[22m[39m photos (US-012, D-037)[2m > [22mAC5 refuses a gif, a heic and a .jpg that is not an image with msg.photo_type; accepts a PNG [33m 305[2mms[22m[39m
+   [33m[2m✓[22m[39m photos (US-012, D-037)[2m > [22mAC6 stores a smaller JPEG, at most 1600 px on the long side [33m 512[2mms[22m[39m
+   [33m[2m✓[22m[39m nearby warning (US-013, D-002, D-032)[2m > [22mAC9 uses the category distance: 25 m warns at 19.9 and 24.9 m, not at 25.04 m [33m 355[2mms[22m[39m
+ [32m✓[39m test/permissions.test.ts [2m([22m[2m72 tests[22m[2m)[22m[33m 13546[2mms[22m[39m
+ [32m✓[39m test/imports-rows.test.ts [2m([22m[2m38 tests[22m[2m)[22m[33m 12996[2mms[22m[39m
+   [33m[2m✓[22m[39m import a CSV and validate its rows (US-034)[2m > [22mAC1 saves 5 valid rows with Arabic names, new asset numbers, the importer and no photo [33m 405[2mms[22m[39m
+   [33m[2m✓[22m[39m import a CSV and validate its rows (US-034)[2m > [22mAC2 reads the same file without a BOM identically [33m 352[2mms[22m[39m
+   [33m[2m✓[22m[39m import a CSV and validate its rows (US-034)[2m > [22mAC3 reads a Windows-1256 file (Excel 2016 "CSV") character for character [33m 352[2mms[22m[39m
+   [33m[2m✓[22m[39m import a CSV and validate its rows (US-034)[2m > [22mAC4 saves the valid rows and rejects the others with a reason each [33m 338[2mms[22m[39m
+   [33m[2m✓[22m[39m import a CSV and validate its rows (US-034)[2m > [22mAC5 reads coordinates typed with Arabic-Indic digits [33m 338[2mms[22m[39m
+   [33m[2m✓[22m[39m import a CSV and validate its rows (US-034)[2m > [22mAC6 accepts the status as a label in either language or as a code, and the category in either language [33m 342[2mms[22m[39m
+   [33m[2m✓[22m[39m import a CSV and validate its rows (US-034)[2m > [22mrefuses an overlong name and notes with a reason, and reads empty coordinates as a missing location [33m 337[2mms[22m[39m
+   [33m[2m✓[22m[39m import a CSV and validate its rows (US-034)[2m > [22mAC9 saves a name that looks like HTML as literal text [33m 339[2mms[22m[39m
+   [33m[2m✓[22m[39m import a CSV and validate its rows (US-034)[2m > [22mAC10 writes a "Created by import" history entry for each saved row, with the importer [33m 387[2mms[22m[39m
+   [33m[2m✓[22m[39m import a CSV and validate its rows (US-034)[2m > [22ma rejected row leaves no asset, no history and no photo behind [33m 346[2mms[22m[39m
+   [33m[2m✓[22m[39m import a CSV and validate its rows (US-034)[2m > [22mkeeps going after a rejected row and numbers rows with the header as row 1 (blank lines still count) [33m 334[2mms[22m[39m
+   [33m[2m✓[22m[39m exact duplicates are skipped and near rows flagged (US-035)[2m > [22mAC1 skips the same category, place and name and names the existing asset [33m 330[2mms[22m[39m
+   [33m[2m✓[22m[39m exact duplicates are skipped and near rows flagged (US-035)[2m > [22mAC2 ignores case, status and notes [33m 340[2mms[22m[39m
+   [33m[2m✓[22m[39m exact duplicates are skipped and near rows flagged (US-035)[2m > [22mAC3 treats different spellings of an Arabic name as the same name [33m 384[2mms[22m[39m
+   [33m[2m✓[22m[39m exact duplicates are skipped and near rows flagged (US-035)[2m > [22mAC4 ignores double spaces, Arabic-Indic digits and trailing spaces in the name [33m 341[2mms[22m[39m
+   [33m[2m✓[22m[39m exact duplicates are skipped and near rows flagged (US-035)[2m > [22mAC5 compares the stored 6-decimal place: 26.4207004 is a duplicate, 26.4207005 is not [33m 402[2mms[22m[39m
+   [33m[2m✓[22m[39m exact duplicates are skipped and near rows flagged (US-035)[2m > [22mAC6 saves a different name about 3 m away and flags it nearby; the history does not claim a confirmation [33m 339[2mms[22m[39m
+   [33m[2m✓[22m[39m exact duplicates are skipped and near rows flagged (US-035)[2m > [22mAC7 saves the same name and place in another category with no flag [33m 352[2mms[22m[39m
+   [33m[2m✓[22m[39m exact duplicates are skipped and near rows flagged (US-035)[2m > [22mAC8 ignores a soft-deleted asset [33m 370[2mms[22m[39m
+   [33m[2m✓[22m[39m exact duplicates are skipped and near rows flagged (US-035)[2m > [22mAC9 reports a repeated row of the same file as a duplicate of the asset made from the first [33m 338[2mms[22m[39m
+   [33m[2m✓[22m[39m exact duplicates are skipped and near rows flagged (US-035)[2m > [22mAC10 flags a row about 3 m from an earlier row of the same file [33m 373[2mms[22m[39m
+   [33m[2m✓[22m[39m exact duplicates are skipped and near rows flagged (US-035)[2m > [22mAC11 saves a row about 12 m away with no flag [33m 338[2mms[22m[39m
+   [33m[2m✓[22m[39m exact duplicates are skipped and near rows flagged (US-035)[2m > [22muses the nearby distance of the category: a point 20 m away is flagged when the radius is 25 m [33m 339[2mms[22m[39m
+   [33m[2m✓[22m[39m geofencing applies to every row (US-040)[2m > [22mAC1 saves 3 rows for a geofenced user and rejects the one outside the districts [33m 355[2mms[22m[39m
+   [33m[2m✓[22m[39m geofencing applies to every row (US-040)[2m > [22mAC2 saves all 4 for an administrator [33m 341[2mms[22m[39m
+   [33m[2m✓[22m[39m geofencing applies to every row (US-040)[2m > [22mAC3 reports a Riyadh row as outside the province, not the districts [33m 341[2mms[22m[39m
+   [33m[2m✓[22m[39m geofencing applies to every row (US-040)[2m > [22ma user with two districts can import into both; geofencing off works anywhere [33m 400[2mms[22m[39m
+   [33m[2m✓[22m[39m the report counts[2m > [22mUS-050 AC1 shows saved, saved nearby, duplicate and rejected and lists only the non-plain rows [33m 331[2mms[22m[39m
+   [33m[2m✓[22m[39m the report counts[2m > [22mwrites reasons in the user language [33m 342[2mms[22m[39m
+[90mstdout[2m | test/assets-list.test.ts[2m > [22m[2m10,000 assets (US-018 AC1, US-024 AC1, NFR-006)[2m > [22m[2mreturns the whole map in under 1 second and the first list page in under 2 seconds
+[22m[39mPERF GET /api/assets/map 10,000 assets: 23 ms, 582 KB; GET /api/assets page 1: 11 ms
+
+ [32m✓[39m test/assets-list.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 9860[2mms[22m[39m
+   [33m[2m✓[22m[39m list (US-018)[2m > [22mAC1/AC2 pages of 25 with the total, newest first, deleted ones not counted [33m 405[2mms[22m[39m
+   [33m[2m✓[22m[39m filters by category and status (US-020)[2m > [22mAC1 Street lights + Needs maintenance is 2 [33m 336[2mms[22m[39m
+   [33m[2m✓[22m[39m 10,000 assets (US-018 AC1, US-024 AC1, NFR-006)[2m > [22mreturns the whole map in under 1 second and the first list page in under 2 seconds [33m 534[2mms[22m[39m
+ [32m✓[39m test/assets-edit.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 7887[2mms[22m[39m
+   [33m[2m✓[22m[39m edit an asset (US-014)[2m > [22mAC1 a status change shows who and when, bumps the version and writes the old and new value [33m 362[2mms[22m[39m
+   [33m[2m✓[22m[39m edit an asset (US-014)[2m > [22ma partial body keeps the fields that were not sent [33m 300[2mms[22m[39m
+   [33m[2m✓[22m[39m edit an asset (US-014)[2m > [22mAC2 asset_no, registered_at, created_by and deleted_at sent by the client are ignored [33m 300[2mms[22m[39m
+   [33m[2m✓[22m[39m edit an asset (US-014)[2m > [22mAC4 moving next to another asset of the category warns and lists it; Save anyway records it [33m 309[2mms[22m[39m
+   [33m[2m✓[22m[39m edit an asset (US-014)[2m > [22mAC5 changing the category next to an asset warns; changing only the status does not check [33m 319[2mms[22m[39m
+   [33m[2m✓[22m[39m edit an asset (US-014)[2m > [22mAC6 removing the only photo and adding none is msg.photo_required [33m 342[2mms[22m[39m
+   [33m[2m✓[22m[39m edit an asset (US-014)[2m > [22mAC8 a second save based on an old version is refused with msg.edit_conflict and changes nothing [33m 302[2mms[22m[39m
+   [33m[2m✓[22m[39m history of an edit (US-042)[2m > [22mAC2 one entry lists every changed field, old and new [33m 301[2mms[22m[39m
+   [33m[2m✓[22m[39m history of an edit (US-042)[2m > [22mAC3 adding one photo and removing another records both [33m 315[2mms[22m[39m
+   [33m[2m✓[22m[39m history of an edit (US-042)[2m > [22mAC7 refused requests write nothing [33m 312[2mms[22m[39m
+   [33m[2m✓[22m[39m geofence on edit (US-039, D-036)[2m > [22mAC1/AC2 inside the district: a status change and a move to a district vertex are saved [33m 320[2mms[22m[39m
+   [33m[2m✓[22m[39m geofence on edit (US-039, D-036)[2m > [22mAC3 moving out of the districts is refused with 403 and the asset stays [33m 301[2mms[22m[39m
+   [33m[2m✓[22m[39m geofence on edit (US-039, D-036)[2m > [22mAC4 the details tell the page that Edit is not offered outside the districts, but the asset can be viewed [33m 327[2mms[22m[39m
+   [33m[2m✓[22m[39m geofence on edit (US-039, D-036)[2m > [22mAC7 with no district boundaries loaded a geofenced edit is 503; others still edit [33m 320[2mms[22m[39m
+[90mstdout[2m | test/imports-timing.test.ts[2m > [22m[2mimport speed (US-050 AC2, NFR-007)[2m > [22m[2mimports 1,000 valid rows to completion and reports the time
+[22m[39mIMPORT-TIMING 1000 rows: 6.10 s
+
+ [32m✓[39m test/imports-timing.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 6674[2mms[22m[39m
+   [33m[2m✓[22m[39m import speed (US-050 AC2, NFR-007)[2m > [22mimports 1,000 valid rows to completion and reports the time [33m 6428[2mms[22m[39m
+ [32m✓[39m test/create-admin.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 5609[2mms[22m[39m
+   [33m[2m✓[22m[39m npm run user:create-admin[2m > [22mcreates an active administrator who can be found in the database, and never prints the password [33m 1404[2mms[22m[39m
+   [33m[2m✓[22m[39m npm run user:create-admin[2m > [22mrefuses a weak password and a taken username with a non-zero exit [33m 4169[2mms[22m[39m
+ [32m✓[39m test/imports-access.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 5412[2mms[22m[39m
+   [33m[2m✓[22m[39m who can import (role-permissions matrix, US-034 AC11)[2m > [22ma Data Entry user and an administrator can import [33m 469[2mms[22m[39m
+   [33m[2m✓[22m[39m who can open a report (US-050 AC4, AC5)[2m > [22mthe importer and an administrator can; another Data Entry user, a Viewer and a logged-out request cannot [33m 352[2mms[22m[39m
+   [33m[2m✓[22m[39m who can open a report (US-050 AC4, AC5)[2m > [22ma Data Entry user gets 403, not 404, for an existing report of someone else, so nothing about it is shown [33m 348[2mms[22m[39m
+   [33m[2m✓[22m[39m download the report (US-036)[2m > [22mAC1 is a UTF-8 CSV with a BOM that lists every row, with the asset number on saved rows [33m 354[2mms[22m[39m
+   [33m[2m✓[22m[39m download the report (US-036)[2m > [22mwrites the header in English for an English user [33m 369[2mms[22m[39m
+   [33m[2m✓[22m[39m download the report (US-036)[2m > [22mAC3 starts a cell that begins with = + - or @ with an apostrophe [33m 349[2mms[22m[39m
+   [33m[2m✓[22m[39m download the report (US-036)[2m > [22mAC4 the importer and an administrator can download it; another user, a Viewer and a logged-out request cannot [33m 357[2mms[22m[39m
+   [33m[2m✓[22m[39m progress and bad requests (US-050)[2m > [22mAC2 answers at once with the total, and the report shows progress until it is done [33m 1203[2mms[22m[39m
+   [33m[2m✓[22m[39m progress and bad requests (US-050)[2m > [22mrefuses a request that is not a file upload [33m 301[2mms[22m[39m
+ [32m✓[39m test/users.test.ts [2m([22m[2m52 tests[22m[2m)[22m[33m 5354[2mms[22m[39m
+   [33m[2m✓[22m[39m US-005 change a role[2m > [22muser changes are serialised: an update waits while another change holds the lock (last-admin race) [33m 487[2mms[22m[39m
+ [32m✓[39m test/categories.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 4946[2mms[22m[39m
+ [32m✓[39m test/imports-photos.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 4760[2mms[22m[39m
+   [33m[2m✓[22m[39m import photos together with the CSV (US-049)[2m > [22mAC1 attaches two uploaded images to the row and compresses them like manual uploads [33m 575[2mms[22m[39m
+   [33m[2m✓[22m[39m import photos together with the CSV (US-049)[2m > [22mAC2 reads the same files from one ZIP, even inside a folder, and ignores the folder [33m 365[2mms[22m[39m
+   [33m[2m✓[22m[39m import photos together with the CSV (US-049)[2m > [22mAC3 rejects a row that names a photo that was not uploaded, and still processes the other rows [33m 354[2mms[22m[39m
+   [33m[2m✓[22m[39m import photos together with the CSV (US-049)[2m > [22mAC4 rejects a GIF, a text file named .jpg, and a photo of 10,485,761 bytes; accepts 10,485,760 bytes [33m 372[2mms[22m[39m
+   [33m[2m✓[22m[39m import photos together with the CSV (US-049)[2m > [22mAC5 saves a row with no photo names and marks it "no photo" [33m 353[2mms[22m[39m
+   [33m[2m✓[22m[39m import photos together with the CSV (US-049)[2m > [22mAC6 matches names ignoring case; two rows naming one file get a copy each; an unnamed photo is counted as unused [33m 369[2mms[22m[39m
+   [33m[2m✓[22m[39m import photos together with the CSV (US-049)[2m > [22mAC7 accepts a total upload exactly at the limit and refuses one byte more with 413 [33m 358[2mms[22m[39m
+   [33m[2m✓[22m[39m import photos together with the CSV (US-049)[2m > [22mAC8 rejects a row outside the province or the districts for its location and stores none of its photos [33m 363[2mms[22m[39m
+   [33m[2m✓[22m[39m import photos together with the CSV (US-049)[2m > [22mputs a rejected row first when its location is wrong even if its photo is also missing (form order) [33m 352[2mms[22m[39m
+   [33m[2m✓[22m[39m import photos together with the CSV (US-049)[2m > [22mrefuses a ZIP with an entry that points outside its folder (../ or a drive path), and writes nothing [33m 370[2mms[22m[39m
+   [33m[2m✓[22m[39m import photos together with the CSV (US-049)[2m > [22mreads a ZIP whose folders use backslashes, and stores files under random names only [33m 411[2mms[22m[39m
+ [32m✓[39m test/boundaries-routes.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 3034[2mms[22m[39m
+ [32m✓[39m test/imports-template.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 2518[2mms[22m[39m
+   [33m[2m✓[22m[39m Excel template (US-033)[2m > [22mAC1 is an .xlsx whose data sheet has the header and 3 sample rows, one with a photo file name [33m 395[2mms[22m[39m
+   [33m[2m✓[22m[39m Excel template (US-033)[2m > [22mAC2 has a drop-down of the category names and of the 3 statuses, and no newer functions [33m 325[2mms[22m[39m
+   [33m[2m✓[22m[39m Excel template (US-033)[2m > [22mAC5 (automatic part) the sample rows saved as CSV import as 3 saved rows with the named sample photo [33m 396[2mms[22m[39m
+   [33m[2m✓[22m[39m Excel template in English[2m > [22mlists the English category and status names for an English user [33m 302[2mms[22m[39m
+ [32m✓[39m test/lockout.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 2236[2mms[22m[39m
+   [33m[2m✓[22m[39m US-008 lock a username after repeated failed logins (D-047)[2m > [22mAC1: 4 wrong passwords then the correct one logs in, and the counter resets [33m 321[2mms[22m[39m
+ [32m✓[39m test/dashboard.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 2178[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /api/dashboard (US-032)[2m > [22mcounts the total, each status and each category, and leaves deleted assets out [33m 338[2mms[22m[39m
+ [32m✓[39m test/auth.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 1556[2mms[22m[39m
+ [32m✓[39m test/me-districts.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 570[2mms[22m[39m
+ [32m✓[39m test/no-secrets-in-logs.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 412[2mms[22m[39m
+   [33m[2m✓[22m[39m NFR-007: no password, hash or session id in the logs[2m > [22mlogs requests and errors without any secret [33m 406[2mms[22m[39m
+ [32m✓[39m test/imports-csv.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 386[2mms[22m[39m
+ [32m✓[39m test/health.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 248[2mms[22m[39m
+ [32m✓[39m test/boundaries-checks.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 158[2mms[22m[39m
+ [32m✓[39m test/app-role.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 120[2mms[22m[39m
+ [32m✓[39m test/boundaries-loader.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 103[2mms[22m[39m
+ [32m✓[39m test/history-role.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m test/asset-number.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m test/migrations.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m test/arabic-sql.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m test/messages.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m test/config.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m test/reset-guard.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m31 passed[39m[22m[90m (31)[39m
+[2m      Tests [22m [1m[32m534 passed[39m[22m[90m (534)[39m
+[2m   Start at [22m 01:29:28
+[2m   Duration [22m 147.45s[2m (transform 477ms, setup 0ms, collect 17.15s, tests 123.83s, environment 4ms, prepare 2.40s)[22m
+
+
+> @geoassets/web@0.1.0 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Projects/POC/app/web[39m
+
+ [32m✓[39m test/i18n.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+ [32m✓[39m test/format.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m test/map-cluster.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 1077[2mms[22m[39m
+   [33m[2m✓[22m[39m cluster status-mix ring[2m > [22mhas a picture for every possible mix [33m 1068[2mms[22m[39m
+ [32m✓[39m test/assetDates.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m test/tokens.test.ts [2m([22m[2m85 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m test/validation.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m test/asset-submit.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m test/permissions.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m test/filters.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m test/map-coords.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m test/asset-form-rules.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m test/styles.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m test/map-data.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m test/pageStyles.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m test/assetStyles.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m test/geolocation.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m test/theme.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m test/statusShape.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m test/polish.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 124[2mms[22m[39m
+ [32m✓[39m test/guard.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 409[2mms[22m[39m
+ [32m✓[39m test/login.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 479[2mms[22m[39m
+ [32m✓[39m test/account.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 511[2mms[22m[39m
+ [32m✓[39m test/history.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 554[2mms[22m[39m
+ [32m✓[39m test/dashboard.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 620[2mms[22m[39m
+ [32m✓[39m test/deleted.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 818[2mms[22m[39m
+   [33m[2m✓[22m[39m deleted assets (US-044, US-045, admin only)[2m > [22msearches by number with Western digits [33m 460[2mms[22m[39m
+ [32m✓[39m test/assetDetails.test.tsx [2m([22m[2m17 tests[22m[2m)[22m[33m 1024[2mms[22m[39m
+ [32m✓[39m test/categories.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 1060[2mms[22m[39m
+ [32m✓[39m test/import.test.tsx [2m([22m[2m16 tests[22m[2m)[22m[33m 1093[2mms[22m[39m
+ [32m✓[39m test/users.test.tsx [2m([22m[2m19 tests[22m[2m)[22m[33m 1149[2mms[22m[39m
+ [32m✓[39m test/map-page.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[33m 1316[2mms[22m[39m
+   [33m[2m✓[22m[39m search and status chips share the filters with the asset list (US-020 AC4, US-026)[2m > [22msearch text goes to the store with digits as typed and to the server with Western digits (D-025) [33m 490[2mms[22m[39m
+ [32m✓[39m test/asset-form.test.tsx [2m([22m[2m20 tests[22m[2m)[22m[33m 1603[2mms[22m[39m
+ [32m✓[39m test/assetList.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 1774[2mms[22m[39m
+   [33m[2m✓[22m[39m asset list (US-018)[2m > [22mshows 25 per page with Previous disabled on page 1 and asks for page 2 on Next [33m 363[2mms[22m[39m
+   [33m[2m✓[22m[39m search and filters (US-019 to US-022)[2m > [22msends a search typed with Arabic-Indic digits as Western digits (D-025) [33m 412[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m32 passed[39m[22m[90m (32)[39m
+[2m      Tests [22m [1m[32m380 passed[39m[22m[90m (380)[39m
+[2m   Start at [22m 01:31:56
+[2m   Duration [22m 12.17s[2m (transform 2.10s, setup 1.08s, collect 31.18s, tests 13.82s, environment 130.16s, prepare 10.61s)[22m
+

@@ -1,0 +1,292 @@
+{
+ "checks": [
+  {
+   "check": "login admin",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "check": "login data_entry",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "check": "login viewer",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "check": "TC-392 POST /api/assets/999999/photos as admin: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-392 POST /api/assets/999999/photos as data_entry: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-392 POST /api/assets/999999/photos as viewer: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-392 POST /api/assets/999999/photos as anon: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-393 DELETE /api/assets/999999/photos/1 as admin: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-393 DELETE /api/assets/999999/photos/1 as data_entry: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-393 DELETE /api/assets/999999/photos/1 as viewer: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-393 DELETE /api/assets/999999/photos/1 as anon: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-460 GET /api/imports as admin: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "check": "TC-460 GET /api/imports as data_entry: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "check": "TC-460 GET /api/imports as viewer: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "check": "TC-460 GET /api/imports as anon: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "check": "TC-470 POST /api/db/reset as admin: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-470 POST /api/db/reset as data_entry: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-470 POST /api/db/reset as viewer: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-470 POST /api/db/reset as anon: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-470 POST /api/test/reset as admin: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-470 POST /api/test/reset as data_entry: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-470 POST /api/test/reset as viewer: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-470 POST /api/test/reset as anon: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-437 GET /api/theme as admin: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-437 GET /api/theme as data_entry: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-437 GET /api/theme as viewer: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-437 GET /api/theme as anon: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-437 PUT /api/theme as admin: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-437 PUT /api/theme as data_entry: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-437 PUT /api/theme as viewer: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-437 PUT /api/theme as anon: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-437 PUT /api/auth/me/theme as admin: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-437 PUT /api/auth/me/theme as data_entry: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-437 PUT /api/auth/me/theme as viewer: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-437 PUT /api/auth/me/theme as anon: removed route answers 404/405 (401 when anonymous guard runs first)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "TC-391 PUT /api/assets/999999/history as admin: 405 (401 when anonymous)",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "check": "TC-391 PUT /api/assets/999999/history as data_entry: 405 (401 when anonymous)",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "check": "TC-391 PUT /api/assets/999999/history as viewer: 405 (401 when anonymous)",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "check": "TC-391 PUT /api/assets/999999/history as anon: 405 (401 when anonymous)",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "check": "TC-391 PATCH /api/assets/999999/history as admin: 405 (401 when anonymous)",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "check": "TC-391 PATCH /api/assets/999999/history as data_entry: 405 (401 when anonymous)",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "check": "TC-391 PATCH /api/assets/999999/history as viewer: 405 (401 when anonymous)",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "check": "TC-391 PATCH /api/assets/999999/history as anon: 405 (401 when anonymous)",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "check": "TC-391 DELETE /api/assets/999999/history as admin: 405 (401 when anonymous)",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "check": "TC-391 DELETE /api/assets/999999/history as data_entry: 405 (401 when anonymous)",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "check": "TC-391 DELETE /api/assets/999999/history as viewer: 405 (401 when anonymous)",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "check": "TC-391 DELETE /api/assets/999999/history as anon: 405 (401 when anonymous)",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "check": "TC-437: /api/auth/me has no theme field (data_entry)",
+   "ok": true,
+   "detail": "{\"user\": {\"id\": 2, \"username\": \"smoke_de\", \"full_name\": \"Khalid Al-Dosari\", \"role\": \"data_entry\", \"geofence_on\": false, \"language\": \"ar\", \"districts\": []}}"
+  }
+ ],
+ "statuses": {
+  "TC-392 POST /api/assets/999999/photos admin": 404,
+  "TC-392 POST /api/assets/999999/photos data_entry": 404,
+  "TC-392 POST /api/assets/999999/photos viewer": 404,
+  "TC-392 POST /api/assets/999999/photos anon": 404,
+  "TC-393 DELETE /api/assets/999999/photos/1 admin": 404,
+  "TC-393 DELETE /api/assets/999999/photos/1 data_entry": 404,
+  "TC-393 DELETE /api/assets/999999/photos/1 viewer": 404,
+  "TC-393 DELETE /api/assets/999999/photos/1 anon": 404,
+  "TC-460 GET /api/imports admin": 405,
+  "TC-460 GET /api/imports data_entry": 405,
+  "TC-460 GET /api/imports viewer": 405,
+  "TC-460 GET /api/imports anon": 405,
+  "TC-470 POST /api/db/reset admin": 404,
+  "TC-470 POST /api/db/reset data_entry": 404,
+  "TC-470 POST /api/db/reset viewer": 404,
+  "TC-470 POST /api/db/reset anon": 404,
+  "TC-470 POST /api/test/reset admin": 404,
+  "TC-470 POST /api/test/reset data_entry": 404,
+  "TC-470 POST /api/test/reset viewer": 404,
+  "TC-470 POST /api/test/reset anon": 404,
+  "TC-437 GET /api/theme admin": 404,
+  "TC-437 GET /api/theme data_entry": 404,
+  "TC-437 GET /api/theme viewer": 404,
+  "TC-437 GET /api/theme anon": 404,
+  "TC-437 PUT /api/theme admin": 404,
+  "TC-437 PUT /api/theme data_entry": 404,
+  "TC-437 PUT /api/theme viewer": 404,
+  "TC-437 PUT /api/theme anon": 404,
+  "TC-437 PUT /api/auth/me/theme admin": 404,
+  "TC-437 PUT /api/auth/me/theme data_entry": 404,
+  "TC-437 PUT /api/auth/me/theme viewer": 404,
+  "TC-437 PUT /api/auth/me/theme anon": 404,
+  "TC-391 PUT /api/assets/999999/history admin": 405,
+  "TC-391 PUT /api/assets/999999/history data_entry": 405,
+  "TC-391 PUT /api/assets/999999/history viewer": 405,
+  "TC-391 PUT /api/assets/999999/history anon": 405,
+  "TC-391 PATCH /api/assets/999999/history admin": 405,
+  "TC-391 PATCH /api/assets/999999/history data_entry": 405,
+  "TC-391 PATCH /api/assets/999999/history viewer": 405,
+  "TC-391 PATCH /api/assets/999999/history anon": 405,
+  "TC-391 DELETE /api/assets/999999/history admin": 405,
+  "TC-391 DELETE /api/assets/999999/history data_entry": 405,
+  "TC-391 DELETE /api/assets/999999/history viewer": 405,
+  "TC-391 DELETE /api/assets/999999/history anon": 405
+ },
+ "passed": 48,
+ "failed": 0
+}

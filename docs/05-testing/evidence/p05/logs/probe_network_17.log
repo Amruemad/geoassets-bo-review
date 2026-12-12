@@ -1,0 +1,13 @@
+PASS TC-198 precondition: district switch enabled on the map
+PASS TC-198: the district layer loads from the BO map service (MAPVIEWR_PUBLIC)
+PASS TC-185/TC-406: external hosts are only the map services used by the app and the BO map service
+PASS TC-185: no request URL carries an asset number or a coordinate
+PASS TC-407: Referer of external requests is the app origin only (no path, no query)
+PASS TC-406: no API key or token in any external request URL
+PASS no response >= 500 during scenario A
+PASS TC-203: district switch is disabled when the map service is blocked
+PASS TC-203: boundary toggle shows msg.boundaries_unavailable when the map service is blocked
+PASS TC-203: the map page itself still renders with the host blocked
+PASS TC-203: the asset list still works with the host blocked
+
+11 passed, 0 failed; console errors in scenario A: 1

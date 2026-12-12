@@ -1,0 +1,121 @@
+{
+ "checks": [
+  {
+   "check": "F1 TC-063: the HTML name shows as literal text in the list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "F1 TC-063: no img element with that source was created",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "F1 TC-063/TC-252: no dialog fired",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "F1 TC-063: details page shows the name as text (escaped in the DOM)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "F2 TC-092: nearby dialog lists QA17 base",
+   "ok": true,
+   "detail": "QA17 base\nGA-050171\n10 m"
+  },
+  {
+   "check": "F2 TC-098: Cancel keeps name and coordinates",
+   "ok": true,
+   "detail": "QA17 UI near 26.420789"
+  },
+  {
+   "check": "F2 TC-098: nothing saved after Cancel",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "F2 TC-099: Save anyway saves the asset (one row in the search)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "F2 TC-099: Save anyway opens its details",
+   "ok": true,
+   "detail": "http://localhost:5173/assets/50173"
+  },
+  {
+   "check": "F3 TC-135: msg.save_failed shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "F3 TC-135: entries kept after the failed save",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "F3 TC-137: exactly one asset created after the second save",
+   "ok": true,
+   "detail": "count 1"
+  },
+  {
+   "check": "F4 TC-127: fix fills 26.420700 / 50.088800",
+   "ok": true,
+   "detail": "26.420700 50.088800"
+  },
+  {
+   "check": "F4 TC-127: accuracy reads 8 m",
+   "ok": true,
+   "detail": "Accuracy ±8 m"
+  },
+  {
+   "check": "F4 TC-448: a 120 m fix updates the accuracy to 120 m",
+   "ok": true,
+   "detail": "Accuracy ±120 m"
+  },
+  {
+   "check": "F5 TC-130: msg.outside_province shown for the Riyadh fix",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "F5 TC-130: nothing saved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "F6 TC-132: no horizontal scroll on the Add form (360 px)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "F6 TC-132: no horizontal scroll with the picker closed (360 px)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "F6 TC-132: saved on the phone, details open",
+   "ok": true,
+   "detail": "http://localhost:5173/assets/50175"
+  },
+  {
+   "check": "F7 TC-122: admin DELETE answers 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "check": "F7 TC-122: deleted asset gone from list and search (count before 1, after 0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "F7 TC-122: deleted asset gone from the map data",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "passed": 23,
+ "failed": 0
+}

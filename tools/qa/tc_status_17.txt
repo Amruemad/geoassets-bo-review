@@ -1,0 +1,475 @@
+# TASK-017 status per test case: TC-ID | STATUS | evidence or reason
+# STATUS: PASS, PARTIAL (part executed, the rest named), FAIL, BLOCKED (cannot run here), NOT RUN (not executed in this pass)
+# Evidence codes: SMK10 SMK11 SMK12 SMK14A = smoke logs; AUTO-SRV = npm test (server); AUTO-WEB = npm test (web);
+#   MX = api_permissions.py; NB = api_nearby.py; NBR = api_nearby_radius_17.py; RT = api_routes_17.py;
+#   NET = probe_network_17.py; FL = flows_17.py (F1..F7); PERF = perf_nfr006.py; BND = boundary status API.
+TC-001|PASS|SMK10 role menus: Data Entry (smoke_de) shows allowed items only
+TC-002|PASS|SMK10 Viewer menu shows allowed items only
+TC-003|PASS|SMK10 admin sees all menu items (desktop) or More (phone)
+TC-004|PASS|SMK10 wrong password message; AUTO-SRV auth.test AC2 (no cookie)
+TC-005|PASS|AUTO-SRV auth.test AC3 (unknown user, same status and body)
+TC-006|PASS|AUTO-SRV auth.test AC4 (deactivated user, msg.login_failed, no session)
+TC-007|PASS|SMK10 logged out: after login the user lands on the page asked for
+TC-008|PARTIAL|AUTO-SRV auth.test AC6 (absolute limit, API); login screen at expiry not run in UI
+TC-009|PASS|AUTO-SRV auth.test AC6b (idle 59 min 200, 61 min 401; configured limit)
+TC-010|NOT RUN|Idle timeout with an open Add form (P2) not run
+TC-011|PASS|SMK10 login screen AR/EN, light/dark: dir, lang, switches, wrong-password message
+TC-012|PASS|SMK10 logout returns to login (all role views)
+TC-013|PARTIAL|MX logout, then the old cookie gets 401 on the server; browser Back not run
+TC-014|NOT RUN|Log out reachable within 2 taps at 360 px (P2) not measured
+TC-015|PASS|MX POST /api/assets as Viewer: 403, admin-visible state unchanged
+TC-016|PASS|MX DELETE /api/assets/:id as Data Entry and Viewer: 403, state unchanged; AUTO-SRV assets-access
+TC-017|PASS|MX every write route refuses the Viewer with 403 msg.forbidden
+TC-018|PARTIAL|SMK10 Viewer and Data Entry get the no-permission page on the write screens; network log of writes not captured
+TC-019|PASS|SMK10 Data Entry gets the no-permission page on users, dashboard and deleted assets
+TC-020|PASS|MX anonymous request to every protected route: 401 msg.unauthorized
+TC-021|PARTIAL|SMK11 Viewer details actions; SMK10 Add hidden on list; map and history screens not checked for hidden controls
+TC-022|PASS|AUTO-SRV permissions.test US-003 AC7 (role read on every request after a change)
+TC-023|PASS|AUTO-SRV permissions.test (403 message translated) and messages.test (keys in both languages)
+TC-024|NOT RUN|No-permission page way back (P2) not run
+TC-025|PASS|SMK10 users list rows; AUTO-SRV users.test AC1 (created, Data Entry, active, geofencing off)
+TC-026|PASS|AUTO-SRV users.test AC2 (username differing in case: msg.username_taken, 422)
+TC-027|NOT RUN|Username rules (P2) not automated and not run in UI
+TC-028|PARTIAL|SMK10 weak password refused in the reset dialog; create-form password rule not run
+TC-029|PARTIAL|AUTO-SRV users.test AC5 (role required, API); form message not run
+TC-030|PASS|SMK10 geofence section only for Data Entry; AUTO-SRV users.test AC4 (admin or Viewer with geofencing: 422)
+TC-031|PASS|SMK10 users: name with HTML shown as literal text
+TC-032|PASS|SMK10 Data Entry: no Users item, /users no-permission; MX users-list 403 for Data Entry and Viewer, 401 anonymous
+TC-033|NOT RUN|Usernames LTR isolation in Arabic (P2) not run
+TC-034|PASS|AUTO-SRV permissions.test US-003 AC7 and users.test AC1 (role change, next call 403)
+TC-035|PASS|AUTO-SRV users.test AC2 (geofencing off and districts cleared on role change)
+TC-036|PASS|AUTO-SRV users.test AC3 (last active admin cannot be demoted; allowed with a second admin)
+TC-037|PASS|MX users-update 403 for Data Entry and Viewer, 401 anonymous; AUTO-SRV permissions.test
+TC-038|NOT RUN|Role-change screen AC-UI (P2) not run
+TC-039|PARTIAL|AUTO-SRV users.test AC1 (new password works, old refused); login screen not run in UI
+TC-040|PARTIAL|AUTO-SRV users.test AC2 (6-character password refused, old still works); UI not run
+TC-041|PARTIAL|AUTO-SRV users.test AC3 (reset ends sessions, next call 401); UI login screen not run
+TC-042|PASS|MX users-password 403 for Data Entry and Viewer; AUTO-SRV permissions.test US-006 AC4
+TC-043|NOT RUN|Password reset AC-UI (P2) not run
+TC-044|PASS|SMK10 user deactivated (flow); AUTO-SRV users.test AC1/AC2 (login blocked)
+TC-045|PASS|AUTO-SRV users.test AC2 (open session ends, next request 401)
+TC-046|PASS|SMK10 user reactivated (flow); AUTO-SRV users.test AC3
+TC-047|PASS|SMK10 last active admin has the role lock and no Deactivate; AUTO-SRV users.test AC4
+TC-048|NOT RUN|Last edited by shows full name (P2) not run
+TC-049|PASS|MX users-update 403 for Data Entry and Viewer, 401 anonymous; active flag unchanged
+TC-050|NOT RUN|Deactivate AC-UI (P2) not run
+TC-051|PASS|AUTO-SRV lockout.test AC1 (counter resets after success)
+TC-052|PARTIAL|AUTO-SRV lockout.test AC2 (msg.account_locked, UI language); browser message not run
+TC-053|PASS|AUTO-SRV lockout.test AC3 (still locked at 14 min, open after 15 min 01 s)
+TC-054|PARTIAL|AUTO-SRV lockout.test AC4 (admin reset clears lock); browser login not run
+TC-055|PASS|AUTO-SRV lockout.test AC5 (unknown name locked with the same status and body)
+TC-056|PARTIAL|AUTO-SRV assets-create AC1 (number, creator, date, history entry); SMK11 details panel; full UI field list not run
+TC-057|PASS|AUTO-SRV assets-create AC2 (two saves at the same moment get two numbers); asset-number.test
+TC-058|PASS|AUTO-SRV assets-create AC1 and AC3 (server number, registered_at, creator, not deleted)
+TC-059|PARTIAL|AUTO-SRV assets-create AC4 (150 saved, 151 refused); SMK12 name counter, no maxlength; live block at 151 not run
+TC-060|PASS|SMK12 no status preselected and required-field summary; AUTO-SRV assets-create AC5
+TC-061|PARTIAL|AUTO-SRV assets-create AC6 (1000 saved, 1001 refused); UI counter not run
+TC-062|NOT RUN|Name stored exactly and LTR isolation in Arabic UI (P2) not run
+TC-063|PARTIAL|FL F1: HTML name shows as literal text in list and details, no img created, no dialog; form, popup and map places not run
+TC-064|NOT RUN|No categories state (P2) not run
+TC-065|PASS|SMK10/SMK11 Viewer has no Add; MX POST /api/assets 403 for Viewer, 401 anonymous
+TC-066|PARTIAL|SMK12 form: no horizontal scroll in four views; full RTL checklist not complete
+TC-067|PARTIAL|SMK12 Arabic-Indic digits accepted in coordinates; preview card values not checked
+TC-068|PARTIAL|SMK12 panning fills the coordinates; tap-to-recentre not run
+TC-069|PARTIAL|FL F4 GPS fix fills 26.420700 / 50.088800; pan-to-pin not run
+TC-070|PASS|AUTO-SRV assets-create AC4 (rounds to 6 decimals, half up)
+TC-071|PASS|AUTO-SRV assets-create AC5 (invalid latitude or longitude); SMK12 latitude 95 refused
+TC-072|PASS|AUTO-SRV assets-create AC6 (msg.location_required)
+TC-073|NOT RUN|inputmode and tap-area check of coordinate fields (P2) not run
+TC-074|PARTIAL|SMK12 map not mirrored and tool stack on the start side; pin position and both themes not measured
+TC-075|PARTIAL|AUTO-SRV boundaries-checks (Dammam inside, province edge inside); the six named points not all run
+TC-076|PASS|NB Riyadh, Bahrain and swapped lat/lng: 422 msg.outside_province, nothing saved
+TC-077|PASS|SMK12 Riyadh refused with the message; NB 422 msg.outside_province
+TC-078|PASS|AUTO-SRV boundaries-checks (ST_Covers on the province edge is inside; Manama outside)
+TC-079|PASS|NB Bahrain refused (422); AUTO-SRV boundaries-checks (Manama refused)
+TC-080|PASS|NB Bahrain and swapped point refused (422, API)
+TC-081|PARTIAL|AUTO-SRV assets-edit AC7 and US-011 AC7 (refused move writes nothing, asset stays at P); browser not run
+TC-082|PARTIAL|AUTO-SRV assets-create AC1 (msg.photo_required); browser not run
+TC-083|PARTIAL|AUTO-SRV assets-create AC2 (1 and 3 photos saved); details in browser not run
+TC-084|PARTIAL|AUTO-SRV assets-create AC3 (4th photo refused, msg.photo_max, nothing created); hidden Add-photo control not run
+TC-085|PARTIAL|AUTO-SRV assets-create AC4 (10,485,760 bytes accepted, 10,485,761 refused); browser not run
+TC-086|PASS|AUTO-SRV assets-create AC5 (gif, heic and fake jpg refused; png accepted)
+TC-087|PARTIAL|AUTO-SRV assets-create AC6 (stored JPEG smaller, at most 1600 px); Edge and Safari viewing BLOCKED (see TC-408, TC-409)
+TC-088|PARTIAL|AUTO-SRV assets-edit AC3 (photo removal recorded); thumbnail check in browser not run
+TC-089|BLOCKED|Camera and gallery choice needs the BO's iPhone and Android phones (ENV-6); not available on the test machine
+TC-090|PASS|RT photo sub-routes 404 for every role; MX POST and PUT assets refused for Viewer, 401 anonymous
+TC-091|NOT RUN|Photo slot AC-UI checklist (P2) not run
+TC-092|PASS|FL F2 nearby dialog lists "QA17 base" with its distance; NB 409 with the list; SMK12 Save anyway first, Cancel focused
+TC-093|PASS|NB 9.86 m and 9.97 m: 409 msg.nearby_warning, P listed with distance
+TC-094|PASS|NB 10.08 m saved, no warning; AUTO-SRV assets-create AC2
+TC-095|PASS|AUTO-SRV assets-create AC3 (11.97 m saves, no warning); NB 10.08 m saved
+TC-096|PASS|NB 0.89 m in another category (Trees) saved, no warning; AUTO-SRV assets-create AC4
+TC-097|PASS|AUTO-SRV assets-create AC5 (soft-deleted neighbour ignored)
+TC-098|PASS|FL F2 Cancel keeps name and coordinates; nothing saved
+TC-099|PASS|FL F2 Save anyway saves once and opens the details; NB history records the confirmed nearby asset
+TC-100|PARTIAL|AUTO-SRV assets-create AC8 (five nearest, nearest first); dialog list order in browser not run
+TC-101|PASS|NB 24.93 m warns and 25.04 m (south) saves with a 25 m radius; AUTO-SRV assets-create AC9
+TC-102|PASS|NBR 1 m radius: 0.89 m warns, 1.11 m saves with no warning
+TC-103|PASS|NBR 100 m radius: 99.94 m warns, 100.05 m saves with no warning
+TC-104|PASS|NB 409 with the list and nothing saved; AUTO-SRV assets-create AC11
+TC-105|PASS|AUTO-SRV assets-create: field errors, province, photo and geofence checks all come before the nearby warning
+TC-106|NOT RUN|Arabic digits in the dialog and 360 px button layout (P2) not run
+TC-107|PASS|AUTO-SRV assets-create "includes an asset exactly at the radius (ST_DWithin inclusive)"
+TC-108|PARTIAL|AUTO-SRV assets-edit AC1 (who, when, version, old and new value); details page in browser not run
+TC-109|PASS|AUTO-SRV assets-create AC3 and assets-edit AC2 (asset_no, creator and dates ignored)
+TC-110|PASS|AUTO-SRV assets-edit AC3; NB edit of P without moving: 200, no warning about itself
+TC-111|PARTIAL|AUTO-SRV assets-edit AC4 (move next to another asset warns; Save anyway recorded); browser not run
+TC-112|PASS|AUTO-SRV assets-edit AC5 (category change warns, status-only change does not)
+TC-113|PARTIAL|AUTO-SRV assets-edit AC6 (msg.photo_required); browser not run
+TC-114|PARTIAL|AUTO-SRV assets-edit AC7 (imported asset without photo needs one); browser not run
+TC-115|PASS|AUTO-SRV assets-edit AC8 (msg.edit_conflict, nothing changed); SMK12 conflict banner, Reload shows the other change
+TC-116|PASS|AUTO-SRV assets-edit AC9 (soft-deleted asset 404, also for admin)
+TC-117|PARTIAL|AUTO-SRV assets-edit AC10 (same field rules on edit); browser not run
+TC-118|PASS|SMK11 Viewer sees no Edit on details; MX PUT 403 for Viewer; PATCH 405 for logged-in roles (anonymous PATCH gives 405, see OBS-01)
+TC-119|NOT RUN|Edit screen AC-UI checklist (P2) not run
+TC-120|PARTIAL|SMK11 delete dialog opens with Cancel focused; dialog text (number and name) not compared
+TC-121|PASS|SMK11 delete dialog closes on Cancel, nothing changes
+TC-122|PARTIAL|FL F7: deleted asset gone from list, search and map data; SMK11 deleted list; dashboard and category counts not run
+TC-123|PASS|AUTO-SRV assets-access US-015 AC3/AC4 (record, photos and history kept)
+TC-124|PASS|AUTO-SRV assets-access US-015 AC5 (non-admin 404 for asset and photos; admin sees them)
+TC-125|PASS|SMK11 Data Entry and Viewer see no Delete; MX DELETE 403 for Data Entry and Viewer
+TC-126|NOT RUN|Delete flow AC-UI checklist (P2) not run
+TC-127|PASS|FL F4 8 m fix: fields 26.420700 / 50.088800, accuracy shows 8 m
+TC-128|NOT RUN|Location denied message (P2) not run
+TC-129|NOT RUN|Location timeout at 15 s (P2) not run
+TC-130|PASS|FL F5 Riyadh fix: msg.outside_province at save, nothing saved
+TC-131|NOT RUN|Location AC-UI checklist (P2) not run
+TC-132|PASS|FL F6 360 px Arabic phone: picker, GPS, save once, no horizontal scroll at each step; details open
+TC-133|BLOCKED|Real iPhone and Android over the office HTTPS address (ENV-6) not available; HTTPS deployment not run
+TC-134|NOT RUN|Save anyway and Cancel inside the viewport at 360 px (P1) not measured; 1366 focus checked in SMK12
+TC-135|PASS|FL F3 failed save shows msg.save_failed, entries kept; second save succeeds
+TC-136|BLOCKED|Camera and GPS permission prompts need real phones at the HTTPS address (ENV-6)
+TC-137|PASS|FL F3 exactly one asset created after the failed save and the second save
+TC-138|PARTIAL|FL F6 no horizontal scroll at 360 px; full checklist on every step and dialog not run
+TC-139|PASS|PERF list median 0.208 s (target 2 s) with 10,087 assets; SMK11 total shown with Arabic digits
+TC-140|PASS|AUTO-SRV assets-list AC1/AC2 (deleted not counted); FL F7
+TC-141|PARTIAL|AUTO-SRV assets-list AC3 (no assets: total 0); empty-state screen not run
+TC-142|NOT RUN|Category and status labels in UI language (P2) not run
+TC-143|PARTIAL|AUTO-SRV assets-list AC5 (import.no_photo); list row not run
+TC-144|NOT RUN|No Created-by or Last-edited column (P2) not run
+TC-145|PARTIAL|SMK11 list: no horizontal overflow; checklist not complete
+TC-146|PASS|AUTO-SRV assets-list AC1 (GA-000123 by number, both digit forms); SMK11 search narrows the list
+TC-147|PASS|AUTO-SRV assets-list AC2 (alef, ta marbuta and ya spelling variants)
+TC-148|PASS|AUTO-SRV assets-list AC3/AC4 (case and tashkeel)
+TC-149|PASS|AUTO-SRV assets-list AC3/AC4 (tashkeel and spelling)
+TC-150|NOT RUN|Search empty state (P2) not run in UI
+TC-151|PASS|AUTO-SRV assets-list AC5/AC6/AC7 (soft-deleted asset not found)
+TC-152|PASS|AUTO-SRV assets-list AC7 (notes not searched)
+TC-153|PASS|AUTO-SRV assets-list AC8 (SQL text is plain text, 200, no 500)
+TC-154|NOT RUN|Search AC-UI checklist (P2) not run
+TC-155|PASS|AUTO-SRV assets-list AC1 (category and status together: 2); SMK11 one chip pressed
+TC-156|PASS|AUTO-SRV assets-list AC2 (two categories OR: 10)
+TC-157|PASS|AUTO-SRV assets-list AC3 (filters and search AND)
+TC-158|PARTIAL|SMK14A drill-down chip pressed on the list; filters kept across navigation not run
+TC-159|NOT RUN|Filter counts in the UI (P2) not run
+TC-160|PARTIAL|SMK11 filter tag shown; active-filter badge on the phone not run
+TC-161|PASS|AUTO-SRV assets-list AC1/AC2 (district: inside, border included)
+TC-162|PASS|AUTO-SRV assets-list AC2 (border point included)
+TC-163|PASS|AUTO-SRV assets-list AC3 (vertex shared by two districts in both)
+TC-164|PASS|AUTO-SRV assets-list AC4 (district and category together)
+TC-165|NOT RUN|Sort order of district names (P2) not run
+TC-166|PARTIAL|AUTO-SRV boundaries-routes (Arabic name when English missing, D-064); filter inside B-NE not run
+TC-167|PASS|AUTO-SRV assets-list AC6 (municipality filter)
+TC-168|NOT RUN|Picker disabled with msg.boundaries_unavailable on the list (P2) not run
+TC-169|NOT RUN|Filter AC-UI checklist (P2) not run
+TC-170|PARTIAL|AUTO-SRV assets-list AC1 (date range, both ends inclusive); UI picker not run [P3]
+TC-171|PARTIAL|AUTO-SRV assets-list AC2 (Riyadh day, not UTC); browser time zones not run [P3]
+TC-172|NOT RUN|Gregorian date picker with Hijri (P3) not run
+TC-173|PARTIAL|AUTO-SRV assets-list AC4 (from after to: msg.date_range_invalid); UI not run [P3]
+TC-174|NOT RUN|Date filter AC-UI checklist (P3) not run
+TC-175|PARTIAL|SMK11 details panel: Hijri under the date, admin actions; all listed fields not compared
+TC-176|NOT RUN|Full-size photo view (P2) not run
+TC-177|PASS|SMK11 actions by role on details: Viewer none, Data Entry Edit only, admin Edit, Delete, History
+TC-178|PASS|SMK11 not-found page in Arabic; MX GET unknown id 404; AUTO-SRV assets-access (deleted non-admin 404)
+TC-179|PARTIAL|SMK11 restore dialog Cancel focused; deleted-asset details page not run
+TC-180|NOT RUN|Details AC-UI checklist (P2) not run
+TC-181|PASS|PERF map median 1.19 s (target 3 s); map screenshot shows clusters summing to 10,087 and the satellite base map. See DEF-001 (intermittent console error)
+TC-182|NOT RUN|Clusters split into markers on zoom (P2) not run
+TC-183|PASS|SMK12 legend card has three status shapes; clusters and markers drawn
+TC-184|PASS|AUTO-SRV assets-list (map has no deleted assets); FL F7 (deleted asset absent from map data)
+TC-185|PARTIAL|NET: external hosts are Esri basemap hosts and the BO map service only; no asset number or coordinate in any URL; Referer is the origin. The BO service is also requested with the layer switches off (decision Q-075)
+TC-186|PARTIAL|SMK12 tool stack on the start side and tap areas at 375 and 1366; legend overlap at 360 px not run
+TC-187|NOT RUN|Popup on marker select (P1) not automated in this pass: needs a single-asset zoom and a marker click
+TC-188|NOT RUN|Popup details link (P2) not run
+TC-189|NOT RUN|Popup without photo (P2) not run
+TC-190|NOT RUN|Popup literal text (P1) not run; the same literal-text rule is checked on list and details (FL F1)
+TC-191|NOT RUN|Popup inside 360 px (P2) not run
+TC-192|PARTIAL|SMK12 results count and search narrows the list; the 12-asset data set was not built
+TC-193|NOT RUN|Single-asset search centres the map (P2) not run
+TC-194|NOT RUN|Map filter sync with list (P2) not run
+TC-195|NOT RUN|Map empty state (P2) not run
+TC-196|NOT RUN|Map search AC-UI checklist (P2) not run
+TC-197|PASS|SMK12 four boundary switches, all off; no legend in the layers panel
+TC-198|PARTIAL|NET: the district layer loads from the BO map service (MapServer/2); outline labels in the UI language not checked. Names affected by DEF-002
+TC-199|NOT RUN|Only switched-on layers drawn (P2) not run
+TC-200|BLOCKED|13 provinces incl. Al-Baha: Al-Baha is not loaded (BND: 12 provinces). Deferred by D-087 (cut-line candidate); BO to confirm
+TC-201|NOT RUN|Province label in Arabic when English is missing (P2) not run
+TC-202|PARTIAL|MX boundaries-refresh 403 for Data Entry and Viewer, 401 anonymous; AUTO-SRV GET on refresh path 405; no edit tool in UI not checked
+TC-203|PASS|NET scenario B: with the map service blocked, the switch is disabled and msg.boundaries_unavailable is shown; map and list keep working
+TC-204|NOT RUN|Map layers AC-UI checklist (P2) not run
+TC-205|PASS|SMK10 three seed categories listed; AUTO-SRV categories AC1 (10 m, 0 assets)
+TC-206|PASS|AUTO-SRV categories AC2 (soft-deleted assets not counted)
+TC-207|PASS|SMK10 Viewer menu; MX categories-create 403 and categories-list 200 for Viewer
+TC-208|PARTIAL|SMK10 categories: no horizontal scroll in four views; checklist not complete
+TC-209|PARTIAL|SMK10 new category listed with 25 m; asset form drop-down and filter not checked
+TC-210|PARTIAL|AUTO-SRV categories AC2 (empty name msg.required, 60 and 61 characters); counter in browser not run
+TC-211|PASS|AUTO-SRV categories AC3 (1 and 100 saved; 0, 101, 2.5 refused)
+TC-212|PASS|AUTO-SRV categories AC4 (msg.category_exists)
+TC-213|PASS|SMK10 distance typed with Arabic digits saved as 30; AUTO-SRV categories AC5
+TC-214|PARTIAL|AUTO-SRV categories AC6 (markup stored as literal text); browser not run
+TC-215|PASS|MX categories-create 403 for Viewer, 401 anonymous; AUTO-SRV categories AC7
+TC-216|PARTIAL|SMK10 category dialog: Esc closes, Save disabled over 60 with the message; checklist not complete
+TC-217|PASS|NB radius 25 m applied to the category: 24.93 m warns; AUTO-SRV categories AC1/AC3
+TC-218|PASS|AUTO-SRV categories AC2 (assets and history unchanged, no re-check)
+TC-219|PARTIAL|AUTO-SRV categories AC1 (rename keeps id and assets); browser not run
+TC-220|PASS|AUTO-SRV categories AC4 (same messages on update)
+TC-221|PASS|MX categories-update 403 for Viewer, 401 anonymous; AUTO-SRV categories AC5
+TC-222|NOT RUN|Category edit AC-UI checklist (P2) not run
+TC-223|PARTIAL|AUTO-SRV categories AC1 (unused category deleted); browser dropdown check not run [P3]
+TC-224|PASS|AUTO-SRV categories AC2 (msg.category_in_use with the count) [P3]
+TC-225|PASS|AUTO-SRV categories AC3 (soft-deleted assets still count as use) [P3]
+TC-226|PASS|MX categories-delete 403 for Viewer, 401 anonymous; AUTO-SRV categories AC4
+TC-227|NOT RUN|Category delete AC-UI checklist (P3) not run
+TC-228|PASS|AUTO-SRV dashboard.test (totals per status and category, deleted left out); SMK14A total = good + maintenance + out, equal to the API
+TC-229|PARTIAL|AUTO-SRV dashboard.test (recount); browser recount after one more asset not run
+TC-230|NOT RUN|Empty dashboard with zeros and no console error (P2) not run
+TC-231|PASS|PERF dashboard median 0.21 s (target 2 s)
+TC-232|PASS|SMK14A dashboard Arabic-Indic digits only; statuses labelled with text
+TC-233|PASS|SMK14A Data Entry and Viewer: no-permission page, no menu item; Viewer API 403; anonymous 401
+TC-234|PARTIAL|SMK14A category rows open the list; status drill-down; absence of the municipality block not checked
+TC-235|PASS|AUTO-SRV imports-template AC1 (xlsx, header, 3 sample rows, one with a photo name)
+TC-236|PASS|AUTO-SRV imports-template AC2 (drop-downs; no dynamic-array functions)
+TC-237|PASS|AUTO-SRV imports-template AC3 (category added today is listed)
+TC-238|PARTIAL|AUTO-SRV imports-template AC4 (instructions AR and EN); Excel 2016 view BLOCKED (ENV-7)
+TC-239|BLOCKED|Excel 2016 (ENV-7) is not installed on the test machine; BO's build needed
+TC-240|PASS|SMK14A Viewer template 403 and no-permission page; AUTO-SRV imports-template AC6; MX imports-template 403 Viewer, 401 anonymous
+TC-241|PARTIAL|SMK14A template downloads as an Excel file (zip header); checklist not complete
+TC-242|PASS|AUTO-SRV imports-rows AC1 (5 saved, Arabic names, new numbers, importer, no photo)
+TC-243|PASS|AUTO-SRV imports-csv (BOM and no-BOM read identically); imports-rows AC2
+TC-244|PARTIAL|AUTO-SRV imports-rows AC3 (Windows-1256 read); file saved from Excel 2016 BLOCKED (ENV-7)
+TC-245|PASS|AUTO-SRV imports-rows AC4 (valid rows saved, each rejected row with its reason); SMK14A report counts right
+TC-246|PASS|AUTO-SRV imports-rows AC5 (Arabic-Indic digit coordinates read)
+TC-247|PASS|AUTO-SRV imports-rows AC6 (status and category as label or code)
+TC-248|PASS|AUTO-SRV imports-csv (10,000 data rows accepted); imports-timing (1,000 rows to completion)
+TC-249|PASS|AUTO-SRV imports-csv (10,001 rows and 10,485,761 bytes refused)
+TC-250|PASS|AUTO-SRV imports-csv (columns by name, extra column, blank line, quoted notes, trimmed values)
+TC-251|PASS|AUTO-SRV imports-csv (semicolon file refused with the save-as-CSV reason)
+TC-252|PARTIAL|AUTO-SRV imports-rows AC9 (HTML in an imported name is literal); FL F1 (same rule on a manual asset); import report in browser not run
+TC-253|PARTIAL|AUTO-SRV imports-rows AC1 (importer recorded); "Created by import" text not compared
+TC-254|PASS|SMK10/SMK14A Viewer and Data Entry: no import item and no-permission page; MX imports-create 403 Viewer; AUTO-SRV imports-access
+TC-255|PARTIAL|SMK14A import page: states and messages AR 375 and EN 1366; checklist not complete
+TC-256|PASS|AUTO-SRV imports-rows AC1 (duplicate of a saved asset not saved, reported)
+TC-257|PASS|AUTO-SRV imports-rows AC2 (case, status and notes ignored in duplicate check)
+TC-258|PASS|AUTO-SRV imports-rows AC3 (Arabic spelling variants are duplicates)
+TC-259|PASS|AUTO-SRV imports-rows AC4 (double spaces, Arabic digits and trailing spaces ignored)
+TC-260|PASS|AUTO-SRV imports-rows AC5 (6-decimal place: 26.4207004 duplicate, 26.4207005 not)
+TC-261|PASS|AUTO-SRV imports-rows AC6 (about 3 m away, different name: saved and flagged nearby)
+TC-262|PASS|AUTO-SRV imports-rows AC7 (same name and place, other category: saved, no flag)
+TC-263|PASS|AUTO-SRV imports-rows AC8 (soft-deleted asset ignored)
+TC-264|PASS|AUTO-SRV imports-rows AC9 (repeat row in the same file is a duplicate)
+TC-265|PASS|AUTO-SRV imports-rows AC10 (row about 3 m from an earlier row in the file is flagged)
+TC-266|PASS|AUTO-SRV imports-rows AC11 (about 12 m away: saved, no flag)
+TC-267|PASS|AUTO-SRV imports-photos AC1 (two uploaded photos attached and compressed)
+TC-268|PASS|AUTO-SRV imports-photos AC2 (same files from one ZIP, inside a folder)
+TC-269|PASS|AUTO-SRV imports-photos AC3 (missing photo: row rejected, others saved)
+TC-270|PASS|AUTO-SRV imports-photos AC4 (gif and 10,485,761 bytes refused; 10,485,760 accepted)
+TC-271|PASS|AUTO-SRV imports-photos AC5 (no photo names: saved, marked no photo)
+TC-272|PASS|AUTO-SRV imports-photos AC6 (case-insensitive names; one copy per asset; unused count)
+TC-273|PASS|AUTO-SRV imports-photos AC7 (exactly 500 MB accepted, one byte more 413)
+TC-274|PASS|AUTO-SRV imports-photos AC8 (row outside districts or province stores no photos)
+TC-275|NOT RUN|Import photos AC-UI checklist (P2) not run
+TC-276|PASS|SMK14A report: the five counts are right and only the non-plain rows are listed; AUTO-SRV imports-rows US-050 AC1
+TC-277|PARTIAL|AUTO-SRV imports-timing (1,000 rows to completion, time reported); progress screen and 10,000-row run not run
+TC-278|PARTIAL|AUTO-SRV imports-rows (cut-short upload: 400 msg.upload_failed, nothing saved); browser abort at 50 % not run
+TC-279|PASS|AUTO-SRV imports-access (other Data Entry user 403; owner and admin 200)
+TC-280|PASS|MX imports-job and imports-report 403 for Viewer, 401 anonymous; AUTO-SRV imports-access
+TC-281|NOT RUN|Import list on a phone (P2) not run
+TC-282|PASS|AUTO-SRV imports-access AC1 (UTF-8 with BOM, every row, asset numbers) [P3]
+TC-283|BLOCKED|Arabic reasons in Excel 2016 (ENV-7) [P3]
+TC-284|PASS|AUTO-SRV imports-access AC3 (cells starting with = + - @ get an apostrophe)
+TC-285|PASS|AUTO-SRV imports-access AC4 (owner and admin download; other user, Viewer and anonymous refused)
+TC-286|NOT RUN|Import report AC-UI checklist (P3) not run
+TC-287|PASS|AUTO-SRV users.test AC1 (two districts shown on the user); me-districts.test
+TC-288|PASS|AUTO-SRV users.test AC2 (msg.select_district, nothing saved)
+TC-289|PASS|AUTO-SRV users.test AC1 and AC3 (saved; districts replaced as a whole list)
+TC-290|PASS|AUTO-SRV users.test AC4 / TC-464 (admin or Viewer with geofencing: 422, no district rows); SMK10 geofence only for Data Entry
+TC-291|PARTIAL|SMK10 district list loaded or unavailable warning in the form; empty boundary table not run
+TC-292|PASS|SMK14A geofence message names the district (Add outside the districts); AUTO-SRV assets-create AC4
+TC-293|PASS|MX users-update 403 for Data Entry and Viewer, 401 anonymous; AUTO-SRV permissions.test
+TC-294|NOT RUN|Geofence AC-UI checklist (P2) not run
+TC-295|PASS|AUTO-SRV assets-create AC1-AC3 (inside the district saved)
+TC-296|PASS|AUTO-SRV boundaries-checks (point on the border counts as inside); assets-create AC1-AC3
+TC-297|PASS|AUTO-SRV assets-create AC1-AC3 (district vertex saved)
+TC-298|PASS|AUTO-SRV assets-create AC1-AC3 (second district saved)
+TC-299|PARTIAL|SMK14A geofence message names the district in Arabic and English; "no Save anyway" option not checked
+TC-300|PASS|AUTO-SRV assets-create AC4-AC6 (msg.geofence_blocked with district names)
+TC-301|PASS|AUTO-SRV assets-create AC4 (403, nothing saved)
+TC-302|PASS|AUTO-SRV assets-create AC7 (Save anyway does not bypass the geofence)
+TC-303|PASS|AUTO-SRV assets-create AC8 (admin and geofence off save anywhere in the province)
+TC-304|PASS|AUTO-SRV assets-create AC9 (province checked before the geofence)
+TC-305|PASS|AUTO-SRV assets-create AC10 (geofenced user, no districts loaded: 503; others save); Save anyway variant not run
+TC-306|NOT RUN|Geofence AC-UI checklist (P2) not run
+TC-307|PASS|AUTO-SRV assets-edit AC1/AC2 (inside edit and move inside saved)
+TC-308|PASS|AUTO-SRV assets-edit AC2 (move to a district vertex saved)
+TC-309|PARTIAL|AUTO-SRV assets-edit AC3 (move out: 403, asset stays); SMK12 editing outside shows no form; browser move not run
+TC-310|PASS|SMK12 asset outside the districts opens without a form; AUTO-SRV assets-edit AC4 (details tell the page Edit is not offered)
+TC-311|PASS|AUTO-SRV assets-edit AC5 (outside asset cannot be edited, even its status)
+TC-312|PASS|AUTO-SRV assets-edit AC6 (cannot move into the districts)
+TC-313|PASS|AUTO-SRV assets-edit AC7 (edit with no boundaries loaded: 503)
+TC-314|NOT RUN|Geofenced edit AC-UI checklist (P2) not run
+TC-315|PARTIAL|AUTO-SRV assets-edit AC5 (edit outside refused); photo-only change on an outside asset not run
+TC-316|PASS|AUTO-SRV imports-rows AC1 (geofenced import: 3 saved, outside row rejected with its reason)
+TC-317|PASS|AUTO-SRV imports-rows AC2 (administrator: all 4 saved)
+TC-318|PASS|AUTO-SRV imports-rows AC3 (Riyadh row: outside the province, not the districts)
+TC-319|NOT RUN|Geofence import AC-UI checklist (P2) not run
+TC-320|NOT RUN|Could story US-041: districts on the map while adding (P3) not run
+TC-321|NOT RUN|Could story US-041 default outline (P3) not run
+TC-322|NOT RUN|Could story US-041 readability on phone (P3) not run
+TC-323|PASS|AUTO-SRV assets-create AC1 (one Created entry with all initial values)
+TC-324|PASS|AUTO-SRV assets-edit AC1/AC2 (each changed field old to new)
+TC-325|PASS|AUTO-SRV assets-edit AC3 (photo added and removed both recorded)
+TC-326|PASS|AUTO-SRV assets-edit AC4 (save without change writes no entry)
+TC-327|PASS|AUTO-SRV assets-create AC7 (Save anyway: history names the assets listed); NB history nearby_confirmed
+TC-328|PASS|AUTO-SRV assets-access (Deleted and Restored entries by the administrator with time)
+TC-329|PASS|AUTO-SRV assets-edit AC7 (refused requests write nothing, history count unchanged)
+TC-330|PASS|AUTO-SRV history-role (app role cannot UPDATE, DELETE or TRUNCATE history); app-role.test; RT history PUT, PATCH, DELETE answer 405
+TC-331|PARTIAL|AUTO-SRV assets-access (newest first, user, action, changes); SMK11 history before and after block; Hijri in history not compared
+TC-332|PARTIAL|AUTO-SRV assets-access (category names in entries); labels in UI not run
+TC-333|PARTIAL|AUTO-SRV assets-access (HTML name kept as literal text in history, API); browser not run
+TC-334|PASS|SMK11 Viewer: no History action and API history 403; MX assets-history 403 for Data Entry and Viewer, 401 anonymous
+TC-335|NOT RUN|History on a phone (P2) not run
+TC-336|PASS|SMK11 deleted list row shows the asset; AUTO-SRV assets-access (who and when per deleted asset)
+TC-337|PARTIAL|AUTO-SRV assets-access (lists deleted assets only); the one-row UI check not run
+TC-338|NOT RUN|Empty deleted list message (P2) not run
+TC-339|PASS|SMK11 Data Entry no-permission page on /deleted; Viewer API 403; MX assets-deleted 403 for Data Entry and Viewer, 401 anonymous
+TC-340|NOT RUN|Deleted list AC-UI checklist (P2) not run
+TC-341|PASS|SMK11 restore: asset live again with the same number; AUTO-SRV assets-access (same data, photos, history entry, no nearby check)
+TC-342|PASS|AUTO-SRV assets-access (Restored entry by the administrator after Deleted)
+TC-343|PARTIAL|SMK11 restore dialog opens with Cancel focused; cancel leaves it deleted not run
+TC-344|PASS|AUTO-SRV assets-access (restore without nearby check; restored as it was)
+TC-345|PASS|MX assets-restore 403 for Data Entry and Viewer, 401 anonymous
+TC-346|NOT RUN|Restore AC-UI checklist (P2) not run
+TC-347|PASS|SMK10 login: lang ar and dir rtl by default
+TC-348|NOT RUN|Language switch keeps typed values (P2) not run
+TC-349|PARTIAL|SMK10 language remembered after reload; Viewer logout path not run
+TC-350|PARTIAL|SMK11 asset names shown as entered (Arabic and English); category names in both languages not compared
+TC-351|PARTIAL|AUTO-WEB i18n.test (keys match in both files); browser scan for raw keys not run
+TC-352|PASS|AUTO-SRV auth.test (language saved for the user only); MX PUT /api/auth/me/language 2xx for each role
+TC-353|NOT RUN|Language switch on the phone header and picker (P2) not run
+TC-354|PASS|SMK11 and SMK14A Arabic-Indic digits only in Arabic; PERF screenshot shows Western digits in English
+TC-355|PASS|AUTO-SRV assets-create (Arabic-Indic digits accepted); categories AC5; SMK10 distance typed in Arabic digits saved
+TC-356|PASS|NB API responses use Western digits (GA-040137, 9.86); AUTO-SRV assets-create
+TC-357|NOT RUN|LTR isolation of numbers inside Arabic sentences (P2) not run
+TC-358|PARTIAL|SMK11 Hijri date shown under the Gregorian date; exact Arabic and English strings not compared (TASK-003 intl check passed earlier)
+TC-359|NOT RUN|Browser time zone UTC (P1) not run: the result only differs from Riyadh between 21:00 and 24:00 UTC; run in that window
+TC-360|PARTIAL|NB history timestamps are ISO 8601 with Z; the timestamptz column type not checked
+TC-361|NOT RUN|Gregorian in table cells with Hijri tooltip (P2) not run
+TC-362|BLOCKED|Nightly backup (MAN) needs the backup container on the host with a schedule; not run on the test machine
+TC-363|BLOCKED|Retention of 7 copies (MAN) needs the backup host
+TC-364|BLOCKED|Restore test (MAN) needs the backup host and a restore target
+TC-365|BLOCKED|Backup failure log (MAN) needs the backup host (disk and folder fault)
+TC-366|NOT RUN|Backup guide in Arabic and English (P2): install guide is still a Phase 06 draft
+TC-367|PASS|AUTO-SRV permissions.test TC-367 (login public); MX login not required
+TC-368|PASS|MX logout: 2xx for each role; old cookie then 401; AUTO-SRV auth.test
+TC-369|PASS|MX GET /api/auth/me: 200 for each role, 401 anonymous; AUTO-SRV auth.test (no password or hash field)
+TC-370|PASS|MX PUT /api/auth/me/language: own language only, invalid value 422, 401 anonymous
+TC-371|PASS|MX GET /api/users: 200 admin, 403 Data Entry and Viewer, 401 anonymous
+TC-372|PASS|MX POST /api/users: 403 Data Entry and Viewer, 401 anonymous, admin refused only on empty body (422)
+TC-373|PASS|MX PUT /api/users/:id (role): 403 Data Entry and Viewer, 401 anonymous
+TC-374|PASS|MX PUT /api/users/:id (active): 403 Data Entry and Viewer, 401 anonymous
+TC-375|PASS|MX PUT /api/users/:id (geofence): 403 Data Entry and Viewer, 401 anonymous; AUTO-SRV users.test 422 for admin target
+TC-376|PASS|MX POST /api/users/:id/password: 403 Data Entry and Viewer, 401 anonymous
+TC-377|PASS|MX GET /api/categories: 200 for every role (names for filters), 401 anonymous
+TC-378|PASS|MX POST /api/categories: 403 Viewer, 401 anonymous, Data Entry and admin allowed
+TC-379|PASS|MX PUT /api/categories/:id: 403 Viewer, 401 anonymous, others allowed
+TC-380|PASS|MX DELETE /api/categories/:id: 403 Viewer, 401 anonymous, others allowed
+TC-381|PASS|MX GET /api/assets: 200 for every role, 401 anonymous; AUTO-SRV deleted not listed
+TC-382|PASS|MX GET /api/assets/map: 200 for every role, 401 anonymous; AUTO-SRV deleted not listed
+TC-383|PASS|MX GET /api/assets/:id: 404 for an unknown id, 401 anonymous; AUTO-SRV assets-access (deleted: 404 for non-admin)
+TC-384|PASS|MX POST /api/assets: 403 Viewer, 401 anonymous; Data Entry allowed; AUTO-SRV geofence refusals 403
+TC-385|PASS|MX PUT /api/assets/:id: 403 Viewer, 401 anonymous; AUTO-SRV geofence (outside asset 403)
+TC-386|PASS|MX PATCH /api/assets/:id: 405 for every logged-in role (anonymous gets 405 too; the TC allows recording it, OBS-01)
+TC-387|PASS|MX DELETE /api/assets/:id: 403 Data Entry and Viewer, 401 anonymous
+TC-388|PASS|MX POST /api/assets/:id/restore: 403 Data Entry and Viewer, 401 anonymous
+TC-389|PASS|MX GET /api/assets/deleted: 403 Data Entry and Viewer, 401 anonymous, admin 200
+TC-390|PASS|MX GET /api/assets/:id/history: 403 Data Entry and Viewer, 401 anonymous
+TC-391|PASS|RT PUT, PATCH and DELETE /api/assets/:id/history: 405 for each logged-in role; anonymous 401 or 405
+TC-392|PASS|RT POST /api/assets/:id/photos: 404 for every role (route removed, D-070)
+TC-393|PASS|RT DELETE /api/assets/:id/photos/:photoId: 404 for every role (route removed, D-070)
+TC-394|PASS|AUTO-SRV assets-access (photo served to any logged-in role); MX GET /api/photos anonymous 401
+TC-395|PASS|AUTO-SRV assets-access (photo of a deleted asset: 404 for non-admin)
+TC-396|PASS|MX GET /api/imports/template.xlsx: 403 Viewer, 401 anonymous, Data Entry and admin allowed
+TC-397|PASS|MX POST /api/imports: 403 Viewer, 401 anonymous; AUTO-SRV imports-access
+TC-398|PASS|AUTO-SRV imports-access (another Data Entry user 403, owner and admin ok); MX imports-job 403 Viewer
+TC-399|PASS|AUTO-SRV imports-access (report: owner and admin; other Data Entry user 403)
+TC-400|PASS|MX GET /api/boundaries: 200 for every role, 401 anonymous
+TC-401|PASS|MX POST /api/boundaries/refresh: 403 Data Entry and Viewer, 401 anonymous (admin not called: it rewrites the boundary table); AUTO-SRV boundaries-routes
+TC-402|PASS|MX GET /api/dashboard: 200 admin, 403 Data Entry and Viewer, 401 anonymous
+TC-403|PARTIAL|AUTO-SRV auth.test NFR-007 (HttpOnly, SameSite=Lax, Secure only over HTTPS); HTTPS deployment (Caddy) not run
+TC-404|PASS|AUTO-SRV auth.test (no password or hash field), users.test (never returns password or hash)
+TC-405|PASS|AUTO-SRV assets-list AC8 and arabic-sql; injection text returns 200 or refused, no 500
+TC-406|PASS|NET: fonts, scripts and styles served from the app origin (1,114 requests); only Esri basemap hosts and the BO map service are external
+TC-407|PASS|NET: Referer on every external request is the app origin only (no path, no query, no asset data)
+TC-408|BLOCKED|Chrome and Edge, two latest major versions (ENV-5): only Chromium is installed on the test machine; NET and SMK runs used Chromium
+TC-409|BLOCKED|iPhone with Safari (ENV-6) not available
+TC-410|BLOCKED|Android phone with Chrome (ENV-6) not available
+TC-411|PASS|PERF search median 0.35 s (target 2 s) on 10,087 assets
+TC-412|NOT RUN|20 concurrent users, 90th percentile (P2) not run
+TC-413|NOT RUN|50 accounts listed and logging in (P2) not run
+TC-414|BLOCKED|Phone map timing on an Android phone (ENV-6) not available
+TC-415|PASS|SMK12 legend shapes; SMK14A status shapes on the stacked bar
+TC-416|NOT RUN|Tasks per role within two taps (P2) not run
+TC-417|NOT RUN|Translated error and loading states with the server stopped (P2) not run
+TC-418|NOT RUN|Logical CSS only (lint of built CSS) (P2) not run
+TC-419|PARTIAL|BND: 12 provinces (13 expected, Al-Baha deferred by D-087), 23 municipalities, 13 sub-municipalities, 433 districts of 439 in the service (6 features skipped by the loader rule; 4 have no district name); AUTO-SRV boundaries-loader. English name of the Eastern Province reads "Eastren Province" (DEF-003)
+TC-420|PASS|AUTO-SRV boundaries-checks (ST_Covers expected results for the fixture points)
+TC-421|PARTIAL|AUTO-SRV asset-number (format, increases); the rule after a deletion (no reuse) not run
+TC-422|PASS|SMK10 theme: dark applied; saved on the device; System option selected
+TC-423|PASS|SMK10 theme change applied without reload; typed value kept on the login screen
+TC-424|PARTIAL|SMK10 account menu holds theme, language and logout; three options with the check mark not compared
+TC-425|BLOCKED|Arabic theme labels depend on Q-061 (BO); not final
+TC-426|NOT RUN|Theme stays light after the device changes (P2) not run
+TC-427|PARTIAL|SMK10 System follows the device (light device); dark device case not run
+TC-428|NOT RUN|No request on theme choice, no history entry, device-only choice (P1) not run: needs HAR capture and two contexts
+TC-429|NOT RUN|Storage blocked: fallback to System, no console error (P2) not run
+TC-430|NOT RUN|Computed contrast of token pairs (P2) not run; the web token tests have no contrast assertions
+TC-431|NOT RUN|Rendered contrast on the 13 screens (P2) not run
+TC-432|NOT RUN|Map imagery identical in both themes (P2) not run
+TC-433|NOT RUN|Status shapes in greyscale (P2) not run
+TC-434|NOT RUN|Reduced transparency run (P2) not run
+TC-435|NOT RUN|Theme and language independent (P2) not run
+TC-436|NOT RUN|Lint for colour literals outside tokens (P2) not run
+TC-437|PASS|RT GET and PUT /api/theme and PUT /api/auth/me/theme: 404 for every role; /api/auth/me has no theme field
+TC-438|PARTIAL|SMK10 theme switch visible on login and account menu at 375 px; 360 px clipping and tap area not run
+TC-439|NOT RUN|No light flash before first paint (P2) not run
+TC-440|PARTIAL|SMK12 layers panel holds boundary switches only; legend card holds legend only; the opening-hides-other rule not run
+TC-441|PARTIAL|SMK12 legend closes on Esc; aria-expanded and focus return not checked
+TC-442|PARTIAL|SMK12 tap areas of 44 px for stack and legend button; visual sizes 36-40 px and 28-32 px not measured
+TC-443|PASS|SMK12 four status chips, names only, one pressed; markers and legend show shapes
+TC-444|PARTIAL|SMK12 stack on the start side at 375 and 1366 px; 360 px overlap and both themes not run
+TC-445|PARTIAL|NET scenario B: switches disabled with msg.boundaries_unavailable, chips and list work; legend check not run
+TC-446|PARTIAL|SMK12 panning fills the coordinates (pin fixed); pin-centre drift not measured
+TC-447|NOT RUN|Tap on the map recentres the pin on the tapped point (P1) not run
+TC-448|PASS|FL F4 accuracy 8 m then 120 m: fields and accuracy text update
+TC-449|PARTIAL|SMK12 latitude 95 refused; FL F5 Riyadh refused at save; map pan to a typed point not run
+TC-450|PASS|SMK12 Use this location disabled until a pin is placed
+TC-451|NOT RUN|Close keeps P; Use this location stores the new centre (P2) not run
+TC-452|NOT RUN|Desktop has no separate picker (P2) not run
+TC-453|PARTIAL|AUTO-SRV assets-edit AC3/AC6 (geofenced move refused, asset stays); SMK12 outside asset has no form; second move in browser not run
+TC-454|NOT RUN|Panning changes no asset location (P2) not run
+TC-455|NOT RUN|Pin centre on a phone within 2 px (P2) not run
+TC-456|PARTIAL|SMK14A dashboard without a municipality block; API response field check not run
+TC-457|PASS|SMK14A category row opens the list filtered by that category
+TC-458|PARTIAL|SMK11 restore dialog with Cancel focused; title and body not compared with screen 04
+TC-459|NOT RUN|Esc or outside click cancels; double click restores once (P2) not run
+TC-460|PASS|RT GET /api/imports (no list route): 404 or 405; SMK14A report opens after an import with View assets
+TC-461|PASS|AUTO-SRV users.test TC-461 (username and full name read-only on edit)
+TC-462|NOT RUN|One h1 and header rules per screen (P2) not run
+TC-463|PARTIAL|MX PATCH answers 405 for logged-in roles; AUTO-SRV permissions.test (405 without a session); Allow header not recorded
+TC-464|PASS|AUTO-SRV users.test TC-464 (admin or Viewer target 422, no district rows; Data Entry target accepted; Data Entry call 403)
+TC-465|PARTIAL|AUTO-SRV assets-create AC10 (geofenced user, no districts loaded: 503; others save); location-card message not run
+TC-466|PASS|AUTO-SRV imports-access (other Data Entry 403, Viewer 403, owner and admin 200, unknown id 404); MX imports-job 403 Viewer
+TC-467|PASS|AUTO-SRV permissions.test (no Origin 403; foreign Origin 403 before authentication; GET not checked); MX foreign Origin POST 403 for every role. Missing-header behaviour recorded: 403 (Q-069)
+TC-468|PASS|AUTO-SRV assets-create AC1-AC3 (photos in the same request, bad image refuses the whole request); assets-edit AC6; RT photo routes 404
+TC-469|PASS|AUTO-SRV config.test (production defaults; limits from the environment); auth.test limits from configuration
+TC-470|PASS|AUTO-SRV reset-guard.test (refused without NODE_ENV=test and for other databases); RT no reset route over HTTP (404)

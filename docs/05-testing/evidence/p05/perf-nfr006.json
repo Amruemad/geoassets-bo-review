@@ -1,0 +1,64 @@
+{
+ "machine": {
+  "os": "Windows-10-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "python": "3.11.9",
+  "chromium": "159.0.8154.6",
+  "cpu_count": 20
+ },
+ "dataset": "assets in the database (total from GET /api/assets): 10087; 10,000 of them SEED10K-*",
+ "viewport": "1366x768 desktop, English",
+ "rule": "median of 5 runs <= target; every run <= target + 20 %",
+ "results": {
+  "list": {
+   "target_s": 2.0,
+   "median_s": 0.208,
+   "runs_s": [
+    0.214,
+    0.205,
+    0.208,
+    0.222,
+    0.203
+   ],
+   "pass": true
+  },
+  "search": {
+   "target_s": 2.0,
+   "median_s": 0.348,
+   "runs_s": [
+    0.341,
+    0.839,
+    0.339,
+    0.836,
+    0.348
+   ],
+   "pass": true
+  },
+  "map": {
+   "target_s": 3.0,
+   "median_s": 1.189,
+   "runs_s": [
+    1.357,
+    1.218,
+    1.092,
+    1.189,
+    1.149
+   ],
+   "pass": true
+  },
+  "dashboard": {
+   "target_s": 2.0,
+   "median_s": 0.212,
+   "runs_s": [
+    0.212,
+    0.204,
+    0.214,
+    0.218,
+    0.21
+   ],
+   "pass": true
+  }
+ },
+ "all_pass": true,
+ "measured_at": "2026-12-12 01:41"
+}

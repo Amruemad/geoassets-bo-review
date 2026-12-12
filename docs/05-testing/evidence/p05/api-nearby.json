@@ -1,0 +1,116 @@
+{
+ "checks": [
+  {
+   "check": "login as the admin test account",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "check": "category created with the default radius 10 m",
+   "ok": true,
+   "detail": "{\"category\": {\"id\": 16, \"name_ar\": \"\\u0641\\u0626\\u0629 \\u0627\\u062e\\u062a\\u0628\\u0627\\u0631 013938\", \"name_en\": \"QA17 Nearby 013938\", \"nearby_distance_m\": 10, \"asset_count\": 0}}"
+  },
+  {
+   "check": "P saved (no other asset nearby)",
+   "ok": true,
+   "detail": "201 {\"asset\":{\"id\":40149,\"asset_no\":\"GA-040149\",\"name\":\"QA17 P\",\"category\":{\"id\":16,\"name_ar\":\"فئة اختبار 013938\",\"name_en\":"
+  },
+  {
+   "check": "9.86 m (inside 10 m): 409 msg.nearby_warning",
+   "ok": true,
+   "detail": "409 msg.nearby_warning"
+  },
+  {
+   "check": "9.86 m: list names P with distance about 9.86 m",
+   "ok": true,
+   "detail": "[{\"id\": 40149, \"asset_no\": \"GA-040149\", \"name\": \"QA17 P\", \"distance_m\": 9.86}]"
+  },
+  {
+   "check": "9.86 m warning: nothing saved (count 1 = 1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "9.97 m (inside 10 m): 409 msg.nearby_warning",
+   "ok": true,
+   "detail": "409"
+  },
+  {
+   "check": "9.97 m warning: nothing saved (count 1 = 1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "10.08 m (outside 10 m): 201, no warning",
+   "ok": true,
+   "detail": "201 None"
+  },
+  {
+   "check": "0.89 m from P, other category (Trees): 201, no warning",
+   "ok": true,
+   "detail": "201 None"
+  },
+  {
+   "check": "9.86 m with confirm_nearby=true: 201 (Save anyway)",
+   "ok": true,
+   "detail": "201 None"
+  },
+  {
+   "check": "Save anyway: history entry records the confirmed nearby asset",
+   "ok": true,
+   "detail": "[{\"id\": 275, \"at\": \"2026-12-11T23:39:38.524Z\", \"action\": \"create\", \"user\": {\"id\": 1, \"full_name\": \"System Administrator\"}, \"changes\": {\"name\": {\"new\": \"QA17 N-09 confirmed\", \"old\": null}, \"notes\": {\"n"
+  },
+  {
+   "check": "edit P without moving it: 200, no warning about itself",
+   "ok": true,
+   "detail": "200 None"
+  },
+  {
+   "check": "category radius changed to 25 m",
+   "ok": true,
+   "detail": "200 {\"category\":{\"id\":16,\"name_ar\":\"فئة اختبار 013938\",\"name_en\":\"QA17 Nearby 013938\",\"nearby_distance_m\":25,\"asset_count\":3"
+  },
+  {
+   "check": "24.93 m with 25 m radius: 409 msg.nearby_warning",
+   "ok": true,
+   "detail": "409"
+  },
+  {
+   "check": "25.04 m south of P with 25 m radius: 201, no warning",
+   "ok": true,
+   "detail": "201 null"
+  },
+  {
+   "check": "Riyadh: 422 msg.outside_province",
+   "ok": true,
+   "detail": "422 msg.outside_province"
+  },
+  {
+   "check": "Riyadh: nothing saved (count 4 = 4)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Bahrain: 422 msg.outside_province",
+   "ok": true,
+   "detail": "422 msg.outside_province"
+  },
+  {
+   "check": "Bahrain: nothing saved (count 4 = 4)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "swapped lat/lng of P: 422 msg.outside_province",
+   "ok": true,
+   "detail": "422 msg.outside_province"
+  },
+  {
+   "check": "swapped lat/lng of P: nothing saved (count 4 = 4)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "passed": 22,
+ "failed": 0
+}
