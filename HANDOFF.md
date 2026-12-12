@@ -24,6 +24,7 @@ Then follow **"Next steps"** below. Report to the user (the BO) in English.
 | 06 Release | DONE, Lead-approved: user guides AR/EN, install guides AR/EN (clean clone tested), release notes, final report, `dist/geoassets-1.0.0.zip` | `docs/06-release/`, TASK-018/020/021 |
 
 - **Release 1.1.0 SIGNED OFF by the BO (D-094):** CR-01…05 (TASK-022), DEF-005 (marker click opens the popup), D-093 (no clustering from 1:50,000; a cluster click lists its assets). Tag `v1.1.0` on the sign-off commit (local only), `dist/geoassets-1.1.0.zip`, `main` pushed.
+- **GitHub fully linked (D-095):** epics → stories as sub-issues; Links section on every issue; milestone Release 1.1.0 (TASK-022…024, CR-01…06, DEF-005) and Backlog (US-041, DEF-003); Releases v1.0.0 and v1.1.0 with zips. Rerunnable linker: logic described in D-095.
 - **One-command Docker:** `.\start.ps1` starts the whole stack (project `geoassets-stack`, DB port 5434, https://localhost), `.\drop.ps1` removes it (types DROP or `-Force`). Tested 2026-12-15.
 - **Decisions:** BO delegated the open items to the Lead (D-089): US-041 cut, glossary revision 5 = `glossary-additions.md`.
 - **BO signed off Phases 05 and 06 and approved the push (D-090).** Code is on `origin/main` (private repo); GitHub issues, milestones and board closed out (only US-041 backlog and DEF-003 open). Still open: DEF-003 in the map service; Q-058 reference machine.
