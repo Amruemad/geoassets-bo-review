@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+  <title id="t">GeoAssets mark, one colour</title>
+  <!-- One-colour mark: the pin alone, the asset grid cut out as holes. Change the single fill to recolour (Forest #404E3B on light, Paper #F5F5F5 on dark). -->
+  <defs>
+    <mask id="ga-grid">
+      <rect width="64" height="64" fill="#FFFFFF"/>
+      <g fill="#000000">
+        <rect x="23" y="17.5" width="7.5" height="7.5" rx="2"/>
+        <rect x="33.5" y="17.5" width="7.5" height="7.5" rx="2"/>
+        <rect x="23" y="28" width="7.5" height="7.5" rx="2"/>
+        <rect x="33.5" y="28" width="7.5" height="7.5" rx="2"/>
+      </g>
+    </mask>
+  </defs>
+  <path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z" fill="#404E3B" mask="url(#ga-grid)"/>
+</svg>

@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoAssets wireframe: 10 Users</title>
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<script>/* theme before first paint: saved choice, else the device setting (D-075). In the product this is the same 3 lines in the page head. */(function(){try{var p=localStorage.getItem('ga-theme')||'system';document.documentElement.dataset.theme=p=='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):p}catch(e){document.documentElement.dataset.theme='light'}})()</script>
+<style>
+/* IBM Plex Sans Arabic, self-hosted (D-017, D-071). Files go in brand/fonts/ (see README there); until then the system fallback is used. No network calls. */
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:local("IBM Plex Sans Arabic"),local("IBMPlexSansArabic-Regular"),url("../brand/fonts/IBMPlexSansArabic-Regular-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:local("IBM Plex Sans Arabic"),local("IBMPlexSansArabic-Regular"),url("../brand/fonts/IBMPlexSansArabic-Regular-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:local("IBM Plex Sans Arabic SemiBold"),local("IBMPlexSansArabic-SemiBold"),url("../brand/fonts/IBMPlexSansArabic-SemiBold-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:local("IBM Plex Sans Arabic SemiBold"),local("IBMPlexSansArabic-SemiBold"),url("../brand/fonts/IBMPlexSansArabic-SemiBold-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:local("IBM Plex Sans Arabic Bold"),local("IBMPlexSansArabic-Bold"),url("../brand/fonts/IBMPlexSansArabic-Bold-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:local("IBM Plex Sans Arabic Bold"),local("IBMPlexSansArabic-Bold"),url("../brand/fonts/IBMPlexSansArabic-Bold-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Jade pebble morning (D-071), minimalist pass (D-072). Tokens: brand/brand-board.html, design-system.md */
+/* ===== Semantic colour tokens (D-075). Components use ONLY these. Light = default; dark = [data-theme=dark] on <html>. Palette hexes live here and nowhere else. ===== */
+:root,[data-theme=light]{color-scheme:light;
+--bg:#E6E6E6;--surface:#F5F5F5;--surface-2:#E6E6E6;--surface-3:#F7F7F7;--field:#FFFFFF;
+--text:#262F23;--text-2:#465653;--text-accent:#404E3B;
+--line:#D0D7CC;--line-strong:#6C8480;--line-g:rgba(108,132,128,.5);
+--sel:#BAC8B1;--sel-soft:rgba(186,200,177,.5);--hover:rgba(64,78,59,.08);--hover-g:rgba(255,255,255,.6);--press:rgba(64,78,59,.16);
+--primary:rgba(64,78,59,.8);--primary-h:rgba(64,78,59,.9);--primary-a:rgba(38,47,35,.96);--on-primary:#FFFFFF;
+--primary-solid:#404E3B;--primary-solid-h:#303B2C;--primary-solid-a:#262F23;
+--secondary:rgba(186,200,177,.72);--secondary-h:rgba(208,218,201,.92);--secondary-a:#BAC8B1;--on-secondary:#404E3B;
+--inv:#F5F5F5;--inv-h:#FFFFFF;--inv-a:#E6E6E6;--on-inv:#404E3B;
+--track:rgba(186,200,177,.85);--thumb:#404E3B;--on-thumb:#FFFFFF;--track-hover:rgba(255,255,255,.4);--track-press:rgba(64,78,59,.14);
+--disabled-bg:rgba(64,78,59,.1);--disabled-text:rgba(64,78,59,.58);
+--glass-1:rgba(245,245,245,.62);--glass-2:rgba(245,245,245,.76);--chip:rgba(245,245,245,.8);
+--bar:rgba(64,78,59,.8);--on-bar:#FFFFFF;--bar-active:rgba(38,47,35,.34);--bar-hover:rgba(255,255,255,.16);
+--bar-track:rgba(38,47,35,.4);--bar-thumb:#F5F5F5;--on-bar-thumb:#404E3B;--ring-in-bar:#303B2C;--ring-out-bar:#FFFFFF;
+--g-edge:rgba(255,255,255,.3);--g-edge-t:rgba(255,255,255,.22);--g-hi:inset 0 1px 0 rgba(255,255,255,.5);
+--g-spec:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,0) 48px);
+--hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.5);--hi-press:inset 0 2px 4px rgba(38,47,35,.26);
+--p-shade:linear-gradient(180deg,rgba(38,47,35,0) 0,rgba(38,47,35,.14) 100%);--shadow:0 4px 16px rgba(38,47,35,.16);--scrim:rgba(38,47,35,.5);
+--plate:rgba(255,255,255,.94);--plate-2:rgba(245,245,245,.92);
+--ring-in:#F5F5F5;--ring-out:#404E3B;
+--good:#15803D;--on-good:#FFFFFF;--maint:#F0B323;--out:#B3261E;--st-ring:#FFFFFF;--maint-line:#5C4200;--maint-mark:#3D2C00;
+--e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--i-bg:#DFE3E2;
+--bar-solid:#404E3B;--logo-l:inline;--logo-d:none}
+[data-theme=dark]{color-scheme:dark;
+--bg:#151B14;--surface:#1E261C;--surface-2:#27311F;--surface-3:#2F3A2C;--field:#27311F;
+--text:#E6E6E6;--text-2:#B8C4B4;--text-accent:#BAC8B1;
+--line:#34413A;--line-strong:#6C8480;--line-g:rgba(255,255,255,.14);
+--sel:rgba(186,200,177,.2);--sel-soft:rgba(186,200,177,.12);--hover:rgba(255,255,255,.08);--hover-g:rgba(255,255,255,.1);--press:rgba(0,0,0,.28);
+--primary:rgba(186,200,177,.9);--primary-h:rgba(204,216,196,.96);--primary-a:#A3B398;--on-primary:#262F23;
+--primary-solid:#BAC8B1;--primary-solid-h:#CCD8C4;--primary-solid-a:#A3B398;
+--secondary:rgba(186,200,177,.16);--secondary-h:rgba(186,200,177,.22);--secondary-a:#3B4A37;--on-secondary:#E6E6E6;
+--inv:#BAC8B1;--inv-h:#CCD8C4;--inv-a:#A3B398;--on-inv:#262F23;
+--track:rgba(21,27,20,.45);--thumb:#BAC8B1;--on-thumb:#262F23;--track-hover:rgba(255,255,255,.1);--track-press:rgba(0,0,0,.28);
+--disabled-bg:rgba(186,200,177,.1);--disabled-text:rgba(230,230,230,.5);
+--glass-1:rgba(21,27,20,.72);--glass-2:rgba(21,27,20,.8);--chip:rgba(21,27,20,.84);
+--bar:rgba(30,38,28,.86);--on-bar:#E6E6E6;--bar-active:rgba(186,200,177,.22);--bar-hover:rgba(255,255,255,.1);
+--bar-track:rgba(21,27,20,.45);--bar-thumb:#BAC8B1;--on-bar-thumb:#262F23;--ring-in-bar:#151B14;--ring-out-bar:#BAC8B1;
+--g-edge:rgba(255,255,255,.14);--g-edge-t:rgba(255,255,255,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.12);
+--g-spec:linear-gradient(180deg,rgba(255,255,255,.08) 0,rgba(255,255,255,0) 48px);
+--hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.12);--hi-press:inset 0 2px 4px rgba(0,0,0,.4);
+--shadow:0 4px 16px rgba(0,0,0,.45);--scrim:rgba(0,0,0,.6);
+--plate:rgba(30,38,28,.94);--plate-2:rgba(30,38,28,.92);
+--ring-in:#151B14;--ring-out:#BAC8B1;
+--good:#22C55E;--on-good:#151B14;--maint:#F0B323;--out:#E5564B;
+--e-bg:#3A1F1C;--e-ink:#F5B5AE;--w-bg:#3A2F12;--w-ink:#F2D58A;--i-bg:#26322F;
+--bar-solid:#1E261C;--logo-l:none;--logo-d:inline}
+:root{--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--dur:.3s;
+/* wireframe tooling only (state bar), not product UI */--wf-bg:#262F23;--wf-btn:#404E3B;--wf-line:#6C8480;--wf-on:#FFFFFF;--wf-page:#CFD3D0;--wf-edge:#93A19A}
+[data-theme=dark]{--wf-page:#0C100B;--wf-edge:#34413A}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--wf-page);color:var(--text)}
+.wf{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:var(--wf-bg);color:var(--wf-on);font:13px/1.4 system-ui,sans-serif}
+.wf button,.wf select{font:inherit;min-height:30px;padding-inline:10px;border-radius:6px;border:1px solid var(--wf-line);background:var(--wf-btn);color:var(--wf-on);cursor:pointer}
+.wf button[aria-pressed=true]{background:var(--wf-on);color:var(--wf-bg)}.wf label{display:inline-flex;gap:6px;align-items:center}
+.stage{padding:20px;overflow:auto}
+.device{position:relative;margin-inline:auto;width:var(--w,375px);height:var(--h,720px);background:var(--bg);overflow:hidden;outline:1px solid var(--wf-edge);container-type:inline-size;font-family:var(--f)}
+html[lang=ar] .device{font-size:17px;line-height:1.7}html[lang=en] .device{font-size:16px;line-height:1.5}
+.note{max-width:980px;margin:0 auto 40px;padding:16px 24px;background:var(--surface);font:14px/1.6 system-ui,sans-serif;color:var(--text);text-align:start}
+.note h2{font-size:16px;margin:12px 0 4px}.note ul{margin:4px 0;padding-inline-start:20px}
+.keys [data-k]{outline:1px dashed var(--text-accent)}.keys [data-k]::after{content:" [" attr(data-k) "]";font:11px/1 monospace;color:var(--text-accent)}.keys .prop::after{content:" [+" attr(data-k) "]";color:var(--out)}
+/* viewport helpers. NOTE: .ph is the ICON class only; the phone and desktop helpers are .on-phone and .on-desk */
+@container (max-width:1023px){.on-desk{display:none!important}}@container (min-width:1024px){.on-phone{display:none!important}}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.3;font-size:1em}
+.sm{font-size:.85em}
+.ph{width:24px;height:24px;flex:none;fill:currentColor}
+.sy{width:20px;height:20px;flex:none}
+[dir=rtl] .flip{transform:scaleX(-1)}
+/* ===== Button kit, minimalist (D-072). Same block in every screen ===== */
+.btn{--bg:transparent;--bg-h:var(--hover);--bg-a:var(--press);--fx:0 0 0 0 transparent;--hi:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 24px;border:0;border-radius:999px;background-color:var(--bg);color:var(--text-accent);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--fx),var(--hi);outline:2px solid transparent;outline-offset:3px;transition:background-color .15s var(--ease),box-shadow .15s var(--ease);-webkit-tap-highlight-color:transparent}
+.btn.pri{min-height:48px;color:var(--on-primary);--bg:var(--primary);--bg-h:var(--primary-h);--bg-a:var(--primary-a);--hi:var(--hi-pri);background-image:var(--p-shade)}
+.btn.sec{color:var(--on-secondary);--bg:var(--secondary);--bg-h:var(--secondary-h);--bg-a:var(--secondary-a);--hi:var(--hi-sec)}
+.btn.inv{color:var(--on-inv);--bg:var(--inv);--bg-h:var(--inv-h);--bg-a:var(--inv-a);--hi:0 0 0 0 transparent;background-image:none}
+.btn.ic{width:44px;height:44px;padding:0}
+.btn.bk{width:100%}
+.btn.is-focus,.btn:focus-visible{--fx:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+@media (hover:hover){.btn:hover{background-color:var(--bg-h)}}
+.btn:active{background-color:var(--bg-a);--hi:var(--hi-press)}
+.btn.btn[disabled],.btn.btn[aria-disabled=true]{--bg:var(--disabled-bg);--bg-h:var(--disabled-bg);--bg-a:var(--disabled-bg);--hi:0 0 0 0 transparent;background-image:none;color:var(--disabled-text);cursor:not-allowed}
+.btn[aria-busy=true]{pointer-events:none}
+.btn[aria-busy=true]::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:2px solid currentColor;border-inline-end-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn.dng{color:var(--e-ink)}
+/* Language switch = one glass container (D-074): one track, one sliding thumb */
+.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border-radius:999px;background:var(--seg-bg,var(--track));box-shadow:var(--g-hi);isolation:isolate}
+.seg::before{content:"";position:absolute;z-index:0;inset-block:3px;inset-inline-start:3px;inline-size:calc(50% - 3px);border-radius:999px;background:var(--seg-th,var(--thumb));box-shadow:var(--g-hi)}
+.seg:has(button:nth-child(2)[aria-pressed=true])::before{inset-inline-start:50%}
+.seg.s3::before{inline-size:calc((100% - 6px)/3)}
+.seg.s3:has(button:nth-child(2)[aria-pressed=true])::before{inset-inline-start:calc(3px + (100% - 6px)/3)}
+.seg.s3:has(button:nth-child(3)[aria-pressed=true])::before{inset-inline-start:calc(3px + (100% - 6px)*2/3)}
+.seg button{position:relative;z-index:1;min-height:32px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--seg-ink,var(--text-accent));font:inherit;font-size:.85em;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:color .2s,background-color .15s;display:inline-flex;align-items:center;justify-content:center}
+.seg button .ph{width:20px;height:20px}
+.seg button::after{content:"";position:absolute;inset-block:-6px;inset-inline:0}
+.seg button[aria-pressed=true]{color:var(--seg-on,var(--on-thumb))}
+@media (hover:hover){.seg button[aria-pressed=false]:hover{background:var(--track-hover)}}
+.seg button[aria-pressed=false]:active{background:var(--track-press)}
+.seg button:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.on-dark{--ring-in:var(--ring-in-bar);--ring-out:var(--ring-out-bar);--seg-bg:var(--bar-track);--seg-th:var(--bar-thumb);--seg-ink:var(--on-bar);--seg-on:var(--on-bar-thumb)}
+.ready .seg::before{transition:inset-inline-start .3s var(--ease)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.btn[aria-busy=true]::before{border-inline-end-color:currentColor;opacity:.6}}
+body.still *,body.still *::before,body.still *::after{transition:none!important;animation:none!important}
+/* ===== Liquid Glass layer (D-067, D-074): chrome only (header, tab bar, Save bar, dialogs, account popover). Table, form fields, the role choice and the district list stay solid. ===== */
+:root{--g-blur:blur(18px) saturate(170%)}
+.hdr,.bnav,.savebar{background:var(--g-spec),var(--glass-1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi)}
+.dlg,.acc{background:var(--g-spec),var(--glass-2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi)}
+.tnav{background:var(--bar);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-block-end:1px solid var(--g-edge-t);box-shadow:var(--g-hi)}
+/* Fallback 1: no backdrop-filter. Fallback 2: reduced transparency. Same result in both themes: opaque surfaces, solid bar, solid primary, no wash, no highlight. */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root,[data-theme]{--glass-1:var(--surface);--glass-2:var(--surface);--chip:var(--surface);--bar:var(--bar-solid);--primary:var(--primary-solid);--primary-h:var(--primary-solid-h);--primary-a:var(--primary-solid-a);--secondary:var(--secondary-a);--secondary-h:var(--secondary-a);--g-spec:none;--p-shade:none;--g-hi:0 0 0 0 transparent;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-edge:var(--line);--g-edge-t:var(--line)}}
+@media (prefers-reduced-transparency:reduce){:root,[data-theme]{--glass-1:var(--surface);--glass-2:var(--surface);--chip:var(--surface);--bar:var(--bar-solid);--primary:var(--primary-solid);--primary-h:var(--primary-solid-h);--primary-a:var(--primary-solid-a);--secondary:var(--secondary-a);--secondary-h:var(--secondary-a);--g-spec:none;--p-shade:none;--g-hi:0 0 0 0 transparent;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-blur:none;--g-edge:var(--line);--g-edge-t:var(--line)}}
+/* one blurred layer at a time: while a dialog is open the bars under the scrim turn solid (phone-safe blur) */
+.app:has(>.scrim:not([hidden])) :is(.hdr,.bnav,.savebar){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--surface)}
+.app:has(>.scrim:not([hidden])) .tnav{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bar-solid)}
+.gc .btn.ic{--bg-h:var(--hover-g);--bg-a:var(--press)}
+@keyframes gin{from{opacity:0}}
+/* ===== page shell: the page scrolls under the glass chrome ===== */
+.app{--t:56px;--b:64px;height:100%;position:relative;overflow:hidden;background:var(--bg);color:var(--text)}
+.app.frm{--b:88px}
+@container (min-width:1024px){.app,.app.frm{--t:64px;--b:0px}}
+.pg{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}
+.hdr,.tnav,.bnav,.savebar{position:absolute;inset-inline:0;z-index:6}
+.hdr,.tnav{inset-block-start:0}.bnav,.savebar{inset-block-end:0}
+.hdr{display:flex;align-items:center;gap:8px;min-height:var(--t);padding-inline:16px 8px;border-block-end:1px solid var(--g-edge)}
+.hdr.pu{padding-inline:8px}
+.hdr .bm{width:32px;height:32px;flex:none}.hdr .sp{flex:1}.hdr .seg,.hdr .btn{flex:none}
+.tnav{display:flex;align-items:center;gap:8px;min-height:var(--t);padding-inline:24px;color:var(--on-bar);--ring-in:var(--ring-in-bar);--ring-out:var(--ring-out-bar)}
+.tnav .brand{display:flex;align-items:center;gap:8px;font-weight:700;margin-inline-end:16px}
+.tnav .brand .bm{width:32px;height:32px}
+.tnav a.n{color:var(--on-bar);text-decoration:none;padding-inline:12px;min-height:44px;display:flex;align-items:center;border-radius:999px;white-space:nowrap;font-weight:600}
+.tnav a.n[aria-current]{background:var(--bar-active)}
+.tnav a.n:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.tnav .sp{flex:1}.tnav .btn.ic{color:var(--on-bar)}
+@media (hover:hover){.tnav .btn.ic:hover{--bg-h:var(--bar-hover)}}
+.bnav{display:flex;border-block-start:1px solid var(--g-edge);min-height:64px}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;color:var(--text);text-decoration:none;font-size:.85em;font-weight:600}
+.bnav a .ph{box-sizing:content-box;width:24px;height:24px;padding:4px 16px;border-radius:999px;transition:background-color .15s}
+.bnav a[aria-current] .ph{background:var(--track);color:var(--text-accent);box-shadow:var(--g-hi)}
+@media (hover:hover){.bnav a:not([aria-current]):hover .ph{background:var(--track-hover)}}
+.bnav a:active .ph{background:var(--track-press)}
+.bnav a:focus-visible{outline:2px solid transparent;box-shadow:inset 0 0 0 2px var(--ring-in),inset 0 0 0 4px var(--ring-out)}
+.bm.l{display:var(--logo-l)}.bm.d{display:var(--logo-d)}.tnav .bm.l{display:none}.tnav .bm.d{display:inline}
+.acc{position:absolute;z-index:7;inset-inline-end:8px;inset-block-start:calc(var(--t) + 8px);width:min(280px,calc(100% - 16px));padding:16px;border-radius:24px;color:var(--text);display:grid;gap:16px}
+.acc h2{color:var(--text)}.acc .seg{justify-self:stretch}
+.acc .who{display:flex;gap:16px;align-items:center}
+.acc .av{width:48px;height:48px;border-radius:50%;background:var(--track);color:var(--text-accent);display:grid;place-items:center;flex:none}
+.acc .who b{display:block;color:var(--text);overflow-wrap:anywhere}
+.acc .who small{display:block;font-size:.85em;color:var(--text)}
+.acc .fl{display:grid;gap:8px}
+.acc .lbl{font-size:.85em;font-weight:600;color:var(--text)}
+.acc .seg.s3 button{flex-direction:column;gap:0;min-height:56px;padding:6px 4px;line-height:1.3;white-space:nowrap}
+.acc .seg.s3 button .ck{position:absolute;inset-block-start:4px;inset-inline-end:6px;width:14px;height:14px;display:none}
+.acc .seg.s3 button[aria-pressed=true] .ck{display:block}
+.main{padding:calc(var(--t) + 16px) 16px calc(var(--b) + 32px)}
+@container (min-width:1024px){.main{max-width:1040px;margin-inline:auto;padding:calc(var(--t) + 32px) 32px 48px}}
+.ttl{font-size:1.25em;margin-block-end:16px}
+/* ===== shared components ===== */
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-block-end:16px}
+.hint{color:var(--text-2);font-size:.85em;margin:4px 0 0}
+.ban{display:flex;gap:8px;align-items:flex-start;padding:8px 16px;border-radius:16px;margin-block:8px}
+.ban.w{background:var(--w-bg);color:var(--w-ink)}.ban.e{background:var(--e-bg);color:var(--e-ink)}.ban.i{background:var(--i-bg);color:var(--text)}.ban p{margin:0}
+.fld{display:block;margin-block-end:16px}.lb{display:block;font-weight:600;margin-block-end:8px;color:var(--text)}.req::after{content:" *";color:var(--e-ink)}
+.in{display:block;width:100%;min-height:48px;padding:8px 16px;border:1px solid var(--line-strong);border-radius:12px;background:var(--field);color:var(--text);font:inherit;outline:2px solid transparent}
+.in:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out);border-color:var(--text-accent)}
+.in.bad{border:2px solid var(--out)}
+.ferr{display:flex;gap:8px;align-items:flex-start;color:var(--e-ink);font-size:.85em;font-weight:600;margin-block-start:8px}.ferr .ph{width:20px;height:20px}
+.toast{position:absolute;inset-inline:16px;inset-block-end:calc(var(--b) + 16px);z-index:30;display:flex;gap:8px;align-items:center;min-height:48px;padding:8px 16px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:600}
+@container (min-width:1024px){.toast{inset-inline:auto 24px;max-width:420px}}
+.scrim{position:absolute;inset:0;z-index:20;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center}
+.dlg{width:100%;max-height:92%;display:flex;flex-direction:column;border-radius:24px 24px 0 0;border-block-end:0;color:var(--text)}
+.dlg .dh{display:flex;align-items:center;gap:8px;padding-block:16px 8px;padding-inline:24px 8px}.dlg .dh h2{flex:1;font-size:1.25em}
+.dlg .db{overflow:auto;padding:8px 24px}.dlg .db>p{margin:0 0 16px}
+.dlg .df{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:16px 24px calc(24px + env(safe-area-inset-bottom,0px))}
+@container (min-width:1024px){.scrim{align-items:center}.dlg{width:480px;max-height:86%;border-radius:24px;border-block-end:1px solid var(--g-edge)}.dlg .df{padding-block-end:24px}}
+.dlg:not([hidden]){animation:gin .25s var(--ease)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{text-align:start;padding:8px 16px;border-block-end:1px solid var(--line);vertical-align:middle}
+.tbl tbody tr:last-child td{border-block-end:0}.tbl tbody tr:hover{background:var(--sel-soft)}
+.tbl th{background:var(--surface-2);color:var(--text-2);font-size:.85em;font-weight:600}
+.cd{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:16px;color:var(--text);margin-block-end:16px}
+.cd>h2{margin-block-end:16px;display:flex;gap:8px;align-items:center}.cd>h2 .ph{color:var(--text-accent)}
+/* ===== 10 users ===== */
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:16px;width:100%;min-height:72px;padding:8px 16px;border:1px solid var(--line);border-radius:20px;background:var(--surface);text-align:start;font:inherit;color:var(--text);cursor:pointer;outline:2px solid transparent}
+.row:hover{background:var(--sel-soft)}.row:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.row .tile{width:40px;height:40px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;color:var(--text-accent);flex:none}
+.row .grow{flex:1;min-width:0}.row b{display:block;overflow-wrap:anywhere}.row small{display:block;color:var(--text-2);font-size:.85em}.row>.ph{color:var(--text-2)}
+.act{display:inline-flex;gap:4px;align-items:center;font-size:.85em;font-weight:600;color:var(--text)}.act .ph{width:20px;height:20px}.act.off{color:var(--text-2)}
+.row .act{flex-direction:column;text-align:center;gap:0}
+.back{margin-block-end:8px}
+.ro-f{display:grid;gap:0;margin:0}.ro-f>div{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;border-block-start:1px solid var(--line)}.ro-f>div:first-child{border-block-start:0}
+.ro-f dt{color:var(--text-2)}.ro-f dd{margin:0;font-weight:600;text-align:end}
+.roles{display:grid;gap:8px;border:0;padding:0;margin:0}.roles legend{padding:0}
+.ro{display:flex;align-items:flex-start;gap:16px;min-height:64px;padding:8px 16px;border:1px solid var(--line-strong);border-radius:16px;background:var(--field);cursor:pointer}
+.ro input{width:24px;height:24px;margin:8px 0 0;accent-color:var(--primary-solid);flex:none}
+.ro b{display:block}.ro small{color:var(--text-2);font-size:.85em}
+.ro:has(input:checked){border:2px solid var(--text-accent);background:var(--sel-soft);padding:7px 15px}
+.ro:has(input:disabled){opacity:.7;cursor:not-allowed}
+.ro:has(input:focus-visible){box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+/* switch: shape and text carry the state (the thumb moves, the label says On or Off), colour is the extra */
+.swr{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;cursor:pointer}
+.swr .sl{display:grid;gap:0}.swr .sl b{font-weight:600}.swr .sl small{color:var(--text);font-size:.85em;font-weight:600}
+.swt{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:52px;height:32px;margin:0;border-radius:999px;background:var(--surface-2);box-shadow:inset 0 0 0 2px var(--line-strong);cursor:pointer;transition:background-color .2s}
+.swt::before{content:"";position:absolute;inset-block-start:6px;inset-inline-start:6px;width:20px;height:20px;border-radius:50%;background:var(--text-2);transition:inset-inline-start .2s var(--ease),background-color .2s}
+.swt:checked{background:var(--primary-solid);box-shadow:none}.swt:checked::before{inset-inline-start:26px;background:var(--on-primary)}
+.swt:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.swt:disabled{opacity:.5;cursor:not-allowed}
+.dchips{display:flex;flex-wrap:wrap;gap:8px;margin-block:8px 16px}
+.dchip{display:inline-flex;align-items:center;gap:0;min-height:44px;padding-inline:16px 2px;border-radius:999px;background:var(--sel-soft);border:1px solid var(--line-strong);color:var(--text);font-weight:600}
+.dchip .btn.ic{width:40px;height:40px;min-height:40px}.dchip .btn.ic .ph{width:20px;height:20px}
+.srch{position:relative;margin-block-end:8px}.srch .ph{position:absolute;inset-inline-start:16px;inset-block-start:12px;color:var(--text-2);pointer-events:none}.srch .in{padding-inline-start:48px}
+.dlist{max-height:220px;overflow:auto;border:1px solid var(--line-strong);border-radius:12px;background:var(--field)}.dlist.bad{border:2px solid var(--out)}
+.dlist label{display:flex;align-items:center;gap:16px;min-height:48px;padding-inline:16px;border-block-end:1px solid var(--line);cursor:pointer}.dlist label:last-child{border-block-end:0}
+.dlist input{width:24px;height:24px;accent-color:var(--primary-solid);flex:none}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.savebar{display:flex;gap:8px;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-block-start:1px solid var(--g-edge)}.savebar .btn.pri{flex:1}
+.fa{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-block-start:8px}
+.form{max-width:640px}
+/* no-permission block (same as 13) */
+.center{min-height:100%;display:grid;place-items:center;padding:24px 16px}
+.nope{width:min(100%,480px);background:var(--surface);border-radius:24px;padding:32px 24px;display:grid;justify-items:center;gap:16px;text-align:center}
+.nope .badge{width:72px;height:72px;border-radius:50%;background:var(--surface-2);color:var(--text-accent);display:grid;place-items:center}
+.nope h1{font-size:1.25em;color:var(--text)}
+.nope p{margin:0;color:var(--text-2);max-width:32em}
+.nope .btn{margin-block-start:8px}
+@container (max-width:1023px){.nope .btn{width:100%}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<!-- Icon sprite: Phosphor Icons, Regular weight (MIT), the official SVGs from brand/icons/sprite.svg. Filled paths: fill is currentColor, no stroke. Only the icons this screen uses. -->
+<symbol id="ph-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
+<symbol id="ph-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+<symbol id="ph-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
+<symbol id="ph-magnifying-glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
+<symbol id="ph-map-pin" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol>
+<symbol id="ph-map-trifold" viewBox="0 0 256 256"><path d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM104,52.94l48,24V203.06l-48-24ZM40,62.25l48-12v127.5l-48,12Zm176,131.5-48,12V78.25l48-12Z"/></symbol>
+<symbol id="ph-user" viewBox="0 0 256 256"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></symbol>
+<symbol id="ph-lock-key" viewBox="0 0 256 256"><path d="M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol>
+<symbol id="ph-polygon" viewBox="0 0 256 256"><path d="M230.64,49.36a32,32,0,0,0-45.26,0h0a31.9,31.9,0,0,0-5.16,6.76L152,48.42A32,32,0,0,0,97.37,25.36h0a32.06,32.06,0,0,0-5.76,37.41L57.67,93.32a32.05,32.05,0,0,0-40.31,4.05h0a32,32,0,0,0,42.89,47.41l70,51.36a32,32,0,1,0,47.57-14.69l27.39-77.59q1.38.12,2.76.12a32,32,0,0,0,22.63-54.62Zm-122-12.69h0a16,16,0,1,1,0,22.64A16,16,0,0,1,108.68,36.67Zm-80,94.65a16,16,0,0,1,0-22.64h0a16,16,0,1,1,0,22.64Zm142.65,88a16,16,0,0,1-22.63-22.63h0a16,16,0,1,1,22.63,22.63Zm-8.55-43.18a32,32,0,0,0-23,7.08l-70-51.36a32.17,32.17,0,0,0-1.34-26.65l33.95-30.55a32,32,0,0,0,45.47-10.81L176,71.56a32,32,0,0,0,14.12,27Zm56.56-92.84A16,16,0,1,1,196.7,60.68h0a16,16,0,0,1,22.63,22.63Z"/></symbol>
+<symbol id="ph-caret-right" viewBox="0 0 256 256"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></symbol>
+<symbol id="ph-arrow-left" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol>
+<symbol id="ph-warning-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></symbol>
+<symbol id="ph-check-circle" viewBox="0 0 256 256"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+<symbol id="ph-x-circle" viewBox="0 0 256 256"><path d="M165.66,101.66,139.31,128l26.35,26.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+<symbol id="ph-sun" viewBox="0 0 256 256"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
+<symbol id="ph-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+<symbol id="ph-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="ph-sign-out" viewBox="0 0 256 256"><path d="M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z"/></symbol>
+<symbol id="ph-desktop" viewBox="0 0 256 256"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24h72v16H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V200h72a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40ZM48,56H208a8,8,0,0,1,8,8v80H40V64A8,8,0,0,1,48,56ZM208,184H48a8,8,0,0,1-8-8V160H216v16A8,8,0,0,1,208,184Z"/></symbol>
+<!-- brand mark and its dark-bar variant -->
+<symbol id="ph-house" viewBox="0 0 256 256"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></symbol>
+<symbol id="mark" viewBox="0 0 64 64"><defs><linearGradient id="ga-t6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E7252"/><stop offset="1" stop-color="#404E3B"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ga-t6)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z" fill="#F5F5F5"/><g fill="#404E3B"><rect x="23" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="33.5" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="23" y="28" width="7.5" height="7.5" rx="2"/></g><rect x="33.5" y="28" width="7.5" height="7.5" rx="2" fill="#7B9669"/></symbol>
+<symbol id="mark-d" viewBox="0 0 64 64"><defs><linearGradient id="ga-t6d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5F5F5"/><stop offset="1" stop-color="#E6E6E6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ga-t6d)"/><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z" fill="#262F23"/><g fill="#F5F5F5"><rect x="23" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="33.5" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="23" y="28" width="7.5" height="7.5" rx="2"/></g><rect x="33.5" y="28" width="7.5" height="7.5" rx="2" fill="#7B9669"/></symbol>
+</svg>
+
+<div class="wf" dir="ltr"><b>10 Users</b>
+<button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
+<button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
+<label>Role <select data-sel="role"><option value="admin">System Administrator</option><option value="de">Data Entry (no permission)</option><option value="de2">Data Entry, geofenced (no permission)</option><option value="viewer">Viewer (no permission)</option></select></label>
+<label>State <select data-sel="state">
+<optgroup label="List"><option value="default">Users list</option><option value="saved">User saved (toast)</option></optgroup>
+<optgroup label="Create"><option value="new">New user: role not chosen</option><option value="newde">New user: Data Entry, geofencing off</option><option value="newerr">New user: errors</option></optgroup>
+<optgroup label="Edit"><option value="edit">Edit de2: geofencing on, 2 districts</option><option value="nodist">Geofencing on, no district</option><option value="nobound">Boundaries unavailable</option><option value="lastadmin">Edit admin1: last active admin</option><option value="reset">Reset password dialog</option><option value="deact">Deactivate dialog</option><option value="deacted">Edit a deactivated user</option></optgroup>
+</select></label>
+<button type="button" data-go="acct" data-acct aria-expanded="false">Account menu (theme switch)</button>
+<label>Theme <select data-sel="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label><input type="checkbox" id="keys"> Show text keys</label>
+<label><input type="checkbox" id="mo" checked> Play transitions</label></div>
+
+<div class="stage"><div class="device"><div class="app" id="app">
+
+<nav class="tnav on-desk on-dark" data-al="nav.main">
+ <span class="brand"><svg class="bm d" style="width:32px;height:32px" aria-hidden="true"><use href="#mark-d"/></svg><span data-k="app.name"></span></span>
+ <a class="n" href="06-map.html" data-k="nav.map"></a>
+ <a class="n" href="03-asset-list.html" data-k="nav.assets"></a>
+ <a class="n" href="09-import.html" data-ro="admin de" data-k="action.import"></a>
+ <a class="n" href="07-categories.html" data-ro="admin de" data-k="nav.categories"></a>
+ <a class="n" href="08-dashboard.html" data-ro="admin" data-k="dashboard"></a>
+ <a class="n" href="10-users.html" data-ro="admin" aria-current="page" data-k="users"></a>
+ <a class="n" href="11-deleted-assets.html" data-ro="admin" data-k="deleted_assets"></a>
+ <span class="sp"></span>
+ <a class="btn pri inv" href="05-asset-form.html" data-ro="admin de"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
+ <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
+ <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
+</nav>
+<!-- phone header: the list has the mark; the form is a pushed page with Back -->
+<header class="hdr on-phone" data-st="default saved">
+ <svg class="bm l" role="img" data-al="app.name"><use href="#mark"/></svg>
+ <svg class="bm d" role="img" data-al="app.name"><use href="#mark-d"/></svg>
+ <span class="sp"></span>
+ <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
+ <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
+</header>
+<header class="hdr pu on-phone" data-st="!default !saved">
+ <button type="button" class="btn ic" data-go="default" data-al="action.back"><svg class="ph flip" aria-hidden="true"><use href="#ph-arrow-left"/></svg></button>
+ <span class="sp"></span>
+ <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
+ <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
+</header>
+<div class="acc" id="acc" role="dialog" aria-labelledby="acch" hidden>
+ <div class="who"><span class="av"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><div>
+  <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="de">خالد الدوسري</bdi><bdi data-ro="de2">فهد الغامدي</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
+  <small><bdi dir="ltr" data-ro="admin">admin1</bdi><bdi dir="ltr" data-ro="de">de1</bdi><bdi dir="ltr" data-ro="de2">de2</bdi><bdi dir="ltr" data-ro="viewer">viewer1</bdi> <span data-ro="admin" data-k="role.admin"></span><span data-ro="de de2" data-k="role.data_entry"></span><span data-ro="viewer" data-k="role.viewer"></span></small></div></div>
+ <div class="fl"><span class="lbl" data-k="theme.label"></span>
+  <div class="seg s3" role="group" data-al="theme.label" data-test="theme-switch">
+   <button type="button" data-s="theme:system"><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg><span data-k="theme.system"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
+   <button type="button" data-s="theme:light"><svg class="ph" aria-hidden="true"><use href="#ph-sun"/></svg><span data-k="theme.light"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
+   <button type="button" data-s="theme:dark"><svg class="ph" aria-hidden="true"><use href="#ph-moon"/></svg><span data-k="theme.dark"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
+  </div></div>
+ <div class="fl"><span class="lbl" data-k="lang.switch"></span>
+  <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div></div>
+ <a class="btn sec bk" href="01-login.html" data-test="logout"><svg class="ph flip" aria-hidden="true"><use href="#ph-sign-out"/></svg><span data-k="action.logout"></span></a>
+</div>
+
+<div class="pg">
+<!-- LIST -->
+<main class="main" data-ro="viewer de de2" data-test="no-permission"><div class="center"><section class="nope" data-test="forbidden" role="alert" aria-labelledby="fh"><span class="badge" aria-hidden="true"><svg class="ph" style="width:32px;height:32px" aria-hidden="true"><use href="#ph-lock-key"/></svg></span><h1 id="fh" data-k="forbidden.title"></h1><p data-k="msg.forbidden"></p><a class="btn pri" href="06-map.html" data-test="back-home"><svg class="ph" aria-hidden="true"><use href="#ph-house"/></svg><span data-k="action.go_home"></span></a></section></div></main>
+<main class="main" data-ro="admin" data-st="default saved">
+ <h1 class="ttl" data-k="users"></h1>
+ <div class="bar"><button class="btn pri" data-go="new" data-test="add-user"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="user.new"></span></button></div>
+ <ul class="rows on-phone">
+  <li><button class="row" data-go="lastadmin" data-test="user-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><span class="grow"><b><bdi>نورة العتيبي</bdi></b><small><bdi dir="ltr">admin1</bdi></small><small data-k="role.admin"></small></span><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
+  <li><button class="row" data-go="edit" data-test="user-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><span class="grow"><b><bdi>خالد الدوسري</bdi></b><small><bdi dir="ltr">de1</bdi></small><small><span data-k="role.data_entry"></span> · <span data-k="geofence.off"></span></small></span><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
+  <li><button class="row" data-go="edit" data-test="user-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><span class="grow"><b><bdi>فهد الغامدي</bdi></b><small><bdi dir="ltr">de2</bdi></small><small><span data-k="role.data_entry"></span> · <span data-k="geofence.on_n" data-a='{"n":2}'></span></small></span><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
+  <li><button class="row" data-go="edit" data-test="user-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><span class="grow"><b><bdi>سامي الشهري</bdi></b><small><bdi dir="ltr">viewer1</bdi></small><small data-k="role.viewer"></small></span><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
+  <li><button class="row" data-go="deacted" data-test="user-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><span class="grow"><b><bdi>&lt;b&gt;Sara&lt;/b&gt;</bdi></b><small><bdi dir="ltr">sara.k</bdi></small><small><span data-k="role.data_entry"></span> · <span data-k="geofence.off"></span></small></span><span class="act off"><svg class="ph" aria-hidden="true"><use href="#ph-x-circle"/></svg><span data-k="user.deactivated"></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
+ </ul>
+ <div class="tw on-desk"><table class="tbl">
+  <thead><tr><th data-k="user.full_name"></th><th data-k="user.username"></th><th data-k="user.role"></th><th data-k="geofencing"></th><th data-k="user.state"></th><th><span data-k="action.edit"></span></th></tr></thead>
+  <tbody>
+   <tr data-test="user-row"><td><bdi>نورة العتيبي</bdi></td><td><bdi dir="ltr">admin1</bdi></td><td data-k="role.admin"></td><td>—</td><td><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span></td><td><button class="btn" data-go="lastadmin"><svg class="ph" aria-hidden="true"><use href="#ph-caret-right"/></svg><span data-k="action.edit"></span></button></td></tr>
+   <tr data-test="user-row"><td><bdi>خالد الدوسري</bdi></td><td><bdi dir="ltr">de1</bdi></td><td data-k="role.data_entry"></td><td data-k="geofence.off"></td><td><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span></td><td><button class="btn" data-go="edit"><svg class="ph" aria-hidden="true"><use href="#ph-caret-right"/></svg><span data-k="action.edit"></span></button></td></tr>
+   <tr data-test="user-row"><td><bdi>فهد الغامدي</bdi></td><td><bdi dir="ltr">de2</bdi></td><td data-k="role.data_entry"></td><td data-k="geofence.on_n" data-a='{"n":2}'></td><td><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span></td><td><button class="btn" data-go="edit"><svg class="ph" aria-hidden="true"><use href="#ph-caret-right"/></svg><span data-k="action.edit"></span></button></td></tr>
+   <tr data-test="user-row"><td><bdi>سامي الشهري</bdi></td><td><bdi dir="ltr">viewer1</bdi></td><td data-k="role.viewer"></td><td>—</td><td><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span></td><td><button class="btn" data-go="edit"><svg class="ph" aria-hidden="true"><use href="#ph-caret-right"/></svg><span data-k="action.edit"></span></button></td></tr>
+   <tr data-test="user-row"><td><bdi>&lt;b&gt;Sara&lt;/b&gt;</bdi></td><td><bdi dir="ltr">sara.k</bdi></td><td data-k="role.data_entry"></td><td data-k="geofence.off"></td><td><span class="act off"><svg class="ph" aria-hidden="true"><use href="#ph-x-circle"/></svg><span data-k="user.deactivated"></span></span></td><td><button class="btn" data-go="deacted"><svg class="ph" aria-hidden="true"><use href="#ph-caret-right"/></svg><span data-k="action.edit"></span></button></td></tr>
+  </tbody></table></div>
+</main>
+
+<!-- FORM (create / edit) -->
+<main class="main" data-ro="admin" data-st="!default !saved">
+ <button class="btn back on-desk" data-go="default"><svg class="ph flip" aria-hidden="true"><use href="#ph-arrow-left"/></svg><span data-k="users"></span></button>
+ <h1 class="ttl"><span data-st="new newde newerr" data-k="user.new"></span><span data-st="!new !newde !newerr" data-k="user.edit"></span></h1>
+ <form class="form" onsubmit="return false" novalidate>
+  <!-- create: identity fields -->
+  <section class="cd" data-st="new newde newerr">
+   <label class="fld"><span class="lb req" data-k="user.full_name"></span><input class="in" dir="auto" value="Sara K" data-st="newde" data-test="full-name"><input class="in" dir="auto" data-st="new newerr" data-test="full-name"></label>
+   <label class="fld"><span class="lb req" data-k="user.username"></span><input class="in" dir="ltr" autocapitalize="none" spellcheck="false" value="sara.k" data-st="newde" data-test="username"><input class="in" dir="ltr" data-st="new" data-test="username"><input class="in bad" dir="ltr" value="SARA.K" aria-invalid="true" data-st="newerr" data-test="username"><span class="hint" style="display:block" data-st="!newerr" data-k="msg.username_rule"></span><span class="ferr" data-st="newerr"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.username_taken"></span></span></label>
+   <label class="fld" style="margin:0"><span class="lb req" data-k="user.password"></span><input class="in" type="password" dir="ltr" autocomplete="new-password" value="Start2026" data-st="newde" data-test="password"><input class="in" type="password" dir="ltr" data-st="new" data-test="password"><input class="in bad" type="password" dir="ltr" value="abcdefgh" aria-invalid="true" data-st="newerr" data-test="password"><span class="hint" style="display:block" data-st="!newerr" data-k="msg.password_rule"></span><span class="ferr" data-st="newerr"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.password_rule"></span></span></label>
+  </section>
+  <!-- edit: identity is read-only (no story edits the name or username) -->
+  <section class="cd" data-st="!new !newde !newerr"><dl class="ro-f">
+   <div><dt data-k="user.full_name"></dt><dd><bdi data-st="lastadmin">نورة العتيبي</bdi><bdi data-st="!lastadmin !deacted">فهد الغامدي</bdi><bdi data-st="deacted">&lt;b&gt;Sara&lt;/b&gt;</bdi></dd></div>
+   <div><dt data-k="user.username"></dt><dd><bdi dir="ltr" data-st="lastadmin">admin1</bdi><bdi dir="ltr" data-st="!lastadmin !deacted">de2</bdi><bdi dir="ltr" data-st="deacted">sara.k</bdi></dd></div>
+   <div><dt data-k="user.state"></dt><dd><span class="act" data-st="!deacted"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span><span class="act off" data-st="deacted"><svg class="ph" aria-hidden="true"><use href="#ph-x-circle"/></svg><span data-k="user.deactivated"></span></span></dd></div>
+  </dl></section>
+
+  <!-- role: one of three. For the last active admin all three are disabled and the reason is shown (US-005 AC3). -->
+  <section class="cd"><fieldset class="roles"><legend class="lb req" style="margin-block-end:16px" data-k="user.role"></legend>
+   <div class="ban i" data-st="lastadmin" data-test="last-admin-note" role="note"><svg class="ph" aria-hidden="true"><use href="#ph-lock-key"/></svg><p data-k="msg.last_admin"></p></div>
+   <label class="ro" data-test="role-choice"><input type="radio" name="r1" data-st="lastadmin" checked disabled><input type="radio" name="r2" data-st="!lastadmin"><span><b data-k="role.admin"></b><small data-k="role.admin_desc"></small></span></label>
+   <label class="ro" data-test="role-choice"><input type="radio" name="r1" data-st="lastadmin" disabled><input type="radio" name="r2" data-st="newde edit nodist nobound reset deact deacted" checked><input type="radio" name="r2" data-st="new newerr"><span><b data-k="role.data_entry"></b><small data-k="role.data_entry_desc"></small></span></label>
+   <label class="ro" data-test="role-choice"><input type="radio" name="r1" data-st="lastadmin" disabled><input type="radio" name="r2" data-st="!lastadmin"><span><b data-k="role.viewer"></b><small data-k="role.viewer_desc"></small></span></label>
+   <span class="ferr" data-st="newerr"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.required"></span></span>
+  </fieldset></section>
+
+  <!-- GEOFENCING: Data Entry accounts only (D-030, US-037) -->
+  <section class="cd" data-st="newde edit nodist nobound reset deact deacted" data-test="geofence" aria-labelledby="gfh">
+   <h2 id="gfh"><svg class="ph" aria-hidden="true"><use href="#ph-polygon"/></svg><span data-k="geofencing"></span></h2>
+   <div class="ban w" data-st="nobound" role="status"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.boundaries_unavailable" data-test="state-error"></p></div>
+   <label class="swr"><span class="sl"><b data-k="geofence.toggle"></b><small data-st="newde deacted" data-k="geofence.off"></small><small data-st="edit nodist nobound reset deact" data-k="geofence.on"></small></span>
+    <input class="swt" type="checkbox" role="switch" data-test="geofence-switch" data-st="newde deacted"><input class="swt" type="checkbox" role="switch" data-test="geofence-switch" checked data-st="edit nodist reset deact"><input class="swt" type="checkbox" role="switch" data-test="geofence-switch" checked disabled data-st="nobound"></label>
+   <p class="hint" data-k="geofence.hint"></p>
+   <div data-st="edit nodist nobound reset deact" data-test="district-picker">
+    <span class="lb" style="margin-block-start:16px" data-k="assigned_districts"></span>
+    <div class="dchips" data-st="edit nobound reset deact"><span class="dchip" data-test="district-chip"><span data-k="data:d.olaya"></span><button type="button" class="btn ic" data-al="action.remove" data-st="!nobound"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></span><span class="dchip" data-test="district-chip"><span data-k="data:d.malaz"></span><button type="button" class="btn ic" data-al="action.remove" data-st="!nobound"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></span></div>
+    <div class="srch" data-st="!nobound"><svg class="ph" aria-hidden="true"><use href="#ph-magnifying-glass"/></svg><input class="in" type="search" data-ph="geofence.search" data-al="geofence.search"></div>
+    <div class="dlist" data-st="!nobound nodist" role="group" data-al="assigned_districts">
+     <label><input type="checkbox" checked data-st="!nodist"><input type="checkbox" data-st="nodist"><span data-k="data:d.olaya"></span></label>
+     <label><input type="checkbox" checked data-st="!nodist"><input type="checkbox" data-st="nodist"><span data-k="data:d.malaz"></span></label>
+     <label><input type="checkbox"><span data-k="data:d.rawdah"></span></label>
+     <label><input type="checkbox"><span data-k="data:d.faisaliyah"></span></label>
+     <label><input type="checkbox"><span data-k="data:d.thuqbah"></span></label>
+    </div>
+    <span class="ferr" data-st="nodist"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.select_district"></span></span>
+   </div>
+  </section>
+
+  <!-- account actions (edit only), apart from Save -->
+  <section class="cd" data-st="edit nodist nobound lastadmin reset deact deacted"><div class="acts">
+   <button type="button" class="btn sec" data-go="reset" data-test="reset-password"><svg class="ph" aria-hidden="true"><use href="#ph-lock-key"/></svg><span data-k="action.reset_password"></span></button>
+   <button type="button" class="btn dng" data-st="edit nodist nobound reset deact" data-go="deact" data-test="deactivate"><svg class="ph" aria-hidden="true"><use href="#ph-x-circle"/></svg><span data-k="action.deactivate"></span></button>
+   <button type="button" class="btn sec" data-st="deacted" data-go="saved" data-test="reactivate"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="action.reactivate"></span></button>
+  </div></section>
+
+  <!-- desktop: Save (primary, first = start side) then Cancel; the phone has the same pair in the glass Save bar -->
+  <div class="fa on-desk"><button type="button" class="btn pri" data-go="saved" data-test="save"><span data-k="action.save"></span></button><button type="button" class="btn" data-go="default" data-test="cancel"><span data-k="action.cancel"></span></button></div>
+ </form>
+</main>
+</div>
+
+<div class="savebar on-phone" data-st="!default !saved reset deact">
+ <button class="btn pri" data-go="saved" data-test="save"><span data-k="action.save"></span></button>
+ <button class="btn" data-go="default"><span data-k="action.cancel"></span></button>
+</div>
+
+<nav class="bnav on-phone" data-st="default saved" data-al="nav.main">
+ <a href="06-map.html"><svg class="ph" aria-hidden="true"><use href="#ph-map-trifold"/></svg><span data-k="nav.map"></span></a>
+ <a href="03-asset-list.html"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg><span data-k="nav.assets"></span></a>
+ <a href="02-home-navigation.html#state=more" aria-current="page"><svg class="ph" aria-hidden="true"><use href="#ph-list"/></svg><span data-k="nav.more"></span></a>
+</nav>
+
+<div class="scrim" data-st="reset"><form class="dlg" role="dialog" aria-modal="true" aria-labelledby="rh" onsubmit="return false" data-test="reset-dialog">
+ <div class="dh"><h2 id="rh" data-k="action.reset_password"></h2><button type="button" class="btn ic" data-go="edit" data-al="action.close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
+ <div class="db"><p><bdi>فهد الغامدي</bdi> (<bdi dir="ltr">de2</bdi>)</p>
+  <label class="fld"><span class="lb req" data-k="user.new_password"></span><input class="in" type="password" dir="ltr" autocomplete="new-password" data-test="new-password" autofocus><span class="hint" style="display:block" data-k="msg.password_rule"></span></label>
+  <p class="hint" data-k="user.reset_hint"></p></div>
+ <div class="df"><button type="button" class="btn pri" data-go="saved" data-test="confirm-reset"><span data-k="action.save"></span></button><button type="button" class="btn" data-go="edit" data-test="cancel"><span data-k="action.cancel"></span></button></div>
+</form></div>
+
+<div class="scrim" data-st="deact"><div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dh" data-test="deactivate-dialog">
+ <div class="dh"><h2 id="dh" data-k="user.deactivate_title"></h2></div>
+ <div class="db"><p><bdi>فهد الغامدي</bdi> (<bdi dir="ltr">de2</bdi>)</p><p data-k="user.deactivate_body"></p></div>
+ <div class="df"><button class="btn pri" data-go="saved" data-test="confirm-deactivate"><span data-k="action.deactivate"></span></button><button class="btn" data-go="edit" autofocus><span data-k="action.cancel"></span></button></div>
+</div></div>
+
+<div class="toast" role="status" data-st="saved"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="msg.user_saved"></span></div>
+
+</div></div></div>
+
+<section class="note" dir="ltr">
+<h2>Screen note: 10 Users (Step B2: Liquid Glass identity, light and dark)</h2>
+<ul>
+<li><b>Stories:</b> US-004 (create: full name, username, password, role; <code>msg.username_taken</code>, <code>msg.username_rule</code>, <code>msg.password_rule</code>, <code>msg.required</code>; the full name is shown as literal text, AC7), US-005 (change role; <code>msg.last_admin</code>), US-006 (reset password dialog), US-007 Must per D-065 (deactivate with confirmation, reactivate; no Deactivate on the last active admin), US-037 (the per-user geofencing switch and the district picker, only on Data Entry accounts; <code>msg.select_district</code>; <code>msg.boundaries_unavailable</code>). US-038 to US-040 are the enforcement of what is set here.</li>
+<li><b>Admin only.</b> Data Entry and Viewer have no Users item; the URL shows the no-permission block, the same as page 13 (lock icon, <code>msg.forbidden</code>, one Back to home action).</li>
+<li><b>One primary action per view:</b> on the list, Add user (first item of the toolbar, so on the start side); on the form, Save, the first button in the Save bar (phone, glass) and in the form footer (desktop), then Cancel (D-076). In the dialogs the confirm is first: Save for reset password, Deactivate account for the deactivate confirmation, which stays a Forest button with the consequence in its label (D-076), not a red one.</li>
+<li><b>Geofencing section</b> (US-037) appears only while the account is Data Entry (D-030); it is its own solid card with the polygon icon. It starts Off for a new user. The switch is a real switch: the thumb moves and the line under the label says "Geofencing on" or "Geofencing off" (shape and text, never colour alone); it is 52 x 32 px inside a 56 px row that is all tappable. With the switch on, the picker shows the assigned districts as removable chips (44 px tall, 40 px remove button), a search box and a solid checkbox list of districts (439, in the UI language; the Arabic name when the English one is missing, D-064). On Save with no district chosen: red border, icon and <code>msg.select_district</code>, nothing saved (D-049). With no boundaries loaded the switch and the picker are disabled and the warning explains why. Changing the role away from Data Entry removes the section; on save the districts are cleared (the hint says so, D-049). If a request still turns geofencing on for an Admin or Viewer account, the server answers 422 with <code>msg.geofence_role_invalid</code> (D-083); this page does not draw that state because the section is not shown for those roles.</li>
+<li><b>Last active admin (US-005 AC3, US-007 AC4):</b> the three role options are disabled with the current one selected, a note with a lock icon explains why (<code>msg.last_admin</code>), and Deactivate is not offered. Reset password stays available.</li>
+<li><b>Edit:</b> full name and username are read-only because no story edits them (open question in HO-004b2). Account actions (Reset password, Deactivate or Reactivate) sit in their own card, apart from Save. Reset password says the user's open sessions end (D-047). Deactivate says the history keeps the user's name.</li>
+<li><b>Phone (375 px):</b> glass header (mark, language, account) over a large title; the list is solid rows with name, username (LTR), role and geofencing summary, and the account state as icon plus label; the tab bar shows More as current. The form is a pushed page: glass header with Back, solid cards, and a glass Save bar at the bottom (Save first, then Cancel). <b>Desktop (1366 px):</b> Forest glass bar, a solid table (name, username, role, geofencing, state, Edit), the form in 640 px solid cards with Save and Cancel under them, and the dialogs as 480 px glass.</li>
+<li><b>States:</b> list, saved toast, new (no role), new Data Entry, new with errors, edit with geofencing on and two districts, on with none chosen, boundaries unavailable, last admin, reset dialog, deactivate dialog, a deactivated user (Reactivate offered, switch Off). 50 users, so no paging or search on the list.</li>
+<li><b>Test hooks:</b> <code>data-test</code> = <code>add-user</code>, <code>user-row</code>, <code>last-admin-note</code>, <code>geofence</code>, <code>geofence-switch</code>, <code>district-picker</code>, <code>district-chip</code>, <code>save</code>, <code>reset-password</code>, <code>reset-dialog</code>, <code>deactivate</code>, <code>deactivate-dialog</code>, <code>confirm-deactivate</code>, <code>reactivate</code>, <code>state-error</code> (the message for <code>msg.boundaries_unavailable</code>), <code>cancel</code>, <code>confirm-reset</code>, <code>full-name</code>, <code>username</code>, <code>password</code>, <code>role-choice</code>, <code>new-password</code>. Layout helpers: <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
+<li><b>Glass (D-067, D-074):</b> only the headers, tab bar, Save bar, desktop bar, dialogs and the account popover are glass. Table, fields, role choice, switch and district list are solid. While a dialog is open the bars under its scrim turn solid, so one blurred layer exists at a time. Fallback: opaque surfaces and a solid Forest bar and primary.</li>
+<li><b>Light and dark (D-075):</b> semantic tokens only (same block as 06-map). The selected role card and the on switch use <code>--sel-soft</code> with a 2 px <code>--text-accent</code> border and <code>--primary-solid</code> (Forest in light, Pale jade in dark).</li>
+<li><b>Icons:</b> Phosphor Regular from <code>brand/icons/sprite.svg</code> (<code>user</code>, <code>polygon</code>, <code>lock-key</code>, <code>check-circle</code>, <code>x-circle</code>, <code>magnifying-glass</code>, <code>arrow-left</code>, <code>caret-right</code>, <code>x</code>, <code>plus</code>, <code>warning-circle</code>, plus the shell icons). No emoji.</li>
+<li><b>Type:</b> sizes 1.25em (title, dialog title), 1em, 0.85em. Spacing on an 8 px grid.</li>
+</ul>
+</section>
+
+<script>
+const K={'+forbidden.title':['لا يمكنك فتح هذه الصفحة','You can’t open this page'],'+action.go_home':['العودة إلى الرئيسية','Back to home'],
+'+lang.switch':['اللغة','Language'],'+theme.label':['المظهر','Theme'],'+theme.system':['تلقائي','System'],'+action.logout':['تسجيل الخروج','Log out'],'msg.forbidden':['ليست لديك صلاحية لتنفيذ هذا الإجراء.','You don\'t have permission to do this.'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
+'+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.more':['المزيد','More'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],
+'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],
+'action.edit':['تعديل','Edit'],'action.save':['حفظ','Save'],'action.cancel':['إلغاء','Cancel'],'action.remove':['إزالة','Remove'],'+action.back':['رجوع','Back'],'+action.close':['إغلاق','Close'],
+'action.reset_password':['إعادة تعيين كلمة المرور','Reset password'],'action.deactivate':['تعطيل الحساب','Deactivate'],'action.reactivate':['إعادة تفعيل الحساب','Reactivate'],
+'user.username':['اسم المستخدم','Username'],'user.full_name':['الاسم الكامل','Full name'],'user.password':['كلمة المرور','Password'],'user.role':['الدور','Role'],'user.active':['نشط','Active'],'user.deactivated':['معطّل','Deactivated'],
+'+user.state':['حالة الحساب','Account'],'+user.new':['إضافة مستخدم','Add user'],'+user.edit':['تعديل المستخدم','Edit user'],'+user.new_password':['كلمة المرور الجديدة','New password'],
+'+user.reset_hint':['ستنتهي جلسات هذا المستخدم المفتوحة، ويدخل بكلمة المرور الجديدة.','This user’s open sessions will end; they log in with the new password.'],
+'+user.deactivate_title':['تعطيل هذا الحساب؟','Deactivate this account?'],'+user.deactivate_body':['لن يتمكن من تسجيل الدخول، ويبقى اسمه في سجل التغييرات. يمكنك إعادة تفعيله لاحقًا.','They won’t be able to log in. Their name stays in the change history. You can reactivate the account later.'],
+'role.admin':['مدير النظام','System Administrator'],'role.data_entry':['مستخدم إدخال البيانات','Data Entry user'],'role.viewer':['مستخدم الاستعراض','Viewer'],
+'+role.admin_desc':['تحكم كامل.','Full control.'],'+role.data_entry_desc':['يضيف الأصول ويعدّلها، ويستورد، ويدير التصنيفات.','Adds and edits assets, imports, manages categories.'],'+role.viewer_desc':['يستعرض ويبحث ويستخدم الخريطة فقط.','Views, searches and uses the map only.'],
+'geofencing':['السياج الجغرافي','Geofencing'],'geofence.on':['السياج الجغرافي مفعّل','Geofencing on'],'geofence.off':['السياج الجغرافي غير مفعّل','Geofencing off'],'+geofence.on_n':['السياج الجغرافي مفعّل: {n} حي','Geofencing on: {n} districts'],
+'+geofence.toggle':['قصر عمل المستخدم على أحياء محددة','Limit this user to chosen districts'],
+'+geofence.hint':['عند التفعيل، يضيف المستخدم الأصول ويعدّلها داخل هذه الأحياء فقط. تغيير الدور يلغي السياج ويمسح الأحياء.','When on, the user can add and edit assets only inside these districts. Changing the role turns it off and clears the districts.'],
+'+geofence.search':['ابحث عن حي','Search districts'],'assigned_districts':['الأحياء المسندة','Assigned districts'],
+'data:d.olaya':['العليا','Al Olaya'],'data:d.malaz':['الملز','Al Malaz'],'data:d.rawdah':['حي الاختبار','حي الاختبار'],'data:d.faisaliyah':['الفيصلية','Al Faisaliyah'],'data:d.thuqbah':['الثقبة','الثقبة'],
+'msg.username_taken':['اسم المستخدم مستخدم من قبل.','This username is already used.'],'msg.username_rule':['اسم المستخدم من ٣ إلى ٣٠ حرفًا: حروف إنجليزية صغيرة أو أرقام أو . أو _','Username: 3–30 characters, a–z, 0–9, . or _'],
+'msg.password_rule':['كلمة المرور ٨ أحرف على الأقل وتحتوي على حرف ورقم.','Password: at least 8 characters, with a letter and a digit.'],'msg.required':['هذا الحقل مطلوب.','This field is required.'],
+'msg.last_admin':['لا يمكن تغيير دور آخر مدير نظام نشط أو تعطيل حسابه.','The last active System Administrator can’t change role or be deactivated.'],
+'msg.select_district':['اختر حيًا واحدًا على الأقل.','Select at least one district.'],'msg.boundaries_unavailable':['حدود الأحياء والبلديات غير متاحة حاليًا.','District and municipality boundaries are not available.'],
+'+msg.user_saved':['تم حفظ المستخدم.','User saved.']
+};
+const P=new Set();for(const k of Object.keys(K))if(k[0]=='+'){K[k.slice(1)]=K[k];P.add(k.slice(1));delete K[k]}
+const S={lang:'ar',w:375,state:'',role:'',theme:(()=>{try{return localStorage.getItem('ga-theme')||'system'}catch(e){return 'system'}})()},L=()=>S.lang=='ar',$$=q=>document.querySelectorAll(q),$=q=>document.querySelector(q);
+const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
+const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
+function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x in a){let r=a[x];r=Array.isArray(r)?r[L()?0:1]:typeof r=='number'?nf(r):'⁦'+dg(r)+'⁩';s=s.split('{'+x+'}').join(r)}return s}
+const ok=(l,v)=>{const a=l.split(' ');return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
+const MQ=matchMedia('(prefers-color-scheme:dark)');
+/* theme (D-075): System follows the device and keeps following it; Light and Dark override. Saved on the device only. */
+function applyTheme(){const h=document.documentElement;h.dataset.theme=S.theme=='system'?(MQ.matches?'dark':'light'):S.theme;h.dataset.pref=S.theme;try{localStorage.setItem('ga-theme',S.theme)}catch(e){}}
+MQ.addEventListener&&MQ.addEventListener('change',()=>{if(S.theme=='system')applyTheme()});
+function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';applyTheme();
+ $('#acc').hidden=!S.acct;$$('[data-acct]').forEach(b=>b.setAttribute('aria-expanded',String(!!S.acct)));
+ $('#app').classList.toggle('frm',!['default','saved'].includes(S.state));
+ const dv=$('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
+ $$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(e.dataset.a));e.classList.toggle('prop',P.has(e.dataset.k))});
+ $$('[data-ph]').forEach(e=>e.placeholder=tx(e.dataset.ph));$$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al)));
+ $$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));$$('[data-n]').forEach(e=>e.textContent=nf(+e.dataset.n));
+ $$('[data-st],[data-ro]').forEach(e=>{e.hidden=!((!e.dataset.st||ok(e.dataset.st,S.state))&&(!e.dataset.ro||ok(e.dataset.ro,S.role)))});
+ $$('[data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&S.acct){S.acct=false;R()}});
+$$('.wf [data-sel]').forEach(s=>{if(s.dataset.sel!='theme')S[s.dataset.sel]=s.value});
+{const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state','theme']){let v=q.get(k);if(v==null)continue;if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');S[k]=k=='w'?+v:v;R();return}
+const g=e.target.closest('[data-go]');if(g&&g.dataset.go=='acct'){S.acct=!S.acct;R();return}
+if(g){e.preventDefault();S.acct=false;S.state=g.dataset.go;R();return}
+const a=e.target.closest('a[href*=".html"]');if(a){const[f,hs]=a.getAttribute('href').split('#');const p=new URLSearchParams(hs||'');p.set('lang',S.lang);p.set('w',S.w);if(S.role&&!p.has('role'))p.set('role',S.role);a.href=f+'#'+p;return}});
+document.addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(s){S[s.dataset.sel]=s.value;R()}if(e.target.id=='keys')document.body.classList.toggle('keys',e.target.checked);if(e.target.id=='mo')document.body.classList.toggle('still',!e.target.checked)});
+R();
+/* transitions are switched on after the first paint so the page does not animate on load */
+requestAnimationFrame(()=>requestAnimationFrame(()=>$('#app').classList.add('ready')));
+</script>
+</body>
+</html>

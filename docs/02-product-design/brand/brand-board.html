@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoAssets brand board (Step A revision 3, minimalist, D-072)</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+/* IBM Plex Sans Arabic, self-hosted (D-017, D-071). Put the WOFF2 files in brand/fonts/ (see README there); until then the system fallback is used. No network calls. */
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:local("IBM Plex Sans Arabic"),local("IBMPlexSansArabic-Regular"),url("fonts/IBMPlexSansArabic-Regular-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:local("IBM Plex Sans Arabic"),local("IBMPlexSansArabic-Regular"),url("fonts/IBMPlexSansArabic-Regular-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:local("IBM Plex Sans Arabic SemiBold"),local("IBMPlexSansArabic-SemiBold"),url("fonts/IBMPlexSansArabic-SemiBold-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:local("IBM Plex Sans Arabic SemiBold"),local("IBMPlexSansArabic-SemiBold"),url("fonts/IBMPlexSansArabic-SemiBold-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:local("IBM Plex Sans Arabic Bold"),local("IBMPlexSansArabic-Bold"),url("fonts/IBMPlexSansArabic-Bold-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:local("IBM Plex Sans Arabic Bold"),local("IBMPlexSansArabic-Bold"),url("fonts/IBMPlexSansArabic-Bold-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+ --sage:#7B9669;--mist:#E6E6E6;--forest:#404E3B;--slate:#6C8480;--jade:#BAC8B1;
+ --paper:#F5F5F5;--ink:#262F23;--ink2:#465653;--forest-h:#4F6046;--forest-p:#303B2C;--forest-l:#5E7252;--line:#D0D7CC;
+ --good:#15803D;--on-good:#FFFFFF;--maint:#F0B323;--out:#B3261E;
+ --f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+ --ring-in:var(--paper);--ring-out:var(--forest);--ease:cubic-bezier(.2,.8,.2,1);
+ --g-l1:rgba(245,245,245,.62);--g-l2:rgba(245,245,245,.76);--g-chip:rgba(245,245,245,.8);--g-tint:rgba(64,78,59,.8);
+ --g-blur:blur(18px) saturate(170%);--g-edge:rgba(255,255,255,.3);--g-edge-t:rgba(255,255,255,.22);
+ --shadow:0 4px 16px rgba(38,47,35,.16);--g-solid:#F5F5F5;--g-solid-t:#404E3B;
+ --g-hi:inset 0 1px 0 rgba(255,255,255,.5);--g-spec:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,0) 48px);
+ --g-ptint:rgba(64,78,59,.8);--g-ptint-h:rgba(64,78,59,.9);--g-ptint-a:rgba(38,47,35,.96);--p-shade:linear-gradient(180deg,rgba(38,47,35,0) 0,rgba(38,47,35,.14) 100%);
+ --g-sec:rgba(186,200,177,.72);--g-sec-h:rgba(208,218,201,.92);--hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.5);--hi-press:inset 0 2px 4px rgba(38,47,35,.26);--dur:.3s}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.5 var(--f)}
+main{max-width:1040px;margin-inline:auto;padding:32px 24px 64px}
+h1{font-size:2rem;line-height:1.25;margin:0 0 8px;color:var(--forest)}
+h2{font-size:1.5rem;line-height:1.3;margin:64px 0 8px;color:var(--forest)}
+h3{font-size:1rem;margin:32px 0 8px}
+p{margin:0 0 16px}
+p.lead{max-width:70ch;color:var(--ink2)}
+.note-s{color:var(--ink2);font-size:.9rem}
+header.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding-block:8px 24px}
+header.top p{max-width:56ch;color:var(--ink2);margin:0}
+section{scroll-margin-top:24px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tile{background:var(--paper);border-radius:16px;padding:24px}
+.tile.dark{background:var(--forest);color:var(--paper)}
+.tile .cap{display:block;margin-block-start:16px;font-size:.9rem;color:var(--ink2)}
+.tile.dark .cap{color:var(--jade)}
+.tile img{display:block;max-width:100%;height:auto}
+.sizes{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.sizes figure{margin:0;text-align:center;font-size:.85rem;color:var(--ink2)}
+.sizes img{margin-inline:auto;margin-block-end:8px}
+.sw{border-radius:16px;overflow:hidden;background:var(--paper)}
+.sw .c{height:80px;display:flex;align-items:flex-end;padding:8px 16px;font-weight:700}
+.sw .m{padding:8px 16px 16px;font-size:.9rem;color:var(--ink2)}
+.sw .m b{display:block;color:var(--ink);font-size:1rem}
+code,pre{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86rem}
+pre{background:var(--ink);color:#E6E6E6;padding:16px;border-radius:16px;overflow:auto;line-height:1.5;margin:8px 0 0;direction:ltr;text-align:start}
+table{border-collapse:collapse;width:100%;background:var(--paper);font-size:.93rem}
+th,td{text-align:start;padding:8px 16px;border-block-end:1px solid var(--line);vertical-align:middle}
+th{background:var(--jade);color:var(--ink);font-weight:600}
+.tw{overflow:auto;border-radius:16px}
+td .chip{display:inline-block;inline-size:16px;block-size:16px;border-radius:4px;vertical-align:-3px;margin-inline-end:8px;border:1px solid rgba(0,0,0,.14)}
+.pass{color:var(--ink);font-weight:600}.pass::before{content:"\2713\00a0"}.fail{color:#8A1C15;font-weight:600}.fail::before{content:"\2715\00a0"}
+.ar{font-family:var(--f);direction:rtl;text-align:right}
+.spec .row{display:grid;grid-template-columns:136px 1fr 1fr;gap:16px;align-items:baseline;padding-block:8px;border-block-end:1px solid var(--line)}
+.spec .row small{color:var(--ink2)}
+.status{display:flex;flex-wrap:wrap;gap:8px}
+.status span{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;background:var(--paper);border-radius:999px;font-weight:600}
+.status svg{width:24px;height:24px}
+.toc{display:flex;flex-wrap:wrap;gap:0;margin:0;padding:0;list-style:none}
+/* ===== Button kit, minimalist (D-072). Same block in every screen ===== */
+.btn{--bg:transparent;--bg-h:rgba(64,78,59,.08);--bg-a:rgba(64,78,59,.16);--fx:0 0 0 0 transparent;--hi:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 24px;border:0;border-radius:999px;background-color:var(--bg);color:var(--forest);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--fx),var(--hi);outline:2px solid transparent;outline-offset:3px;transition:background-color .15s var(--ease),box-shadow .15s var(--ease);-webkit-tap-highlight-color:transparent}
+.btn.pri{min-height:48px;color:var(--on-pri,#fff);--bg:var(--g-ptint);--bg-h:var(--g-ptint-h);--bg-a:var(--g-ptint-a);--hi:var(--hi-pri);background-image:var(--p-shade)}
+.btn.sec{color:var(--on-sec,var(--forest));--bg:var(--g-sec);--bg-h:var(--g-sec-h);--bg-a:#BAC8B1;--hi:var(--hi-sec)}
+.btn.inv{color:var(--forest);--bg:var(--paper);--bg-h:#fff;--bg-a:var(--mist);--hi:0 0 0 0 transparent;background-image:none}
+.btn.ic{width:44px;height:44px;padding:0}
+.btn.bk{width:100%}
+.ph{width:24px;height:24px;flex:none;fill:currentColor}
+.btn.is-hover{background-color:var(--bg-h)}
+.btn.is-active{background-color:var(--bg-a);--hi:var(--hi-press)}
+.btn.is-focus,.btn:focus-visible{--fx:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+@media (hover:hover){.btn:hover{background-color:var(--bg-h)}}
+.btn:active{background-color:var(--bg-a);--hi:var(--hi-press)}
+.btn.btn[disabled],.btn.btn[aria-disabled=true]{--bg:rgba(64,78,59,.1);--bg-h:rgba(64,78,59,.1);--bg-a:rgba(64,78,59,.1);--hi:0 0 0 0 transparent;background-image:none;color:rgba(64,78,59,.58);cursor:not-allowed}
+.btn[aria-busy=true]{pointer-events:none}
+.btn[aria-busy=true]::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:2px solid currentColor;border-inline-end-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border-radius:999px;background:var(--seg-bg,rgba(186,200,177,.85));box-shadow:var(--g-hi);isolation:isolate}
+.seg::before{content:"";position:absolute;z-index:0;inset-block:3px;inset-inline-start:3px;inline-size:calc(50% - 3px);border-radius:999px;background:var(--seg-th,var(--forest));box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:inset-inline-start var(--dur) var(--ease)}
+.seg:has(button:nth-child(2)[aria-pressed=true])::before{inset-inline-start:50%}
+.seg button{position:relative;z-index:1;min-height:32px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--seg-ink,var(--forest));font:inherit;font-size:.85em;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:color .2s,background-color .15s;display:inline-flex;align-items:center;justify-content:center}
+.seg button .ph{width:20px;height:20px}
+.seg.s3::before{inline-size:calc((100% - 6px)/3)}
+.seg.s3:has(button:nth-child(2)[aria-pressed=true])::before{inset-inline-start:calc(3px + (100% - 6px)/3)}
+.seg.s3:has(button:nth-child(3)[aria-pressed=true])::before{inset-inline-start:calc(3px + (100% - 6px)*2/3)}
+.seg button::after{content:"";position:absolute;inset-block:-6px;inset-inline:0}
+.seg button[aria-pressed=true]{color:var(--seg-on,#fff)}
+/* dark theme scope (D-075): re-points the board's own variables so the same components render dark. Product screens use the semantic tokens in design-system.md section 4b. */
+.dk{--good:#22C55E;--on-good:#151B14;--paper:#1E261C;--mist:#27311F;--forest:#BAC8B1;--ink:#E6E6E6;--ink2:#B8C4B4;--slate:#6C8480;--line:#34413A;--on-pri:#262F23;--on-sec:#E6E6E6;
+--g-l1:rgba(21,27,20,.72);--g-l2:rgba(21,27,20,.8);--g-chip:rgba(21,27,20,.84);--g-tint:rgba(30,38,28,.86);--g-edge:rgba(255,255,255,.14);--g-edge-t:rgba(255,255,255,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.12);--g-spec:linear-gradient(180deg,rgba(255,255,255,.08) 0,rgba(255,255,255,0) 48px);--shadow:0 4px 16px rgba(0,0,0,.45);
+--g-ptint:rgba(186,200,177,.9);--g-ptint-h:rgba(204,216,196,.96);--g-ptint-a:#A3B398;--g-sec:rgba(186,200,177,.16);--g-sec-h:rgba(186,200,177,.22);--hi-sec:inset 0 1px 0 rgba(255,255,255,.12);--hi-press:inset 0 2px 4px rgba(0,0,0,.4);
+--bg-h:rgba(255,255,255,.08);--ring-in:#151B14;--ring-out:#BAC8B1;--seg-bg:rgba(21,27,20,.45);--seg-th:#BAC8B1;--seg-ink:#BAC8B1;--seg-on:#262F23;
+background:#151B14;color:#E6E6E6;border-radius:16px;padding:24px}
+.dk .btn:not(.pri):not(.sec){--bg-h:rgba(255,255,255,.08);--bg-a:rgba(0,0,0,.28)}
+.dk .btn.sec.is-active,.dk .btn.sec:active{--bg-a:#3B4A37}
+.dk .lead,.dk h3,.dk p,.dk td,.dk th,.dk code{color:#E6E6E6}
+.dk .sw3{display:inline-block;width:56px;height:56px;border-radius:12px;margin-inline-end:8px;vertical-align:middle;border:1px solid #34413A}
+@media (hover:hover){.seg button[aria-pressed=false]:hover{background:rgba(255,255,255,.4)}}
+.seg button.is-hover[aria-pressed=false]{background:rgba(255,255,255,.4)}
+.seg button[aria-pressed=false]:active{background:rgba(64,78,59,.14)}
+.seg button:focus-visible,.seg button.is-focus{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.seg button[disabled]{color:rgba(64,78,59,.55);cursor:not-allowed}
+.on-dark{--ring-in:var(--forest-p);--ring-out:#fff;--seg-bg:rgba(38,47,35,.4);--seg-th:var(--paper)}
+.on-dark .seg button{color:#fff}.on-dark .seg button[aria-pressed=true]{color:var(--forest)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.btn[aria-busy=true]::before{border-inline-end-color:currentColor;opacity:.6}}
+body.still *,body.still *::before,body.still *::after{transition:none!important;animation:none!important}
+/* button matrix */
+.bm{width:100%;min-width:760px}
+.bm th,.bm td{padding:16px;text-align:center}.bm th:first-child,.bm td:first-child{text-align:start;font-weight:600;white-space:nowrap}
+.bm td.dk{background:var(--forest);color:#fff}
+.demo{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:16px 24px;border-radius:16px;background:var(--paper)}
+/* glass demo (no sheen, no inner highlight, one shadow) */
+.stagebd{position:relative;border-radius:24px;overflow:hidden;min-height:320px;padding:24px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-content:start;background:radial-gradient(ellipse 60% 22% at 20% 0,#151D18 0 62%,transparent 70%),radial-gradient(ellipse 34% 90% at 100% 50%,#3F6E7C 0 68%,transparent 71%),radial-gradient(ellipse 30% 22% at 22% 40%,#7E8C6A 0 60%,transparent 63%),linear-gradient(160deg,#A99E80,#9C9479 45%,#B0A68A)}
+.gl,.gl2,.glt,.gchip{position:relative;border-radius:24px;padding:16px}
+.gl{background:var(--g-spec),var(--g-l1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi);color:var(--ink)}
+.gl2{background:var(--g-spec),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi);color:var(--ink)}
+.glt{background:var(--g-tint);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge-t);box-shadow:var(--g-hi);color:#fff}
+.gchip{border-radius:999px;padding:8px 16px;background:var(--g-spec),var(--g-chip);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi);justify-self:start;align-self:start;font-weight:700;color:var(--forest)}
+.gl b,.gl2 b,.glt b{display:block;margin-block-end:4px}
+.gl2 small{color:var(--forest)}.gl small{color:var(--ink)}.glt small{color:#fff}
+.plate{display:inline-block;margin-block-start:8px;padding:4px 16px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink2);font-size:.9rem}
+/* glass container: one shape, several controls, inner dividers */
+.gc{display:inline-flex;align-items:center;padding:4px;border-radius:26px;background:var(--g-spec),var(--g-chip);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi);justify-self:start;align-self:start}
+.gc.v{flex-direction:column}.gc hr{width:24px;height:1px;border:0;margin:4px 0;background:var(--slate)}.gc.h hr{width:1px;height:24px;margin:0 4px}
+.gc .btn.ic{--bg-h:rgba(255,255,255,.6);--bg-a:rgba(64,78,59,.16)}
+.gc .btn.ic[aria-pressed=true]{--bg:var(--g-ptint);--bg-h:var(--g-ptint-h);--bg-a:var(--g-ptint-a);--hi:var(--hi-pri);background-image:var(--p-shade);color:#fff}
+.sep{display:flex;gap:4px;padding:4px;border-radius:26px;background:rgba(245,245,245,.5)}
+/* morph demo: one glass shape that changes size and radius */
+.morph{position:relative;width:96px;height:48px;overflow:hidden;border-radius:24px;background:var(--g-spec),var(--g-l2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi);color:var(--ink);transition:width var(--dur) var(--ease),height var(--dur) var(--ease),border-radius var(--dur) var(--ease);justify-self:start;align-self:start}
+.morph.open{width:100%;height:140px;border-radius:16px}
+.morph>div{padding:12px 16px}.morph>div>span{display:none}.morph.open>div>span{display:block}
+.morph>div>b{display:block}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root{--g-l1:#F5F5F5;--g-l2:#F5F5F5;--g-chip:#F5F5F5;--g-tint:#404E3B;--g-ptint:#404E3B;--g-ptint-h:#303B2C;--g-ptint-a:#262F23;--g-sec:#BAC8B1;--g-sec-h:#D0DAC9;--g-spec:none;--p-shade:none;--g-hi:0 0 0 0 transparent;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-edge:#D0D7CC}}
+@media (prefers-reduced-transparency:reduce){:root{--g-l1:#F5F5F5;--g-l2:#F5F5F5;--g-chip:#F5F5F5;--g-tint:#404E3B;--g-ptint:#404E3B;--g-ptint-h:#303B2C;--g-ptint-a:#262F23;--g-sec:#BAC8B1;--g-sec-h:#D0DAC9;--g-spec:none;--p-shade:none;--g-blur:none;--g-hi:0 0 0 0 transparent;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-edge:#D0D7CC}}
+/* icons, markers, clusters */
+.icons{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.icons figure{margin:0;background:var(--paper);border-radius:16px;padding:16px 8px;text-align:center;font-size:.85rem;color:var(--ink2)}
+.icons .ph{width:32px;height:32px;color:var(--forest);display:block;margin:0 auto 8px}
+.mgrid{display:grid;grid-template-columns:repeat(4,max-content);gap:24px 40px;align-items:center;padding:24px;border-radius:16px;background:radial-gradient(ellipse 34% 90% at 100% 50%,#3F6E7C 0 68%,transparent 71%),linear-gradient(160deg,#A99E80,#9C9479 45%,#B0A68A);overflow:auto}
+.mgrid span.l{color:#fff;font-size:.85rem;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.mk{position:relative;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--forest);display:grid;place-items:center;box-shadow:0 0 0 1.5px rgba(38,47,35,.55)}
+.mk .ph{width:16px;height:16px}.mk .sb{position:absolute;inset-block-end:-5px;inset-inline-end:-5px;width:16px;height:16px}
+.mk.sel{width:36px;height:36px;box-shadow:0 0 0 3px var(--forest),0 0 0 5px #fff}.mk.sel .ph{width:20px;height:20px}
+.cl{position:relative;display:grid;place-items:center;border-radius:50%;color:var(--ink);font-size:.85rem;font-weight:700;box-shadow:0 0 0 2px #fff}
+.cl::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}.cl span{position:relative}
+.cl.s1{width:44px;height:44px}.cl.s2{width:52px;height:52px}.cl.s3{width:60px;height:60px}
+/* do / don't */
+.dd{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.dd figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.dd .ex{height:128px;display:grid;place-items:center;overflow:hidden;background:var(--mist)}
+.dd .ex.sat{background:radial-gradient(ellipse 34% 90% at 100% 50%,#3F6E7C 0 68%,transparent 71%),radial-gradient(ellipse 30% 22% at 22% 30%,#7E8C6A 0 60%,transparent 63%),linear-gradient(160deg,#A99E80,#9C9479 45%,#B0A68A)}
+.dd figcaption{padding:16px;font-size:.92rem}
+.dd figcaption b{display:inline-flex;align-items:center;gap:8px}
+.dd .no b{color:#8A1C15}
+.dd svg.ic{width:16px;height:16px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="s-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" style="fill:var(--good,#15803D)" stroke="#fff" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" style="stroke:var(--on-good,#fff)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="s-maint" viewBox="0 0 24 24"><path d="M12 2.5 22.5 21h-21z" fill="#F0B323" stroke="#5C4200" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5M12 17.6v.2" stroke="#3D2C00" stroke-width="2.4" stroke-linecap="round"/></symbol>
+ <symbol id="s-out" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="#B3261E" stroke="#fff" stroke-width="2"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+ <symbol id="yes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#404E3B"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="no" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#8A1C15"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+ <!-- Phosphor Icons, Regular (MIT): official SVGs from brand/icons/sprite.svg, the icons this design uses. Filled paths, fill currentColor. -->
+ <symbol id="ph-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
+ <symbol id="ph-minus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"/></symbol>
+ <symbol id="ph-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+ <symbol id="ph-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
+ <symbol id="ph-magnifying-glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
+ <symbol id="ph-funnel" viewBox="0 0 256 256"><path d="M230.6,49.53A15.81,15.81,0,0,0,216,40H40A16,16,0,0,0,28.19,66.76l.08.09L96,139.17V216a16,16,0,0,0,24.87,13.32l32-21.34A16,16,0,0,0,160,194.66V139.17l67.74-72.32.08-.09A15.8,15.8,0,0,0,230.6,49.53ZM40,56h0Zm106.18,74.58A8,8,0,0,0,144,136v58.66L112,216V136a8,8,0,0,0-2.16-5.47L40,56H216Z"/></symbol>
+ <symbol id="ph-map-pin" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol>
+ <symbol id="ph-map-trifold" viewBox="0 0 256 256"><path d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM104,52.94l48,24V203.06l-48-24ZM40,62.25l48-12v127.5l-48,12Zm176,131.5-48,12V78.25l48-12Z"/></symbol>
+ <symbol id="ph-stack" viewBox="0 0 256 256"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></symbol>
+ <symbol id="ph-crosshair" viewBox="0 0 256 256"><path d="M232,120h-8.34A96.14,96.14,0,0,0,136,32.34V24a8,8,0,0,0-16,0v8.34A96.14,96.14,0,0,0,32.34,120H24a8,8,0,0,0,0,16h8.34A96.14,96.14,0,0,0,120,223.66V232a8,8,0,0,0,16,0v-8.34A96.14,96.14,0,0,0,223.66,136H232a8,8,0,0,0,0-16Zm-96,87.6V200a8,8,0,0,0-16,0v7.6A80.15,80.15,0,0,1,48.4,136H56a8,8,0,0,0,0-16H48.4A80.15,80.15,0,0,1,120,48.4V56a8,8,0,0,0,16,0V48.4A80.15,80.15,0,0,1,207.6,120H200a8,8,0,0,0,0,16h7.6A80.15,80.15,0,0,1,136,207.6ZM128,88a40,40,0,1,0,40,40A40,40,0,0,0,128,88Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,152Z"/></symbol>
+ <symbol id="ph-user" viewBox="0 0 256 256"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></symbol>
+ <symbol id="ph-warning" viewBox="0 0 256 256"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></symbol>
+ <symbol id="ph-warning-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></symbol>
+ <symbol id="ph-lock-key" viewBox="0 0 256 256"><path d="M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol>
+ <symbol id="ph-eye" viewBox="0 0 256 256"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></symbol>
+ <symbol id="ph-eye-slash" viewBox="0 0 256 256"><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L61.32,66.55C25,88.84,9.38,123.2,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208a127.11,127.11,0,0,0,52.07-10.83l22,24.21a8,8,0,1,0,11.84-10.76Zm47.33,75.84,41.67,45.85a32,32,0,0,1-41.67-45.85ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.16,133.16,0,0,1,25,128c4.69-8.79,19.66-33.39,47.35-49.38l18,19.75a48,48,0,0,0,63.66,70l14.73,16.2A112,112,0,0,1,128,192Zm6-95.43a8,8,0,0,1,3-15.72,48.16,48.16,0,0,1,38.77,42.64,8,8,0,0,1-7.22,8.71,6.39,6.39,0,0,1-.75,0,8,8,0,0,1-8-7.26A32.09,32.09,0,0,0,134,96.57Zm113.28,34.69c-.42.94-10.55,23.37-33.36,43.8a8,8,0,1,1-10.67-11.92A132.77,132.77,0,0,0,231.05,128a133.15,133.15,0,0,0-23.12-30.77C185.67,75.19,158.78,64,128,64a118.37,118.37,0,0,0-19.36,1.57A8,8,0,1,1,106,49.79,134,134,0,0,1,128,48c34.88,0,66.57,13.26,91.66,38.35,18.83,18.83,27.3,37.62,27.65,38.41A8,8,0,0,1,247.31,131.26Z"/></symbol>
+ <symbol id="ph-trash" viewBox="0 0 256 256"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></symbol>
+ <symbol id="ph-list-bullets" viewBox="0 0 256 256"><path d="M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z"/></symbol>
+<symbol id="ph-sun" viewBox="0 0 256 256"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
+<symbol id="ph-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+<symbol id="ph-desktop" viewBox="0 0 256 256"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24h72v16H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V200h72a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40ZM48,56H208a8,8,0,0,1,8,8v80H40V64A8,8,0,0,1,48,56ZM208,184H48a8,8,0,0,1-8-8V160H216v16A8,8,0,0,1,208,184Z"/></symbol>
+<symbol id="ph-lightbulb" viewBox="0 0 256 256"><path d="M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-16,0a72,72,0,0,0-73.74-72c-39,.92-70.47,33.39-70.26,72.39a71.65,71.65,0,0,0,27.64,56.3A32,32,0,0,1,96,186v6h64v-6a32.15,32.15,0,0,1,12.47-25.35A71.65,71.65,0,0,0,200,104Zm-16.11-9.34a57.6,57.6,0,0,0-46.56-46.55,8,8,0,0,0-2.66,15.78c16.57,2.79,30.63,16.85,33.44,33.45A8,8,0,0,0,176,104a9,9,0,0,0,1.35-.11A8,8,0,0,0,183.89,94.66Z"/></symbol>
+ <symbol id="ph-signpost" viewBox="0 0 256 256"><path d="M246,106.65,212.33,69.3A16,16,0,0,0,200.44,64H136V32a8,8,0,0,0-16,0V64H40A16,16,0,0,0,24,80v64a16,16,0,0,0,16,16h80v64a8,8,0,0,0,16,0V160h64.44a16,16,0,0,0,11.89-5.3L246,117.35A8,8,0,0,0,246,106.65ZM200.44,144H40V80H200.44l28.8,32Z"/></symbol>
+ <symbol id="ph-armchair" viewBox="0 0 256 256"><path d="M216,88.8V72a40,40,0,0,0-40-40H80A40,40,0,0,0,40,72V88.8a40,40,0,0,0,0,78.4V200a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V167.2a40,40,0,0,0,0-78.4ZM80,48h96a24,24,0,0,1,24,24V88.8A40.07,40.07,0,0,0,168,128H88A40.07,40.07,0,0,0,56,88.8V72A24,24,0,0,1,80,48ZM208.39,152H208a8,8,0,0,0-8,8v40H56V160a8,8,0,0,0-8-8h-.39A24,24,0,1,1,72,128v40a8,8,0,0,0,16,0V144h80v24a8,8,0,0,0,16,0V128a24,24,0,1,1,24.39,24Z"/></symbol>
+</svg>
+
+<main>
+<header class="top">
+ <div><h1>GeoAssets identity, revision 3</h1><p>Minimalist pass (D-072) on the "Jade pebble morning" identity (D-071, glass D-067). Palette, logo, glass levels and font are unchanged; the buttons are quieter and the decoration is gone. Contrast figures on this page are recomputed in your browser from the hex values (WCAG 2.2, rounded down); if a figure differs from <code>design-system.md</code>, this page is right.</p></div>
+ <img src="logo.svg" width="320" height="68" alt="الأصول الجغرافية — GeoAssets">
+</header>
+
+<nav aria-label="Sections"><ul class="toc">
+ <li><a class="btn" href="#logo">Logo</a></li><li><a class="btn" href="#palette">Palette</a></li><li><a class="btn" href="#type">Type</a></li><li><a class="btn" href="#buttons">Buttons</a></li><li><a class="btn" href="#icons">Icons</a></li><li><a class="btn" href="#markers">Markers</a></li><li><a class="btn" href="#glass">Glass</a></li><li><a class="btn" href="#dark">Dark mode</a></li><li><a class="btn" href="#status">Status</a></li><li><a class="btn" href="#dodont">Do and don't</a></li>
+</ul></nav>
+
+<section id="logo">
+<h2>Logo</h2>
+<p class="lead">A map pin that holds a grid of four assets: three are registered (Forest), the fourth (Sage) is the one being placed. Never mirrored, not even in Arabic. Clear space: a quarter of the mark's height on every side.</p>
+<div class="grid g2">
+ <div class="tile"><img src="logo.svg" width="320" height="68" alt="Primary bilingual logo"><span class="cap"><b>logo.svg</b>: primary. Also <b>logo-ar.svg</b>, <b>logo-en.svg</b> for one language.</span></div>
+ <div class="tile dark"><img src="logo-dark.svg" width="320" height="68" alt="Bilingual logo for dark backgrounds"><span class="cap"><b>logo-dark.svg</b>: on Forest, Ink or the Forest glass bar.</span></div>
+ <div class="tile"><img src="logo-mono.svg" width="320" height="68" alt="One-colour logo"><span class="cap"><b>logo-mono.svg</b>: one colour (Forest; Paper on dark).</span></div>
+ <div class="tile"><div class="sizes">
+  <figure><img src="logo-mark.svg" width="64" height="64" alt="Mark 64 px">64</figure>
+  <figure><img src="logo-mark.svg" width="40" height="40" alt="Mark 40 px">40</figure>
+  <figure><img src="favicon.svg" width="32" height="32" alt="Small mark 32 px">32</figure>
+  <figure><img src="favicon.svg" width="16" height="16" alt="Small mark 16 px">16</figure>
+  <figure><img src="logo-mark-mono.svg" width="32" height="32" alt="One-colour mark">mono</figure>
+ </div><span class="cap"><b>logo-mark.svg</b> from 40 px, <b>favicon.svg</b> from 16 px.</span></div>
+</div>
+<p class="note-s" style="margin-block-start:16px">Minimum sizes: bilingual lockup 160 px, single-language lockup 120 px, mark 40 px, small mark 16 px. In the app header the mark is 32 px with the product name as live text.</p>
+</section>
+
+<section id="palette">
+<h2>Palette</h2>
+<p class="lead">The BO's five colours. They are close to each other, which is why they are easy on the eye, and why only Forest carries text and buttons. The others are surfaces, borders and graphics.</p>
+<div class="grid g3">
+ <div class="sw"><div class="c" style="background:#7B9669;color:#262F23">Sage</div><div class="m"><b>#7B9669</b>Accent graphics only.</div></div>
+ <div class="sw"><div class="c" style="background:#E6E6E6;color:#262F23;border-block-end:1px solid #D0D7CC">Mist</div><div class="m"><b>#E6E6E6</b>Page canvas.</div></div>
+ <div class="sw"><div class="c" style="background:#404E3B;color:#fff">Forest</div><div class="m"><b>#404E3B</b>Text, primary button, focus ring.</div></div>
+ <div class="sw"><div class="c" style="background:#6C8480;color:#262F23">Slate green</div><div class="m"><b>#6C8480</b>Input borders, secondary icons.</div></div>
+ <div class="sw"><div class="c" style="background:#BAC8B1;color:#262F23">Pale jade</div><div class="m"><b>#BAC8B1</b>Tinted surfaces, secondary button.</div></div>
+</div>
+
+<h3>Derived shades (the only extras)</h3>
+<div class="tw"><table>
+ <thead><tr><th>Name</th><th>Hex</th><th>Derived as</th><th>Used for</th></tr></thead>
+ <tbody>
+ <tr><td><span class="chip" style="background:#262F23"></span>Ink</td><td><code>#262F23</code></td><td>Forest + 40% black</td><td>Body text; the only text colour on level-1 glass over imagery; primary pressed</td></tr>
+ <tr><td><span class="chip" style="background:#465653"></span>Slate ink</td><td><code>#465653</code></td><td>Slate green + 35% black</td><td>Secondary text on solid surfaces and plates</td></tr>
+ <tr><td><span class="chip" style="background:#F5F5F5"></span>Paper</td><td><code>#F5F5F5</code></td><td>Mist + 60% white</td><td>Cards, tables, forms; the glass fill</td></tr>
+ <tr><td><span class="chip" style="background:#FFFFFF"></span>White</td><td><code>#FFFFFF</code></td><td>Mist + 100% white</td><td>Input fields, search plate</td></tr>
+ <tr><td><span class="chip" style="background:#303B2C"></span>Forest pressed</td><td><code>#303B2C</code></td><td>Forest + 25% black</td><td>Primary hover (darker fill)</td></tr>
+ <tr><td><span class="chip" style="background:#5E7252"></span>Forest light</td><td><code>#5E7252</code></td><td>Sage 50% + Forest 50%</td><td>Logo tile gradient only</td></tr>
+ <tr><td><span class="chip" style="background:#D0D7CC"></span>Line</td><td><code>#D0D7CC</code></td><td>Mist 50% + Pale jade 50%</td><td>Dividers that carry no meaning</td></tr>
+ <tr><td><span class="chip" style="background:#DAE1D6"></span>Success tint</td><td><code>#DAE1D6</code></td><td>Pale jade 45% over Paper</td><td>Success banner</td></tr>
+ <tr><td><span class="chip" style="background:#DFE3E2"></span>Info tint</td><td><code>#DFE3E2</code></td><td>Slate green 16% over Paper</td><td>Info banner</td></tr>
+ <tr><td><span class="chip" style="background:#FBEAE8"></span>Error tint</td><td><code>#FBEAE8</code> / <code>#8A1C15</code></td><td>From the Out-of-service red</td><td>Error banner, field errors</td></tr>
+ <tr><td><span class="chip" style="background:#FDF3D8"></span>Warning tint</td><td><code>#FDF3D8</code> / <code>#5C4200</code></td><td>From the Needs-maintenance amber</td><td>Nearby-asset warning</td></tr>
+ </tbody></table></div>
+<p class="note-s" style="margin-block-start:8px"><code>#4F6046</code> (Forest hover in revision 2) is no longer used by buttons; it stays in the token list.</p>
+
+<h3>Contrast (WCAG 2.2)</h3>
+<div class="tw"><table>
+ <thead><tr><th>Foreground</th><th>Background</th><th>Ratio</th><th>Use</th><th>Result</th></tr></thead>
+ <tbody>
+ <tr data-fg="#FFFFFF" data-bg="#404E3B"><td><span class="chip" style="background:#fff"></span>White</td><td><span class="chip" style="background:#404E3B"></span>Forest</td><td class="r">8.86:1</td><td>Primary button, selected segment</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#E6E6E6"><td><span class="chip" style="background:#404E3B"></span>Forest</td><td><span class="chip" style="background:#E6E6E6"></span>Mist</td><td class="r">7.1:1</td><td>Headings and links on the canvas</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#BAC8B1"><td><span class="chip" style="background:#404E3B"></span>Forest</td><td><span class="chip" style="background:#BAC8B1"></span>Pale jade</td><td class="r">5.05:1</td><td>Secondary button, table header</td><td class="v"></td></tr>
+ <tr data-fg="#262F23" data-bg="#E6E6E6"><td><span class="chip" style="background:#262F23"></span>Ink</td><td><span class="chip" style="background:#E6E6E6"></span>Mist</td><td class="r">11.11:1</td><td>Body text on the canvas</td><td class="v"></td></tr>
+ <tr data-fg="#262F23" data-bg="#BAC8B1"><td><span class="chip" style="background:#262F23"></span>Ink</td><td><span class="chip" style="background:#BAC8B1"></span>Pale jade</td><td class="r">7.92:1</td><td>Text on tinted surfaces</td><td class="v"></td></tr>
+ <tr data-fg="#465653" data-bg="#E6E6E6"><td><span class="chip" style="background:#465653"></span>Slate ink</td><td><span class="chip" style="background:#E6E6E6"></span>Mist</td><td class="r">6.19:1</td><td>Secondary text (never on Pale jade: 4.4:1)</td><td class="v"></td></tr>
+ <tr data-fg="#6C8480" data-bg="#FFFFFF" data-min="3"><td><span class="chip" style="background:#6C8480"></span>Slate green</td><td><span class="chip" style="background:#fff"></span>White</td><td class="r">4.0:1</td><td>Input border (non-text, 3:1)</td><td class="v"></td></tr>
+ <tr data-fg="#262F23" data-bg="#DAE1D6"><td><span class="chip" style="background:#262F23"></span>Ink</td><td><span class="chip" style="background:#DAE1D6"></span>Success tint</td><td class="r">10.39:1</td><td>Success banner</td><td class="v"></td></tr>
+ <tr data-fg="#262F23" data-bg="#DFE3E2"><td><span class="chip" style="background:#262F23"></span>Ink</td><td><span class="chip" style="background:#DFE3E2"></span>Info tint</td><td class="r">10.72:1</td><td>Info banner</td><td class="v"></td></tr>
+ <tr data-fg="#8A1C15" data-bg="#FBEAE8"><td><span class="chip" style="background:#8A1C15"></span>Error ink</td><td><span class="chip" style="background:#FBEAE8"></span>Error tint</td><td class="r">8.0:1</td><td>Error banner</td><td class="v"></td></tr>
+ <tr data-fg="#5C4200" data-bg="#FDF3D8"><td><span class="chip" style="background:#5C4200"></span>Warning ink</td><td><span class="chip" style="background:#FDF3D8"></span>Warning tint</td><td class="r">8.5:1</td><td>Nearby-asset warning</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#7B9669" data-min="4.5" data-expect="fail"><td><span class="chip" style="background:#fff"></span>White</td><td><span class="chip" style="background:#7B9669"></span>Sage</td><td class="r">3.28:1</td><td>Not allowed: no text or button on Sage</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#6C8480" data-min="4.5" data-expect="fail"><td><span class="chip" style="background:#fff"></span>White</td><td><span class="chip" style="background:#6C8480"></span>Slate green</td><td class="r">4.0:1</td><td>Not allowed: no text or button on Slate green</td><td class="v"></td></tr>
+ </tbody></table></div>
+</section>
+
+<section id="type">
+<h2>Type</h2>
+<p class="lead">One family for both scripts: <b>IBM Plex Sans Arabic</b> (SIL OFL), self-hosted (D-017). Weights 400 text, 600 labels and headings, 700 the brand name. Arabic is set one step larger with more line height and is never letter-spaced. Headings Forest, body Ink, secondary text Slate ink. <b>A screen uses at most three of these sizes.</b></p>
+<div class="spec">
+ <div class="row"><small>Display 32 / 40<br>Arabic 34 / 52</small><span style="font-size:32px;line-height:40px;font-weight:700;color:var(--forest)">GeoAssets</span><span class="ar" lang="ar" style="font-size:34px;line-height:52px;font-weight:700;color:var(--forest)">الأصول الجغرافية</span></div>
+ <div class="row"><small>Title 24 / 32<br>Arabic 25 / 40</small><span style="font-size:24px;line-height:32px;font-weight:600;color:var(--forest)">Deleted assets</span><span class="ar" lang="ar" style="font-size:25px;line-height:40px;font-weight:600;color:var(--forest)">الأصول المحذوفة</span></div>
+ <div class="row"><small>Heading 20 / 28<br>Arabic 21 / 34</small><span style="font-size:20px;line-height:28px;font-weight:600;color:var(--forest)">Assets by status</span><span class="ar" lang="ar" style="font-size:21px;line-height:34px;font-weight:600;color:var(--forest)">عدد الأصول حسب الحالة</span></div>
+ <div class="row"><small>Body 16 / 24<br>Arabic 17 / 29</small><span>Assets of the same category are within 10 m. Save anyway?</span><span class="ar" lang="ar" style="font-size:17px;line-height:29px">توجد أصول من التصنيف نفسه ضمن ١٠ م. هل تريد الحفظ؟</span></div>
+ <div class="row"><small>Small 14 / 20<br>Arabic 15 / 24</small><span style="font-size:14px;line-height:20px;color:var(--ink2)">Registration date</span><span class="ar" lang="ar" style="font-size:15px;line-height:24px;color:var(--ink2)">تاريخ التسجيل</span></div>
+ <div class="row"><small>Caption 13 / 18<br>Arabic 14 / 22</small><span style="font-size:13px;line-height:18px;color:var(--ink2)">1 Rajab 1448 AH — 10 December 2026</span><span class="ar" lang="ar" style="font-size:14px;line-height:22px;color:var(--ink2)">١ رجب ١٤٤٨ هـ — ١٠ ديسمبر ٢٠٢٦</span></div>
+</div>
+<p class="note-s" style="margin-block-start:8px">Nothing is set below 13 px (Latin) or 14 px (Arabic). Spacing uses an 8 px grid (4 px only inside small controls). Without the font files in <code>brand/fonts/</code> this page falls back to Noto Sans Arabic, Segoe UI or Tahoma.</p>
+</section>
+
+<section id="buttons">
+<h2>Buttons</h2>
+<p class="lead">Four types, one main action per screen. <b>Primary</b>: prominent glass, a Forest tint (0.80) with white text, a 1 px top highlight and a soft bottom shade. <b>Secondary</b>: plain glass, a Pale jade tint with Forest text. <b>Tertiary</b>: text. <b>Icon</b>: 44 px round. Buttons sit inside a glass surface, so they carry tint and edge but no blur of their own (no glass on glass); in the fallback the primary is solid Forest. No arrow bubbles or lift. Hover deepens a prominent button and brightens the others; pressed insets and darkens. Focus is a clean double ring (2 px Paper, 3 px Forest; white outside on a dark bar). Targets are at least 44 px. Under <code>prefers-reduced-motion</code> the spinner becomes a static ring. States below are forced with classes; the real ones are <code>:hover</code> (pointer devices only), <code>:active</code>, <code>:focus-visible</code>, <code>[disabled]</code> and <code>[aria-busy=true]</code>.</p>
+<div class="tw"><table class="bm">
+ <thead><tr><th>Type</th><th>Default</th><th>Hover</th><th>Pressed</th><th>Focus-visible</th><th>Disabled</th><th>Loading</th></tr></thead>
+ <tbody>
+ <tr><td>Primary</td>
+  <td><button class="btn pri">Save</button></td>
+  <td><button class="btn pri is-hover">Save</button></td>
+  <td><button class="btn pri is-active">Save</button></td>
+  <td><button class="btn pri is-focus">Save</button></td>
+  <td><button class="btn pri" disabled>Save</button></td>
+  <td><button class="btn pri" aria-busy="true">Saving…</button></td></tr>
+ <tr><td>Secondary</td>
+  <td><button class="btn sec">Clear filters</button></td>
+  <td><button class="btn sec is-hover">Clear filters</button></td>
+  <td><button class="btn sec is-active">Clear filters</button></td>
+  <td><button class="btn sec is-focus">Clear filters</button></td>
+  <td><button class="btn sec" disabled>Clear filters</button></td>
+  <td><button class="btn sec" aria-busy="true">Clearing…</button></td></tr>
+ <tr><td>Tertiary</td>
+  <td><button class="btn">Cancel</button></td>
+  <td><button class="btn is-hover">Cancel</button></td>
+  <td><button class="btn is-active">Cancel</button></td>
+  <td><button class="btn is-focus">Cancel</button></td>
+  <td><button class="btn" disabled>Cancel</button></td>
+  <td><button class="btn" aria-busy="true">Cancelling…</button></td></tr>
+ <tr><td>Icon (44 px)</td>
+  <td><button class="btn ic" aria-label="Layers"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button></td>
+  <td><button class="btn ic is-hover" aria-label="Layers"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button></td>
+  <td><button class="btn ic is-active" aria-label="Layers"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button></td>
+  <td><button class="btn ic is-focus" aria-label="Layers"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button></td>
+  <td><button class="btn ic" disabled aria-label="Layers"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button></td>
+  <td><button class="btn ic" aria-busy="true" aria-label="Loading"></button></td></tr>
+ <tr><td>Primary on dark bar</td>
+  <td class="dk"><span class="on-dark"><button class="btn pri inv"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg>Add asset</button></span></td>
+  <td class="dk"><span class="on-dark"><button class="btn pri inv is-hover"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg>Add asset</button></span></td>
+  <td class="dk"><span class="on-dark"><button class="btn pri inv is-active"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg>Add asset</button></span></td>
+  <td class="dk"><span class="on-dark"><button class="btn pri inv is-focus"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg>Add asset</button></span></td>
+  <td class="dk"><span class="on-dark"><button class="btn pri inv" disabled><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg>Add asset</button></span></td>
+  <td class="dk"><span class="on-dark"><button class="btn pri inv" aria-busy="true">Adding…</button></span></td></tr>
+ <tr><td>Language switch (small)</td>
+  <td><div class="seg" role="group" aria-label="Language"><button type="button" lang="ar" aria-pressed="true">العربية</button><button type="button" lang="en" aria-pressed="false">English</button></div></td>
+  <td><div class="seg" role="group" aria-label="Language"><button type="button" lang="ar" aria-pressed="true">العربية</button><button type="button" lang="en" aria-pressed="false" class="is-hover">English</button></div></td>
+  <td><div class="seg" role="group" aria-label="Language"><button type="button" lang="ar" aria-pressed="false">العربية</button><button type="button" lang="en" aria-pressed="true">English</button></div></td>
+  <td><div class="seg" role="group" aria-label="Language"><button type="button" lang="ar" aria-pressed="true" class="is-focus">العربية</button><button type="button" lang="en" aria-pressed="false">English</button></div></td>
+  <td><div class="seg" role="group" aria-label="Language"><button type="button" lang="ar" aria-pressed="true" disabled>العربية</button><button type="button" lang="en" aria-pressed="false" disabled>English</button></div></td>
+  <td>n/a</td></tr>
+ </tbody></table></div>
+<p class="note-s" style="margin-block-start:8px">The language switch looks 32 px tall but each option has a 44 px tap area (an invisible extension above and below). It is a control, not a fifth button type.</p>
+<h3>Arabic, right to left</h3>
+<div class="demo" dir="rtl" lang="ar">
+ <button class="btn pri">تسجيل الدخول</button>
+ <button class="btn sec">مسح عوامل التصفية</button><button class="btn">إلغاء</button>
+ <button class="btn ic" aria-label="الطبقات"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button>
+ <div class="seg" role="group" aria-label="اللغة"><button type="button" lang="ar" aria-pressed="true">العربية</button><button type="button" lang="en" aria-pressed="false">English</button></div>
+</div>
+<h3>Contrast of the buttons</h3>
+<div class="tw"><table>
+ <thead><tr><th>Part</th><th>Foreground</th><th>Background</th><th>Ratio</th><th>Result</th></tr></thead>
+ <tbody>
+ <tr data-fg="#FFFFFF" data-bg="#404E3B" data-a=".8" data-fill="#404E3B" data-under="#FFFFFF"><td>Primary (prominent glass), default: worst case over a white backdrop</td><td>White</td><td>Forest 0.80 over white</td><td class="r">5.11:1</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#404E3B" data-a=".9" data-fill="#404E3B" data-under="#FFFFFF"><td>Primary, hover (deeper tint 0.90)</td><td>White</td><td>Forest 0.90 over white</td><td class="r">6.65:1</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#262F23" data-a=".96" data-fill="#262F23" data-under="#FFFFFF"><td>Primary, pressed (0.96)</td><td>White</td><td>Ink 0.96 over white</td><td class="r">12.2:1</td><td class="v"></td></tr> <tr data-fg="#404E3B" data-bg="#BAC8B1" data-a=".72" data-fill="#BAC8B1" data-under="#BABABA"><td>Secondary, worst case: tint over level-2 glass over black imagery</td><td>Forest</td><td>Pale jade 0.72 over #BABABA</td><td class="r">4.91:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#BAC8B1"><td>Secondary, pressed (solid)</td><td>Forest</td><td>Pale jade</td><td class="r">5.05:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#BAC8B1" data-a=".85" data-fill="#BAC8B1" data-under="#989898"><td>Language switch track (0.85) over level-1 glass over black imagery</td><td>Forest</td><td>Pale jade 0.85 over #989898</td><td class="r">4.72:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#F5F5F5" data-a=".8" data-fill="#F5F5F5" data-under="#000000" data-min="3"><td>Icon in the glass chip (0.80) over black imagery (non-text)</td><td>Forest</td><td>Paper 0.80 over black</td><td class="r">5.07:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#F5F5F5"><td>Primary on the dark bar</td><td>Forest</td><td>Paper</td><td class="r">8.13:1</td><td class="v"></td></tr>
+ </tbody></table></div>
+<p class="note-s" style="margin-block-start:8px">Disabled buttons are exempt (WCAG 1.4.3); they are tinted and flat, and the reason is shown next to them. Tertiary buttons sit on solid surfaces and level-2 glass, not directly on level-1 glass over imagery (3.1:1).</p>
+</section>
+
+<section id="icons">
+<h2>Icons</h2>
+<p class="lead">One family everywhere: <b>Phosphor Icons, Regular weight</b> (MIT licence, <code>brand/icons/LICENSE</code>). The official filled SVGs are pasted into a hidden <code>&lt;symbol id="ph-…"&gt;</code> sprite at the top of each HTML file and used with <code>&lt;use href="#ph-map-pin"&gt;</code>. Colour is <code>currentColor</code> (Forest on light surfaces, white on Forest), size 24 px (16–20 px inside markers and chips, 32 px in lists of tiles). Decorative icons next to text are <code>aria-hidden</code>; an icon-only button always has an accessible name. No emoji, ever. The set below is what Step A uses; the full 52-icon set is in <code>brand/icons/sprite.svg</code>.</p>
+<div class="icons" id="iconset"></div>
+</section>
+
+<section id="markers">
+<h2>Markers and clusters</h2>
+<p class="lead"><b>Asset marker:</b> a white 28 px badge with the category icon in Forest, and a small filled status shape on the corner: green circle with a check (Good condition, D-078), amber triangle with "!" (Needs maintenance), red square with an X (Out of service). Colour, shape and the label elsewhere (chips, legend, list, card) carry the status. A selected marker grows to 36 px with a Forest ring and a white outer ring. The tap area is 44 px. <b>Tools and legend (D-077):</b> the control stack is one glass container with 38 px buttons, 18 px icons and 44 px tap areas; the legend is a separate tiny glass icon button (Phosphor <code>list-bullets</code>, 32 px visible, 44 px tap area) that morphs into a small legend card with the three status shapes, a marker row and a cluster row; the scale and attribution are their own plate; the layers panel holds only the boundary switches. The status filter chips show names only; markers, list rows and the legend card keep the shapes. <b>Cluster:</b> a white disc with the count, and an outer donut split by the status mix (white gaps; a slice is never thinner than 8%). Size steps by count: under 100 = 44 px, under 1,000 = 52 px, 1,000 or more = 60 px. The donut is a quick read only; every cluster has an accessible name with the number per status label.</p>
+<div class="mgrid" id="mgrid"></div>
+<h3>Clusters</h3>
+<div class="mgrid" id="cgrid"></div>
+</section>
+
+<section id="glass">
+<h2>Liquid Glass</h2>
+<p class="lead">The glass style (D-067, D-074) with the principles of the Liquid Glass skill translated to CSS. Glass is for chrome only: bars, floating map controls, the sheet, popups, the login card. Tables, form fields, lists and long text sit on solid Paper or white. Never glass on glass. Blur 18 px, one shadow level, a 1 px top highlight and a soft specular wash. Sibling controls merge into one glass container. The primary action is prominent glass, the rest plain glass. Shapes morph between states. Opaque fallback when the browser can't blur or the user asks for less transparency. Shown over dark satellite imagery, the worst case.</p>
+<h3>Surfaces</h3>
+<div class="stagebd">
+ <div class="gl"><b>Level 1 (0.62)</b><small>Header, tab bar, legend. Ink text only.</small><br><span class="plate">Secondary text sits on a plate</span></div>
+ <div class="gl2"><b>Level 2 (0.76)</b><small>Popups, panels, dialogs, login card: anything with controls.</small></div>
+ <div class="glt"><b>Tinted (Forest 0.80)</b><small>Desktop top bar, white text.</small></div>
+ <div class="gchip">Chip 10,000 assets</div>
+</div>
+<h3>Containers: sibling controls are one shape</h3>
+<p class="note-s">Instead of separate floating pills, adjacent controls share one glass surface with inner dividers. Used for the map control stack, the status chips over the map, the Legend with scale and attribution, the language switch and the phone tab bar. The shape is a container of buttons; the buttons inside have a tint on hover and press but no blur of their own.</p>
+<div class="stagebd" style="min-height:220px">
+ <div class="gc v" role="group" aria-label="Map controls (demo)">
+  <button class="btn ic" aria-label="Zoom in"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg></button>
+  <button class="btn ic" aria-label="Zoom out"><svg class="ph" aria-hidden="true"><use href="#ph-minus"/></svg></button>
+  <hr aria-hidden="true">
+  <button class="btn ic" aria-label="My location"><svg class="ph" aria-hidden="true"><use href="#ph-crosshair"/></svg></button>
+  <button class="btn ic" aria-pressed="true" aria-label="Layers (open)"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button>
+ </div>
+ <div class="gc h" role="group" aria-label="Tab bar (demo)">
+  <button class="btn ic" aria-label="Map"><svg class="ph" aria-hidden="true"><use href="#ph-map-trifold"/></svg></button>
+  <hr aria-hidden="true">
+  <button class="btn ic" aria-label="Assets"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg></button>
+  <hr aria-hidden="true">
+  <button class="btn ic" aria-label="More"><svg class="ph" aria-hidden="true"><use href="#ph-list"/></svg></button>
+ </div>
+</div>
+<h3>Prominent and plain glass</h3>
+<p class="note-s">Primary = prominent glass: Forest tint 0.80, white text, 1 px top highlight and a soft bottom shade. A white specular wash is not used on it, because it would lower white text below 4.5:1 over a white backdrop. Secondary = plain glass: jade tint 0.72, Forest text. Both live inside a glass surface here, so they have no blur of their own. In the fallback the primary is solid Forest.</p>
+<div class="demo" style="background:transparent;padding-inline:0">
+ <div class="gl2" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn pri">Add asset</button><button class="btn sec">Clear filters</button><button class="btn ic" aria-label="Close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
+</div>
+<h3>Interactive: feedback on controls only</h3>
+<p class="note-s">Surfaces never react; buttons do. Hover brightens (icon and plain buttons) or deepens the tint (prominent, so white text keeps its contrast). Pressed insets and darkens. Focus is the double ring. Forced states: Default, Hover, Pressed, Focus.</p>
+<div class="stagebd" style="min-height:0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+ <div class="gc"><button class="btn ic" aria-label="Default"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button><span style="padding-inline:8px;font-weight:600">Default</span></div>
+ <div class="gc"><button class="btn ic is-hover" style="background-color:rgba(255,255,255,.6)" aria-label="Hover"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button><span style="padding-inline:8px;font-weight:600">Hover</span></div>
+ <div class="gc"><button class="btn ic is-active" style="background-color:rgba(64,78,59,.16)" aria-label="Pressed"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button><span style="padding-inline:8px;font-weight:600">Pressed</span></div>
+ <div class="gc"><button class="btn ic is-focus" aria-label="Focus"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button><span style="padding-inline:8px;font-weight:600">Focus</span></div>
+</div>
+<h3>Morph: a shape changes size, not content swap</h3>
+<p class="note-s">The phone sheet goes peek, asset card and results list as one shape; the layers panel opens from its button; the search pill widens when focused; the language thumb slides. Only size, radius, opacity and the thumb position change, 250 to 320 ms, and nothing moves under <code>prefers-reduced-motion</code>.</p>
+<div class="stagebd" style="min-height:200px">
+ <div class="morph" id="morph"><div><button class="btn" id="morphBtn" aria-expanded="false" style="min-height:44px;padding:0 12px"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg><span style="display:inline">Layers</span></button><span>Districts<br>Municipalities</span></div></div>
+</div>
+<p><label><input type="checkbox" id="mo" checked> Play transitions</label></p>
+<div class="grid g2" style="margin-block-start:16px">
+<div><h3>Tokens</h3><pre>--g-l1:    rgba(245,245,245,.62);
+--g-l2:    rgba(245,245,245,.76);
+--g-chip:  rgba(245,245,245,.80);
+--g-tint:  rgba(64,78,59,.80);  /* bars */
+--g-ptint: rgba(64,78,59,.80);  /* prominent */
+--g-sec:   rgba(186,200,177,.72);/* plain */
+--g-blur:  blur(18px) saturate(170%);
+--g-edge:  rgba(255,255,255,.30);
+--g-hi:    inset 0 1px 0 rgba(255,255,255,.50);
+--g-spec:  linear-gradient(180deg,
+   rgba(255,255,255,.30) 0,
+   rgba(255,255,255,0) 48px);
+--p-shade: linear-gradient(180deg,
+   rgba(38,47,35,0), rgba(38,47,35,.14));
+--shadow:  0 4px 16px rgba(38,47,35,.16);
+--dur: .3s;  --ease: cubic-bezier(.2,.8,.2,1)
+--g-solid: #F5F5F5;  --g-solid-t: #404E3B;</pre></div>
+<div><h3>Recipe</h3><pre>.gl{
+  background: var(--g-spec), var(--g-l1);
+  -webkit-backdrop-filter: var(--g-blur);
+  backdrop-filter: var(--g-blur);
+  border: 1px solid var(--g-edge);
+  box-shadow: var(--shadow), var(--g-hi);
+}
+/* fallback: swap the variables, not the rules */
+@media (prefers-reduced-transparency: reduce){
+  :root{ --g-l1:#F5F5F5; --g-l2:#F5F5F5;
+    --g-chip:#F5F5F5; --g-ptint:#404E3B;
+    --g-spec:none; --g-blur:none;
+    --g-hi:0 0 0 0 transparent; }
+}
+/* same for no backdrop-filter via @supports not */</pre></div>
+</div>
+<h3>Text on glass, worst case</h3>
+<div class="tw"><table>
+ <thead><tr><th>Surface</th><th>Backdrop</th><th>Text</th><th>Ratio</th><th>Result</th></tr></thead>
+ <tbody>
+ <tr data-fg="#262F23" data-bg="#F5F5F5" data-a=".62" data-fill="#F5F5F5" data-under="#000000"><td>Level 1 (0.62)</td><td>black imagery</td><td>Ink</td><td class="r">4.81:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#F5F5F5" data-a=".62" data-fill="#F5F5F5" data-under="#000000" data-expect="fail"><td>Level 1 (0.62)</td><td>black imagery</td><td>Forest</td><td class="r">3.07:1</td><td class="v"></td></tr>
+ <tr data-fg="#262F23" data-bg="#F5F5F5" data-a=".76" data-fill="#F5F5F5" data-under="#000000"><td>Level 2 (0.76)</td><td>black imagery</td><td>Ink</td><td class="r">7.14:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#F5F5F5" data-a=".76" data-fill="#F5F5F5" data-under="#000000"><td>Level 2 (0.76)</td><td>black imagery</td><td>Forest</td><td class="r">4.56:1</td><td class="v"></td></tr>
+ <tr data-fg="#465653" data-bg="#F5F5F5" data-a=".76" data-fill="#F5F5F5" data-under="#000000" data-expect="fail"><td>Level 2 (0.76)</td><td>black imagery</td><td>Slate ink</td><td class="r">3.98:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#F5F5F5" data-a=".8" data-fill="#F5F5F5" data-under="#000000"><td>Chip (0.80)</td><td>black imagery</td><td>Forest</td><td class="r">5.07:1</td><td class="v"></td></tr>
+ <tr data-fg="#FFFFFF" data-bg="#404E3B" data-a=".8" data-fill="#404E3B" data-under="#FFFFFF"><td>Tinted bar (Forest 0.80)</td><td>white backdrop</td><td>White</td><td class="r">5.11:1</td><td class="v"></td></tr>
+ <tr data-fg="#465653" data-bg="#F5F5F5" data-a=".76" data-fill="#F5F5F5" data-under="#6C8480"><td>Login card (0.76)</td><td>solid Slate green</td><td>Slate ink</td><td class="r">5.46:1</td><td class="v"></td></tr>
+ <tr data-fg="#465653" data-bg="#FFFFFF" data-a=".94" data-fill="#FFFFFF" data-under="#000000"><td>Plate (white 0.94): search field</td><td>black imagery</td><td>Slate ink</td><td class="r">6.78:1</td><td class="v"></td></tr>
+ <tr data-fg="#404E3B" data-bg="#F5F5F5" data-a=".92" data-fill="#F5F5F5" data-under="#000000"><td>Plate (Paper 0.92): district labels</td><td>black imagery</td><td>Forest</td><td class="r">6.77:1</td><td class="v"></td></tr>
+ </tbody></table></div>
+<p class="note-s" style="margin-block-start:8px">Rules that follow: over imagery, text on level 1 is Ink only; on level 2 and chips it is Ink or Forest; anything paler goes on a plate (white 0.92–0.94, no blur) or a solid surface. Buttons inside glass carry a tint and an edge but no blur of their own. At most two glass surfaces ever overlap, and never one inside another. No <code>transform</code>, <code>filter</code> or <code>opacity</code> below 1 on any parent of a glass element (Safari stops the blur); the sheet and panel fade their own opacity, never an ancestor's. The specular wash (white 0.30 over the top 48 px) only lightens the surface, so it can only raise the contrast of Ink and Forest text; it is left off prominent buttons and the tinted bar, whose white text it would lower.</p>
+</section>
+
+<section id="dark">
+<h2>Dark mode (D-075)</h2>
+<p class="lead">One set of semantic tokens with a light and a dark value; the page or app picks the set with <code>data-theme="light|dark"</code> on <code>&lt;html&gt;</code>. Default = the device setting; a three-way switch (System, Light, Dark) overrides it and is saved on the device. Night surfaces are Forest-based, not black; text is soft Mist; the primary action is Pale jade with Ink text; borders are low-contrast Slate. The base map stays Esri hybrid in both themes. The full token table is in <code>design-system.md</code> section 4b; the panel below is rendered in the dark values.</p>
+<div class="dk">
+ <h3>Palette in dark</h3>
+ <p><span class="sw3" style="background:#151B14"></span><span class="sw3" style="background:#1E261C"></span><span class="sw3" style="background:#27311F"></span><span class="sw3" style="background:#2F3A2C"></span><span class="sw3" style="background:#E6E6E6"></span><span class="sw3" style="background:#B8C4B4"></span><span class="sw3" style="background:#BAC8B1"></span><span class="sw3" style="background:#34413A"></span></p>
+ <p class="note-s" style="color:#B8C4B4">Night <code>#151B14</code> (background) · surface <code>#1E261C</code> · surface 2 <code>#27311F</code> · surface 3 <code>#2F3A2C</code> · text Mist <code>#E6E6E6</code> · text 2 <code>#B8C4B4</code> · Pale jade <code>#BAC8B1</code> (accent and primary) · line <code>#34413A</code>. Status in dark: green <code>#22C55E</code> (Ink check <code>#151B14</code>), amber <code>#F0B323</code>, red <code>#E5564B</code>, each shape keeps its white outline.</p>
+ <h3>Theme switch: System, Light, Dark</h3>
+ <div class="demo" style="background:transparent;padding-inline:0">
+  <div class="seg s3" role="group" aria-label="Theme"><button type="button" aria-pressed="false" aria-label="System"><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg></button><button type="button" aria-pressed="false" aria-label="Light"><svg class="ph" aria-hidden="true"><use href="#ph-sun"/></svg></button><button type="button" aria-pressed="true" aria-label="Dark"><svg class="ph" aria-hidden="true"><use href="#ph-moon"/></svg></button></div>
+  <span>Icons: <code>desktop</code>, <code>sun</code>, <code>moon</code> (Phosphor Regular). In the account menu and on the login card.</span>
+ </div>
+ <h3>Buttons in dark</h3>
+ <div class="demo" style="background:transparent;padding-inline:0">
+  <button class="btn pri">Save</button><button class="btn pri is-hover">Hover</button><button class="btn pri is-active">Pressed</button><button class="btn pri is-focus">Focus</button>
+  <button class="btn sec">Clear filters</button><button class="btn sec is-hover">Hover</button><button class="btn sec is-active">Pressed</button>
+  <button class="btn">Cancel</button><button class="btn ic" aria-label="Layers"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg></button>
+  <button class="btn pri" disabled>Disabled</button>
+ </div>
+ <h3>Glass in dark, over bright and dark imagery</h3>
+ <div class="stagebd" style="min-height:240px">
+  <div class="gl"><b>Level 1 (Night 0.72)</b><small>Header, tab bar. Mist text only.</small></div>
+  <div class="gl2"><b>Level 2 (Night 0.80)</b><small>Sheet, popover, login card.</small><br><button class="btn pri" style="margin-block-start:8px">Add asset</button> <button class="btn sec" style="margin-block-start:8px">Retry</button></div>
+  <div class="glt"><b>Bar (0.86)</b><small>Desktop top bar, Mist text.</small></div>
+  <div class="gc v" role="group" aria-label="Map controls (dark demo)"><button class="btn ic" aria-label="Zoom in"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg></button><button class="btn ic" aria-label="Zoom out"><svg class="ph" aria-hidden="true"><use href="#ph-minus"/></svg></button></div>
+ </div>
+ <p class="note-s" style="color:#B8C4B4">Top highlight white 0.12 and wash white 0.08 (fainter than light). Reduced transparency and no-blur browsers get opaque <code>#1E261C</code> surfaces and a solid Pale jade primary.</p>
+ <h3>Dark contrast, computed here</h3>
+ <div class="tw"><table>
+  <thead><tr><th>Pair</th><th>Foreground</th><th>Background</th><th>Ratio</th><th>Result</th></tr></thead>
+  <tbody>
+  <tr data-fg="#E6E6E6" data-bg="#151B14"><td>Text on background</td><td>Mist</td><td>Night</td><td class="r">14.0:1</td><td class="v"></td></tr>
+  <tr data-fg="#E6E6E6" data-bg="#1E261C"><td>Text on surface</td><td>Mist</td><td>#1E261C</td><td class="r">12.5:1</td><td class="v"></td></tr>
+  <tr data-fg="#E6E6E6" data-bg="#27311F"><td>Text on surface 2</td><td>Mist</td><td>#27311F</td><td class="r">10.9:1</td><td class="v"></td></tr>
+  <tr data-fg="#B8C4B4" data-bg="#2F3A2C"><td>Text 2 on surface 3</td><td>#B8C4B4</td><td>#2F3A2C</td><td class="r">6.6:1</td><td class="v"></td></tr>
+  <tr data-fg="#BAC8B1" data-bg="#27311F"><td>Accent text on surface 2</td><td>Pale jade</td><td>#27311F</td><td class="r">7.8:1</td><td class="v"></td></tr>
+  <tr data-fg="#E6E6E6" data-bg="#151B14" data-a=".72" data-fill="#151B14" data-under="#FFFFFF"><td>Glass 1 (0.72), over white imagery</td><td>Mist</td><td>Night 0.72 over white</td><td class="r">5.6:1</td><td class="v"></td></tr>
+  <tr data-fg="#B8C4B4" data-bg="#151B14" data-a=".72" data-fill="#151B14" data-under="#FFFFFF" data-expect="fail"><td>Glass 1, text 2</td><td>#B8C4B4</td><td>Night 0.72 over white</td><td class="r">3.8:1</td><td class="v"></td></tr>
+  <tr data-fg="#B8C4B4" data-bg="#151B14" data-a=".8" data-fill="#151B14" data-under="#FFFFFF"><td>Glass 2 (0.80), text 2</td><td>#B8C4B4</td><td>Night 0.80 over white</td><td class="r">5.0:1</td><td class="v"></td></tr>
+  <tr data-fg="#BAC8B1" data-bg="#151B14" data-a=".84" data-fill="#151B14" data-under="#FFFFFF"><td>Chip (0.84), icons and accent text</td><td>Pale jade</td><td>Night 0.84 over white</td><td class="r">6.1:1</td><td class="v"></td></tr>
+  <tr data-fg="#E6E6E6" data-bg="#1E261C" data-a=".86" data-fill="#1E261C" data-under="#FFFFFF"><td>Top bar (0.86)</td><td>Mist</td><td>#1E261C 0.86 over white</td><td class="r">8.0:1</td><td class="v"></td></tr>
+  <tr data-fg="#262F23" data-bg="#BAC8B1"><td>Primary, default</td><td>Ink</td><td>Pale jade</td><td class="r">7.9:1</td><td class="v"></td></tr>
+  <tr data-fg="#262F23" data-bg="#CCD8C4"><td>Primary, hover</td><td>Ink</td><td>#CCD8C4</td><td class="r">9.4:1</td><td class="v"></td></tr>
+  <tr data-fg="#262F23" data-bg="#A3B398"><td>Primary, pressed</td><td>Ink</td><td>#A3B398</td><td class="r">6.3:1</td><td class="v"></td></tr>
+  <tr data-fg="#262F23" data-bg="#BAC8B1" data-a=".9" data-fill="#BAC8B1" data-under="#000000"><td>Prominent glass (0.90) over black imagery, before the bottom shade</td><td>Ink</td><td>Pale jade 0.90 over black</td><td class="r">6.0:1</td><td class="v"></td></tr>
+  <tr data-fg="#E6E6E6" data-bg="#BAC8B1" data-a=".16" data-fill="#BAC8B1" data-under="#444943"><td>Plain glass (0.16) over glass 2 over white imagery</td><td>Mist</td><td>jade 0.16 over #444943</td><td class="r">5.5:1</td><td class="v"></td></tr>
+  <tr data-fg="#E6E6E6" data-bg="#BAC8B1" data-a=".22" data-fill="#BAC8B1" data-under="#444943"><td>Plain glass, hover (0.22)</td><td>Mist</td><td>jade 0.22 over #444943</td><td class="r">4.8:1</td><td class="v"></td></tr>
+  <tr data-fg="#E6E6E6" data-bg="#3B4A37"><td>Plain glass, pressed</td><td>Mist</td><td>#3B4A37</td><td class="r">7.6:1</td><td class="v"></td></tr>
+  <tr data-fg="#E6E6E6" data-bg="#1E261C" data-a=".94" data-fill="#1E261C" data-under="#FFFFFF"><td>Plate (search pill, labels) over white imagery</td><td>Mist</td><td>#1E261C 0.94 over white</td><td class="r">11:1</td><td class="v"></td></tr>
+  <tr data-fg="#22C55E" data-bg="#27311F" data-min="3"><td>Status shape: Good (non-text)</td><td>#22C55E</td><td>surface 2</td><td class="r">5.9:1</td><td class="v"></td></tr>
+  <tr data-fg="#F0B323" data-bg="#27311F" data-min="3"><td>Status shape: Needs maintenance (non-text)</td><td>#F0B323</td><td>surface 2</td><td class="r">7.2:1</td><td class="v"></td></tr>
+  <tr data-fg="#E5564B" data-bg="#27311F" data-min="3"><td>Status shape: Out of service (non-text)</td><td>#E5564B</td><td>surface 2</td><td class="r">3.7:1</td><td class="v"></td></tr>
+  <tr data-fg="#151B14" data-bg="#22C55E" data-min="3"><td>Status glyph: Ink check on green (white would be only 2.3:1)</td><td>Ink #151B14</td><td>#22C55E</td><td class="r">7.6:1</td><td class="v"></td></tr>
+  <tr data-fg="#FFFFFF" data-bg="#E5564B" data-min="3"><td>Status glyph: X on red (non-text)</td><td>White</td><td>#E5564B</td><td class="r">3.6:1</td><td class="v"></td></tr>
+  <tr data-fg="#3D2C00" data-bg="#F0B323"><td>Status glyph: "!" on amber</td><td>#3D2C00</td><td>#F0B323</td><td class="r">7.2:1</td><td class="v"></td></tr>
+  <tr data-fg="#F5B5AE" data-bg="#3A1F1C"><td>Error banner</td><td>#F5B5AE</td><td>#3A1F1C</td><td class="r">8.7:1</td><td class="v"></td></tr>
+  <tr data-fg="#F2D58A" data-bg="#3A2F12"><td>Warning banner</td><td>#F2D58A</td><td>#3A2F12</td><td class="r">9.2:1</td><td class="v"></td></tr>
+  <tr data-fg="#6C8480" data-bg="#27311F" data-min="3"><td>Input border (non-text)</td><td>Slate green</td><td>#27311F</td><td class="r">3.4:1</td><td class="v"></td></tr>
+  <tr data-fg="#BAC8B1" data-bg="#151B14" data-min="3"><td>Focus ring (non-text)</td><td>Pale jade</td><td>Night</td><td class="r">10.0:1</td><td class="v"></td></tr>
+  </tbody></table></div>
+</div>
+</section>
+
+<section id="status">
+<h2>Status</h2>
+<p class="lead">Never colour alone: each status has its own filled shape, a sign and its label (D-066). Good is a clear, saturated green (D-078, the BO's answer to Q-059). It is told apart from the muted brand greens by saturation, and always by its circle, check and label.</p>
+<div class="status">
+ <span><svg aria-hidden="true"><use href="#s-good"/></svg><bdi lang="ar">بحالة جيدة</bdi> / Good condition</span>
+ <span><svg aria-hidden="true"><use href="#s-maint"/></svg><bdi lang="ar">يحتاج إلى صيانة</bdi> / Needs maintenance</span>
+ <span><svg aria-hidden="true"><use href="#s-out"/></svg><bdi lang="ar">خارج الخدمة</bdi> / Out of service</span>
+</div>
+<div class="tw" style="margin-block-start:16px"><table>
+ <thead><tr><th>Status</th><th>Fill</th><th>Shape and sign</th><th>Against Paper</th><th>Result</th></tr></thead>
+ <tbody>
+ <tr data-fg="#15803D" data-bg="#F5F5F5" data-min="3"><td>Good condition</td><td><span class="chip" style="background:#15803D"></span>#15803D</td><td>circle, white check (white on the fill 5.0:1); in dark #22C55E with an Ink check</td><td class="r">4.6:1</td><td class="v"></td></tr>
+ <tr data-fg="#5C4200" data-bg="#F5F5F5" data-min="3"><td>Needs maintenance</td><td><span class="chip" style="background:#F0B323"></span>#F0B323</td><td>triangle, dark "!", outline #5C4200 (the outline carries the contrast)</td><td class="r">8.62:1</td><td class="v"></td></tr>
+ <tr data-fg="#B3261E" data-bg="#F5F5F5" data-min="3"><td>Out of service</td><td><span class="chip" style="background:#B3261E"></span>#B3261E</td><td>square, white ✕</td><td class="r">5.99:1</td><td class="v"></td></tr>
+ </tbody></table></div>
+<h3>Green status vs brand greens</h3>
+<p class="lead">Good is green on purpose (D-078). The brand greens are muted and grey; the status green is vivid. Saturation (HSL) is what separates them, and the circle with a check plus the label always back it up.</p>
+<div class="tw"><table>
+ <thead><tr><th>Colour</th><th>Hex</th><th>Hue</th><th>Saturation</th></tr></thead>
+ <tbody>
+ <tr><td><span class="chip" style="background:#15803D"></span>Good, light theme</td><td>#15803D</td><td>142°</td><td class="r">0.72</td></tr>
+ <tr><td><span class="chip" style="background:#22C55E"></span>Good, dark theme</td><td>#22C55E</td><td>142°</td><td class="r">0.71</td></tr>
+ <tr><td><span class="chip" style="background:#7B9669"></span>Sage</td><td>#7B9669</td><td>96°</td><td class="r">0.18</td></tr>
+ <tr><td><span class="chip" style="background:#404E3B"></span>Forest</td><td>#404E3B</td><td>104°</td><td class="r">0.14</td></tr>
+ <tr><td><span class="chip" style="background:#6C8480"></span>Slate green</td><td>#6C8480</td><td>170°</td><td class="r">0.10</td></tr>
+ <tr><td><span class="chip" style="background:#BAC8B1"></span>Pale jade</td><td>#BAC8B1</td><td>97°</td><td class="r">0.17</td></tr>
+ </tbody></table></div>
+</section>
+
+<section id="dodont">
+<h2>Do and don't</h2>
+<div class="dd">
+ <figure class="yes"><div class="ex"><img src="logo.svg" width="224" height="48" alt=""></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#yes"/></svg>Do</b> put the logo on Mist or Paper, and the dark version on Forest or Ink.</figcaption></figure>
+ <figure class="no"><div class="ex"><img src="logo.svg" width="224" height="48" alt="" style="transform:scaleX(-1)"></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> mirror the logo for Arabic.</figcaption></figure>
+ <figure class="yes"><div class="ex" style="background:var(--paper)"><span style="display:grid;gap:8px;inline-size:224px"><span style="font-weight:600">اسم الأصل</span><span style="display:block;border:1px solid #6C8480;border-radius:12px;padding:8px 16px;background:#fff;text-align:right">عمود ١٢ - شارع العليا</span></span></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#yes"/></svg>Do</b> keep forms and tables on solid Paper or white.</figcaption></figure>
+ <figure class="no"><div class="ex sat"><div class="gl" style="inline-size:200px;block-size:88px;padding:8px"><div class="gl" style="padding:8px 16px;color:#404E3B">Glass on glass</div></div></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> stack glass on glass, or set Forest text on level-1 glass over imagery.</figcaption></figure>
+ <figure class="no"><div class="ex"><span style="display:inline-flex;gap:8px;align-items:center;font-weight:600"><span style="inline-size:16px;block-size:16px;border-radius:50%;background:#F0B323"></span>GA-000123</span></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> show status with a colour dot alone; use shape and label.</figcaption></figure>
+ <figure class="no"><div class="ex"><span style="display:inline-flex;align-items:center;min-height:48px;padding-inline:24px;border-radius:999px;background:#7B9669;color:#fff;font-weight:600">Save</span></div><figcaption><b><svg class="ic" aria-hidden="true"><use href="#no"/></svg>Don't</b> put white text on Sage or Slate green (3.28:1 and 4.0:1); buttons are Forest.</figcaption></figure>
+</div>
+</section>
+</main>
+
+<script>
+/* WCAG 2.2 contrast, computed here from the hex values; results are rounded DOWN, never up. */
+const H=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lin=c=>{c/=255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)};
+const LM=a=>.2126*lin(a[0])+.7152*lin(a[1])+.0722*lin(a[2]);
+const over=(f,a,u)=>f.map((v,i)=>Math.round(v*a+u[i]*(1-a)));
+document.querySelectorAll('tr[data-fg]').forEach(r=>{
+ let bg=H(r.dataset.bg);
+ if(r.dataset.a)bg=over(H(r.dataset.fill||r.dataset.bg),+r.dataset.a,H(r.dataset.under||'#000000'));
+ const fg=H(r.dataset.fg),a=LM(fg),b=LM(bg),c=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+ const min=+(r.dataset.min||4.5),shown=(Math.floor(c*100)/100).toFixed(2)+':1';
+ const rc=r.querySelector('.r'),vc=r.querySelector('.v');
+ if(rc)rc.textContent=shown;
+ if(vc){const pass=c>=min,exp=r.dataset.expect=='fail';
+  vc.className='v '+(pass?'pass':'fail');
+  vc.textContent=pass?(c>=7&&min>=4.5?'AAA':min==3?'Pass (3:1)':'AA'):(exp?'Fails: not used here':'Fails')}
+});
+/* icon set, markers, clusters */
+const IC=['map-pin','map-trifold','stack','funnel','magnifying-glass','plus','minus','crosshair','list','user','x','warning','warning-circle','lock-key','eye','eye-slash','trash','lightbulb','signpost','armchair'];
+document.getElementById('iconset').innerHTML=IC.map(n=>'<figure><svg class="ph" aria-hidden="true"><use href="#ph-'+n+'"/></svg>'+n+'</figure>').join('');
+const SH={good:'s-good',maint:'s-maint',out:'s-out'},CAT=[['lightbulb','Street light'],['signpost','Sign'],['armchair','Bench'],['trash','Bin']];
+document.getElementById('mgrid').innerHTML=CAT.map(c=>['good','maint','out'].map(s=>'<div><button class="mk" aria-label="'+c[1]+', '+s+'"><svg class="ph" aria-hidden="true"><use href="#ph-'+c[0]+'"/></svg><svg class="sb" aria-hidden="true"><use href="#'+SH[s]+'"/></svg></button></div>').join('')+'<div><button class="mk sel" aria-label="'+c[1]+', selected"><svg class="ph" aria-hidden="true"><use href="#ph-'+c[0]+'"/></svg><svg class="sb" aria-hidden="true"><use href="#s-good"/></svg></button></div>').join('');
+function ring(g,m,o){const seg=[[g,'#15803D'],[m,'#F0B323'],[o,'#B3261E']].filter(s=>s[0]>0);if(seg.length==1)return seg[0][1];const t=g+m+o;let w=seg.map(s=>Math.max(s[0]/t*100,8));const sum=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/sum*100);let p=0,out=[];seg.forEach((s,i)=>{out.push(s[1]+' '+p+'% '+(p+w[i]-2)+'%','#fff '+(p+w[i]-2)+'% '+(p+w[i])+'%');p+=w[i]});return 'conic-gradient('+out.join(',')+')'}
+document.getElementById('cgrid').innerHTML=[[60,30,10],[80,15,5],[1700,436,4],[4900,1410,5],[12,0,0],[0,0,9]].map(a=>{const n=a[0]+a[1]+a[2];return '<div class="l-wrap"><div class="cl '+(n<100?'s1':n<1000?'s2':'s3')+'" style="background:'+ring(a[0],a[1],a[2])+'" role="img" aria-label="'+n+' assets"><span>'+n.toLocaleString('en-GB')+'</span></div></div>'}).join('');
+document.getElementById('morphBtn').addEventListener('click',e=>{const m=document.getElementById('morph'),o=m.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(o))});
+document.getElementById('mo').addEventListener('change',e=>document.body.classList.toggle('still',!e.target.checked));
+document.querySelectorAll('.demo .seg button').forEach(b=>b.addEventListener('click',()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+</script>
+</body>
+</html>

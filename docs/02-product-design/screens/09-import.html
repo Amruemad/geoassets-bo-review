@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoAssets wireframe: 09 Import from CSV</title>
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<script>/* theme before first paint: saved choice, else the device setting (D-075). In the product this is the same 3 lines in the page head. */(function(){try{var p=localStorage.getItem('ga-theme')||'system';document.documentElement.dataset.theme=p=='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):p}catch(e){document.documentElement.dataset.theme='light'}})()</script>
+<style>
+/* IBM Plex Sans Arabic, self-hosted (D-017, D-071). Files go in brand/fonts/ (see README there); until then the system fallback is used. No network calls. */
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:local("IBM Plex Sans Arabic"),local("IBMPlexSansArabic-Regular"),url("../brand/fonts/IBMPlexSansArabic-Regular-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:local("IBM Plex Sans Arabic"),local("IBMPlexSansArabic-Regular"),url("../brand/fonts/IBMPlexSansArabic-Regular-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:local("IBM Plex Sans Arabic SemiBold"),local("IBMPlexSansArabic-SemiBold"),url("../brand/fonts/IBMPlexSansArabic-SemiBold-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:local("IBM Plex Sans Arabic SemiBold"),local("IBMPlexSansArabic-SemiBold"),url("../brand/fonts/IBMPlexSansArabic-SemiBold-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:local("IBM Plex Sans Arabic Bold"),local("IBMPlexSansArabic-Bold"),url("../brand/fonts/IBMPlexSansArabic-Bold-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:local("IBM Plex Sans Arabic Bold"),local("IBMPlexSansArabic-Bold"),url("../brand/fonts/IBMPlexSansArabic-Bold-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Jade pebble morning (D-071), minimalist pass (D-072). Tokens: brand/brand-board.html, design-system.md */
+/* ===== Semantic colour tokens (D-075). Components use ONLY these. Light = default; dark = [data-theme=dark] on <html>. Palette hexes live here and nowhere else. ===== */
+:root,[data-theme=light]{color-scheme:light;
+--bg:#E6E6E6;--surface:#F5F5F5;--surface-2:#E6E6E6;--surface-3:#F7F7F7;--field:#FFFFFF;
+--text:#262F23;--text-2:#465653;--text-accent:#404E3B;
+--line:#D0D7CC;--line-strong:#6C8480;--line-g:rgba(108,132,128,.5);
+--sel:#BAC8B1;--sel-soft:rgba(186,200,177,.5);--hover:rgba(64,78,59,.08);--hover-g:rgba(255,255,255,.6);--press:rgba(64,78,59,.16);
+--primary:rgba(64,78,59,.8);--primary-h:rgba(64,78,59,.9);--primary-a:rgba(38,47,35,.96);--on-primary:#FFFFFF;
+--primary-solid:#404E3B;--primary-solid-h:#303B2C;--primary-solid-a:#262F23;
+--secondary:rgba(186,200,177,.72);--secondary-h:rgba(208,218,201,.92);--secondary-a:#BAC8B1;--on-secondary:#404E3B;
+--inv:#F5F5F5;--inv-h:#FFFFFF;--inv-a:#E6E6E6;--on-inv:#404E3B;
+--track:rgba(186,200,177,.85);--thumb:#404E3B;--on-thumb:#FFFFFF;--track-hover:rgba(255,255,255,.4);--track-press:rgba(64,78,59,.14);
+--disabled-bg:rgba(64,78,59,.1);--disabled-text:rgba(64,78,59,.58);
+--glass-1:rgba(245,245,245,.62);--glass-2:rgba(245,245,245,.76);--chip:rgba(245,245,245,.8);
+--bar:rgba(64,78,59,.8);--on-bar:#FFFFFF;--bar-active:rgba(38,47,35,.34);--bar-hover:rgba(255,255,255,.16);
+--bar-track:rgba(38,47,35,.4);--bar-thumb:#F5F5F5;--on-bar-thumb:#404E3B;--ring-in-bar:#303B2C;--ring-out-bar:#FFFFFF;
+--g-edge:rgba(255,255,255,.3);--g-edge-t:rgba(255,255,255,.22);--g-hi:inset 0 1px 0 rgba(255,255,255,.5);
+--g-spec:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,0) 48px);
+--hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.5);--hi-press:inset 0 2px 4px rgba(38,47,35,.26);
+--p-shade:linear-gradient(180deg,rgba(38,47,35,0) 0,rgba(38,47,35,.14) 100%);--shadow:0 4px 16px rgba(38,47,35,.16);--scrim:rgba(38,47,35,.5);
+--plate:rgba(255,255,255,.94);--plate-2:rgba(245,245,245,.92);
+--ring-in:#F5F5F5;--ring-out:#404E3B;
+--good:#15803D;--on-good:#FFFFFF;--maint:#F0B323;--out:#B3261E;--st-ring:#FFFFFF;--maint-line:#5C4200;--maint-mark:#3D2C00;
+--e-bg:#FBEAE8;--e-ink:#8A1C15;--w-bg:#FDF3D8;--w-ink:#5C4200;--i-bg:#DFE3E2;
+--bar-solid:#404E3B;--logo-l:inline;--logo-d:none}
+[data-theme=dark]{color-scheme:dark;
+--bg:#151B14;--surface:#1E261C;--surface-2:#27311F;--surface-3:#2F3A2C;--field:#27311F;
+--text:#E6E6E6;--text-2:#B8C4B4;--text-accent:#BAC8B1;
+--line:#34413A;--line-strong:#6C8480;--line-g:rgba(255,255,255,.14);
+--sel:rgba(186,200,177,.2);--sel-soft:rgba(186,200,177,.12);--hover:rgba(255,255,255,.08);--hover-g:rgba(255,255,255,.1);--press:rgba(0,0,0,.28);
+--primary:rgba(186,200,177,.9);--primary-h:rgba(204,216,196,.96);--primary-a:#A3B398;--on-primary:#262F23;
+--primary-solid:#BAC8B1;--primary-solid-h:#CCD8C4;--primary-solid-a:#A3B398;
+--secondary:rgba(186,200,177,.16);--secondary-h:rgba(186,200,177,.22);--secondary-a:#3B4A37;--on-secondary:#E6E6E6;
+--inv:#BAC8B1;--inv-h:#CCD8C4;--inv-a:#A3B398;--on-inv:#262F23;
+--track:rgba(21,27,20,.45);--thumb:#BAC8B1;--on-thumb:#262F23;--track-hover:rgba(255,255,255,.1);--track-press:rgba(0,0,0,.28);
+--disabled-bg:rgba(186,200,177,.1);--disabled-text:rgba(230,230,230,.5);
+--glass-1:rgba(21,27,20,.72);--glass-2:rgba(21,27,20,.8);--chip:rgba(21,27,20,.84);
+--bar:rgba(30,38,28,.86);--on-bar:#E6E6E6;--bar-active:rgba(186,200,177,.22);--bar-hover:rgba(255,255,255,.1);
+--bar-track:rgba(21,27,20,.45);--bar-thumb:#BAC8B1;--on-bar-thumb:#262F23;--ring-in-bar:#151B14;--ring-out-bar:#BAC8B1;
+--g-edge:rgba(255,255,255,.14);--g-edge-t:rgba(255,255,255,.1);--g-hi:inset 0 1px 0 rgba(255,255,255,.12);
+--g-spec:linear-gradient(180deg,rgba(255,255,255,.08) 0,rgba(255,255,255,0) 48px);
+--hi-pri:inset 0 1px 0 rgba(255,255,255,.35);--hi-sec:inset 0 1px 0 rgba(255,255,255,.12);--hi-press:inset 0 2px 4px rgba(0,0,0,.4);
+--shadow:0 4px 16px rgba(0,0,0,.45);--scrim:rgba(0,0,0,.6);
+--plate:rgba(30,38,28,.94);--plate-2:rgba(30,38,28,.92);
+--ring-in:#151B14;--ring-out:#BAC8B1;
+--good:#22C55E;--on-good:#151B14;--maint:#F0B323;--out:#E5564B;
+--e-bg:#3A1F1C;--e-ink:#F5B5AE;--w-bg:#3A2F12;--w-ink:#F2D58A;--i-bg:#26322F;
+--bar-solid:#1E261C;--logo-l:none;--logo-d:inline}
+:root{--f:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--dur:.3s;
+/* wireframe tooling only (state bar), not product UI */--wf-bg:#262F23;--wf-btn:#404E3B;--wf-line:#6C8480;--wf-on:#FFFFFF;--wf-page:#CFD3D0;--wf-edge:#93A19A}
+[data-theme=dark]{--wf-page:#0C100B;--wf-edge:#34413A}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--wf-page);color:var(--text)}
+.wf{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:var(--wf-bg);color:var(--wf-on);font:13px/1.4 system-ui,sans-serif}
+.wf button,.wf select{font:inherit;min-height:30px;padding-inline:10px;border-radius:6px;border:1px solid var(--wf-line);background:var(--wf-btn);color:var(--wf-on);cursor:pointer}
+.wf button[aria-pressed=true]{background:var(--wf-on);color:var(--wf-bg)}.wf label{display:inline-flex;gap:6px;align-items:center}
+.stage{padding:20px;overflow:auto}
+.device{position:relative;margin-inline:auto;width:var(--w,375px);height:var(--h,720px);background:var(--bg);overflow:hidden;outline:1px solid var(--wf-edge);container-type:inline-size;font-family:var(--f)}
+html[lang=ar] .device{font-size:17px;line-height:1.7}html[lang=en] .device{font-size:16px;line-height:1.5}
+.note{max-width:980px;margin:0 auto 40px;padding:16px 24px;background:var(--surface);font:14px/1.6 system-ui,sans-serif;color:var(--text);text-align:start}
+.note h2{font-size:16px;margin:12px 0 4px}.note ul{margin:4px 0;padding-inline-start:20px}
+.keys [data-k]{outline:1px dashed var(--text-accent)}.keys [data-k]::after{content:" [" attr(data-k) "]";font:11px/1 monospace;color:var(--text-accent)}.keys .prop::after{content:" [+" attr(data-k) "]";color:var(--out)}
+/* viewport helpers. NOTE: .ph is the ICON class only; the phone and desktop helpers are .on-phone and .on-desk */
+@container (max-width:1023px){.on-desk{display:none!important}}@container (min-width:1024px){.on-phone{display:none!important}}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.3;font-size:1em}
+.sm{font-size:.85em}
+.ph{width:24px;height:24px;flex:none;fill:currentColor}
+.sy{width:20px;height:20px;flex:none}
+[dir=rtl] .flip{transform:scaleX(-1)}
+/* ===== Button kit, minimalist (D-072). Same block in every screen ===== */
+.btn{--bg:transparent;--bg-h:var(--hover);--bg-a:var(--press);--fx:0 0 0 0 transparent;--hi:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 24px;border:0;border-radius:999px;background-color:var(--bg);color:var(--text-accent);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:var(--fx),var(--hi);outline:2px solid transparent;outline-offset:3px;transition:background-color .15s var(--ease),box-shadow .15s var(--ease);-webkit-tap-highlight-color:transparent}
+.btn.pri{min-height:48px;color:var(--on-primary);--bg:var(--primary);--bg-h:var(--primary-h);--bg-a:var(--primary-a);--hi:var(--hi-pri);background-image:var(--p-shade)}
+.btn.sec{color:var(--on-secondary);--bg:var(--secondary);--bg-h:var(--secondary-h);--bg-a:var(--secondary-a);--hi:var(--hi-sec)}
+.btn.inv{color:var(--on-inv);--bg:var(--inv);--bg-h:var(--inv-h);--bg-a:var(--inv-a);--hi:0 0 0 0 transparent;background-image:none}
+.btn.ic{width:44px;height:44px;padding:0}
+.btn.bk{width:100%}
+.btn.is-focus,.btn:focus-visible{--fx:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+@media (hover:hover){.btn:hover{background-color:var(--bg-h)}}
+.btn:active{background-color:var(--bg-a);--hi:var(--hi-press)}
+.btn.btn[disabled],.btn.btn[aria-disabled=true]{--bg:var(--disabled-bg);--bg-h:var(--disabled-bg);--bg-a:var(--disabled-bg);--hi:0 0 0 0 transparent;background-image:none;color:var(--disabled-text);cursor:not-allowed}
+.btn[aria-busy=true]{pointer-events:none}
+.btn[aria-busy=true]::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:2px solid currentColor;border-inline-end-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Language switch = one glass container (D-074): one track, one sliding thumb */
+.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border-radius:999px;background:var(--seg-bg,var(--track));box-shadow:var(--g-hi);isolation:isolate}
+.seg::before{content:"";position:absolute;z-index:0;inset-block:3px;inset-inline-start:3px;inline-size:calc(50% - 3px);border-radius:999px;background:var(--seg-th,var(--thumb));box-shadow:var(--g-hi)}
+.seg:has(button:nth-child(2)[aria-pressed=true])::before{inset-inline-start:50%}
+.seg.s3::before{inline-size:calc((100% - 6px)/3)}
+.seg.s3:has(button:nth-child(2)[aria-pressed=true])::before{inset-inline-start:calc(3px + (100% - 6px)/3)}
+.seg.s3:has(button:nth-child(3)[aria-pressed=true])::before{inset-inline-start:calc(3px + (100% - 6px)*2/3)}
+.seg button{position:relative;z-index:1;min-height:32px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--seg-ink,var(--text-accent));font:inherit;font-size:.85em;font-weight:600;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:color .2s,background-color .15s;display:inline-flex;align-items:center;justify-content:center}
+.seg button .ph{width:20px;height:20px}
+.seg button::after{content:"";position:absolute;inset-block:-6px;inset-inline:0}
+.seg button[aria-pressed=true]{color:var(--seg-on,var(--on-thumb))}
+@media (hover:hover){.seg button[aria-pressed=false]:hover{background:var(--track-hover)}}
+.seg button[aria-pressed=false]:active{background:var(--track-press)}
+.seg button:focus-visible{box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.on-dark{--ring-in:var(--ring-in-bar);--ring-out:var(--ring-out-bar);--seg-bg:var(--bar-track);--seg-th:var(--bar-thumb);--seg-ink:var(--on-bar);--seg-on:var(--on-bar-thumb)}
+.ready .seg::before{transition:inset-inline-start .3s var(--ease)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.btn[aria-busy=true]::before{border-inline-end-color:currentColor;opacity:.6}}
+body.still *,body.still *::before,body.still *::after{transition:none!important;animation:none!important}
+/* ===== Liquid Glass layer (D-067, D-074): chrome only (header, tab bar, account popover). Steps, file pickers, progress and the report stay solid. ===== */
+:root{--g-blur:blur(18px) saturate(170%)}
+.hdr,.bnav{background:var(--g-spec),var(--glass-1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi)}
+.acc{background:var(--g-spec),var(--glass-2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi)}
+.tnav{background:var(--bar);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-block-end:1px solid var(--g-edge-t);box-shadow:var(--g-hi)}
+/* Fallback 1: no backdrop-filter. Fallback 2: reduced transparency. Same result in both themes: opaque surfaces, solid bar, solid primary, no wash, no highlight. */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root,[data-theme]{--glass-1:var(--surface);--glass-2:var(--surface);--chip:var(--surface);--bar:var(--bar-solid);--primary:var(--primary-solid);--primary-h:var(--primary-solid-h);--primary-a:var(--primary-solid-a);--secondary:var(--secondary-a);--secondary-h:var(--secondary-a);--g-spec:none;--p-shade:none;--g-hi:0 0 0 0 transparent;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-edge:var(--line);--g-edge-t:var(--line)}}
+@media (prefers-reduced-transparency:reduce){:root,[data-theme]{--glass-1:var(--surface);--glass-2:var(--surface);--chip:var(--surface);--bar:var(--bar-solid);--primary:var(--primary-solid);--primary-h:var(--primary-solid-h);--primary-a:var(--primary-solid-a);--secondary:var(--secondary-a);--secondary-h:var(--secondary-a);--g-spec:none;--p-shade:none;--g-hi:0 0 0 0 transparent;--hi-pri:0 0 0 0 transparent;--hi-sec:0 0 0 0 transparent;--g-blur:none;--g-edge:var(--line);--g-edge-t:var(--line)}}
+.gc .btn.ic{--bg-h:var(--hover-g);--bg-a:var(--press)}
+/* ===== page shell: the page scrolls under the glass chrome ===== */
+.app{--t:56px;--b:64px;height:100%;position:relative;overflow:hidden;background:var(--bg);color:var(--text)}
+.app.nob{--b:0px}
+@container (min-width:1024px){.app{--t:64px;--b:0px}}
+.pg{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}
+.hdr,.tnav,.bnav{position:absolute;inset-inline:0;z-index:6}
+.hdr,.tnav{inset-block-start:0}.bnav{inset-block-end:0}
+.hdr{display:flex;align-items:center;gap:8px;min-height:var(--t);padding-inline:16px 8px;border-block-end:1px solid var(--g-edge)}
+.hdr .bm{width:32px;height:32px;flex:none}.hdr .sp{flex:1}.hdr .seg,.hdr .btn{flex:none}
+.tnav{display:flex;align-items:center;gap:8px;min-height:var(--t);padding-inline:24px;color:var(--on-bar);--ring-in:var(--ring-in-bar);--ring-out:var(--ring-out-bar)}
+.tnav .brand{display:flex;align-items:center;gap:8px;font-weight:700;margin-inline-end:16px}
+.tnav .brand .bm{width:32px;height:32px}
+.tnav a.n{color:var(--on-bar);text-decoration:none;padding-inline:12px;min-height:44px;display:flex;align-items:center;border-radius:999px;white-space:nowrap;font-weight:600}
+.tnav a.n[aria-current]{background:var(--bar-active)}
+.tnav a.n:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.tnav .sp{flex:1}.tnav .btn.ic{color:var(--on-bar)}
+@media (hover:hover){.tnav .btn.ic:hover{--bg-h:var(--bar-hover)}}
+.bnav{display:flex;border-block-start:1px solid var(--g-edge)}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--b);color:var(--text);text-decoration:none;font-size:.85em;font-weight:600}
+.bnav a .ph{box-sizing:content-box;width:24px;height:24px;padding:4px 16px;border-radius:999px;transition:background-color .15s}
+.bnav a[aria-current] .ph{background:var(--track);color:var(--text-accent);box-shadow:var(--g-hi)}
+@media (hover:hover){.bnav a:not([aria-current]):hover .ph{background:var(--track-hover)}}
+.bnav a:active .ph{background:var(--track-press)}
+.bnav a:focus-visible{outline:2px solid transparent;box-shadow:inset 0 0 0 2px var(--ring-in),inset 0 0 0 4px var(--ring-out)}
+.bm.l{display:var(--logo-l)}.bm.d{display:var(--logo-d)}.tnav .bm.l{display:none}.tnav .bm.d{display:inline}
+.acc{position:absolute;z-index:7;inset-inline-end:8px;inset-block-start:calc(var(--t) + 8px);width:min(280px,calc(100% - 16px));padding:16px;border-radius:24px;color:var(--text);display:grid;gap:16px}
+.acc h2{color:var(--text)}.acc .seg{justify-self:stretch}
+.acc .who{display:flex;gap:16px;align-items:center}
+.acc .av{width:48px;height:48px;border-radius:50%;background:var(--track);color:var(--text-accent);display:grid;place-items:center;flex:none}
+.acc .who b{display:block;color:var(--text);overflow-wrap:anywhere}
+.acc .who small{display:block;font-size:.85em;color:var(--text)}
+.acc .fl{display:grid;gap:8px}
+.acc .lbl{font-size:.85em;font-weight:600;color:var(--text)}
+.acc .seg.s3 button{flex-direction:column;gap:0;min-height:56px;padding:6px 4px;line-height:1.3;white-space:nowrap}
+.acc .seg.s3 button .ck{position:absolute;inset-block-start:4px;inset-inline-end:6px;width:14px;height:14px;display:none}
+.acc .seg.s3 button[aria-pressed=true] .ck{display:block}
+.main{padding:calc(var(--t) + 16px) 16px calc(var(--b) + 32px)}
+@container (min-width:1024px){.main{max-width:1040px;margin-inline:auto;padding:calc(var(--t) + 32px) 32px 48px}}
+.ttl{font-size:1.25em;margin-block-end:16px}
+/* ===== shared components ===== */
+.hint{color:var(--text-2);font-size:.85em;margin:4px 0 0}
+.ban{display:flex;gap:8px;align-items:flex-start;padding:8px 16px;border-radius:16px;margin-block:8px}
+.ban.w{background:var(--w-bg);color:var(--w-ink)}.ban.e{background:var(--e-bg);color:var(--e-ink)}.ban.i{background:var(--i-bg);color:var(--text)}.ban p{margin:0}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{text-align:start;padding:8px 16px;border-block-end:1px solid var(--line);vertical-align:middle}
+.tbl tbody tr:last-child td{border-block-end:0}.tbl tbody tr:hover{background:var(--sel-soft)}
+.tbl th{background:var(--surface-2);color:var(--text-2);font-size:.85em;font-weight:600}
+.cd{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:16px;color:var(--text)}
+/* ===== 09 import ===== */
+.stp{list-style:none;margin:0 0 24px;padding:0;display:flex;align-items:center;gap:8px}
+.stp li{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;color:var(--text-2);font-weight:600;font-size:.85em}
+.stp li.l3{flex:0 1 auto}
+.stp li:not(.l3)::after{content:"";flex:1;min-width:8px;height:2px;border-radius:1px;background:var(--line-strong)}
+.stp .n{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line-strong);background:var(--surface);color:var(--text);font-weight:700}
+.stp .n .ph{width:20px;height:20px}
+.stp li[aria-current=step]{color:var(--text)}
+.stp li[aria-current=step] .n{background:var(--primary-solid);border-color:var(--primary-solid);color:var(--on-primary)}
+.stp li.done{color:var(--text)}.stp li.done .n{background:var(--sel);border-color:var(--sel);color:var(--text)}
+.stp .tx{white-space:nowrap}
+.slot{display:grid;gap:8px;margin-block-end:24px}.slot>.lb{font-weight:600;color:var(--text)}
+.tpl{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-block-end:24px;padding-block-end:24px;border-block-end:1px solid var(--line)}
+.tpl .tt{flex:1 1 12em;min-width:0}.tpl .tt b{display:block}
+.file{display:flex;align-items:center;gap:16px;min-height:64px;padding-block:8px;padding-inline:16px 8px;border-radius:16px;background:var(--surface-2);color:var(--text)}
+.file>.ph{color:var(--text-accent)}.file .grow{flex:1;min-width:0}.file .grow>*{display:block;overflow-wrap:anywhere}.file small{color:var(--text-2);font-size:.85em}
+.pick{overflow:hidden}.pick input{position:absolute;inset:0;inline-size:100%;block-size:100%;opacity:0;cursor:pointer}
+.pick:has(input:focus-visible){--fx:0 0 0 2px var(--ring-in),0 0 0 5px var(--ring-out)}
+.meter{display:grid;gap:8px;margin-block-end:24px}.meter .tp{display:flex;justify-content:space-between;gap:16px;font-size:.85em;color:var(--text-2);font-weight:600}
+.prog{block-size:12px;border-radius:999px;background:var(--surface-2);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.prog.thin{block-size:8px}
+.prog span{display:block;block-size:100%;border-radius:inherit;background:var(--primary-solid);transition:inline-size .4s var(--ease)}
+.go{display:grid;gap:8px;justify-items:start}.go .btn{width:100%}.go .hint{margin:0}
+@container (min-width:1024px){.go .btn{width:auto;min-width:240px}}
+.run{display:grid;gap:16px}.run p{margin:0}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-block:16px}
+@container (min-width:1024px){.sum{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.sum>div{padding:16px;border-radius:16px;background:var(--surface-2);display:grid;gap:4px}
+.sum b{font-size:1.25em;font-variant-numeric:tabular-nums;line-height:1.2}
+.sum .lbl{display:flex;gap:8px;align-items:center;font-size:.85em;font-weight:600;color:var(--text)}.sum .lbl .ph{width:20px;height:20px;color:var(--text-accent)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-block:8px 24px}
+.res{display:inline-flex;gap:8px;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;font-weight:600;font-size:.85em;white-space:nowrap}
+.res .ph{width:20px;height:20px}
+.res.ok{background:var(--sel-soft);color:var(--text)}.res.nb{background:var(--w-bg);color:var(--w-ink)}.res.dp{background:var(--i-bg);color:var(--text)}.res.rj{background:var(--e-bg);color:var(--e-ink)}
+.rrows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rrows li{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);display:grid;gap:8px}
+.rrows .top{display:flex;justify-content:space-between;align-items:center;gap:8px}.rrows small{color:var(--text-2);font-size:.85em}
+.sec-h{margin-block:24px 8px}
+/* no-permission block (same as 13) */
+.center{min-height:100%;display:grid;place-items:center;padding:24px 16px}
+.nope{width:min(100%,480px);background:var(--surface);border-radius:24px;padding:32px 24px;display:grid;justify-items:center;gap:16px;text-align:center}
+.nope .badge{width:72px;height:72px;border-radius:50%;background:var(--surface-2);color:var(--text-accent);display:grid;place-items:center}
+.nope h1{font-size:1.25em;color:var(--text)}
+.nope p{margin:0;color:var(--text-2);max-width:32em}
+.nope .btn{margin-block-start:8px}
+@container (max-width:1023px){.nope .btn{width:100%}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<!-- Icon sprite: Phosphor Icons, Regular weight (MIT), the official SVGs from brand/icons/sprite.svg. Filled paths: fill is currentColor, no stroke. Only the icons this screen uses. -->
+<symbol id="ph-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
+<symbol id="ph-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+<symbol id="ph-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
+<symbol id="ph-map-pin" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol>
+<symbol id="ph-map-trifold" viewBox="0 0 256 256"><path d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM104,52.94l48,24V203.06l-48-24ZM40,62.25l48-12v127.5l-48,12Zm176,131.5-48,12V78.25l48-12Z"/></symbol>
+<symbol id="ph-user" viewBox="0 0 256 256"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></symbol>
+<symbol id="ph-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="ph-stack" viewBox="0 0 256 256"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></symbol>
+<symbol id="ph-x-circle" viewBox="0 0 256 256"><path d="M165.66,101.66,139.31,128l26.35,26.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+<symbol id="ph-image" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z"/></symbol>
+<symbol id="ph-upload-simple" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z"/></symbol>
+<symbol id="ph-download-simple" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol>
+<symbol id="ph-file-csv" viewBox="0 0 256 256"><path d="M48,180c0,11,7.18,20,16,20a14.24,14.24,0,0,0,10.22-4.66A8,8,0,0,1,85.78,206.4,30.06,30.06,0,0,1,64,216c-17.65,0-32-16.15-32-36s14.35-36,32-36a30.06,30.06,0,0,1,21.78,9.6,8,8,0,0,1-11.56,11.06A14.24,14.24,0,0,0,64,160C55.18,160,48,169,48,180Zm79.6-8.69c-4-1.16-8.14-2.35-10.45-3.84-1.25-.81-1.23-1-1.12-1.9a4.57,4.57,0,0,1,2-3.67c4.6-3.12,15.34-1.73,19.82-.56A8,8,0,0,0,142,145.86c-2.12-.55-21-5.22-32.84,2.76a20.58,20.58,0,0,0-9,14.95c-2,15.88,13.65,20.41,23,23.11,12.06,3.49,13.12,4.92,12.78,7.59-.31,2.41-1.26,3.34-2.14,3.93-4.6,3.06-15.17,1.56-19.55.36A8,8,0,0,0,109.94,214a61.34,61.34,0,0,0,15.19,2c5.82,0,12.3-1,17.49-4.46a20.82,20.82,0,0,0,9.19-15.23C154,179,137.49,174.17,127.6,171.31Zm83.09-26.84a8,8,0,0,0-10.23,4.84L188,184.21l-12.47-34.9a8,8,0,0,0-15.07,5.38l20,56a8,8,0,0,0,15.07,0l20-56A8,8,0,0,0,210.69,144.47ZM216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88Zm-27.31-8L160,51.31V80Z"/></symbol>
+<symbol id="ph-file-xls" viewBox="0 0 256 256"><path d="M156,208a8,8,0,0,1-8,8H120a8,8,0,0,1-8-8V152a8,8,0,0,1,16,0v48h20A8,8,0,0,1,156,208ZM92.65,145.49a8,8,0,0,0-11.16,1.86L68,166.24,54.51,147.35a8,8,0,1,0-13,9.3L58.17,180,41.49,203.35a8,8,0,0,0,13,9.3L68,193.76l13.49,18.89a8,8,0,0,0,13-9.3L77.83,180l16.68-23.35A8,8,0,0,0,92.65,145.49Zm98.94,25.82c-4-1.16-8.14-2.35-10.45-3.84-1.25-.82-1.23-1-1.12-1.9a4.54,4.54,0,0,1,2-3.67c4.6-3.12,15.34-1.72,19.82-.56a8,8,0,0,0,4.07-15.48c-2.11-.55-21-5.22-32.83,2.76a20.58,20.58,0,0,0-8.95,14.95c-2,15.88,13.65,20.41,23,23.11,12.06,3.49,13.12,4.92,12.78,7.59-.31,2.41-1.26,3.33-2.15,3.93-4.6,3.06-15.16,1.55-19.54.35A8,8,0,0,0,173.93,214a60.63,60.63,0,0,0,15.19,2c5.82,0,12.3-1,17.49-4.46a20.81,20.81,0,0,0,9.18-15.23C218,179,201.48,174.17,191.59,171.31ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,1,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.68L160,51.31Z"/></symbol>
+<symbol id="ph-warning-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></symbol>
+<symbol id="ph-sun" viewBox="0 0 256 256"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
+<symbol id="ph-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+<symbol id="ph-sign-out" viewBox="0 0 256 256"><path d="M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z"/></symbol>
+<symbol id="ph-desktop" viewBox="0 0 256 256"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24h72v16H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V200h72a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40ZM48,56H208a8,8,0,0,1,8,8v80H40V64A8,8,0,0,1,48,56ZM208,184H48a8,8,0,0,1-8-8V160H216v16A8,8,0,0,1,208,184Z"/></symbol>
+<!-- brand mark and its dark-bar variant -->
+<symbol id="ph-house" viewBox="0 0 256 256"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></symbol>
+<symbol id="ph-lock-key" viewBox="0 0 256 256"><path d="M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol>
+<symbol id="mark" viewBox="0 0 64 64"><defs><linearGradient id="ga-t6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E7252"/><stop offset="1" stop-color="#404E3B"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ga-t6)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z" fill="#F5F5F5"/><g fill="#404E3B"><rect x="23" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="33.5" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="23" y="28" width="7.5" height="7.5" rx="2"/></g><rect x="33.5" y="28" width="7.5" height="7.5" rx="2" fill="#7B9669"/></symbol>
+<symbol id="mark-d" viewBox="0 0 64 64"><defs><linearGradient id="ga-t6d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5F5F5"/><stop offset="1" stop-color="#E6E6E6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ga-t6d)"/><path d="M32 57C32 57 15 41 15 26.5a17 17 0 0 1 34 0C49 41 32 57 32 57Z" fill="#262F23"/><g fill="#F5F5F5"><rect x="23" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="33.5" y="17.5" width="7.5" height="7.5" rx="2"/><rect x="23" y="28" width="7.5" height="7.5" rx="2"/></g><rect x="33.5" y="28" width="7.5" height="7.5" rx="2" fill="#7B9669"/></symbol>
+</svg>
+
+<div class="wf" dir="ltr"><b>09 Import from CSV</b>
+<button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
+<button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
+<label>Role <select data-sel="role"><option value="de">Data Entry (de1)</option><option value="de2">Data Entry, geofenced (de2)</option><option value="admin">System Administrator</option><option value="viewer">Viewer (no permission)</option></select></label>
+<label>State <select data-sel="state"><option value="default">Start: nothing chosen</option><option value="ready">CSV + photos chosen</option><option value="uploading">Uploading</option><option value="processing">Import in progress</option><option value="report">Report</option><option value="invalid">File refused</option><option value="failed">Upload interrupted</option></select></label>
+<button type="button" data-go="acct" data-acct aria-expanded="false">Account menu (theme switch)</button>
+<label>Theme <select data-sel="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label><input type="checkbox" id="keys"> Show text keys</label>
+<label><input type="checkbox" id="mo" checked> Play transitions</label></div>
+
+<div class="stage"><div class="device"><div class="app" id="app">
+
+<nav class="tnav on-desk on-dark" data-al="nav.main">
+ <span class="brand"><svg class="bm d" style="width:32px;height:32px" aria-hidden="true"><use href="#mark-d"/></svg><span data-k="app.name"></span></span>
+ <a class="n" href="06-map.html" data-k="nav.map"></a>
+ <a class="n" href="03-asset-list.html" data-k="nav.assets"></a>
+ <a class="n" href="09-import.html" data-ro="admin de de2" aria-current="page" data-k="action.import"></a>
+ <a class="n" href="07-categories.html" data-ro="admin de de2" data-k="nav.categories"></a>
+ <a class="n" href="08-dashboard.html" data-ro="admin" data-k="dashboard"></a>
+ <a class="n" href="10-users.html" data-ro="admin" data-k="users"></a>
+ <a class="n" href="11-deleted-assets.html" data-ro="admin" data-k="deleted_assets"></a>
+ <span class="sp"></span>
+ <a class="btn pri inv" href="05-asset-form.html" data-ro="admin de de2"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
+ <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
+ <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
+</nav>
+<header class="hdr on-phone">
+ <svg class="bm l" role="img" data-al="app.name"><use href="#mark"/></svg>
+ <svg class="bm d" role="img" data-al="app.name"><use href="#mark-d"/></svg>
+ <span class="sp"></span>
+ <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
+ <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
+</header>
+<div class="acc" id="acc" role="dialog" aria-labelledby="acch" hidden>
+ <div class="who"><span class="av"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><div>
+  <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="de">خالد الدوسري</bdi><bdi data-ro="de2">فهد الغامدي</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
+  <small><bdi dir="ltr" data-ro="admin">admin1</bdi><bdi dir="ltr" data-ro="de">de1</bdi><bdi dir="ltr" data-ro="de2">de2</bdi><bdi dir="ltr" data-ro="viewer">viewer1</bdi> <span data-ro="admin" data-k="role.admin"></span><span data-ro="de de2" data-k="role.data_entry"></span><span data-ro="viewer" data-k="role.viewer"></span></small></div></div>
+ <div class="fl"><span class="lbl" data-k="theme.label"></span>
+  <div class="seg s3" role="group" data-al="theme.label" data-test="theme-switch">
+   <button type="button" data-s="theme:system"><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg><span data-k="theme.system"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
+   <button type="button" data-s="theme:light"><svg class="ph" aria-hidden="true"><use href="#ph-sun"/></svg><span data-k="theme.light"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
+   <button type="button" data-s="theme:dark"><svg class="ph" aria-hidden="true"><use href="#ph-moon"/></svg><span data-k="theme.dark"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
+  </div></div>
+ <div class="fl"><span class="lbl" data-k="lang.switch"></span>
+  <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div></div>
+ <a class="btn sec bk" href="01-login.html" data-test="logout"><svg class="ph flip" aria-hidden="true"><use href="#ph-sign-out"/></svg><span data-k="action.logout"></span></a>
+</div>
+
+<div class="pg"><main class="main" data-ro="viewer" data-test="no-permission"><div class="center"><section class="nope" data-test="forbidden" role="alert" aria-labelledby="fh"><span class="badge" aria-hidden="true"><svg class="ph" style="width:32px;height:32px" aria-hidden="true"><use href="#ph-lock-key"/></svg></span><h1 id="fh" data-k="forbidden.title"></h1><p data-k="msg.forbidden"></p><a class="btn pri" href="06-map.html" data-test="back-home"><svg class="ph" aria-hidden="true"><use href="#ph-house"/></svg><span data-k="action.go_home"></span></a></section></div></main><main class="main" data-ro="admin de de2">
+ <h1 class="ttl" data-k="import_csv"></h1>
+
+ <!-- progress of the whole flow: upload, check, report (a real sequence) -->
+ <ol class="stp" data-al="import.steps" data-test="import-steps">
+  <li data-st="default ready invalid failed uploading" aria-current="step"><span class="n" data-n="1"></span><span class="tx" data-k="import.step_upload"></span></li>
+  <li data-st="processing" class="done"><span class="n"><svg class="ph" aria-hidden="true"><use href="#ph-check"/></svg></span><span class="tx" data-k="import.step_upload"></span></li>
+  <li data-st="report" class="done"><span class="n"><svg class="ph" aria-hidden="true"><use href="#ph-check"/></svg></span><span class="tx" data-k="import.step_upload"></span></li>
+  <li data-st="default ready invalid failed uploading"><span class="n" data-n="2"></span><span class="tx" data-k="import.step_check"></span></li>
+  <li data-st="processing" aria-current="step"><span class="n" data-n="2"></span><span class="tx" data-k="import.step_check"></span></li>
+  <li data-st="report" class="done"><span class="n"><svg class="ph" aria-hidden="true"><use href="#ph-check"/></svg></span><span class="tx" data-k="import.step_check"></span></li>
+  <li class="l3" data-st="default ready invalid failed uploading processing"><span class="n" data-n="3"></span><span class="tx" data-k="import.step_report"></span></li>
+  <li class="l3" data-st="report" aria-current="step"><span class="n" data-n="3"></span><span class="tx" data-k="import.step_report"></span></li>
+ </ol>
+
+ <!-- STEP 1: choose and upload -->
+ <section class="cd" data-st="default ready invalid failed" data-al="import.step_upload">
+  <div class="ban e" role="alert" data-st="invalid"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.import_file_invalid" data-a='{"reason":["العمود latitude غير موجود","missing column latitude"]}' data-test="state-error"></p></div>
+  <div class="ban e" role="alert" data-st="failed"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.upload_failed" data-test="state-error"></p></div>
+
+  <div class="tpl">
+   <span class="tt"><b data-k="import.template"></b><span class="hint" style="display:block" data-k="import.template_hint"></span></span>
+   <a class="btn sec" href="#" download data-test="download-template"><svg class="ph" aria-hidden="true"><use href="#ph-file-xls"/></svg><span data-k="action.download_template"></span></a>
+  </div>
+
+  <div class="slot">
+   <span class="lb req-l" data-k="import.csv_label"></span>
+   <span class="hint" style="margin:0" data-k="import.step2_hint"></span>
+   <label class="btn sec pick" data-st="default" data-test="choose-csv"><svg class="ph" aria-hidden="true"><use href="#ph-file-csv"/></svg><span data-k="import.choose_csv"></span><input type="file" accept=".csv,text/csv"></label>
+   <div class="file" data-st="ready invalid failed" data-test="file-csv"><svg class="ph" aria-hidden="true"><use href="#ph-file-csv"/></svg><span class="grow"><bdi dir="ltr">survey_dammam_dec.csv</bdi><small data-k="import.size_mb" data-a='{"mb":2.1}'></small></span><button class="btn ic" data-go="default" data-al="action.remove"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
+  </div>
+
+  <div class="slot">
+   <span class="lb" data-k="import.photos_label"></span>
+   <span class="hint" style="margin:0" data-k="import.step3_hint"></span>
+   <label class="btn sec pick" data-st="default" data-test="choose-photos"><svg class="ph" aria-hidden="true"><use href="#ph-image"/></svg><span data-k="import.choose_photos"></span><input type="file" accept=".jpg,.jpeg,.png,.zip" multiple></label>
+   <div class="file" data-st="ready invalid failed" data-test="file-photos"><svg class="ph" aria-hidden="true"><use href="#ph-image"/></svg><span class="grow"><span data-k="import.photos_chosen" data-a='{"n":24,"mb":86}'></span><small data-k="import.photos_hint"></small></span><button class="btn ic" data-al="action.remove"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
+  </div>
+
+  <div class="meter" data-st="ready invalid failed"><div class="tp"><span data-k="import.total" data-a='{"mb":88}'></span></div><div class="prog thin" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="500" data-al="import.total_label"><span style="inline-size:17.6%"></span></div></div>
+
+  <!-- primary action first, so it sits on the start side (D-076) -->
+  <div class="go">
+   <button class="btn pri" disabled data-st="default" data-test="import-start"><svg class="ph" aria-hidden="true"><use href="#ph-upload-simple"/></svg><span data-k="action.import"></span></button>
+   <p class="hint" data-st="default" data-k="import.need_csv"></p>
+   <button class="btn pri" data-st="ready invalid failed" data-go="uploading" data-test="import-start"><svg class="ph" aria-hidden="true"><use href="#ph-upload-simple"/></svg><span data-k="action.import"></span></button>
+  </div>
+ </section>
+
+ <!-- STEP 1 (running) and STEP 2: progress. Nothing else to do on the page; no time-out in the UI. -->
+ <section class="cd run" data-st="uploading processing" aria-live="polite" data-test="import-progress">
+  <div class="file"><svg class="ph" aria-hidden="true"><use href="#ph-file-csv"/></svg><span class="grow"><bdi dir="ltr">survey_dammam_dec.csv</bdi><small data-k="import.photos_chosen" data-a='{"n":24,"mb":86}'></small></span></div>
+  <div data-st="uploading"><div class="prog" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" data-al="import.step_upload"><span style="inline-size:45%"></span></div><p style="margin-block-start:8px;font-weight:600" data-k="import.uploading" data-a='{"p":45}'></p></div>
+  <div data-st="processing"><div class="prog" role="progressbar" aria-valuenow="1200" aria-valuemin="0" aria-valuemax="10000" data-al="import.step_check"><span style="inline-size:12%"></span></div><p style="margin-block-start:8px;font-weight:600" data-k="import.in_progress"></p><p class="hint" data-k="import.rows_done" data-a='{"done":1200,"total":10000}'></p></div>
+  <p class="hint" data-k="import.keep_open"></p>
+ </section>
+
+ <!-- STEP 3: report -->
+ <section data-st="report" aria-labelledby="rh" data-test="import-report">
+  <div class="cd">
+   <h2 id="rh" data-k="import_report"></h2>
+   <p class="hint"><bdi dir="ltr">survey_dammam_dec.csv</bdi> · <span data-t="2026-12-10T15:40:00+03:00" data-m="time"></span></p>
+   <div class="sum">
+    <div data-test="count-saved"><span class="lbl"><svg class="ph" aria-hidden="true"><use href="#ph-check"/></svg><span data-k="import.saved"></span></span><b data-n="3"></b></div>
+    <div data-test="count-nearby"><span class="lbl"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg><span data-k="import.saved_nearby_label"></span></span><b data-n="1"></b></div>
+    <div data-test="count-duplicate"><span class="lbl"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg><span data-k="import.duplicate_label"></span></span><b data-n="1"></b></div>
+    <div data-test="count-rejected"><span class="lbl"><svg class="ph" aria-hidden="true"><use href="#ph-x-circle"/></svg><span data-k="import.rejected"></span></span><b data-ro="!de2" data-n="2"></b><b data-ro="de2" data-n="3"></b></div>
+    <div data-test="count-unused"><span class="lbl"><svg class="ph" aria-hidden="true"><use href="#ph-image"/></svg><span data-k="import.unused_label"></span></span><b data-n="1"></b></div>
+   </div>
+   <div class="acts">
+    <a class="btn pri" href="03-asset-list.html" data-test="view-assets"><span data-k="import.go_assets"></span></a>
+    <a class="btn sec" href="#" download data-test="download-report"><svg class="ph" aria-hidden="true"><use href="#ph-download-simple"/></svg><span data-k="action.download_report"></span></a>
+    <button class="btn" data-go="default"><span data-k="import.another"></span></button>
+   </div>
+   <h3 class="sec-h" data-k="import.rows_to_check"></h3>
+
+   <!-- phone: stacked rows -->
+   <ul class="rrows on-phone">
+    <li data-test="report-row"><span class="top"><b data-k="import.row" data-a='{"n":3}'></b><span class="res nb"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg><span data-k="import.saved_nearby_label"></span></span></span><span data-k="import.saved_nearby" data-a='{"asset_numbers":"GA-000010"}'></span><small><span data-k="asset.number"></span>: <bdi dir="ltr" data-d="GA-000126"></bdi></small></li>
+    <li data-test="report-row"><span class="top"><b data-k="import.row" data-a='{"n":5}'></b><span class="res dp"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg><span data-k="import.duplicate_label"></span></span></span><span data-k="import.duplicate" data-a='{"asset_number":"GA-000010"}'></span></li>
+    <li data-test="report-row"><span class="top"><b data-k="import.row" data-a='{"n":6}'></b><span class="res rj"><svg class="ph" aria-hidden="true"><use href="#ph-x-circle"/></svg><span data-k="import.rejected"></span></span></span><span data-k="import.unknown_category"></span></li>
+    <li data-test="report-row" data-ro="de2"><span class="top"><b data-k="import.row" data-a='{"n":7}'></b><span class="res rj"><svg class="ph" aria-hidden="true"><use href="#ph-x-circle"/></svg><span data-k="import.rejected"></span></span></span><span data-k="import.outside_districts"></span></li>
+    <li data-test="report-row"><span class="top"><b data-k="import.row" data-a='{"n":8}'></b><span class="res rj"><svg class="ph" aria-hidden="true"><use href="#ph-x-circle"/></svg><span data-k="import.rejected"></span></span></span><span data-k="import.photo_missing" data-a='{"file":"pole8.jpg"}'></span></li>
+   </ul>
+   <!-- desktop: table (solid) -->
+   <div class="tw on-desk"><table class="tbl">
+    <thead><tr><th data-k="import.col_row"></th><th data-k="import.col_result"></th><th data-k="import.col_reason"></th><th data-k="asset.number"></th></tr></thead>
+    <tbody>
+     <tr data-test="report-row"><td data-n="3"></td><td><span class="res nb"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg><span data-k="import.saved_nearby_label"></span></span></td><td data-k="import.saved_nearby" data-a='{"asset_numbers":"GA-000010"}'></td><td><bdi dir="ltr" data-d="GA-000126"></bdi></td></tr>
+     <tr data-test="report-row"><td data-n="5"></td><td><span class="res dp"><svg class="ph" aria-hidden="true"><use href="#ph-stack"/></svg><span data-k="import.duplicate_label"></span></span></td><td data-k="import.duplicate" data-a='{"asset_number":"GA-000010"}'></td><td></td></tr>
+     <tr data-test="report-row"><td data-n="6"></td><td><span class="res rj"><svg class="ph" aria-hidden="true"><use href="#ph-x-circle"/></svg><span data-k="import.rejected"></span></span></td><td data-k="import.unknown_category"></td><td></td></tr>
+     <tr data-test="report-row" data-ro="de2"><td data-n="7"></td><td><span class="res rj"><svg class="ph" aria-hidden="true"><use href="#ph-x-circle"/></svg><span data-k="import.rejected"></span></span></td><td data-k="import.outside_districts"></td><td></td></tr>
+     <tr data-test="report-row"><td data-n="8"></td><td><span class="res rj"><svg class="ph" aria-hidden="true"><use href="#ph-x-circle"/></svg><span data-k="import.rejected"></span></span></td><td data-k="import.photo_missing" data-a='{"file":"pole8.jpg"}'></td><td></td></tr>
+    </tbody></table></div>
+  </div>
+ </section>
+</main></div>
+
+<nav class="bnav on-phone" data-al="nav.main">
+ <a href="06-map.html"><svg class="ph" aria-hidden="true"><use href="#ph-map-trifold"/></svg><span data-k="nav.map"></span></a>
+ <a href="03-asset-list.html"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg><span data-k="nav.assets"></span></a>
+ <a href="02-home-navigation.html#state=more" aria-current="page"><svg class="ph" aria-hidden="true"><use href="#ph-list"/></svg><span data-k="nav.more"></span></a>
+</nav>
+
+</div></div></div>
+
+<section class="note" dir="ltr">
+<h2>Screen note: 09 Import from CSV (Step B2: Liquid Glass identity, light and dark)</h2>
+<ul>
+<li><b>Stories:</b> US-033 (download the Excel template), US-034 (upload a CSV; whole-file refusal <code>msg.import_file_invalid</code> with the reason), US-035 (duplicates skipped, nearby rows saved and flagged), US-049 (photos as several images or one ZIP; total at most 500 MB, with a meter; <code>import.photo_missing</code> / <code>photo_type</code> / <code>photo_size</code>; unused photos counted), US-050 (in progress until done, without a time-out; report with counts and the non-plain rows; row number with the header as row 1; rows stack on a phone; <code>msg.upload_failed</code>), US-036 Should (Download report), US-040 (geofenced user: <code>import.outside_districts</code>, shown with the role "de2").</li>
+<li><b>Roles:</b> System Administrator and Data Entry (geofenced or not). A Viewer has no menu item, and the URL shows the no-permission page (13).</li>
+<li><b>Flow (a real sequence, so numbered):</b> a three-step indicator, Upload, Check, Report. Step 1 holds the template download, the CSV slot, the optional photos or ZIP slot, a total-size meter and the one primary action, Import (disabled until a CSV is chosen; the reason is printed under it). While files go up, step 1 shows the upload percentage; step 2 shows "Import in progress" with rows done of total (the exact mechanism is Phase 03); step 3 is the report. Done steps show a check mark, the current one is filled Forest, and each is also named in text. The page says "keep this page open"; there is no cancel and no time-out in the UI.</li>
+<li><b>One primary action:</b> Import (prominent Forest pill, first in its row so it sits on the start side, D-076; full width on a phone). In the report the primary is View assets, with Download report as secondary and Import another file as a text button (US-036 is Should).</li>
+<li><b>Template:</b> the Excel template button uses the Phosphor <code>file-xls</code> icon (secondary pill). File pickers are secondary pills with a native file input stretched over them, so they are keyboard-focusable and show the double focus ring.</li>
+<li><b>Report:</b> five counts (Saved, Saved - nearby, Duplicate, Rejected, Unused photos) with one icon each, then only the rows that need a look: row number, result (icon plus label in a tinted pill, never colour alone), the reason in the UI language, and the asset number when one was created. Result icons are monochrome and deliberately different from the status shapes (check, map pin, stack, x-circle, image), so "Saved" is never confused with "Good condition". Reasons and file names are shown as plain text. Phone: stacked rows; desktop: a solid table.</li>
+<li><b>Labels:</b> the glossary keys <code>import.saved_nearby</code> and <code>import.duplicate</code> include the asset number, so the short result labels, the step names and the column names are proposed keys (marked +).</li>
+<li><b>Open question:</b> an admin may open any import report (A-01), but no story lists past imports. In this design a report is reached right after its import (or by its link). See HO-004b2.</li>
+<li><b>Test hooks:</b> <code>data-test</code> = <code>import-steps</code>, <code>download-template</code>, <code>choose-csv</code>, <code>choose-photos</code>, <code>file-csv</code>, <code>file-photos</code>, <code>import-start</code>, <code>import-progress</code>, <code>import-report</code>, <code>count-saved</code>, <code>count-nearby</code>, <code>count-duplicate</code>, <code>count-rejected</code>, <code>count-unused</code>, <code>report-row</code>, <code>view-assets</code>, <code>download-report</code>, <code>state-error</code> (the message under the file slot for <code>msg.import_file_invalid</code> and for <code>msg.upload_failed</code>). The no-permission block for a Viewer URL is the same as page 13 (lock icon, <code>msg.forbidden</code>, one Back to home action). Layout helpers: <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
+<li><b>Glass (D-067, D-074):</b> only the header, tab bar, desktop bar and account popover are glass. The steps, file pickers, progress bars, counts and the report are on solid surfaces because they are working content. Nothing animates except the progress fill (a 0.4 s width change that stops under reduced motion). Fallback: opaque surfaces and a solid Forest bar and primary.</li>
+<li><b>Light and dark (D-075):</b> semantic tokens only (same block as 06-map). The account button opens the System / Light / Dark switch. The progress fill and the current step use <code>--primary-solid</code> (Forest in light, Pale jade in dark).</li>
+<li><b>Icons:</b> Phosphor Regular from <code>brand/icons/sprite.svg</code> (<code>file-xls</code>, <code>file-csv</code>, <code>upload-simple</code>, <code>download-simple</code>, <code>image</code>, <code>check</code>, <code>map-pin</code>, <code>stack</code>, <code>x-circle</code>, <code>warning-circle</code>, <code>x</code>, plus the shell icons). No emoji.</li>
+<li><b>Type:</b> sizes 1.25em (title, counts), 1em, 0.85em. Spacing on an 8 px grid.</li>
+</ul>
+</section>
+
+<script>
+const K={'+forbidden.title':['لا يمكنك فتح هذه الصفحة','You can’t open this page'],'+action.go_home':['العودة إلى الرئيسية','Back to home'],
+'+lang.switch':['اللغة','Language'],'+theme.label':['المظهر','Theme'],'+theme.system':['تلقائي','System'],'role.admin':['مدير النظام','System Administrator'],'role.data_entry':['مستخدم إدخال البيانات','Data Entry user'],'role.viewer':['مستخدم الاستعراض','Viewer'],'+action.logout':['تسجيل الخروج','Log out'],'msg.forbidden':['ليست لديك صلاحية لتنفيذ هذا الإجراء.','You don\'t have permission to do this.'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
+'+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.more':['المزيد','More'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],
+'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],
+'import_csv':['استيراد من ملف CSV','Import from CSV'],'import_report':['تقرير الاستيراد','Import report'],'action.download_template':['تنزيل قالب Excel','Download Excel template'],'action.download_report':['تنزيل التقرير','Download report'],'action.remove':['إزالة','Remove'],
+'asset.number':['رقم الأصل','Asset number'],
+'+import.steps':['خطوات الاستيراد','Import steps'],'+import.step_upload':['الرفع','Upload'],'+import.step_check':['الفحص','Check'],'+import.step_report':['التقرير','Report'],
+'+import.template':['قالب Excel','Excel template'],'+import.template_hint':['املأ القالب في Excel ثم احفظه بصيغة CSV. تعليمات الحفظ داخل القالب.','Fill in the template in Excel, then save it as CSV. Saving instructions are inside the template.'],
+'+import.csv_label':['ملف CSV','CSV file'],'+import.photos_label':['الصور أو ملف ZIP (اختياري)','Photos or a ZIP file (optional)'],
+'+import.step2_hint':['حتى ١٠٬٠٠٠ صف و١٠ ميجابايت.','Up to 10,000 rows and 10 MB.'],
+'+import.step3_hint':['الصور المذكورة في الأعمدة photo_1 إلى photo_3، كملفات منفصلة أو ملف ZIP واحد. JPG أو PNG، حتى ١٠ ميجابايت لكل صورة.','The photos named in columns photo_1 to photo_3, as separate files or one ZIP file. JPG or PNG, up to 10 MB each.'],
+'+import.choose_csv':['اختيار ملف CSV','Choose CSV file'],'+import.choose_photos':['اختيار الصور أو ملف ZIP','Choose photos or a ZIP file'],
+'+import.size_mb':['{mb} ميجابايت','{mb} MB'],'+import.photos_chosen':['{n} صورة، {mb} ميجابايت','{n} photos, {mb} MB'],'+import.photos_hint':['تُطابَق مع الأسماء في الملف.','Matched with the names in the file.'],
+'+import.total':['الإجمالي {mb} من ٥٠٠ ميجابايت','Total {mb} of 500 MB'],'+import.total_label':['حجم الرفع الكلي','Total upload size'],
+'+import.need_csv':['اختر ملف CSV أولًا.','Choose a CSV file first.'],
+'+import.uploading':['جارٍ رفع الملفات: {p}٪','Uploading files: {p}%'],'import.in_progress':['جارٍ الاستيراد…','Import in progress…'],'+import.rows_done':['{done} من {total} صف','{done} of {total} rows'],
+'+import.keep_open':['أبقِ هذه الصفحة مفتوحة حتى يظهر التقرير.','Keep this page open until the report appears.'],
+'import.saved':['تم الحفظ','Saved'],'+import.saved_nearby_label':['حُفظ مع وجود أصل قريب','Saved – nearby'],'+import.duplicate_label':['مكرر','Duplicate'],'import.rejected':['مرفوض','Rejected'],'+import.unused_label':['صور غير مستخدمة','Unused photos'],
+'import.saved_nearby':['تم الحفظ – يوجد أصل قريب: {asset_numbers}','Saved – nearby: {asset_numbers}'],'import.duplicate':['مكرر للأصل {asset_number}','Duplicate of {asset_number}'],
+'import.unknown_category':['تصنيف غير معروف','Unknown category'],'import.outside_districts':['خارج الأحياء المسندة إليك','Outside your assigned districts'],
+'import.photo_missing':['الصورة {file} غير موجودة ضمن الملفات المرفوعة','Photo {file} is not in the upload'],
+'+import.rows_to_check':['الصفوف التي تحتاج إلى مراجعة','Rows to check'],'+import.row':['الصف {n}','Row {n}'],
+'+import.col_row':['الصف','Row'],'+import.col_result':['النتيجة','Result'],'+import.col_reason':['السبب','Reason'],
+'+import.go_assets':['عرض الأصول','View assets'],'+import.another':['استيراد ملف آخر','Import another file'],
+'msg.import_file_invalid':['تعذّر قبول الملف: {reason}','The file can’t be imported: {reason}'],'msg.upload_failed':['انقطع الرفع ولم يُحفظ أي شيء. حاول مرة أخرى.','The upload was interrupted and nothing was saved. Try again.']
+};
+const P=new Set();for(const k of Object.keys(K))if(k[0]=='+'){K[k.slice(1)]=K[k];P.add(k.slice(1));delete K[k]}
+const S={lang:'ar',w:375,state:'',role:'',theme:(()=>{try{return localStorage.getItem('ga-theme')||'system'}catch(e){return 'system'}})()},L=()=>S.lang=='ar',$$=q=>document.querySelectorAll(q),$=q=>document.querySelector(q);
+const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
+const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
+function df(iso,m){const d=new Date(iso),z={timeZone:'Asia/Riyadh',dateStyle:'long'},h=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-islamic-umalqura-nu-arab':'en-GB-u-ca-islamic-umalqura',z).format(d),g=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-gregory-nu-arab':'en-GB',z).format(d),t=new Intl.DateTimeFormat(L()?'ar-SA-u-nu-arab':'en-GB',{timeZone:'Asia/Riyadh',timeStyle:'short'}).format(d);return m=='short'?[g,h]:[h+' — '+g+(m=='time'?(L()?'، ':', ')+t:''),'']}
+function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x in a){let r=a[x];r=Array.isArray(r)?r[L()?0:1]:typeof r=='number'?nf(r):'⁦'+dg(r)+'⁩';s=s.split('{'+x+'}').join(r)}return s}
+const ok=(l,v)=>{const a=l.split(' ');return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
+const MQ=matchMedia('(prefers-color-scheme:dark)');
+/* theme (D-075): System follows the device and keeps following it; Light and Dark override. Saved on the device only. */
+function applyTheme(){const h=document.documentElement;h.dataset.theme=S.theme=='system'?(MQ.matches?'dark':'light'):S.theme;h.dataset.pref=S.theme;try{localStorage.setItem('ga-theme',S.theme)}catch(e){}}
+MQ.addEventListener&&MQ.addEventListener('change',()=>{if(S.theme=='system')applyTheme()});
+function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';applyTheme();
+ $('#acc').hidden=!S.acct;$$('[data-acct]').forEach(b=>b.setAttribute('aria-expanded',String(!!S.acct)));
+ const dv=$('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
+ $$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(e.dataset.a));e.classList.toggle('prop',P.has(e.dataset.k))});
+ $$('[data-ph]').forEach(e=>e.placeholder=tx(e.dataset.ph));$$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al)));
+ $$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));$$('[data-n]').forEach(e=>e.textContent=nf(+e.dataset.n));
+ $$('[data-t]').forEach(e=>{const[a,b]=df(e.dataset.t,e.dataset.m);e.textContent=a;if(b)e.title=b});
+ $$('[data-st],[data-ro]').forEach(e=>{e.hidden=!((!e.dataset.st||ok(e.dataset.st,S.state))&&(!e.dataset.ro||ok(e.dataset.ro,S.role)))});
+ $$('[data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&S.acct){S.acct=false;R()}});
+$$('.wf [data-sel]').forEach(s=>{if(s.dataset.sel!='theme')S[s.dataset.sel]=s.value});
+{const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state','theme']){let v=q.get(k);if(v==null)continue;if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');S[k]=k=='w'?+v:v;R();return}
+const g=e.target.closest('[data-go]');if(g&&g.dataset.go=='acct'){S.acct=!S.acct;R();return}
+if(g){e.preventDefault();S.acct=false;S.state=g.dataset.go;R();return}
+const a=e.target.closest('a[href*=".html"]');if(a){const[f,hs]=a.getAttribute('href').split('#');const p=new URLSearchParams(hs||'');p.set('lang',S.lang);p.set('w',S.w);if(S.role&&!p.has('role'))p.set('role',S.role);a.href=f+'#'+p;return}});
+document.addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(s){S[s.dataset.sel]=s.value;R()}if(e.target.id=='keys')document.body.classList.toggle('keys',e.target.checked);if(e.target.id=='mo')document.body.classList.toggle('still',!e.target.checked)});
+R();
+/* transitions are switched on after the first paint so the page does not animate on load */
+requestAnimationFrame(()=>requestAnimationFrame(()=>$('#app').classList.add('ready')));
+</script>
+</body>
+</html>
