@@ -23,6 +23,7 @@
     "user:create-admin": "npm run user:create-admin -w @geoassets/server --",
     "start": "npm run start -w @geoassets/server",
     "seed:10k": "node ../tools/seed/seed-10k.mjs seed",
+    "seed:ksa": "node ../tools/seed/seed-10k.mjs seed-ksa",
     "seed:10k:remove": "node ../tools/seed/seed-10k.mjs remove"
   },
   "devDependencies": {

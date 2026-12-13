@@ -115,7 +115,7 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
     let cancelled = false;
     let destroy: () => void = () => undefined;
     performance.mark('ga-map-start');
-    void loadSdk(latest.current.lang).then((s) => {
+    void loadSdk(latest.current.lang).then(async (s) => {
       if (cancelled || !host.current) return;
       sdk.current = s;
       tokens.current = readTokens();
@@ -123,15 +123,18 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
       selLayer.current = sel;
       // The base map is loaded here so that a failure is caught: one retry, then the map works without it (DEF-001).
       const map = new s.Map({ layers: [sel] });
-      void loadWithRetry(() => {
+      const basemapOk = await loadWithRetry(() => {
         const basemap = s.Basemap.fromId('hybrid');
         if (!basemap) return Promise.reject(new Error('no hybrid base map'));
         return basemap.load().then(() => {
           if (!cancelled) map.basemap = basemap;
         });
-      }).then((ok) => {
-        if (!ok && !cancelled) latest.current.onBasemapFailed();
       });
+      // DEF-008: the view is made only now, with the base map already on the map. The view takes its projection and
+      // zoom levels from the first layer it sees: made earlier, it got the asset layer (WGS 84, no tiles) whenever the
+      // assets came first, which is the case after a move between pages, and the base map was then never drawn.
+      if (cancelled || !host.current) return;
+      if (!basemapOk) latest.current.onBasemapFailed();
       // Boundary layers are made on the first switch-on only, so nothing is read from the BO's service before (OBS-03).
       loader.current = createBoundaryLoader<FeatureLayerType>({
         create: (key) => makeBoundaryLayer(s, key as BoundaryKey, latest.current.lang, tokens.current!),

@@ -103,19 +103,20 @@
 .mp-dl dd { margin: 0; font-weight: 600; color: var(--text); overflow-wrap: anywhere; line-height: 1.45; }
 .mp-dl dd small { font-weight: 400; display: block; }
 .mp-dl .sk { margin-block: 4px; height: 14px; }
-.mp-acts { display: flex; align-items: center; gap: 8px; }
-.mp-acts .btn.pri { flex: 1 1 auto; min-width: 0; }
-.mp-acts .btn:not(.ic) { padding-inline: 16px; flex: none; }
-.mp-acts .btn.pri { flex: 1 1 auto; justify-content: center; }
+/* DEF-007: the buttons never shrink below their label; when they do not fit on one row they wrap and share the width. */
+.mp-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mp-acts .btn { flex: 1 1 auto; min-width: max-content; padding-inline: 16px; justify-content: center; white-space: nowrap; }
 
 /* the popup: a glass card that stands on the asset's marker, with a pointer to it; it follows the map (placed by the page) */
 .mp-anchor { position: absolute; inset: 0; z-index: 4; direction: ltr; pointer-events: none; overflow: hidden; }
-.mp-pop { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 340px; max-width: calc(100% - 24px); max-height: calc(100% - 24px); overflow: auto; padding: 14px 16px 16px; border-radius: 24px; pointer-events: auto; visibility: hidden; color: var(--text);
+.mp-pop { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 340px; max-width: calc(100% - 24px); max-height: calc(100% - 24px); overflow-x: hidden; overflow-y: auto; padding: 14px 16px 16px; border-radius: 24px; pointer-events: auto; visibility: hidden; color: var(--text);
   background: var(--g-spec), var(--plate-2); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); border: 1px solid var(--g-edge); box-shadow: 0 12px 32px color-mix(in srgb, var(--text) 22%, transparent), var(--g-hi); }
 .mp-pop::after { content: ""; position: absolute; inset-inline-start: calc(var(--px, 50%) - 9px); inline-size: 18px; block-size: 18px; background: var(--plate-2); transform: rotate(45deg); border-radius: 3px; }
 .mp-pop[data-side="above"]::after { inset-block-end: -9px; border-inline-end: 1px solid var(--g-edge); border-block-end: 1px solid var(--g-edge); }
 .mp-pop[data-side="below"]::after { inset-block-start: -9px; border-inline-start: 1px solid var(--g-edge); border-block-start: 1px solid var(--g-edge); }
-.mp-sheet .mp-card { max-height: min(58dvh, 440px); overflow: auto; overscroll-behavior: contain; }
+.mp-sheet .mp-card { max-height: min(58dvh, 440px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+/* DEF-007: in the phone sheet the card has no side padding, so the close button stays inside it (no sideways scroll). */
+.mp-sheet .mp-card .top .btn.ic { margin-inline-end: 0; }
 .mp-toast { position: absolute; z-index: 8; inset-inline: 16px; inset-block-start: calc(var(--t) + 8px); }
 
 /* CR-01, CR-02: the filters on the map. Desktop: a glass panel under the search pill, the pill's width. Phone: a sheet above the tab bar. */

@@ -1,0 +1,41 @@
+PASS  desktop_en DEF-006 preview contain  
+PASS  desktop_en DEF-006 whole photo inside the box  
+PASS  desktop_en page direction  
+PASS  desktop_en DEF-006 no sideways page scroll  
+PASS  desktop_en DEF-007 view-details whole inside the card  
+PASS  desktop_en DEF-007 popup-edit whole inside the card  
+PASS  desktop_en DEF-007 popup-zoom whole inside the card  
+PASS  desktop_en DEF-007 no sideways scroll in the card  
+PASS  desktop_en map has base map tiles  
+PASS  desktop_en DEF-007 View details opens the asset  
+PASS  desktop_ar DEF-006 preview contain  
+PASS  desktop_ar DEF-006 whole photo inside the box  
+PASS  desktop_ar page direction  
+PASS  desktop_ar DEF-006 no sideways page scroll  
+PASS  desktop_ar DEF-007 view-details whole inside the card  
+PASS  desktop_ar DEF-007 popup-edit whole inside the card  
+PASS  desktop_ar DEF-007 popup-zoom whole inside the card  
+PASS  desktop_ar DEF-007 no sideways scroll in the card  
+PASS  desktop_ar map has base map tiles  
+PASS  desktop_ar DEF-007 View details opens the asset  
+PASS  phone_en DEF-006 preview contain  
+PASS  phone_en DEF-006 whole photo inside the box  
+PASS  phone_en page direction  
+PASS  phone_en DEF-006 no sideways page scroll  
+PASS  phone_en DEF-007 view-details whole inside the card  
+PASS  phone_en DEF-007 popup-edit whole inside the card  
+PASS  phone_en DEF-007 popup-zoom whole inside the card  
+PASS  phone_en DEF-007 no sideways scroll in the card  
+PASS  phone_en map has base map tiles  
+PASS  phone_en DEF-007 View details opens the asset  
+PASS  phone_ar DEF-006 preview contain  
+PASS  phone_ar DEF-006 whole photo inside the box  
+PASS  phone_ar page direction  
+PASS  phone_ar DEF-006 no sideways page scroll  
+PASS  phone_ar DEF-007 view-details whole inside the card  
+PASS  phone_ar DEF-007 popup-edit whole inside the card  
+PASS  phone_ar DEF-007 popup-zoom whole inside the card  
+PASS  phone_ar DEF-007 no sideways scroll in the card  
+PASS  phone_ar map has base map tiles  
+PASS  phone_ar DEF-007 View details opens the asset  
+40 passed, 0 failed

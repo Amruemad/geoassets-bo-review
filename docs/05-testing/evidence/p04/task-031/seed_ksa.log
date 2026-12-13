@@ -1,0 +1,25 @@
+Seeded 2000 KSA assets (replaced 2000 earlier KSA seed assets) in 0.5 s
+  Riyadh           280  good 182, maintenance 65, out 33; categories 3
+  Jeddah           220  good 151, maintenance 46, out 23; categories 3
+  Makkah           170  good 128, maintenance 32, out 10; categories 3
+  Madinah          160  good 122, maintenance 27, out 11; categories 3
+  Dammam           140  good 104, maintenance 27, out 9; categories 3
+  Khobar           100  good 76, maintenance 11, out 13; categories 3
+  Taif              80  good 44, maintenance 26, out 10; categories 3
+  Al-Ahsa           80  good 62, maintenance 13, out 5; categories 3
+  Buraydah          70  good 45, maintenance 20, out 5; categories 3
+  Tabuk             70  good 52, maintenance 11, out 7; categories 3
+  Abha              70  good 53, maintenance 16, out 1; categories 3
+  Khamis-Mushait    60  good 43, maintenance 13, out 4; categories 3
+  Hail              60  good 42, maintenance 14, out 4; categories 3
+  Jubail            60  good 38, maintenance 14, out 8; categories 3
+  Jazan             50  good 35, maintenance 9, out 6; categories 3
+  Najran            50  good 36, maintenance 9, out 5; categories 3
+  Qatif             40  good 30, maintenance 7, out 3; categories 3
+  Dhahran           40  good 23, maintenance 14, out 3; categories 3
+  Sakaka            40  good 30, maintenance 7, out 3; categories 3
+  Arar              40  good 31, maintenance 6, out 3; categories 3
+  Al-Baha           40  good 29, maintenance 6, out 5; categories 3
+  Unaizah           40  good 25, maintenance 11, out 4; categories 3
+  Yanbu             40  good 28, maintenance 8, out 4; categories 3
+Inside a province polygon: 1960 of 2000 (the rest are Al-Baha, which has none)

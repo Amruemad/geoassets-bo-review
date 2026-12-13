@@ -11,6 +11,9 @@ Defects go to the Developer through the Lead (team board entry TB-042). DEF-003 
 | DEF-003 | Minor | OPEN | BA and BO (map service) | English name of the Eastern Province is "Eastren Province"; also "KhobarMunicipality" (no space) and "Damam Municipality" in the municipality names (TASK-026 review) | `MapServer/14?f=json` on the BO map service (codedValues, code 105) |
 | DEF-004 | Minor | VERIFIED (Lead rerun 2026-12-13) | Developer (fixed by Lead) | Uncaught page error `_s` on /map after a theme or language switch: the asset layer is replaced before its layer view exists and `whenLayerView` rejects with no handler | `evidence/p05/logs/def004_fix_run_1..3.log`, `smoke_012_def004.log` |
 | DEF-005 | Major | VERIFIED (Lead fix 2026-12-12) | Lead | BO retest of 1.1.0: a click on an asset's marker on the map does not open the popup (the list does). The view's hit test returns nothing for the client-side clustered asset layer, so the click is now also matched on screen to the markers within 30 px (one marker opens its popup, a spread cluster zooms in); the layer returns all fields. New smoke_012 check clicks the marker itself | `tools/qa/smoke_012.py` (196/0) |
+| DEF-006 | Minor | VERIFIED (Lead fix 2026-12-15, TASK-031) | Lead | BO retest of 1.2.0: on the asset details page the large photo preview is cropped (a portrait photo cut off at the top and side). The preview used `object-fit: cover` in a 4:3 box; now `contain`, centred, thumbnails unchanged | `app/web/test/release-121-defects.test.ts`; `tools/qa/release_121_shots.py` (40/0); `evidence/p04/task-031/def006_*.png` |
+| DEF-007 | Major | VERIFIED (Lead fix 2026-12-15, TASK-031) | Lead | BO retest of 1.2.0: in the map popup the View details button is squeezed and cut ("w det…") and the popup scrolls sideways. `flex: none` on the other buttons and `min-width: 0` on View details; the buttons now keep their label width and wrap. Also the close button stuck 8 px out of the phone sheet card | same test file; `release_121_shots.py`; `evidence/p04/task-031/def007_*.png` |
+| DEF-008 | Major | VERIFIED (Lead fix 2026-12-15, TASK-031) | Lead | BO retest of 1.2.0: after moving between pages the map shows only its background and the clusters, no base map. Root cause: the view was made before the base map was on the map (DEF-001 change), so it took the asset layer's projection (WGS 84) when the assets came first. The view is now made after the base map loads | `app/web/test/asset-map-basemap.test.tsx`; `tools/qa/probe_def008_blank_map.py` (before 11/20 blank, after 0/20) |
 
 ## DEF-001 — Esri basemap console error on the map
 
@@ -112,3 +115,11 @@ Steps to reproduce for the Developer:
 - **DEF-004 cause:** in `app/web/src/map/AssetMap.tsx` a theme or language change rebuilds the asset layer; the promise `view.whenLayerView(oldLayer)` then rejects and had no `catch`. Every other map promise in the file already had one.
 - **Fix (Lead, 2 lines):** the chain now ends with `.catch(() => undefined)`; the inner wait is returned so it is covered too. Typecheck clean; web unit tests 392/392.
 - **Verification:** `diag_pageerror_010.py` ×3 → 136 passed, 0 failed, 0 page errors each (was 135/1 in 3 of 3 before); `smoke_012.py` ×1 → 142 passed, 0 console errors.
+
+## BO retest of 1.2.0: DEF-006, DEF-007, DEF-008 (2026-12-15, TASK-031)
+
+Found by the BO, fixed and verified by the Lead. Causes, tests and evidence are in `docs/tasks/TASK-031-release-121-defects-ksa-data.md` (Review notes).
+- **DEF-006** photo preview cropped — `assets.css` `.hero img` now `object-fit: contain`.
+- **DEF-007** popup buttons — `map-page.css` `.mp-acts` wraps, no button shrinks below its label; phone sheet close button kept inside the card.
+- **DEF-008** blank base map after in-app navigation — `AssetMap.tsx` makes the view only after the base map has loaded (or failed twice, DEF-001), so the view always takes the base map's projection and zoom levels.
+- Regression: `release-121-defects.test.ts` (7 tests) and `asset-map-basemap.test.tsx` (3 tests) fail on the old code and pass now; browser checks on the Docker stack: `release_121_shots.py` 40/0, `probe_def008_blank_map.py` 0 of 20 blank.
