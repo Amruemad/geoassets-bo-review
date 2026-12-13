@@ -7,6 +7,7 @@
 | Depends on | TASK-028, TASK-029 (release 1.2.0) |
 | Can run in parallel with | none |
 | Release | 1.2.1 (D-100) |
+| GitHub | #106 (sub-issue of EP-04 #55), defects DEF-006 #107, DEF-007 #108, DEF-008 #109 (sub-issues of #106); milestone Release 1.2.1 |
 | Status | BUILT, Lead-approved; BO retest pending |
 | Time spent | ~2.5 h (debugging the blank map ~1 h, CSS fixes and tests ~0.5 h, seed ~0.5 h, records and GitHub ~0.5 h) |
 
