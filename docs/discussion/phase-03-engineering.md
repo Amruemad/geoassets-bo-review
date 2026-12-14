@@ -2,7 +2,7 @@
 
 > For the BO review session. **Status: awaiting your approval.** "D-085" records an approval given in the working chat, not by you.
 > **Implementation was already carried out before your approval.** This pack was written after the build, so it also mentions later work.
-> There are no feature-level or task-level technical specifications: the engineering documents are the architecture, the plan and the spike report.
+> No feature-level or task-level specifications existed before implementation. [Feature designs](../03-engineering/feature-design.md) and [task specifications](../03-engineering/task-specifications.md) were written on 2026-12-14 from the implemented solution.
 > Sources: [architecture](../03-engineering/architecture.md), [plan](../03-engineering/plan.md), [spike report](../03-engineering/spike-report.md), [decision log](../decisions/decision-log.md).
 
 ## 1. What we understood from the BO
