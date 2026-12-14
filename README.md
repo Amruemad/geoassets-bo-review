@@ -2,7 +2,7 @@
 
 GeoAssets is a bilingual (Arabic RTL and English) web app for registering field assets, finding them on an interactive map, tracking their status and viewing a dashboard.
 
-**Latest:** [reply to your second review](docs/discussion/reply-2-to-bo.md)
+**Latest, for your approval:** [Business Analysis revision 6](docs/discussion/reply-3-to-bo.md)
 
 The full implementation: [complete ZIP](https://github.com/Amruemad/geoassets-bo-review/releases/tag/full-implementation) · [browse code and documents](https://github.com/Amruemad/geoassets-bo-review/tree/implementation) · [releases](https://github.com/Amruemad/geoassets-bo-review/releases) · [issues](https://github.com/Amruemad/geoassets-bo-review/issues)
 

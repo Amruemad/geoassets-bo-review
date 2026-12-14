@@ -1,3 +1,5 @@
+> **Superseded** by [Business Analysis revision 6](reply-3-to-bo.md) (your decisions of 2026-12-14). This page describes revision 5.
+
 # Phase 01 — Business Analysis: discussion pack
 
 > For the BO review session. **Status:** approved by the BO on 2026-12-11. Built and running as release 1.2.1.
