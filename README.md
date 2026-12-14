@@ -12,7 +12,7 @@ This public repository holds **the first three phases**, for review one phase at
 | 02 Product Design | [Discussion pack](docs/discussion/phase-02-product-design.md) | [Design system](docs/02-product-design/design-system.md), [sitemap](docs/02-product-design/sitemap.md), [personas and flows](docs/02-product-design/personas-and-flows.md), [screens 01–13](docs/02-product-design/screens/), [brand board](docs/02-product-design/brand/brand-board.html) |
 | 03 Engineering Planning | [Discussion pack](docs/discussion/phase-03-engineering.md) | [Architecture](docs/03-engineering/architecture.md), [plan](docs/03-engineering/plan.md), [spike report](docs/03-engineering/spike-report.md) (as they stood before building started); [feature designs](docs/03-engineering/feature-design.md) and [task specifications](docs/03-engineering/task-specifications.md) (written 2026-12-14 from the implemented solution) |
 
-**[Reply to your review](docs/discussion/reply-to-bo.md)**
+**Start here:** [reply to your review](docs/discussion/reply-to-bo.md) · [answers to your questions](docs/discussion/answers-to-bo.md) · [Phase 01 decision sheet](docs/discussion/phase-01-decision-sheet.md)
 
 Background: [the BO brief](docs/00-inputs/business-requirements.md) · [every decision](docs/decisions/decision-log.md) (`D-xxx`) · [every question and its answer](docs/questions/open-questions.md) (`Q-xxx`).
 
