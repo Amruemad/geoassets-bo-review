@@ -1,10 +1,14 @@
-# GeoAssets: Phases 01 to 03 for BO review
+# GeoAssets: review copy for the Business Owner
 
 GeoAssets is a bilingual (Arabic RTL and English) web app for registering field assets, finding them on an interactive map, tracking their status and viewing a dashboard.
 
-This public repository holds **the first three phases**, for review one phase at a time.
+**Latest:** [reply to your second review](docs/discussion/reply-2-to-bo.md)
 
-> **Please note:** implementation and the later phases were already carried out before your approval of these phases. Their code and documents are not included here. Any "approved by BO" inside the documents refers to an approval given in the working chat, not by you: please treat all three phases as awaiting your approval.
+The full implementation: [complete ZIP](https://github.com/Amruemad/geoassets-bo-review/releases/tag/full-implementation) · [browse code and documents](https://github.com/Amruemad/geoassets-bo-review/tree/implementation) · [releases](https://github.com/Amruemad/geoassets-bo-review/releases) · [issues](https://github.com/Amruemad/geoassets-bo-review/issues)
+
+Review goes one phase at a time, starting with Phase 01. The `main` branch holds the Phase 01 to 03 review documents.
+
+> **Please note:** the application was built before your approval. Any "approved" or "signed off" inside the documents does not mean approved by you.
 
 | Phase | Read first | Everything |
 |---|---|---|
@@ -20,11 +24,11 @@ Background: [the BO brief](docs/00-inputs/business-requirements.md) · [every de
 
 GitHub Pages serves this review copy. Start at the [review home page](https://amruemad.github.io/geoassets-bo-review/), then open any screen. The HTML files also open locally by double-click.
 
-The designs are the latest revisions (requirements revision 5, design records revision 6). A few screens link to screenshots of the later built app; those 15 images are included so the links work. The decision log and the questions also mention later phases; implementation, testing and release are not part of this review.
+The designs are the latest revisions (requirements revision 5, design records revision 6). A few screens link to screenshots of the later built app; those 15 images are included so the links work. The decision log and the questions also mention later phases; implementation, testing and release are on the `implementation` branch.
 
 ## Tracker
 
-[Issues](https://github.com/Amruemad/geoassets-bo-review/issues) hold the epics, user stories, tasks, change requests and bugs, linked to each other: epic → story → build task → bug, and epic → design, task → specification. They were added here on 2026-12-14, so GitHub creation dates show that day. Comments and test cases were not copied.
+[Issues](https://github.com/Amruemad/geoassets-bo-review/issues) hold the epics, user stories, tasks, change requests and bugs, linked to each other: epic → story → build task → bug, and epic → design, task → specification. They were added here on 2026-12-14, so GitHub creation dates show that day. Their comments were copied too; test cases are on the `implementation` branch.
 
 ## How to give feedback
 
