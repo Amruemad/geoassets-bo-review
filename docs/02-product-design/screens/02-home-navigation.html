@@ -216,7 +216,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <div class="wf" dir="ltr"><b>02 Home and navigation</b>
 <button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
 <button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
-<label>Role <select data-sel="role"><option value="admin">System Administrator</option><option value="de">Data Entry</option><option value="de2">Data Entry, geofenced</option><option value="viewer">Viewer</option></select></label>
+<label>Role <select data-sel="role"><option value="admin">System Administrator</option><option value="viewer">Viewer</option></select></label>
 <label>State <select data-sel="state"><option value="default">Home (map)</option><option value="more">"More" menu open (phone)</option><option value="account">Account menu open</option></select></label>
 <button type="button" data-go="acct" data-acct aria-expanded="false">Account menu (theme switch)</button>
 <label>Theme <select data-sel="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -229,13 +229,11 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
  <span class="brand"><svg class="bm d" style="width:32px;height:32px" aria-hidden="true"><use href="#mark-d"/></svg><span data-k="app.name"></span></span>
  <a class="n" href="06-map.html" aria-current="page" data-test="menu-item" data-k="nav.map"></a>
  <a class="n" href="03-asset-list.html" data-test="menu-item" data-k="nav.assets"></a>
- <a class="n" href="09-import.html" data-ro="admin de" data-test="menu-item" data-k="action.import"></a>
- <a class="n" href="07-categories.html" data-ro="admin de" data-test="menu-item" data-k="nav.categories"></a>
- <a class="n" href="08-dashboard.html" data-ro="admin" data-test="menu-item" data-k="dashboard"></a>
+ <a class="n" href="07-categories.html" data-ro="admin" data-test="menu-item" data-k="nav.categories"></a>
+ <a class="n" href="08-dashboard.html" data-ro="admin viewer" data-test="menu-item" data-k="dashboard"></a>
  <a class="n" href="10-users.html" data-ro="admin" data-test="menu-item" data-k="users"></a>
- <a class="n" href="11-deleted-assets.html" data-ro="admin" data-test="menu-item" data-k="deleted_assets"></a>
  <span class="sp"></span>
- <a class="btn pri inv" href="05-asset-form.html" data-ro="admin de" data-test="add-asset"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
+ <a class="btn pri inv" href="05-asset-form.html" data-ro="admin" data-test="add-asset"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
  <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
  <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account" data-test="account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
 </nav>
@@ -250,8 +248,8 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <!-- account menu: who, theme, language, Log out. Same component on every screen. -->
 <div class="acc" id="acc" role="dialog" aria-labelledby="acch" data-test="account-menu" hidden>
  <div class="who"><span class="av"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><div>
-  <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="de">خالد الدوسري</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
-  <small><bdi dir="ltr" data-ro="admin">admin1</bdi><bdi dir="ltr" data-ro="de">de1</bdi><bdi dir="ltr" data-ro="viewer">viewer1</bdi> <span data-ro="admin" data-k="role.admin"></span><span data-ro="de" data-k="role.data_entry"></span><span data-ro="viewer" data-k="role.viewer"></span></small></div></div>
+  <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
+  <small><bdi dir="ltr" data-ro="admin">admin1</bdi><bdi dir="ltr" data-ro="viewer">viewer1</bdi> <span data-ro="admin" data-k="role.admin"></span><span data-ro="viewer" data-k="role.viewer"></span></small></div></div>
  <div class="fl"><span class="lbl" data-k="theme.label"></span>
   <div class="seg s3" role="group" data-al="theme.label" data-test="theme-switch">
    <button type="button" data-s="theme:system"><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg><span data-k="theme.system"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
@@ -289,27 +287,26 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <div class="sheet on-phone" id="peek" data-test="sheet" data-st="!more">
  <div class="grab" aria-hidden="true"></div>
  <div class="peek">
-  <a class="btn pri" href="05-asset-form.html" data-ro="admin de" data-test="add-asset"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
+  <a class="btn pri" href="05-asset-form.html" data-ro="admin" data-test="add-asset"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
   <p data-k="list.count" data-a='{"n":10000}'></p>
  </div>
 </div>
 
-<!-- phone: More (admin and Data Entry only; a Viewer has no More) -->
-<section class="more gl2 on-phone" id="more" role="dialog" aria-labelledby="mh" data-test="more-menu" data-st="more" data-ro="admin de">
+<!-- phone: More (System Administrator only; a Viewer has the Dashboard tab instead) -->
+<section class="more gl2 on-phone" id="more" role="dialog" aria-labelledby="mh" data-test="more-menu" data-st="more" data-ro="admin">
  <div class="mh"><h2 id="mh" data-k="nav.more"></h2><button class="btn ic" data-go="default" data-al="action.close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
  <ul class="mlist">
-  <li><a class="mrow" href="09-import.html" data-test="menu-item"><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-upload-simple"/></svg></span><span class="g" data-k="action.import"></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></a></li>
   <li><a class="mrow" href="07-categories.html" data-test="menu-item"><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-tag"/></svg></span><span class="g" data-k="nav.categories"></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></a></li>
   <li data-ro="admin"><a class="mrow" href="08-dashboard.html" data-test="menu-item"><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-squares-four"/></svg></span><span class="g" data-k="dashboard"></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></a></li>
-  <li data-ro="admin"><a class="mrow" href="10-users.html" data-test="menu-item"><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-users"/></svg></span><span class="g" data-k="users"></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></a></li>
-  <li data-ro="admin"><a class="mrow" href="11-deleted-assets.html" data-test="menu-item"><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-trash"/></svg></span><span class="g" data-k="deleted_assets"></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></a></li>
+  <li><a class="mrow" href="10-users.html" data-test="menu-item"><span class="cb"><svg class="ph" aria-hidden="true"><use href="#ph-users"/></svg></span><span class="g" data-k="users"></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></a></li>
  </ul>
 </section>
 
 <nav class="bnav on-phone" data-al="nav.main" data-test="nav-phone">
  <a href="06-map.html" aria-current="page"><svg class="ph" aria-hidden="true"><use href="#ph-map-trifold"/></svg><span data-k="nav.map"></span></a>
  <a href="03-asset-list.html"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg><span data-k="nav.assets"></span></a>
- <a href="#" data-go="more" data-ro="admin de" aria-haspopup="dialog" data-test="more"><svg class="ph" aria-hidden="true"><use href="#ph-list"/></svg><span data-k="nav.more"></span></a>
+ <a href="08-dashboard.html" data-ro="viewer" data-test="menu-item"><svg class="ph" aria-hidden="true"><use href="#ph-squares-four"/></svg><span data-k="dashboard"></span></a>
+ <a href="#" data-go="more" data-ro="admin" aria-haspopup="dialog" data-test="more"><svg class="ph" aria-hidden="true"><use href="#ph-list"/></svg><span data-k="nav.more"></span></a>
 </nav>
 
 </div></div></div>
@@ -319,26 +316,26 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <ul>
 <li><b>Stories:</b> US-001 AC1 (the menu shows only what the role may use), US-002 (Log out from every screen; Account to Log out is 2 taps, AC3), US-003 AC6 (hidden, not greyed out), US-046 (language switch always visible), US-052 (theme switch in the account menu; AC3), NFR-015 / D-051 (every main task within 2 taps).</li>
 <li><b>Home is the map</b> for every role (same as 06-map). One home keeps the user guide the same for everyone. The map here is a calm stand-in; the real behaviour is in <code>06-map.html</code>.</li>
-<li><b>One primary action per screen:</b> Add asset (Admin and Data Entry; a Viewer has none). On a phone it is the first item of the map sheet's peek, on the start side (right in Arabic), with the count at the end (D-076). On desktop it is the inverse pill at the end of the top bar (the exception in design-system section 7).</li>
-<li><b>Phone:</b> a slim glass header (mark, title, language switch, account) and a glass tab bar with <b>Map, Assets, More</b> (the same three as 06). More is only for Admin and Data Entry, so a Viewer has two tabs. More opens one glass panel above the tab bar (Import, Categories, and for an Admin Dashboard, Users, Deleted assets); the sheet behind it steps aside so two glass layers never overlap. Tab bar current item = jade pill behind the icon plus the label (not colour alone).</li>
+<li><b>One primary action per screen:</b> Add asset (System Administrator only; a Viewer has none). On a phone it is the first item of the map sheet's peek, on the start side (right in Arabic), with the count at the end (D-076). On desktop it is the inverse pill at the end of the top bar (the exception in design-system section 7).</li>
+<li><b>Phone:</b> a slim glass header (mark, title, language switch, account) and a glass tab bar with <b>Map, Assets, More</b> for the System Administrator and <b>Map, Assets, Dashboard</b> for the Viewer (the Viewer has no More). More opens one glass panel above the tab bar (Categories, Dashboard, Users for the Administrator); the sheet behind it steps aside so two glass layers never overlap. Tab bar current item = jade pill behind the icon plus the label (not colour alone).</li>
 <li><b>Desktop (1024 px and up):</b> one Forest glass top bar: brand, every section the role may use, Add asset, language switch and the account button. No tab bar. The links are 12 px apart on each side (was 16) so the English Admin bar fits in 1366 px; proposed for 06 as well (see handoff).</li>
 <li><b>Account menu</b> (the account button on every screen; one glass level-2 popover): who (name, username in an LTR isolate, role label), <b>Theme</b> as a three-way switch System / Light / Dark with Phosphor <code>desktop</code>, <code>sun</code>, <code>moon</code>, an icon and a label on each option and a check on the selected one (US-052 AC3: not by colour alone), <b>Language</b> (the same two-option switch as the bar), and <b>Log out</b> (secondary button; its arrow mirrors in Arabic). Esc or a tap outside closes it. The theme is kept on the device only and no other screen shows a theme control.</li>
 <li><b>Glass (D-067, D-074):</b> glass only on the header, tab bar, desktop bar, peek sheet, More panel and account menu; each is one container. The map under them is imagery. No list, row or form is glass. Fallback (no backdrop-filter or reduced transparency): opaque Paper surfaces, solid Forest bar and primary.</li>
-<li><b>Tap count from home:</b> Add asset 1, Assets 1, map 0, Import 2 (More, Import), Categories 2, Dashboard 2, Users 2, Deleted assets 2, Log out 2 (Account, Log out), theme 2. On desktop every section is 1 click.</li>
+<li><b>Tap count from home:</b> Add asset 1, Assets 1, map 0, Categories 2 (More, Categories), Dashboard 1 (Viewer tab) or 2 (Administrator: More, Dashboard), Users 2, Log out 2 (Account, Log out), theme 2. On desktop every section is 1 click.</li>
 <li><b>Test hooks:</b> <code>data-test</code> = <code>nav-phone</code>, <code>nav-desktop</code>, <code>menu-item</code> (one per section link, desktop and More panel; the role gating hides them, so a test can count them per role), <code>more</code> (the tab), <code>more-menu</code>, <code>add-asset</code>, <code>account</code>, <code>account-menu</code>, <code>theme-switch</code>, <code>logout</code>, <code>sheet</code>. <code>.ph</code> means icon only; layout helpers are <code>.on-phone</code> and <code>.on-desk</code>.</li>
 <li><b>States:</b> default, More open, account open (the state bar and the account button also toggle it). Loading, empty and error belong to the pages behind each item (screens 03 to 12). Proposed keys (red with "Show text keys"): <code>lang.switch</code> now names the group "Language", <code>theme.*</code>.</li>
 </ul>
-<table><tr><th>Menu item</th><th>admin</th><th>data entry</th><th>viewer</th></tr>
-<tr><td>Map, Assets</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td>Add asset</td><td>yes</td><td>yes</td><td>hidden</td></tr><tr><td>Import, Categories (and More on a phone)</td><td>yes</td><td>yes</td><td>hidden</td></tr><tr><td>Dashboard, Users, Deleted assets</td><td>yes</td><td>hidden</td><td>hidden</td></tr><tr><td>Account menu, Theme, Language, Log out</td><td>yes</td><td>yes</td><td>yes</td></tr></table>
+<table><tr><th>Menu item</th><th>System Administrator</th><th>Viewer</th></tr>
+<tr><td>Map, Assets</td><td>yes</td><td>yes</td></tr><tr><td>Add asset</td><td>yes</td><td>hidden</td></tr><tr><td>Categories (and More on a phone)</td><td>yes</td><td>hidden</td></tr><tr><td>Dashboard</td><td>yes</td><td>yes</td></tr><tr><td>Users</td><td>yes</td><td>hidden</td></tr><tr><td>Account menu, Theme, Language, Log out</td><td>yes</td><td>yes</td></tr></table>
 </section>
 
 <script>
 const K={
 '+lang.switch':['اللغة','Language'],'+theme.label':['المظهر','Theme'],'+theme.system':['تلقائي','System'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
 '+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.more':['المزيد','More'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],
-'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],
+'action.add_asset':['إضافة أصل','Add asset'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],
 'action.logout':['تسجيل الخروج','Log out'],'+action.close':['إغلاق','Close'],'+list.count':['{n} أصل','{n} assets'],
-'role.admin':['مدير النظام','System Administrator'],'role.data_entry':['مستخدم إدخال البيانات','Data Entry user'],'role.viewer':['مستخدم الاستعراض','Viewer']
+'role.admin':['مدير النظام','System Administrator'],'role.viewer':['مستخدم الاستعراض','Viewer']
 };
 const P=new Set();for(const k of Object.keys(K))if(k[0]=='+'){K[k.slice(1)]=K[k];P.add(k.slice(1));delete K[k]}
 const $$=q=>document.querySelectorAll(q),$=q=>document.querySelector(q);
@@ -346,7 +343,7 @@ const S={lang:'ar',w:375,state:'',role:'',acct:false,theme:(()=>{try{return loca
 const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
 const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
 function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x in a){let r=a[x];r=Array.isArray(r)?r[L()?0:1]:typeof r=='number'?nf(r):'⁦'+dg(r)+'⁩';s=s.split('{'+x+'}').join(r)}return s}
-const ok=(l,v)=>{const a=l.split(' ');if(v=='de2'&&!a.includes('de2'))v='de';return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
+const ok=(l,v)=>{const a=l.split(' ');return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
 const MQ=matchMedia('(prefers-color-scheme:dark)');
 /* theme (D-075): System follows the device and keeps following it; Light and Dark override. Saved on the device only. */
 function applyTheme(){const h=document.documentElement;h.dataset.theme=S.theme=='system'?(MQ.matches?'dark':'light'):S.theme;try{localStorage.setItem('ga-theme',S.theme)}catch(e){}}

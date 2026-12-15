@@ -222,6 +222,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <!-- Icon sprite: Phosphor Icons, Regular weight (MIT), the official SVGs from brand/icons/sprite.svg. Filled paths: fill is currentColor, no stroke. Only the icons this screen uses. -->
+<symbol id="ph-squares-four" viewBox="0 0 256 256"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></symbol>
 <symbol id="ph-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
 <symbol id="ph-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
 <symbol id="ph-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
@@ -249,7 +250,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <div class="wf" dir="ltr"><b>07 Categories</b>
 <button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
 <button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
-<label>Role <select data-sel="role"><option value="admin">System Administrator</option><option value="de">Data Entry</option><option value="de2">Data Entry, geofenced (same as Data Entry here)</option><option value="viewer">Viewer (no permission)</option></select></label>
+<label>Role <select data-sel="role"><option value="admin">System Administrator</option><option value="viewer">Viewer (no permission)</option></select></label>
 <label>State <select data-sel="state"><option value="default">List</option><option value="add">Add category</option><option value="adderr">Add: errors</option><option value="exists">Add: name exists</option><option value="toolong">Add: name too long (61 of 60)</option><option value="edit">Edit Street lights</option><option value="inuse">Delete refused: in use</option><option value="editunused">Edit Waste bins (unused)</option><option value="delete">Delete confirm</option><option value="saved">Saved (toast)</option><option value="loading">Loading</option><option value="empty">No categories</option><option value="error">Load failed</option></select></label>
 <button type="button" data-go="acct" data-acct aria-expanded="false">Account menu (theme switch)</button>
 <label>Theme <select data-sel="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -262,13 +263,11 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
  <span class="brand"><svg class="bm d" style="width:32px;height:32px" aria-hidden="true"><use href="#mark-d"/></svg><span data-k="app.name"></span></span>
  <a class="n" href="06-map.html" data-k="nav.map"></a>
  <a class="n" href="03-asset-list.html" data-k="nav.assets"></a>
- <a class="n" href="09-import.html" data-ro="admin de" data-k="action.import"></a>
- <a class="n" href="07-categories.html" data-ro="admin de" aria-current="page" data-k="nav.categories"></a>
+ <a class="n" href="07-categories.html" data-ro="admin" aria-current="page" data-k="nav.categories"></a>
  <a class="n" href="08-dashboard.html" data-ro="admin" data-k="dashboard"></a>
  <a class="n" href="10-users.html" data-ro="admin" data-k="users"></a>
- <a class="n" href="11-deleted-assets.html" data-ro="admin" data-k="deleted_assets"></a>
  <span class="sp"></span>
- <a class="btn pri inv" href="05-asset-form.html" data-ro="admin de"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
+ <a class="btn pri inv" href="05-asset-form.html" data-ro="admin"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
  <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
  <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
 </nav>
@@ -282,8 +281,8 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <!-- account menu with the theme switch (D-075); the full account menu is screen 02 -->
 <div class="acc" id="acc" role="dialog" aria-labelledby="acch" hidden>
  <div class="who"><span class="av"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><div>
-  <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="de">خالد الدوسري</bdi><bdi data-ro="de2">فهد الغامدي</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
-  <small><bdi dir="ltr" data-ro="admin">admin1</bdi><bdi dir="ltr" data-ro="de">de1</bdi><bdi dir="ltr" data-ro="de2">de2</bdi><bdi dir="ltr" data-ro="viewer">viewer1</bdi> <span data-ro="admin" data-k="role.admin"></span><span data-ro="de de2" data-k="role.data_entry"></span><span data-ro="viewer" data-k="role.viewer"></span></small></div></div>
+  <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
+  <small><bdi dir="ltr" data-ro="admin">admin1</bdi><bdi dir="ltr" data-ro="viewer">viewer1</bdi> <span data-ro="admin" data-k="role.admin"></span><span data-ro="viewer" data-k="role.viewer"></span></small></div></div>
  <div class="fl"><span class="lbl" data-k="theme.label"></span>
   <div class="seg s3" role="group" data-al="theme.label" data-test="theme-switch">
    <button type="button" data-s="theme:system"><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg><span data-k="theme.system"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
@@ -295,14 +294,13 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
  <a class="btn sec bk" href="01-login.html" data-test="logout"><svg class="ph flip" aria-hidden="true"><use href="#ph-sign-out"/></svg><span data-k="action.logout"></span></a>
 </div>
 
-<div class="pg"><main class="main" data-ro="viewer" data-test="no-permission"><div class="center"><section class="nope" data-test="forbidden" role="alert" aria-labelledby="fh"><span class="badge" aria-hidden="true"><svg class="ph" style="width:32px;height:32px" aria-hidden="true"><use href="#ph-lock-key"/></svg></span><h1 id="fh" data-k="forbidden.title"></h1><p data-k="msg.forbidden"></p><a class="btn pri" href="06-map.html" data-test="back-home"><svg class="ph" aria-hidden="true"><use href="#ph-house"/></svg><span data-k="action.go_home"></span></a></section></div></main><main class="main" data-ro="admin de">
+<div class="pg"><main class="main" data-ro="viewer" data-test="no-permission"><div class="center"><section class="nope" data-test="forbidden" role="alert" aria-labelledby="fh"><span class="badge" aria-hidden="true"><svg class="ph" style="width:32px;height:32px" aria-hidden="true"><use href="#ph-lock-key"/></svg></span><h1 id="fh" data-k="forbidden.title"></h1><p data-k="msg.forbidden"></p><a class="btn pri" href="06-map.html" data-test="back-home"><svg class="ph" aria-hidden="true"><use href="#ph-house"/></svg><span data-k="action.go_home"></span></a></section></div></main><main class="main" data-ro="admin">
  <h1 class="ttl" data-k="nav.categories"></h1>
 
  <!-- primary action first, so it sits on the start side (D-076) -->
  <div class="bar" data-st="!empty !error">
   <button class="btn pri" data-go="add" data-test="add-category" data-st="!loading"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="category.add"></span></button>
  </div>
- <p class="hint" style="margin-block:-4px 16px" data-st="default saved add adderr exists toolong edit inuse editunused delete" data-k="category.list_hint"></p>
 
  <div data-st="loading" aria-busy="true" data-al="loading" data-test="state-loading"><span class="sk" style="width:70%"></span><span class="sk" style="width:50%"></span><span class="sk" style="width:65%"></span><span class="sk" style="width:45%"></span></div>
  <div class="empty" data-st="empty" role="status" data-test="state-empty"><svg class="ph" aria-hidden="true"><use href="#ph-tag"/></svg><p data-k="category.empty"></p><button class="btn pri" data-go="add"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="category.add"></span></button></div>
@@ -310,27 +308,28 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 
  <!-- phone: rows -->
  <ul class="rows on-phone" data-st="default saved add adderr exists toolong edit inuse editunused delete">
-  <li><button class="row" data-go="edit" data-test="category-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-tag"/></svg></span><span class="grow"><b data-k="data:cat.lights"></b><small data-k="data:cat.lights.other"></small></span><span class="num"><span data-k="nearby.m" data-a='{"d":10}'></span><br><span data-k="category.asset_count" data-a='{"n":6}'></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
-  <li><button class="row" data-go="inuse" data-test="category-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-tag"/></svg></span><span class="grow"><b data-k="data:cat.trees"></b><small data-k="data:cat.trees.other"></small></span><span class="num"><span data-k="nearby.m" data-a='{"d":10}'></span><br><span data-k="category.asset_count" data-a='{"n":4}'></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
-  <li><button class="row" data-go="edit" data-test="category-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-tag"/></svg></span><span class="grow"><b data-k="data:cat.signs"></b><small data-k="data:cat.signs.other"></small></span><span class="num"><span data-k="nearby.m" data-a='{"d":10}'></span><br><span data-k="category.asset_count" data-a='{"n":0}'></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
-  <li><button class="row" data-go="editunused" data-test="category-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-tag"/></svg></span><span class="grow"><b data-k="data:cat.bins"></b><small data-k="data:cat.bins.other"></small></span><span class="num"><span data-k="nearby.m" data-a='{"d":10}'></span><br><span data-k="category.asset_count" data-a='{"n":0}'></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
+  <li><button class="row" data-go="edit" data-test="category-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-tag"/></svg></span><span class="grow"><b data-k="data:cat.lights"></b><small data-k="data:cat.lights.other"></small></span><span class="num"><span data-k="category.asset_count" data-a='{"n":6}'></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
+  <li><button class="row" data-go="inuse" data-test="category-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-tag"/></svg></span><span class="grow"><b data-k="data:cat.trees"></b><small data-k="data:cat.trees.other"></small></span><span class="num"><span data-k="category.asset_count" data-a='{"n":4}'></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
+  <li><button class="row" data-go="edit" data-test="category-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-tag"/></svg></span><span class="grow"><b data-k="data:cat.signs"></b><small data-k="data:cat.signs.other"></small></span><span class="num"><span data-k="category.asset_count" data-a='{"n":0}'></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
+  <li><button class="row" data-go="editunused" data-test="category-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-tag"/></svg></span><span class="grow"><b data-k="data:cat.bins"></b><small data-k="data:cat.bins.other"></small></span><span class="num"><span data-k="category.asset_count" data-a='{"n":0}'></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
  </ul>
 
  <!-- desktop: table (solid) -->
  <div class="tw on-desk" data-st="default saved add adderr exists toolong edit inuse editunused delete"><table class="tbl">
-  <thead><tr><th data-k="category.name_ar"></th><th data-k="category.name_en"></th><th data-k="category.nearby_distance"></th><th data-k="category.assets"></th><th><span data-k="action.edit"></span></th></tr></thead>
+  <thead><tr><th data-k="category.name_ar"></th><th data-k="category.name_en"></th><th data-k="category.assets"></th><th><span data-k="action.edit"></span></th></tr></thead>
   <tbody>
-   <tr data-test="category-row"><td lang="ar" dir="rtl">أعمدة الإنارة</td><td lang="en" dir="ltr">Street lights</td><td data-k="nearby.m" data-a='{"d":10}'></td><td data-n="6"></td><td><button class="btn" data-go="edit"><svg class="ph" aria-hidden="true"><use href="#ph-pencil-simple"/></svg><span data-k="action.edit"></span></button></td></tr>
-   <tr data-test="category-row"><td lang="ar" dir="rtl">الأشجار</td><td lang="en" dir="ltr">Trees</td><td data-k="nearby.m" data-a='{"d":10}'></td><td data-n="4"></td><td><button class="btn" data-go="inuse"><svg class="ph" aria-hidden="true"><use href="#ph-pencil-simple"/></svg><span data-k="action.edit"></span></button></td></tr>
-   <tr data-test="category-row"><td lang="ar" dir="rtl">اللوحات الإرشادية</td><td lang="en" dir="ltr">Guide signs</td><td data-k="nearby.m" data-a='{"d":10}'></td><td data-n="0"></td><td><button class="btn" data-go="edit"><svg class="ph" aria-hidden="true"><use href="#ph-pencil-simple"/></svg><span data-k="action.edit"></span></button></td></tr>
-   <tr data-test="category-row"><td lang="ar" dir="rtl">حاويات النفايات</td><td lang="en" dir="ltr">Waste bins</td><td data-k="nearby.m" data-a='{"d":10}'></td><td data-n="0"></td><td><button class="btn" data-go="editunused"><svg class="ph" aria-hidden="true"><use href="#ph-pencil-simple"/></svg><span data-k="action.edit"></span></button></td></tr>
+   <tr data-test="category-row"><td lang="ar" dir="rtl">أعمدة الإنارة</td><td lang="en" dir="ltr">Street lights</td><td data-n="6"></td><td><button class="btn" data-go="edit"><svg class="ph" aria-hidden="true"><use href="#ph-pencil-simple"/></svg><span data-k="action.edit"></span></button></td></tr>
+   <tr data-test="category-row"><td lang="ar" dir="rtl">الأشجار</td><td lang="en" dir="ltr">Trees</td><td data-n="4"></td><td><button class="btn" data-go="inuse"><svg class="ph" aria-hidden="true"><use href="#ph-pencil-simple"/></svg><span data-k="action.edit"></span></button></td></tr>
+   <tr data-test="category-row"><td lang="ar" dir="rtl">اللوحات الإرشادية</td><td lang="en" dir="ltr">Guide signs</td><td data-n="0"></td><td><button class="btn" data-go="edit"><svg class="ph" aria-hidden="true"><use href="#ph-pencil-simple"/></svg><span data-k="action.edit"></span></button></td></tr>
+   <tr data-test="category-row"><td lang="ar" dir="rtl">حاويات النفايات</td><td lang="en" dir="ltr">Waste bins</td><td data-n="0"></td><td><button class="btn" data-go="editunused"><svg class="ph" aria-hidden="true"><use href="#ph-pencil-simple"/></svg><span data-k="action.edit"></span></button></td></tr>
   </tbody></table></div>
 </main></div>
 
 <nav class="bnav on-phone" data-al="nav.main">
  <a href="06-map.html"><svg class="ph" aria-hidden="true"><use href="#ph-map-trifold"/></svg><span data-k="nav.map"></span></a>
  <a href="03-asset-list.html"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg><span data-k="nav.assets"></span></a>
- <a href="02-home-navigation.html#state=more" aria-current="page" data-ro="admin de"><svg class="ph" aria-hidden="true"><use href="#ph-list"/></svg><span data-k="nav.more"></span></a>
+ <a href="08-dashboard.html" data-ro="viewer"><svg class="ph" aria-hidden="true"><use href="#ph-squares-four"/></svg><span data-k="dashboard"></span></a>
+ <a href="02-home-navigation.html#state=more" aria-current="page" data-ro="admin"><svg class="ph" aria-hidden="true"><use href="#ph-list"/></svg><span data-k="nav.more"></span></a>
 </nav>
 
 <!-- add / edit form: bottom sheet on a phone, dialog on desktop (glass level 2; the fields are solid plates) -->
@@ -346,11 +345,6 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
    <input class="in" data-test="name-en" lang="en" dir="ltr" data-max="60" data-cnt="name-en" data-st="add"><input class="in bad" data-test="name-en" lang="en" dir="ltr" data-max="60" data-cnt="name-en" aria-invalid="true" data-st="adderr"><input class="in" data-test="name-en" lang="en" dir="ltr" data-max="60" data-cnt="name-en" value="Bins" data-st="exists"><input class="in" data-test="name-en" lang="en" dir="ltr" data-max="60" data-cnt="name-en" value="Street lights" data-st="edit"><input class="in" data-test="name-en" lang="en" dir="ltr" data-max="60" data-cnt="name-en" value="Trees" data-st="inuse"><input class="in" data-test="name-en" lang="en" dir="ltr" data-max="60" data-cnt="name-en" value="Waste bins" data-st="editunused"><input class="in" data-test="name-en" lang="en" dir="ltr" data-max="60" data-cnt="name-en" value="Street lights along the northern ring road, east side lane 12" data-st="toolong">
    <span class="ferr" data-st="adderr"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.required"></span></span>
    <span class="ferr" data-st="toolong" data-test="field-error"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.max_length" data-a='{"n":60}'></span></span></label>
-  <label class="fld n-d"><span class="lb req" data-k="category.nearby_distance"></span>
-   <span class="unit" dir="ltr" style="display:block"><input class="in" data-test="distance" inputmode="numeric" data-dv="10" data-st="add exists toolong editunused inuse"><input class="in bad" data-test="distance" inputmode="numeric" aria-invalid="true" data-dv="2.5" data-st="adderr"><input class="in" data-test="distance" inputmode="numeric" data-dv="25" data-st="edit"><span class="u" data-k="unit.m"></span></span>
-   <span class="ferr" data-st="adderr" data-test="field-error"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.distance_range"></span></span>
-   <span class="hint" style="display:block" data-k="category.distance_hint"></span>
-   <span class="hint" style="display:block" data-st="edit inuse editunused" data-k="category.distance_edit_hint"></span></label>
   </div>
  </div>
  <!-- too long (D-081): Save is disabled and the reason is shown above it -->
@@ -377,16 +371,15 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <section class="note" dir="ltr">
 <h2>Screen note: 07 Categories (Step B2: Liquid Glass identity, light and dark)</h2>
 <ul>
-<li><b>Stories:</b> US-028 (list with both names, nearby distance and the number of non-deleted assets), US-029 (add: both names required, at most 60 characters, distance prefilled with 10, whole metres 1 to 100, Arabic-Indic digits accepted, <code>msg.category_exists</code> after normalization), US-030 (edit names and distance; the hint says existing assets are not re-checked), US-031 Should (delete an unused category after a confirmation; <code>msg.category_in_use</code> with the count when used, deleted assets included).</li>
-<li><b>Roles:</b> System Administrator and Data Entry. A Viewer has no menu item. A typed URL shows this page's own no-permission block, the same as page 13: the lock icon, <code>forbidden.title</code>, <code>msg.forbidden</code> and one action, Back to home (<code>data-test="no-permission"</code>).</li>
-<li><b>Text limits (D-081, US-029 AC2):</b> no hard <code>maxlength</code>. Both name fields show a live counter ("٤٥ / ٦٠") in the label row, and turn red over 60. State <b>Add: name too long</b> (61 characters in English) shows <code>msg.max_length</code> under the field and above Save, and Save is disabled with that reason shown.</li> Data Entry users change the nearby distance for everyone (D-014), by decision.</li>
-<li><b>One primary action:</b> Add category (prominent Forest pill), the first item of the toolbar so it sits on the start side (D-076). In the dialog, Save is first, then Cancel; Delete is a tertiary text button pushed to the end with <code>margin-inline-start:auto</code>. The delete confirmation's confirm button is also a Forest button with the consequence in its label and a trash icon (D-076: a destructive confirm is not red).</li>
-<li><b>Phone (375 px):</b> glass header (mark, language switch, account), large page title, the Add pill, one hint line, then solid category rows (icon tile, name in the UI language with the other name below, distance and asset count at the end, chevron that mirrors). The page scrolls under the glass header and the tab bar (More is current, because this page is reached from More). The add and edit form is a level-2 glass bottom sheet with solid field plates.</li>
-<li><b>Desktop (1366 px):</b> Forest glass top bar, the same title and Add pill, and one solid table (Arabic name, English name, distance, assets, Edit). The form opens as a 480 px glass dialog.</li>
-<li><b>Both names are always visible</b> in the form, because the people who maintain categories keep both languages right. The UI-language name comes first (CSS <code>order</code>). Each name field has its own direction (<code>dir="rtl"</code> Arabic, <code>dir="ltr"</code> English) whatever the UI language, and the distance field is an LTR isolate with a metre suffix and <code>inputmode="numeric"</code>.</li>
+<li><b>Stories:</b> US-028 (list with both names and the number of assets), US-029 (add: both names required, at most 60 characters, <code>msg.category_exists</code> after normalization; English ignores letter case, Arabic is compared as typed), US-030 (edit names; existing assets keep their category), US-031 Should (delete an unused category after a confirmation; <code>msg.category_in_use</code> with the count when used; assets that are removed still count as in use).</li>
+<li><b>Roles:</b> System Administrator only. A Viewer has no menu item. A typed URL shows this page's own no-permission block, the same as page 13: the lock icon, <code>forbidden.title</code>, <code>msg.forbidden</code> and one action, Back to home (<code>data-test="no-permission"</code>).</li>
+<li><b>Text limits (D-081, US-029 AC2):</b> no hard <code>maxlength</code>. Both name fields show a live counter ("٤٥ / ٦٠") in the label row, and turn red over 60. State <b>Add: name too long</b> (61 characters in English) shows <code>msg.max_length</code> under the field and above Save, and Save is disabled with that reason shown.</li><li><b>One primary action:</b> Add category (prominent Forest pill), the first item of the toolbar so it sits on the start side (D-076). In the dialog, Save is first, then Cancel; Delete is a tertiary text button pushed to the end with <code>margin-inline-start:auto</code>. The delete confirmation's confirm button is also a Forest button with the consequence in its label and a trash icon (D-076: a destructive confirm is not red).</li>
+<li><b>Phone (375 px):</b> glass header (mark, language switch, account), large page title, the Add pill, one hint line, then solid category rows (icon tile, name in the UI language with the other name below, asset count at the end, chevron that mirrors). The page scrolls under the glass header and the tab bar (More is current, because this page is reached from More). The add and edit form is a level-2 glass bottom sheet with solid field plates.</li>
+<li><b>Desktop (1366 px):</b> Forest glass top bar, the same title and Add pill, and one solid table (Arabic name, English name, assets, Edit). The form opens as a 480 px glass dialog.</li>
+<li><b>Both names are always visible</b> in the form, because the people who maintain categories keep both languages right. The UI-language name comes first (CSS <code>order</code>). Each name field has its own direction (<code>dir="rtl"</code> Arabic, <code>dir="ltr"</code> English) whatever the UI language, .</li>
 <li><b>Delete:</b> a category in use shows the refusal inside the form (Trees, 4 assets). An unused one asks for confirmation with Cancel focused.</li>
 <li><b>States:</b> loading skeleton (the Add pill is hidden while loading); empty = message and Add category (also where <code>msg.no_categories</code> from the asset form leads); error = banner and Try again; field errors with an icon and text under the field (2 px red border plus icon plus message, never colour alone); success toast "Category saved".</li>
-<li><b>Test hooks:</b> <code>data-test</code> = <code>add-category</code>, <code>category-row</code> (rows and table rows), <code>category-dialog</code>, <code>name-ar</code>, <code>name-en</code>, <code>distance</code>, <code>save</code>, <code>delete</code>, <code>delete-dialog</code>, <code>confirm-delete</code>. Layout helpers are <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> means icon only.</li>
+<li><b>Test hooks:</b> <code>data-test</code> = <code>add-category</code>, <code>category-row</code> (rows and table rows), <code>category-dialog</code>, <code>name-ar</code>, <code>name-en</code>, <code>save</code>, <code>delete</code>, <code>delete-dialog</code>, <code>confirm-delete</code>. Layout helpers are <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> means icon only.</li>
 <li><b>Glass (D-067, D-074):</b> only the header, tab bar, account popover and the two dialogs are glass. Rows, table and fields are solid. Under a dialog's scrim the bars turn solid, so only one blurred layer exists at a time. Fallback (no backdrop-filter or reduced transparency): opaque surfaces, solid Forest bar and primary.</li>
 <li><b>Light and dark (D-075):</b> semantic tokens only (same block as 06-map). The account button opens the small popover with the System / Light / Dark switch; the state bar has a Theme selector. Both themes are checked in the dialogs.</li>
 <li><b>Icons:</b> Phosphor Regular, official SVGs pasted from <code>brand/icons/sprite.svg</code> (<code>tag</code>, <code>trash</code>, <code>pencil-simple</code>, <code>plus</code>, <code>x</code>, <code>caret-right</code>, <code>warning-circle</code>, <code>check-circle</code>, <code>list</code>, <code>map-trifold</code>, <code>map-pin</code>, <code>user</code>, <code>desktop</code>, <code>sun</code>, <code>moon</code>). No emoji.</li>
@@ -396,22 +389,16 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 
 <script>
 const K={
-'+lang.switch':['اللغة','Language'],'+theme.label':['المظهر','Theme'],'+theme.system':['تلقائي','System'],'role.admin':['مدير النظام','System Administrator'],'role.data_entry':['مستخدم إدخال البيانات','Data Entry user'],'role.viewer':['مستخدم الاستعراض','Viewer'],'+action.logout':['تسجيل الخروج','Log out'],'msg.forbidden':['ليست لديك صلاحية لتنفيذ هذا الإجراء.','You don\'t have permission to do this.'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
+'+lang.switch':['اللغة','Language'],'+theme.label':['المظهر','Theme'],'+theme.system':['تلقائي','System'],'role.admin':['مدير النظام','System Administrator'],'role.viewer':['مستخدم الاستعراض','Viewer'],'+action.logout':['تسجيل الخروج','Log out'],'msg.forbidden':['ليست لديك صلاحية لتنفيذ هذا الإجراء.','You don\'t have permission to do this.'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
 '+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.more':['المزيد','More'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],
-'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],
+'action.add_asset':['إضافة أصل','Add asset'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],
 'action.edit':['تعديل','Edit'],'action.save':['حفظ','Save'],'action.cancel':['إلغاء','Cancel'],'action.delete':['حذف','Delete'],'+action.close':['إغلاق','Close'],'+action.retry':['إعادة المحاولة','Try again'],
-'category.name_ar':['الاسم بالعربية','Arabic name'],'category.name_en':['الاسم بالإنجليزية','English name'],'category.nearby_distance':['مسافة التحقق من الأصول القريبة (م)','Nearby-check distance (m)'],
-'+category.assets':['عدد الأصول','Assets'],'+category.asset_count':['{n} أصل','{n} assets'],'+category.add':['إضافة تصنيف','Add category'],'+category.edit':['تعديل التصنيف','Edit category'],
-'+category.list_hint':['عند تسجيل أصل قريب من أصل آخر من التصنيف نفسه ضمن هذه المسافة، يظهر تنبيه.','Saving an asset within this distance of another asset of the same category shows a warning.'],
-'+category.distance_hint':['عدد صحيح من ١ إلى ١٠٠ متر.','A whole number from 1 to 100 metres.'],
-'+category.distance_edit_hint':['يُطبَّق التغيير على عمليات الحفظ القادمة فقط، ولا يُعاد فحص الأصول المحفوظة.','The change applies to future saves only; saved assets are not re-checked.'],
+'category.name_ar':['الاسم بالعربية','Arabic name'],'category.name_en':['الاسم بالإنجليزية','English name'],'+category.assets':['عدد الأصول','Assets'],'+category.asset_count':['{n} أصل','{n} assets'],'+category.add':['إضافة تصنيف','Add category'],'+category.edit':['تعديل التصنيف','Edit category'],
 '+category.delete_title':['حذف هذا التصنيف؟','Delete this category?'],'+category.delete_body':['لا يوجد أي أصل مرتبط بهذا التصنيف.','No asset uses this category.'],
 '+category.empty':['لا توجد تصنيفات بعد. أضف تصنيفًا لتتمكن من تسجيل الأصول.','No categories yet. Add one so that assets can be registered.'],
-'+nearby.m':['{d} م','{d} m'],'+unit.m':['م','m'],
 'data:cat.lights':['أعمدة الإنارة','Street lights'],'data:cat.trees':['الأشجار','Trees'],'data:cat.signs':['اللوحات الإرشادية','Guide signs'],'data:cat.bins':['حاويات النفايات','Waste bins'],
 'data:cat.lights.other':['Street lights','أعمدة الإنارة'],'data:cat.trees.other':['Trees','الأشجار'],'data:cat.signs.other':['Guide signs','اللوحات الإرشادية'],'data:cat.bins.other':['Waste bins','حاويات النفايات'],
 'msg.required':['هذا الحقل مطلوب.','This field is required.'],'msg.max_length':['الحد الأقصى {n} حرف.','Maximum {n} characters.'],'+action.go_home':['العودة إلى الرئيسية','Back to home'],'+forbidden.title':['لا يمكنك فتح هذه الصفحة','You can’t open this page'],'msg.category_exists':['يوجد تصنيف بهذا الاسم.','A category with this name already exists.'],
-'msg.distance_range':['أدخل عددًا صحيحًا من ١ إلى ١٠٠.','Enter a whole number from 1 to 100.'],
 'msg.category_in_use':['لا يمكن حذف هذا التصنيف لأنه مستخدم في {count} أصل.','This category is used by {count} assets and can’t be deleted.'],
 '+msg.category_saved':['تم حفظ التصنيف.','Category saved.'],'+loading':['جارٍ التحميل','Loading'],
 '+msg.load_failed':['تعذّر تحميل البيانات. تحقق من الاتصال ثم حاول مرة أخرى.','The data couldn’t load. Check your connection and try again.']
@@ -421,7 +408,7 @@ const S={lang:'ar',w:375,state:'',role:'',theme:(()=>{try{return localStorage.ge
 const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
 const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
 function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x in a){let r=a[x];r=Array.isArray(r)?r[L()?0:1]:typeof r=='number'?nf(r):'⁦'+dg(r)+'⁩';s=s.split('{'+x+'}').join(r)}return s}
-const ok=(l,v)=>{const a=l.split(' ');if(v=='de2'&&!a.includes('de2'))v='de';return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
+const ok=(l,v)=>{const a=l.split(' ');return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
 /* D-081 live counters: "n / max" beside the label, red over the limit; typing updates it. Only visible inputs count (one per state). */
 function cnt(){$$('[data-max]').forEach(e=>{if(e.hidden)return;const m=+e.dataset.max,n=[...e.value].length,c=$('.cnt[data-cnt="'+e.dataset.cnt+'"]');if(c){c.textContent=dg(n)+' / '+dg(m);c.classList.toggle('over',n>m)}e.classList.toggle('over-in',n>m)})}
 document.addEventListener('input',e=>{if(e.target.hasAttribute('data-max'))cnt()});
@@ -434,7 +421,7 @@ function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr
  const dv=$('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
  $$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(e.dataset.a));e.classList.toggle('prop',P.has(e.dataset.k))});
  $$('[data-ph]').forEach(e=>e.placeholder=tx(e.dataset.ph));$$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al)));
- $$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));$$('[data-dv]').forEach(e=>e.value=dg(e.dataset.dv));$$('[data-n]').forEach(e=>e.textContent=nf(+e.dataset.n));
+ $$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));$$('[data-n]').forEach(e=>e.textContent=nf(+e.dataset.n));
  $$('[data-st],[data-ro]').forEach(e=>{e.hidden=!((!e.dataset.st||ok(e.dataset.st,S.state))&&(!e.dataset.ro||ok(e.dataset.ro,S.role)))});
  cnt();$$('[data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&S.acct){S.acct=false;R()}});

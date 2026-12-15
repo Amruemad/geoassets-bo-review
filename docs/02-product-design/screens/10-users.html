@@ -116,7 +116,7 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.3;font-size:1em}
 .ready .seg::before{transition:inset-inline-start .3s var(--ease)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.btn[aria-busy=true]::before{border-inline-end-color:currentColor;opacity:.6}}
 body.still *,body.still *::before,body.still *::after{transition:none!important;animation:none!important}
-/* ===== Liquid Glass layer (D-067, D-074): chrome only (header, tab bar, Save bar, dialogs, account popover). Table, form fields, the role choice and the district list stay solid. ===== */
+/* ===== Liquid Glass layer (D-067, D-074): chrome only (header, tab bar, Save bar, dialogs, account popover). Table, form fields and the role choice stay solid. ===== */
 :root{--g-blur:blur(18px) saturate(170%)}
 .hdr,.bnav,.savebar{background:var(--g-spec),var(--glass-1);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-hi)}
 .dlg,.acc{background:var(--g-spec),var(--glass-2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);box-shadow:var(--shadow),var(--g-hi)}
@@ -273,11 +273,11 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <div class="wf" dir="ltr"><b>10 Users</b>
 <button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
 <button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
-<label>Role <select data-sel="role"><option value="admin">System Administrator</option><option value="de">Data Entry (no permission)</option><option value="de2">Data Entry, geofenced (no permission)</option><option value="viewer">Viewer (no permission)</option></select></label>
+<label>Role <select data-sel="role"><option value="admin">System Administrator</option><option value="viewer">Viewer (no permission)</option></select></label>
 <label>State <select data-sel="state">
 <optgroup label="List"><option value="default">Users list</option><option value="saved">User saved (toast)</option></optgroup>
-<optgroup label="Create"><option value="new">New user: role not chosen</option><option value="newde">New user: Data Entry, geofencing off</option><option value="newerr">New user: errors</option></optgroup>
-<optgroup label="Edit"><option value="edit">Edit de2: geofencing on, 2 districts</option><option value="nodist">Geofencing on, no district</option><option value="nobound">Boundaries unavailable</option><option value="lastadmin">Edit admin1: last active admin</option><option value="reset">Reset password dialog</option><option value="deact">Deactivate dialog</option><option value="deacted">Edit a deactivated user</option></optgroup>
+<optgroup label="Create"><option value="new">New user: role not chosen</option><option value="newerr">New user: errors</option></optgroup>
+<optgroup label="Edit"><option value="edit">Edit viewer3</option><option value="lastadmin">Edit admin1: last active admin</option><option value="reset">Reset password dialog</option><option value="deact">Deactivate dialog</option><option value="deacted">Edit a deactivated user</option></optgroup>
 </select></label>
 <button type="button" data-go="acct" data-acct aria-expanded="false">Account menu (theme switch)</button>
 <label>Theme <select data-sel="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -290,13 +290,11 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
  <span class="brand"><svg class="bm d" style="width:32px;height:32px" aria-hidden="true"><use href="#mark-d"/></svg><span data-k="app.name"></span></span>
  <a class="n" href="06-map.html" data-k="nav.map"></a>
  <a class="n" href="03-asset-list.html" data-k="nav.assets"></a>
- <a class="n" href="09-import.html" data-ro="admin de" data-k="action.import"></a>
- <a class="n" href="07-categories.html" data-ro="admin de" data-k="nav.categories"></a>
- <a class="n" href="08-dashboard.html" data-ro="admin" data-k="dashboard"></a>
+ <a class="n" href="07-categories.html" data-ro="admin" data-k="nav.categories"></a>
+ <a class="n" href="08-dashboard.html" data-ro="admin viewer" data-k="dashboard"></a>
  <a class="n" href="10-users.html" data-ro="admin" aria-current="page" data-k="users"></a>
- <a class="n" href="11-deleted-assets.html" data-ro="admin" data-k="deleted_assets"></a>
  <span class="sp"></span>
- <a class="btn pri inv" href="05-asset-form.html" data-ro="admin de"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
+ <a class="btn pri inv" href="05-asset-form.html" data-ro="admin"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
  <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
  <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
 </nav>
@@ -316,8 +314,8 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 </header>
 <div class="acc" id="acc" role="dialog" aria-labelledby="acch" hidden>
  <div class="who"><span class="av"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><div>
-  <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="de">خالد الدوسري</bdi><bdi data-ro="de2">فهد الغامدي</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
-  <small><bdi dir="ltr" data-ro="admin">admin1</bdi><bdi dir="ltr" data-ro="de">de1</bdi><bdi dir="ltr" data-ro="de2">de2</bdi><bdi dir="ltr" data-ro="viewer">viewer1</bdi> <span data-ro="admin" data-k="role.admin"></span><span data-ro="de de2" data-k="role.data_entry"></span><span data-ro="viewer" data-k="role.viewer"></span></small></div></div>
+  <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
+  <small><bdi dir="ltr" data-ro="admin">admin1</bdi><bdi dir="ltr" data-ro="viewer">viewer1</bdi> <span data-ro="admin" data-k="role.admin"></span><span data-ro="viewer" data-k="role.viewer"></span></small></div></div>
  <div class="fl"><span class="lbl" data-k="theme.label"></span>
   <div class="seg s3" role="group" data-al="theme.label" data-test="theme-switch">
    <button type="button" data-s="theme:system"><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg><span data-k="theme.system"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
@@ -331,43 +329,43 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 
 <div class="pg">
 <!-- LIST -->
-<main class="main" data-ro="viewer de de2" data-test="no-permission"><div class="center"><section class="nope" data-test="forbidden" role="alert" aria-labelledby="fh"><span class="badge" aria-hidden="true"><svg class="ph" style="width:32px;height:32px" aria-hidden="true"><use href="#ph-lock-key"/></svg></span><h1 id="fh" data-k="forbidden.title"></h1><p data-k="msg.forbidden"></p><a class="btn pri" href="06-map.html" data-test="back-home"><svg class="ph" aria-hidden="true"><use href="#ph-house"/></svg><span data-k="action.go_home"></span></a></section></div></main>
+<main class="main" data-ro="viewer" data-test="no-permission"><div class="center"><section class="nope" data-test="forbidden" role="alert" aria-labelledby="fh"><span class="badge" aria-hidden="true"><svg class="ph" style="width:32px;height:32px" aria-hidden="true"><use href="#ph-lock-key"/></svg></span><h1 id="fh" data-k="forbidden.title"></h1><p data-k="msg.forbidden"></p><a class="btn pri" href="06-map.html" data-test="back-home"><svg class="ph" aria-hidden="true"><use href="#ph-house"/></svg><span data-k="action.go_home"></span></a></section></div></main>
 <main class="main" data-ro="admin" data-st="default saved">
  <h1 class="ttl" data-k="users"></h1>
  <div class="bar"><button class="btn pri" data-go="new" data-test="add-user"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="user.new"></span></button></div>
  <ul class="rows on-phone">
   <li><button class="row" data-go="lastadmin" data-test="user-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><span class="grow"><b><bdi>نورة العتيبي</bdi></b><small><bdi dir="ltr">admin1</bdi></small><small data-k="role.admin"></small></span><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
-  <li><button class="row" data-go="edit" data-test="user-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><span class="grow"><b><bdi>خالد الدوسري</bdi></b><small><bdi dir="ltr">de1</bdi></small><small><span data-k="role.data_entry"></span> · <span data-k="geofence.off"></span></small></span><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
-  <li><button class="row" data-go="edit" data-test="user-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><span class="grow"><b><bdi>فهد الغامدي</bdi></b><small><bdi dir="ltr">de2</bdi></small><small><span data-k="role.data_entry"></span> · <span data-k="geofence.on_n" data-a='{"n":2}'></span></small></span><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
+  <li><button class="row" data-go="edit" data-test="user-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><span class="grow"><b><bdi>خالد الدوسري</bdi></b><small><bdi dir="ltr">viewer2</bdi></small><small data-k="role.viewer"></small></span><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
+  <li><button class="row" data-go="edit" data-test="user-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><span class="grow"><b><bdi>فهد الغامدي</bdi></b><small><bdi dir="ltr">viewer3</bdi></small><small data-k="role.viewer"></small></span><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
   <li><button class="row" data-go="edit" data-test="user-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><span class="grow"><b><bdi>سامي الشهري</bdi></b><small><bdi dir="ltr">viewer1</bdi></small><small data-k="role.viewer"></small></span><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
-  <li><button class="row" data-go="deacted" data-test="user-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><span class="grow"><b><bdi>&lt;b&gt;Sara&lt;/b&gt;</bdi></b><small><bdi dir="ltr">sara.k</bdi></small><small><span data-k="role.data_entry"></span> · <span data-k="geofence.off"></span></small></span><span class="act off"><svg class="ph" aria-hidden="true"><use href="#ph-x-circle"/></svg><span data-k="user.deactivated"></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
+  <li><button class="row" data-go="deacted" data-test="user-row"><span class="tile"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><span class="grow"><b><bdi>&lt;b&gt;Sara&lt;/b&gt;</bdi></b><small><bdi dir="ltr">sara.k</bdi></small><small data-k="role.viewer"></small></span><span class="act off"><svg class="ph" aria-hidden="true"><use href="#ph-x-circle"/></svg><span data-k="user.deactivated"></span></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button></li>
  </ul>
  <div class="tw on-desk"><table class="tbl">
-  <thead><tr><th data-k="user.full_name"></th><th data-k="user.username"></th><th data-k="user.role"></th><th data-k="geofencing"></th><th data-k="user.state"></th><th><span data-k="action.edit"></span></th></tr></thead>
+  <thead><tr><th data-k="user.full_name"></th><th data-k="user.username"></th><th data-k="user.role"></th><th data-k="user.state"></th><th><span data-k="action.edit"></span></th></tr></thead>
   <tbody>
-   <tr data-test="user-row"><td><bdi>نورة العتيبي</bdi></td><td><bdi dir="ltr">admin1</bdi></td><td data-k="role.admin"></td><td>—</td><td><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span></td><td><button class="btn" data-go="lastadmin"><svg class="ph" aria-hidden="true"><use href="#ph-caret-right"/></svg><span data-k="action.edit"></span></button></td></tr>
-   <tr data-test="user-row"><td><bdi>خالد الدوسري</bdi></td><td><bdi dir="ltr">de1</bdi></td><td data-k="role.data_entry"></td><td data-k="geofence.off"></td><td><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span></td><td><button class="btn" data-go="edit"><svg class="ph" aria-hidden="true"><use href="#ph-caret-right"/></svg><span data-k="action.edit"></span></button></td></tr>
-   <tr data-test="user-row"><td><bdi>فهد الغامدي</bdi></td><td><bdi dir="ltr">de2</bdi></td><td data-k="role.data_entry"></td><td data-k="geofence.on_n" data-a='{"n":2}'></td><td><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span></td><td><button class="btn" data-go="edit"><svg class="ph" aria-hidden="true"><use href="#ph-caret-right"/></svg><span data-k="action.edit"></span></button></td></tr>
-   <tr data-test="user-row"><td><bdi>سامي الشهري</bdi></td><td><bdi dir="ltr">viewer1</bdi></td><td data-k="role.viewer"></td><td>—</td><td><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span></td><td><button class="btn" data-go="edit"><svg class="ph" aria-hidden="true"><use href="#ph-caret-right"/></svg><span data-k="action.edit"></span></button></td></tr>
-   <tr data-test="user-row"><td><bdi>&lt;b&gt;Sara&lt;/b&gt;</bdi></td><td><bdi dir="ltr">sara.k</bdi></td><td data-k="role.data_entry"></td><td data-k="geofence.off"></td><td><span class="act off"><svg class="ph" aria-hidden="true"><use href="#ph-x-circle"/></svg><span data-k="user.deactivated"></span></span></td><td><button class="btn" data-go="deacted"><svg class="ph" aria-hidden="true"><use href="#ph-caret-right"/></svg><span data-k="action.edit"></span></button></td></tr>
+   <tr data-test="user-row"><td><bdi>نورة العتيبي</bdi></td><td><bdi dir="ltr">admin1</bdi></td><td data-k="role.admin"></td><td><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span></td><td><button class="btn" data-go="lastadmin"><svg class="ph" aria-hidden="true"><use href="#ph-caret-right"/></svg><span data-k="action.edit"></span></button></td></tr>
+   <tr data-test="user-row"><td><bdi>خالد الدوسري</bdi></td><td><bdi dir="ltr">viewer2</bdi></td><td data-k="role.viewer"></td><td><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span></td><td><button class="btn" data-go="edit"><svg class="ph" aria-hidden="true"><use href="#ph-caret-right"/></svg><span data-k="action.edit"></span></button></td></tr>
+   <tr data-test="user-row"><td><bdi>فهد الغامدي</bdi></td><td><bdi dir="ltr">viewer3</bdi></td><td data-k="role.viewer"></td><td><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span></td><td><button class="btn" data-go="edit"><svg class="ph" aria-hidden="true"><use href="#ph-caret-right"/></svg><span data-k="action.edit"></span></button></td></tr>
+   <tr data-test="user-row"><td><bdi>سامي الشهري</bdi></td><td><bdi dir="ltr">viewer1</bdi></td><td data-k="role.viewer"></td><td><span class="act"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span></td><td><button class="btn" data-go="edit"><svg class="ph" aria-hidden="true"><use href="#ph-caret-right"/></svg><span data-k="action.edit"></span></button></td></tr>
+   <tr data-test="user-row"><td><bdi>&lt;b&gt;Sara&lt;/b&gt;</bdi></td><td><bdi dir="ltr">sara.k</bdi></td><td data-k="role.viewer"></td><td><span class="act off"><svg class="ph" aria-hidden="true"><use href="#ph-x-circle"/></svg><span data-k="user.deactivated"></span></span></td><td><button class="btn" data-go="deacted"><svg class="ph" aria-hidden="true"><use href="#ph-caret-right"/></svg><span data-k="action.edit"></span></button></td></tr>
   </tbody></table></div>
 </main>
 
 <!-- FORM (create / edit) -->
 <main class="main" data-ro="admin" data-st="!default !saved">
  <button class="btn back on-desk" data-go="default"><svg class="ph flip" aria-hidden="true"><use href="#ph-arrow-left"/></svg><span data-k="users"></span></button>
- <h1 class="ttl"><span data-st="new newde newerr" data-k="user.new"></span><span data-st="!new !newde !newerr" data-k="user.edit"></span></h1>
+ <h1 class="ttl"><span data-st="new newerr" data-k="user.new"></span><span data-st="!new !newerr" data-k="user.edit"></span></h1>
  <form class="form" onsubmit="return false" novalidate>
   <!-- create: identity fields -->
-  <section class="cd" data-st="new newde newerr">
-   <label class="fld"><span class="lb req" data-k="user.full_name"></span><input class="in" dir="auto" value="Sara K" data-st="newde" data-test="full-name"><input class="in" dir="auto" data-st="new newerr" data-test="full-name"></label>
-   <label class="fld"><span class="lb req" data-k="user.username"></span><input class="in" dir="ltr" autocapitalize="none" spellcheck="false" value="sara.k" data-st="newde" data-test="username"><input class="in" dir="ltr" data-st="new" data-test="username"><input class="in bad" dir="ltr" value="SARA.K" aria-invalid="true" data-st="newerr" data-test="username"><span class="hint" style="display:block" data-st="!newerr" data-k="msg.username_rule"></span><span class="ferr" data-st="newerr"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.username_taken"></span></span></label>
-   <label class="fld" style="margin:0"><span class="lb req" data-k="user.password"></span><input class="in" type="password" dir="ltr" autocomplete="new-password" value="Start2026" data-st="newde" data-test="password"><input class="in" type="password" dir="ltr" data-st="new" data-test="password"><input class="in bad" type="password" dir="ltr" value="abcdefgh" aria-invalid="true" data-st="newerr" data-test="password"><span class="hint" style="display:block" data-st="!newerr" data-k="msg.password_rule"></span><span class="ferr" data-st="newerr"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.password_rule"></span></span></label>
+  <section class="cd" data-st="new newerr">
+   <label class="fld"><span class="lb req" data-k="user.full_name"></span><input class="in" dir="auto" data-st="new newerr" data-test="full-name"></label>
+   <label class="fld"><span class="lb req" data-k="user.username"></span><input class="in" dir="ltr" data-st="new" data-test="username"><input class="in bad" dir="ltr" value="SARA.K" aria-invalid="true" data-st="newerr" data-test="username"><span class="hint" style="display:block" data-st="!newerr" data-k="msg.username_rule"></span><span class="ferr" data-st="newerr"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.username_taken"></span></span></label>
+   <label class="fld" style="margin:0"><span class="lb req" data-k="user.password"></span><input class="in" type="password" dir="ltr" data-st="new" data-test="password"><input class="in bad" type="password" dir="ltr" value="abcdefgh" aria-invalid="true" data-st="newerr" data-test="password"><span class="hint" style="display:block" data-st="!newerr" data-k="msg.password_rule"></span><span class="ferr" data-st="newerr"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.password_rule"></span></span></label>
   </section>
   <!-- edit: identity is read-only (no story edits the name or username) -->
-  <section class="cd" data-st="!new !newde !newerr"><dl class="ro-f">
+  <section class="cd" data-st="!new !newerr"><dl class="ro-f">
    <div><dt data-k="user.full_name"></dt><dd><bdi data-st="lastadmin">نورة العتيبي</bdi><bdi data-st="!lastadmin !deacted">فهد الغامدي</bdi><bdi data-st="deacted">&lt;b&gt;Sara&lt;/b&gt;</bdi></dd></div>
-   <div><dt data-k="user.username"></dt><dd><bdi dir="ltr" data-st="lastadmin">admin1</bdi><bdi dir="ltr" data-st="!lastadmin !deacted">de2</bdi><bdi dir="ltr" data-st="deacted">sara.k</bdi></dd></div>
+   <div><dt data-k="user.username"></dt><dd><bdi dir="ltr" data-st="lastadmin">admin1</bdi><bdi dir="ltr" data-st="!lastadmin !deacted">viewer3</bdi><bdi dir="ltr" data-st="deacted">sara.k</bdi></dd></div>
    <div><dt data-k="user.state"></dt><dd><span class="act" data-st="!deacted"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="user.active"></span></span><span class="act off" data-st="deacted"><svg class="ph" aria-hidden="true"><use href="#ph-x-circle"/></svg><span data-k="user.deactivated"></span></span></dd></div>
   </dl></section>
 
@@ -375,37 +373,14 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
   <section class="cd"><fieldset class="roles"><legend class="lb req" style="margin-block-end:16px" data-k="user.role"></legend>
    <div class="ban i" data-st="lastadmin" data-test="last-admin-note" role="note"><svg class="ph" aria-hidden="true"><use href="#ph-lock-key"/></svg><p data-k="msg.last_admin"></p></div>
    <label class="ro" data-test="role-choice"><input type="radio" name="r1" data-st="lastadmin" checked disabled><input type="radio" name="r2" data-st="!lastadmin"><span><b data-k="role.admin"></b><small data-k="role.admin_desc"></small></span></label>
-   <label class="ro" data-test="role-choice"><input type="radio" name="r1" data-st="lastadmin" disabled><input type="radio" name="r2" data-st="newde edit nodist nobound reset deact deacted" checked><input type="radio" name="r2" data-st="new newerr"><span><b data-k="role.data_entry"></b><small data-k="role.data_entry_desc"></small></span></label>
-   <label class="ro" data-test="role-choice"><input type="radio" name="r1" data-st="lastadmin" disabled><input type="radio" name="r2" data-st="!lastadmin"><span><b data-k="role.viewer"></b><small data-k="role.viewer_desc"></small></span></label>
+   <label class="ro" data-test="role-choice"><input type="radio" name="r1" data-st="lastadmin" disabled><input type="radio" name="r2" data-st="edit reset deact deacted" checked><input type="radio" name="r2" data-st="new newerr"><span><b data-k="role.viewer"></b><small data-k="role.viewer_desc"></small></span></label>
    <span class="ferr" data-st="newerr"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.required"></span></span>
   </fieldset></section>
 
-  <!-- GEOFENCING: Data Entry accounts only (D-030, US-037) -->
-  <section class="cd" data-st="newde edit nodist nobound reset deact deacted" data-test="geofence" aria-labelledby="gfh">
-   <h2 id="gfh"><svg class="ph" aria-hidden="true"><use href="#ph-polygon"/></svg><span data-k="geofencing"></span></h2>
-   <div class="ban w" data-st="nobound" role="status"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.boundaries_unavailable" data-test="state-error"></p></div>
-   <label class="swr"><span class="sl"><b data-k="geofence.toggle"></b><small data-st="newde deacted" data-k="geofence.off"></small><small data-st="edit nodist nobound reset deact" data-k="geofence.on"></small></span>
-    <input class="swt" type="checkbox" role="switch" data-test="geofence-switch" data-st="newde deacted"><input class="swt" type="checkbox" role="switch" data-test="geofence-switch" checked data-st="edit nodist reset deact"><input class="swt" type="checkbox" role="switch" data-test="geofence-switch" checked disabled data-st="nobound"></label>
-   <p class="hint" data-k="geofence.hint"></p>
-   <div data-st="edit nodist nobound reset deact" data-test="district-picker">
-    <span class="lb" style="margin-block-start:16px" data-k="assigned_districts"></span>
-    <div class="dchips" data-st="edit nobound reset deact"><span class="dchip" data-test="district-chip"><span data-k="data:d.olaya"></span><button type="button" class="btn ic" data-al="action.remove" data-st="!nobound"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></span><span class="dchip" data-test="district-chip"><span data-k="data:d.malaz"></span><button type="button" class="btn ic" data-al="action.remove" data-st="!nobound"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></span></div>
-    <div class="srch" data-st="!nobound"><svg class="ph" aria-hidden="true"><use href="#ph-magnifying-glass"/></svg><input class="in" type="search" data-ph="geofence.search" data-al="geofence.search"></div>
-    <div class="dlist" data-st="!nobound nodist" role="group" data-al="assigned_districts">
-     <label><input type="checkbox" checked data-st="!nodist"><input type="checkbox" data-st="nodist"><span data-k="data:d.olaya"></span></label>
-     <label><input type="checkbox" checked data-st="!nodist"><input type="checkbox" data-st="nodist"><span data-k="data:d.malaz"></span></label>
-     <label><input type="checkbox"><span data-k="data:d.rawdah"></span></label>
-     <label><input type="checkbox"><span data-k="data:d.faisaliyah"></span></label>
-     <label><input type="checkbox"><span data-k="data:d.thuqbah"></span></label>
-    </div>
-    <span class="ferr" data-st="nodist"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.select_district"></span></span>
-   </div>
-  </section>
-
   <!-- account actions (edit only), apart from Save -->
-  <section class="cd" data-st="edit nodist nobound lastadmin reset deact deacted"><div class="acts">
+  <section class="cd" data-st="edit lastadmin reset deact deacted"><div class="acts">
    <button type="button" class="btn sec" data-go="reset" data-test="reset-password"><svg class="ph" aria-hidden="true"><use href="#ph-lock-key"/></svg><span data-k="action.reset_password"></span></button>
-   <button type="button" class="btn dng" data-st="edit nodist nobound reset deact" data-go="deact" data-test="deactivate"><svg class="ph" aria-hidden="true"><use href="#ph-x-circle"/></svg><span data-k="action.deactivate"></span></button>
+   <button type="button" class="btn dng" data-st="edit reset deact" data-go="deact" data-test="deactivate"><svg class="ph" aria-hidden="true"><use href="#ph-x-circle"/></svg><span data-k="action.deactivate"></span></button>
    <button type="button" class="btn sec" data-st="deacted" data-go="saved" data-test="reactivate"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="action.reactivate"></span></button>
   </div></section>
 
@@ -428,7 +403,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 
 <div class="scrim" data-st="reset"><form class="dlg" role="dialog" aria-modal="true" aria-labelledby="rh" onsubmit="return false" data-test="reset-dialog">
  <div class="dh"><h2 id="rh" data-k="action.reset_password"></h2><button type="button" class="btn ic" data-go="edit" data-al="action.close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
- <div class="db"><p><bdi>فهد الغامدي</bdi> (<bdi dir="ltr">de2</bdi>)</p>
+ <div class="db"><p><bdi>فهد الغامدي</bdi> (<bdi dir="ltr">viewer3</bdi>)</p>
   <label class="fld"><span class="lb req" data-k="user.new_password"></span><input class="in" type="password" dir="ltr" autocomplete="new-password" data-test="new-password" autofocus><span class="hint" style="display:block" data-k="msg.password_rule"></span></label>
   <p class="hint" data-k="user.reset_hint"></p></div>
  <div class="df"><button type="button" class="btn pri" data-go="saved" data-test="confirm-reset"><span data-k="action.save"></span></button><button type="button" class="btn" data-go="edit" data-test="cancel"><span data-k="action.cancel"></span></button></div>
@@ -436,7 +411,7 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 
 <div class="scrim" data-st="deact"><div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dh" data-test="deactivate-dialog">
  <div class="dh"><h2 id="dh" data-k="user.deactivate_title"></h2></div>
- <div class="db"><p><bdi>فهد الغامدي</bdi> (<bdi dir="ltr">de2</bdi>)</p><p data-k="user.deactivate_body"></p></div>
+ <div class="db"><p><bdi>فهد الغامدي</bdi> (<bdi dir="ltr">viewer3</bdi>)</p><p data-k="user.deactivate_body"></p></div>
  <div class="df"><button class="btn pri" data-go="saved" data-test="confirm-deactivate"><span data-k="action.deactivate"></span></button><button class="btn" data-go="edit" autofocus><span data-k="action.cancel"></span></button></div>
 </div></div>
 
@@ -447,16 +422,15 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 <section class="note" dir="ltr">
 <h2>Screen note: 10 Users (Step B2: Liquid Glass identity, light and dark)</h2>
 <ul>
-<li><b>Stories:</b> US-004 (create: full name, username, password, role; <code>msg.username_taken</code>, <code>msg.username_rule</code>, <code>msg.password_rule</code>, <code>msg.required</code>; the full name is shown as literal text, AC7), US-005 (change role; <code>msg.last_admin</code>), US-006 (reset password dialog), US-007 Must per D-065 (deactivate with confirmation, reactivate; no Deactivate on the last active admin), US-037 (the per-user geofencing switch and the district picker, only on Data Entry accounts; <code>msg.select_district</code>; <code>msg.boundaries_unavailable</code>). US-038 to US-040 are the enforcement of what is set here.</li>
-<li><b>Admin only.</b> Data Entry and Viewer have no Users item; the URL shows the no-permission block, the same as page 13 (lock icon, <code>msg.forbidden</code>, one Back to home action).</li>
+<li><b>Stories:</b> US-004 (create: full name, username, password, role; <code>msg.username_taken</code>, <code>msg.username_rule</code>, <code>msg.password_rule</code>, <code>msg.required</code>; the full name is shown as literal text, AC7), US-005 (change role between System Administrator and Viewer; <code>msg.last_admin</code>), US-006 (reset password dialog), US-007 Must per D-065 (deactivate with confirmation, reactivate; no Deactivate on the last active admin).</li>
+<li><b>Admin only.</b> The Viewer has no Users item; the URL shows the no-permission block, the same as page 13 (lock icon, <code>msg.forbidden</code>, one Back to home action). Roles: System Administrator and Viewer only.</li>
 <li><b>One primary action per view:</b> on the list, Add user (first item of the toolbar, so on the start side); on the form, Save, the first button in the Save bar (phone, glass) and in the form footer (desktop), then Cancel (D-076). In the dialogs the confirm is first: Save for reset password, Deactivate account for the deactivate confirmation, which stays a Forest button with the consequence in its label (D-076), not a red one.</li>
-<li><b>Geofencing section</b> (US-037) appears only while the account is Data Entry (D-030); it is its own solid card with the polygon icon. It starts Off for a new user. The switch is a real switch: the thumb moves and the line under the label says "Geofencing on" or "Geofencing off" (shape and text, never colour alone); it is 52 x 32 px inside a 56 px row that is all tappable. With the switch on, the picker shows the assigned districts as removable chips (44 px tall, 40 px remove button), a search box and a solid checkbox list of districts (439, in the UI language; the Arabic name when the English one is missing, D-064). On Save with no district chosen: red border, icon and <code>msg.select_district</code>, nothing saved (D-049). With no boundaries loaded the switch and the picker are disabled and the warning explains why. Changing the role away from Data Entry removes the section; on save the districts are cleared (the hint says so, D-049). If a request still turns geofencing on for an Admin or Viewer account, the server answers 422 with <code>msg.geofence_role_invalid</code> (D-083); this page does not draw that state because the section is not shown for those roles.</li>
 <li><b>Last active admin (US-005 AC3, US-007 AC4):</b> the three role options are disabled with the current one selected, a note with a lock icon explains why (<code>msg.last_admin</code>), and Deactivate is not offered. Reset password stays available.</li>
-<li><b>Edit:</b> full name and username are read-only because no story edits them (open question in HO-004b2). Account actions (Reset password, Deactivate or Reactivate) sit in their own card, apart from Save. Reset password says the user's open sessions end (D-047). Deactivate says the history keeps the user's name.</li>
-<li><b>Phone (375 px):</b> glass header (mark, language, account) over a large title; the list is solid rows with name, username (LTR), role and geofencing summary, and the account state as icon plus label; the tab bar shows More as current. The form is a pushed page: glass header with Back, solid cards, and a glass Save bar at the bottom (Save first, then Cancel). <b>Desktop (1366 px):</b> Forest glass bar, a solid table (name, username, role, geofencing, state, Edit), the form in 640 px solid cards with Save and Cancel under them, and the dialogs as 480 px glass.</li>
-<li><b>States:</b> list, saved toast, new (no role), new Data Entry, new with errors, edit with geofencing on and two districts, on with none chosen, boundaries unavailable, last admin, reset dialog, deactivate dialog, a deactivated user (Reactivate offered, switch Off). 50 users, so no paging or search on the list.</li>
-<li><b>Test hooks:</b> <code>data-test</code> = <code>add-user</code>, <code>user-row</code>, <code>last-admin-note</code>, <code>geofence</code>, <code>geofence-switch</code>, <code>district-picker</code>, <code>district-chip</code>, <code>save</code>, <code>reset-password</code>, <code>reset-dialog</code>, <code>deactivate</code>, <code>deactivate-dialog</code>, <code>confirm-deactivate</code>, <code>reactivate</code>, <code>state-error</code> (the message for <code>msg.boundaries_unavailable</code>), <code>cancel</code>, <code>confirm-reset</code>, <code>full-name</code>, <code>username</code>, <code>password</code>, <code>role-choice</code>, <code>new-password</code>. Layout helpers: <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
-<li><b>Glass (D-067, D-074):</b> only the headers, tab bar, Save bar, desktop bar, dialogs and the account popover are glass. Table, fields, role choice, switch and district list are solid. While a dialog is open the bars under its scrim turn solid, so one blurred layer exists at a time. Fallback: opaque surfaces and a solid Forest bar and primary.</li>
+<li><b>Edit:</b> full name and username are read-only because no story edits them (open question in HO-004b2). Account actions (Reset password, Deactivate or Reactivate) sit in their own card, apart from Save. Reset password says the user's open sessions end (D-047). Deactivate says the user can no longer log in and can be reactivated.</li>
+<li><b>Phone (375 px):</b> glass header (mark, language, account) over a large title; the list is solid rows with name, username (LTR), role and the account state as icon plus label; the tab bar shows More as current. The form is a pushed page: glass header with Back, solid cards, and a glass Save bar at the bottom (Save first, then Cancel). <b>Desktop (1366 px):</b> Forest glass bar, a solid table (name, username, role, state, Edit), the form in 640 px solid cards with Save and Cancel under them, and the dialogs as 480 px glass.</li>
+<li><b>States:</b> list, saved toast, new (no role), new with errors, edit a Viewer, last admin, reset dialog, deactivate dialog, a deactivated user (Reactivate offered). 50 users, so no paging or search on the list.</li>
+<li><b>Test hooks:</b> <code>data-test</code> = <code>add-user</code>, <code>user-row</code>, <code>last-admin-note</code>, <code>save</code>, <code>reset-password</code>, <code>reset-dialog</code>, <code>deactivate</code>, <code>deactivate-dialog</code>, <code>confirm-deactivate</code>, <code>reactivate</code>, <code>cancel</code>, <code>confirm-reset</code>, <code>full-name</code>, <code>username</code>, <code>password</code>, <code>role-choice</code>, <code>new-password</code>. Layout helpers: <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
+<li><b>Glass (D-067, D-074):</b> only the headers, tab bar, Save bar, desktop bar, dialogs and the account popover are glass. Table, fields and role choice are solid. While a dialog is open the bars under its scrim turn solid, so one blurred layer exists at a time. Fallback: opaque surfaces and a solid Forest bar and primary.</li>
 <li><b>Light and dark (D-075):</b> semantic tokens only (same block as 06-map). The selected role card and the on switch use <code>--sel-soft</code> with a 2 px <code>--text-accent</code> border and <code>--primary-solid</code> (Forest in light, Pale jade in dark).</li>
 <li><b>Icons:</b> Phosphor Regular from <code>brand/icons/sprite.svg</code> (<code>user</code>, <code>polygon</code>, <code>lock-key</code>, <code>check-circle</code>, <code>x-circle</code>, <code>magnifying-glass</code>, <code>arrow-left</code>, <code>caret-right</code>, <code>x</code>, <code>plus</code>, <code>warning-circle</code>, plus the shell icons). No emoji.</li>
 <li><b>Type:</b> sizes 1.25em (title, dialog title), 1em, 0.85em. Spacing on an 8 px grid.</li>
@@ -467,24 +441,18 @@ body.still *,body.still *::before,body.still *::after{transition:none!important;
 const K={'+forbidden.title':['لا يمكنك فتح هذه الصفحة','You can’t open this page'],'+action.go_home':['العودة إلى الرئيسية','Back to home'],
 '+lang.switch':['اللغة','Language'],'+theme.label':['المظهر','Theme'],'+theme.system':['تلقائي','System'],'+action.logout':['تسجيل الخروج','Log out'],'msg.forbidden':['ليست لديك صلاحية لتنفيذ هذا الإجراء.','You don\'t have permission to do this.'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
 '+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.more':['المزيد','More'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],
-'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],
+'action.add_asset':['إضافة أصل','Add asset'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],
 'action.edit':['تعديل','Edit'],'action.save':['حفظ','Save'],'action.cancel':['إلغاء','Cancel'],'action.remove':['إزالة','Remove'],'+action.back':['رجوع','Back'],'+action.close':['إغلاق','Close'],
 'action.reset_password':['إعادة تعيين كلمة المرور','Reset password'],'action.deactivate':['تعطيل الحساب','Deactivate'],'action.reactivate':['إعادة تفعيل الحساب','Reactivate'],
 'user.username':['اسم المستخدم','Username'],'user.full_name':['الاسم الكامل','Full name'],'user.password':['كلمة المرور','Password'],'user.role':['الدور','Role'],'user.active':['نشط','Active'],'user.deactivated':['معطّل','Deactivated'],
 '+user.state':['حالة الحساب','Account'],'+user.new':['إضافة مستخدم','Add user'],'+user.edit':['تعديل المستخدم','Edit user'],'+user.new_password':['كلمة المرور الجديدة','New password'],
 '+user.reset_hint':['ستنتهي جلسات هذا المستخدم المفتوحة، ويدخل بكلمة المرور الجديدة.','This user’s open sessions will end; they log in with the new password.'],
-'+user.deactivate_title':['تعطيل هذا الحساب؟','Deactivate this account?'],'+user.deactivate_body':['لن يتمكن من تسجيل الدخول، ويبقى اسمه في سجل التغييرات. يمكنك إعادة تفعيله لاحقًا.','They won’t be able to log in. Their name stays in the change history. You can reactivate the account later.'],
-'role.admin':['مدير النظام','System Administrator'],'role.data_entry':['مستخدم إدخال البيانات','Data Entry user'],'role.viewer':['مستخدم الاستعراض','Viewer'],
-'+role.admin_desc':['تحكم كامل.','Full control.'],'+role.data_entry_desc':['يضيف الأصول ويعدّلها، ويستورد، ويدير التصنيفات.','Adds and edits assets, imports, manages categories.'],'+role.viewer_desc':['يستعرض ويبحث ويستخدم الخريطة فقط.','Views, searches and uses the map only.'],
-'geofencing':['السياج الجغرافي','Geofencing'],'geofence.on':['السياج الجغرافي مفعّل','Geofencing on'],'geofence.off':['السياج الجغرافي غير مفعّل','Geofencing off'],'+geofence.on_n':['السياج الجغرافي مفعّل: {n} حي','Geofencing on: {n} districts'],
-'+geofence.toggle':['قصر عمل المستخدم على أحياء محددة','Limit this user to chosen districts'],
-'+geofence.hint':['عند التفعيل، يضيف المستخدم الأصول ويعدّلها داخل هذه الأحياء فقط. تغيير الدور يلغي السياج ويمسح الأحياء.','When on, the user can add and edit assets only inside these districts. Changing the role turns it off and clears the districts.'],
-'+geofence.search':['ابحث عن حي','Search districts'],'assigned_districts':['الأحياء المسندة','Assigned districts'],
-'data:d.olaya':['العليا','Al Olaya'],'data:d.malaz':['الملز','Al Malaz'],'data:d.rawdah':['حي الاختبار','حي الاختبار'],'data:d.faisaliyah':['الفيصلية','Al Faisaliyah'],'data:d.thuqbah':['الثقبة','الثقبة'],
+'+user.deactivate_title':['تعطيل هذا الحساب؟','Deactivate this account?'],'+user.deactivate_body':['لن يتمكن من تسجيل الدخول. يمكنك إعادة تفعيل الحساب لاحقًا.','They won’t be able to log in. You can reactivate the account later.'],
+'role.admin':['مدير النظام','System Administrator'],'role.viewer':['مستخدم الاستعراض','Viewer'],
+'+role.admin_desc':['تحكم كامل.','Full control.'],'+role.viewer_desc':['يستعرض ويبحث ويستخدم الخريطة فقط.','Views, searches and uses the map only.'],
 'msg.username_taken':['اسم المستخدم مستخدم من قبل.','This username is already used.'],'msg.username_rule':['اسم المستخدم من ٣ إلى ٣٠ حرفًا: حروف إنجليزية صغيرة أو أرقام أو . أو _','Username: 3–30 characters, a–z, 0–9, . or _'],
 'msg.password_rule':['كلمة المرور ٨ أحرف على الأقل وتحتوي على حرف ورقم.','Password: at least 8 characters, with a letter and a digit.'],'msg.required':['هذا الحقل مطلوب.','This field is required.'],
 'msg.last_admin':['لا يمكن تغيير دور آخر مدير نظام نشط أو تعطيل حسابه.','The last active System Administrator can’t change role or be deactivated.'],
-'msg.select_district':['اختر حيًا واحدًا على الأقل.','Select at least one district.'],'msg.boundaries_unavailable':['حدود الأحياء والبلديات غير متاحة حاليًا.','District and municipality boundaries are not available.'],
 '+msg.user_saved':['تم حفظ المستخدم.','User saved.']
 };
 const P=new Set();for(const k of Object.keys(K))if(k[0]=='+'){K[k.slice(1)]=K[k];P.add(k.slice(1));delete K[k]}

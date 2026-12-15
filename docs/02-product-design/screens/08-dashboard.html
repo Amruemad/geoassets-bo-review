@@ -191,7 +191,7 @@ a.kpi:hover{background:var(--sel-soft)}a.kpi:focus-visible{box-shadow:0 0 0 2px 
 .leg li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px;min-height:44px;border-block-start:1px solid var(--line)}
 .leg li:first-child{border-block-start:0}
 .leg .pc{color:var(--text-2);font-size:.85em;min-inline-size:3.5em;text-align:end;font-variant-numeric:tabular-nums}.leg .vl{font-weight:700;min-inline-size:2em;text-align:end;font-variant-numeric:tabular-nums}
-/* bar lists (category, municipality): the whole row is the drill-down link */
+/* bar lists (category): the whole row is the drill-down link */
 .bl{list-style:none;margin:0;padding:0}
 .br{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:8px;align-items:center;min-height:64px;padding:8px 0;color:var(--text);text-decoration:none;border-block-start:1px solid var(--line);outline:2px solid transparent}
 .bl li:first-child .br{border-block-start:0}
@@ -218,6 +218,7 @@ a.kpi:hover{background:var(--sel-soft)}a.kpi:focus-visible{box-shadow:0 0 0 2px 
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <!-- Icon sprite: Phosphor Icons, Regular weight (MIT), the official SVGs from brand/icons/sprite.svg. Filled paths: fill is currentColor, no stroke. Only the icons this screen uses. -->
+<symbol id="ph-squares-four" viewBox="0 0 256 256"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></symbol>
 <symbol id="ph-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
 <symbol id="ph-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
 <symbol id="ph-map-pin" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol>
@@ -245,7 +246,7 @@ a.kpi:hover{background:var(--sel-soft)}a.kpi:focus-visible{box-shadow:0 0 0 2px 
 <div class="wf" dir="ltr"><b>08 Dashboard</b>
 <button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
 <button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
-<label>Role <select data-sel="role"><option value="admin">System Administrator</option><option value="de">Data Entry (no permission)</option><option value="de2">Data Entry, geofenced (no permission)</option><option value="viewer">Viewer (no permission)</option></select></label>
+<label>Role <select data-sel="role"><option value="admin">System Administrator</option><option value="viewer">Viewer</option></select></label>
 <label>State <select data-sel="state"><option value="default">10 assets (US-032 AC1)</option><option value="zero">0 assets (AC3)</option><option value="loading">Loading</option><option value="error">Load failed</option></select></label>
 <button type="button" data-go="acct" data-acct aria-expanded="false">Account menu (theme switch)</button>
 <label>Theme <select data-sel="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -258,13 +259,11 @@ a.kpi:hover{background:var(--sel-soft)}a.kpi:focus-visible{box-shadow:0 0 0 2px 
  <span class="brand"><svg class="bm d" style="width:32px;height:32px" aria-hidden="true"><use href="#mark-d"/></svg><span data-k="app.name"></span></span>
  <a class="n" href="06-map.html" data-k="nav.map"></a>
  <a class="n" href="03-asset-list.html" data-k="nav.assets"></a>
- <a class="n" href="09-import.html" data-ro="admin de" data-k="action.import"></a>
- <a class="n" href="07-categories.html" data-ro="admin de" data-k="nav.categories"></a>
- <a class="n" href="08-dashboard.html" data-ro="admin" aria-current="page" data-k="dashboard"></a>
+ <a class="n" href="07-categories.html" data-ro="admin" data-k="nav.categories"></a>
+ <a class="n" href="08-dashboard.html" data-ro="admin viewer" aria-current="page" data-k="dashboard"></a>
  <a class="n" href="10-users.html" data-ro="admin" data-k="users"></a>
- <a class="n" href="11-deleted-assets.html" data-ro="admin" data-k="deleted_assets"></a>
  <span class="sp"></span>
- <a class="btn pri inv" href="05-asset-form.html" data-ro="admin de"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
+ <a class="btn pri inv" href="05-asset-form.html" data-ro="admin"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
  <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
  <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
 </nav>
@@ -277,8 +276,8 @@ a.kpi:hover{background:var(--sel-soft)}a.kpi:focus-visible{box-shadow:0 0 0 2px 
 </header>
 <div class="acc" id="acc" role="dialog" aria-labelledby="acch" hidden>
  <div class="who"><span class="av"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><div>
-  <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="de">خالد الدوسري</bdi><bdi data-ro="de2">فهد الغامدي</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
-  <small><bdi dir="ltr" data-ro="admin">admin1</bdi><bdi dir="ltr" data-ro="de">de1</bdi><bdi dir="ltr" data-ro="de2">de2</bdi><bdi dir="ltr" data-ro="viewer">viewer1</bdi> <span data-ro="admin" data-k="role.admin"></span><span data-ro="de de2" data-k="role.data_entry"></span><span data-ro="viewer" data-k="role.viewer"></span></small></div></div>
+  <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
+  <small><bdi dir="ltr" data-ro="admin">admin1</bdi><bdi dir="ltr" data-ro="viewer">viewer1</bdi> <span data-ro="admin" data-k="role.admin"></span><span data-ro="viewer" data-k="role.viewer"></span></small></div></div>
  <div class="fl"><span class="lbl" data-k="theme.label"></span>
   <div class="seg s3" role="group" data-al="theme.label" data-test="theme-switch">
    <button type="button" data-s="theme:system"><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg><span data-k="theme.system"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
@@ -290,7 +289,7 @@ a.kpi:hover{background:var(--sel-soft)}a.kpi:focus-visible{box-shadow:0 0 0 2px 
  <a class="btn sec bk" href="01-login.html" data-test="logout"><svg class="ph flip" aria-hidden="true"><use href="#ph-sign-out"/></svg><span data-k="action.logout"></span></a>
 </div>
 
-<div class="pg"><main class="main" data-ro="viewer de de2" data-test="no-permission"><div class="center"><section class="nope" data-test="forbidden" role="alert" aria-labelledby="fh"><span class="badge" aria-hidden="true"><svg class="ph" style="width:32px;height:32px" aria-hidden="true"><use href="#ph-lock-key"/></svg></span><h1 id="fh" data-k="forbidden.title"></h1><p data-k="msg.forbidden"></p><a class="btn pri" href="06-map.html" data-test="back-home"><svg class="ph" aria-hidden="true"><use href="#ph-house"/></svg><span data-k="action.go_home"></span></a></section></div></main><main class="main" data-ro="admin">
+<div class="pg"><main class="main">
  <h1 class="ttl" data-k="dashboard"></h1>
 
  <div class="ban e" role="alert" data-st="error" data-test="state-error"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><div><p data-k="msg.load_failed"></p><button class="btn sec" style="margin-block-start:8px" data-go="default"><span data-k="action.retry"></span></button></div></div>
@@ -347,42 +346,33 @@ a.kpi:hover{background:var(--sel-soft)}a.kpi:focus-visible{box-shadow:0 0 0 2px 
 <nav class="bnav on-phone" data-al="nav.main">
  <a href="06-map.html"><svg class="ph" aria-hidden="true"><use href="#ph-map-trifold"/></svg><span data-k="nav.map"></span></a>
  <a href="03-asset-list.html"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg><span data-k="nav.assets"></span></a>
- <a href="02-home-navigation.html#state=more" aria-current="page"><svg class="ph" aria-hidden="true"><use href="#ph-list"/></svg><span data-k="nav.more"></span></a>
+ <a href="08-dashboard.html" data-ro="viewer" aria-current="page"><svg class="ph" aria-hidden="true"><use href="#ph-squares-four"/></svg><span data-k="dashboard"></span></a>
+ <a href="02-home-navigation.html#state=more" data-ro="admin"><svg class="ph" aria-hidden="true"><use href="#ph-list"/></svg><span data-k="nav.more"></span></a>
 </nav>
 
 </div></div></div>
 
 <section class="note" dir="ltr">
 <h2>Screen note: 08 Dashboard (Step B2: Liquid Glass identity, light and dark)</h2>
-<h3>Revision 6 — release 1.1.0 (CR-05, D-091; rule 4 of D-092)</h3>
+<h3>Revision 7 — TASK-032 (requirements revision 6, D-103 to D-105)</h3>
 <ul>
-<li><b>Superseded:</b> the single stacked status bar with its three-row legend (now a status donut), category rows as the only chart, the four-card layout, and the rule of D-080 that left out a municipality block. D-091 and D-092 bring back the top 10 municipalities for this screen, so D-080 no longer applies here. Stories are unchanged (US-032). Kept below as history.</li>
-<li><b>Built now</b> (admin only; a 12-column panel grid on desktop, 2 columns on a tablet, 1 column on a phone):
-<br>(1) KPI tiles: Total assets (prominent), Good condition, Needs maintenance and Out of service, each with count and share, and Added in the last 30 days (<code>dash.added_30d</code>). Each tile links to the list.
-<br>(2) Status donut: three slices in the status colours, the status shape on the largest slice, the total in the centre. The legend lists shape, label, share and count; each legend row links to the list filtered by that status. Hover shows the value.
-<br>(3) Assets on the map: every asset, clustered and coloured by status, read only. "Open map" (<code>dash.map_open</code>) opens the map page.
-<br>(4) Assets by category: horizontal bars, sorted, values printed; each row links to the list filtered by that category.
-<br>(5) Top 10 municipalities (<code>dash.top_municipalities</code>): horizontal bars; each row links to the list filtered by that municipality. Empty: <code>dash.no_municipalities</code>.
-<br>(6) Registrations per month: 12 Riyadh months, zero filled. In Arabic the Hijri month name shows under the Gregorian month name.
-<br>(7) Recent assets: the five newest, with status shape, number, name and registration date; each row opens the details.</li>
+<li><b>Scope:</b> the dashboard shows only total assets, assets by status and assets by category (US-032 AC19). Removed in revision 7: the second-level area filter and its list, the monthly chart, the recent list, the map panel, the 30-day figure and the second calendar date. The page is open to the System Administrator and to the Viewer.</li>
 <li><b>Charts:</b> plain SVG components, no chart library. Each chart is <code>role="img"</code> with an <code>aria-label</code> that carries its figures. The legend rows and the bar rows are the keyboard path (the donut slices are not in the tab order, because the legend covers them). Bars grow from the start side (right in Arabic). Digits follow the language (Arabic-Indic in Arabic).</li>
-<li><b>Drill-down:</b> the list reads <code>#status=</code>, <code>#category=</code>, <code>#municipality=</code>, <code>#from=</code> and <code>#to=</code>. The last three are new in CR-05 and need a revision note on screen 03, which is not redrawn here.</li>
-<li><b>Review (HO-026, team board):</b> the monthly columns are not links, but D-092 rule 4 says every figure links to the filtered list; and on a 360 to 375 px phone the Arabic month labels collide. Both fixed by the Lead after the review: every month column and name links to the list for that month, and a phone shows every third month name (Q-076).</li>
-<li><b>States:</b> loading = skeleton panels in the panel shapes; zero = <code>dash.zero</code> and empty charts, no error; error = banner with Try again (unchanged); recent list empty = <code>dash.no_recent</code>.</li>
-<li><b>RTL and phone:</b> the grid order follows the page order, and the KPI tiles come first. Dates: Gregorian with the Hijri date in the tooltip (D-026, the tight-cell rule), and the monthly chart shows Hijri month names in Arabic. Logical properties only; the map panel is not mirrored.</li>
-<li><b>Permissions:</b> admin only (D-014). Data Entry and Viewer see the no-permission page (13). The donut and the rows link into the list, which each role sees as before.</li>
-<li><b>Screenshots of the 1.1.0 build:</b> <a href="../../04-implementation/evidence/task-022/dash-ar-375-light.png">AR 375 light</a>; <a href="../../04-implementation/evidence/task-022/dash-ar-1366-dark.png">AR 1366 dark</a>; <a href="../../04-implementation/evidence/task-022/dash-en-1366-light.png">EN 1366 light</a>.</li>
+<li><b>Drill-down:</b> the list reads <code>#status=</code> and <code>#category=</code>. Each figure and each bar links to the list with that filter (rule 4 of D-092).</li>
+<li><b>States:</b> loading = skeleton panels in the panel shapes; zero = <code>dash.zero</code> and empty charts, no error; error = banner with Try again.</li>
+<li><b>RTL and phone:</b> the grid order follows the page order, and the KPI tiles come first. Dates are DD/MM/YYYY (Gregorian, Riyadh time) where a date appears. Logical properties only.</li>
+<li><b>Permissions:</b> System Administrator and Viewer see the same page (US-032 AC1, role matrix of revision 6).</li>
 </ul>
-<h3>Revision 6 — the original notes below are the history of the 1.0.0 layout</h3>
+<h3>Notes of the 1.0.0 layout (the body above follows revision 7)</h3>
 <ul>
-<li><b>Stories:</b> US-032 (total, by category, by status; deleted assets are not counted; zero state without an error; Arabic-Indic digits; statuses labelled with text and shape). Admin only (D-014): Data Entry and Viewer have no menu item, and the URL shows the no-permission page (13). The numbers refresh each time the page opens (AC2), so there is no refresh control. There is no by-municipality block (D-080): US-032 covers total, category and status only.</li>
+<li><b>Stories:</b> US-032 (total, by category, by status; zero state without an error; Arabic-Indic digits; statuses labelled with text and shape). Both roles: System Administrator and Viewer. The numbers refresh each time the page opens (AC2), so there is no refresh control.</li>
 <li><b>Layout, in this order:</b> (1) four KPI cards: Total assets, Good condition, Needs maintenance, Out of service, 2 x 2 on a phone and 4 across on desktop. (2) Status breakdown: one stacked bar (the share of the total) and a three-row legend (shape, label, share, count). (3) Assets by category, full width on desktop and on a phone. Every card is solid (D-067); only the header, tab bar and account popover are glass.</li>
 <li><b>One memorable thing:</b> the stacked status bar. Each segment carries its status shape (circle and check, triangle and "!", square and X) on top of its colour, and the legend repeats shape, label, share and count, so status is never colour alone (NFR-014). A segment never gets thinner than 8 px.</li>
 <li><b>Category bars use the palette</b> (no Gulf blue): Forest, Sage, Slate green, Pale jade as the tokens <code>--c1 --c2 --c3 --c4</code>. Each bar also has a pattern (solid, diagonal hatch, dots, lines), a 1.5 px outline in <code>--text-accent</code> (Pale jade and Sage alone would be under 3:1 on the card), and its name and value printed on the row, so colour is never the only cue. Bars grow from the start side (right in Arabic) through <code>inline-size</code> as a share of the total. <b>Dark mode:</b> Forest becomes Pale jade and Pale jade becomes Mist (<code>--c1</code> and <code>--c4</code>) so every bar stays 3:1 or better on the dark card; the pattern colours are tokens too.</li>
 <li><b>Drill-down:</b> each KPI card and each category row is one link (44 px or taller, whole row) to <code>03-asset-list.html</code> with the filter in the URL hash (<code>#status=good|maint|out|all</code>, <code>#category=lights</code>), read by the list as its own filters. Rows with 0 assets still link (the list then shows <code>msg.no_assets</code>).</li>
 <li><b>Categories</b> show every category, including those with 0 assets, sorted by count from high to low, names in the UI language.</li>
 <li><b>States:</b> loading = skeleton cards in the same shapes; zero = all numbers 0, empty bars, an info banner "No assets registered yet." and no chart error (AC3); error = banner with Try again.</li>
-<li><b>Test hooks:</b> <code>data-test</code> = <code>kpi-total</code>, <code>kpi-good</code>, <code>kpi-maint</code>, <code>kpi-out</code>, <code>chart-status</code>, <code>chart-category</code>, <code>drill-category</code>, <code>state-loading</code> (skeleton grid), <code>state-empty</code> (zero banner), <code>state-error</code> (the message inside the error banner). The no-permission block (for a Data Entry or Viewer URL) is the same as page 13: lock icon, <code>msg.forbidden</code>, one Back to home action (<code>forbidden</code>). Layout helpers: <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
+<li><b>Test hooks:</b> <code>data-test</code> = <code>kpi-total</code>, <code>kpi-good</code>, <code>kpi-maint</code>, <code>kpi-out</code>, <code>chart-status</code>, <code>chart-category</code>, <code>drill-category</code>, <code>state-loading</code> (skeleton grid), <code>state-empty</code> (zero banner), <code>state-error</code> (the message inside the error banner). Layout helpers: <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
 <li><b>Primary action:</b> none. This page only reads; the links are the actions. (One primary per screen is a ceiling, not a quota.)</li>
 <li><b>Phone and glass:</b> glass header with the mark, language switch and account; large page title; the page scrolls under the header and tab bar (More is current). The account button opens the System / Light / Dark switch. Fallback: opaque surfaces and a solid Forest bar.</li>
 <li><b>Type:</b> sizes 2em (KPI numerals only), 1.25em (title), 1em, 0.85em. Spacing on an 8 px grid.</li>
@@ -391,9 +381,9 @@ a.kpi:hover{background:var(--sel-soft)}a.kpi:focus-visible{box-shadow:0 0 0 2px 
 
 <script>
 const K={'+forbidden.title':['لا يمكنك فتح هذه الصفحة','You can’t open this page'],'+action.go_home':['العودة إلى الرئيسية','Back to home'],
-'+lang.switch':['اللغة','Language'],'+theme.label':['المظهر','Theme'],'+theme.system':['تلقائي','System'],'role.admin':['مدير النظام','System Administrator'],'role.data_entry':['مستخدم إدخال البيانات','Data Entry user'],'role.viewer':['مستخدم الاستعراض','Viewer'],'+action.logout':['تسجيل الخروج','Log out'],'msg.forbidden':['ليست لديك صلاحية لتنفيذ هذا الإجراء.','You don\'t have permission to do this.'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
+'+lang.switch':['اللغة','Language'],'+theme.label':['المظهر','Theme'],'+theme.system':['تلقائي','System'],'role.admin':['مدير النظام','System Administrator'],'role.viewer':['مستخدم الاستعراض','Viewer'],'+action.logout':['تسجيل الخروج','Log out'],'msg.forbidden':['ليست لديك صلاحية لتنفيذ هذا الإجراء.','You don\'t have permission to do this.'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
 '+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.more':['المزيد','More'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],
-'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],
+'action.add_asset':['إضافة أصل','Add asset'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],
 'total_assets':['إجمالي عدد الأصول','Total assets'],'assets_by_status':['عدد الأصول حسب الحالة','Assets by status'],'assets_by_category':['عدد الأصول حسب التصنيف','Assets by category'],
 '+dash.share':['نسبة كل حالة من إجمالي الأصول','Share of the total for each status'],'+dash.view':['عرض','View'],
 'status.good':['بحالة جيدة','Good condition'],'status.needs_maintenance':['يحتاج إلى صيانة','Needs maintenance'],'status.out_of_service':['خارج الخدمة','Out of service'],

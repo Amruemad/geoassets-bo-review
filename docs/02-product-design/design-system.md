@@ -11,13 +11,15 @@
 
 **Revision 3 (minimalist, D-072) in one paragraph.** Palette, token names, logo, glass levels (0.62 / 0.76 / chip 0.80, blur 18 px), font and status shapes are unchanged. What changed: four button types only, all flat; one primary action per screen; **one shadow level** (`--shadow`, floating chrome only); no sheen, inner highlights, gradients or arrow bubbles; an **8 px spacing grid**; **at most three type sizes per screen**; icons are one family (Phosphor Regular, section 7a); the map has a new marker, cluster and control design (section 8). Sections below are updated in place; where revision 2 had something that is now gone, it is not listed.
 
+**Revision 7 (TASK-032, requirements revision 6, D-103 to D-105): removal only.** Two roles (System Administrator and Viewer). The components of the features that revision 6 of the requirements removed have been taken out of this document. The palette, glass levels, icons, type, spacing and the light and dark themes are unchanged.
+
 Scope note: revision 2 applies the new tokens to `brand/`, `screens/01-login.html` and `screens/06-map.html`. Screens 02–05 and 07–12 still carry the revision 1 values (Tide, Deep tide, Haze, Pearl, white glass). Those values are void; the screens move to these tokens in Step B, after the BO approves the look.
 
 Contrast figures here were calculated by hand with the WCAG 2.2 formula and are shown to one decimal (a few values near a limit are written as "fail" or "pass" for that reason). The brand board recomputes the same pairs in the browser and rounds down to two decimals, never up; if a figure differs, the board is right.
 
 ## 0. Plan and review
 
-**Subject.** A map-based register of municipal assets (street lights, trees, guide signs) in the Eastern Province, used by a public body: field staff on phones in the sun, and office staff on desktops for long sessions. The main job is to put an asset on the map correctly and find it again.
+**Subject.** A map-based register of public assets (street lights, trees, guide signs) in the Eastern Province, used by a public body: field staff on phones in the sun, and office staff on desktops for long sessions. The main job is to put an asset on the map correctly and find it again.
 
 **Direction.** "Jade pebble morning": the BO's five soft greens and greys, used on low-glare surfaces, with Apple-style glass for chrome only (D-067). One memorable element, the coastline-contour backdrop with the grid-pin mark; everything else stays quiet so the map and the data lead. The palette is low in contrast with itself, so the design rule is blunt: **Forest carries all text and buttons; the other four colours are surfaces, icons, borders and large graphics.**
 
@@ -144,7 +146,7 @@ Tables, form fields and long text sit on solid Paper or white.
 | Level | Token | Revision 1 | Revision 2 | Used for |
 |---|---|---|---|---|
 | 1 Light glass | `--g-l1` | white 0.78 | `rgba(245,245,245,.62)` | Header, tab bar, legend, side panel, dashboard cards |
-| 2 Near-solid glass | `--g-l2` | white 0.90 | `rgba(245,245,245,.76)` | Sheets, dialogs, map popup, layer panel, login card: anything with controls |
+| 2 Near-solid glass | `--g-l2` | white 0.90 | `rgba(245,245,245,.76)` | Sheets, dialogs, map popup, login card: anything with controls |
 | Tinted glass | `--g-tint` | Deep tide 0.84 | `rgba(64,78,59,.80)` | Desktop top bar, white text |
 | Chip | `--g-chip` | white 0.94 | `rgba(245,245,245,.80)`; blur since revision 4 (it only averages the backdrop, so the worst case is unchanged) | Glass containers: the control stack, the legend container |
 | Blur | `--g-blur` | 20 px, 160% | `blur(18px) saturate(170%)` | All glass levels |
@@ -170,11 +172,11 @@ Recipe:
 
 | # | Skill principle | Rule in this system |
 |---|---|---|
-| 1 | `GlassEffectContainer`, `glassEffectUnion`: sibling glass merges into one shape | Adjacent glass controls share **one** surface with inner dividers: the map control stack (zoom, my location, layers), the status chips floating over the map (one level-1 rail), the Legend chip with scale and attribution, the language switch (one track, one thumb), the phone tab bar. Never a row of separate floating pills. |
-| 2 | Reserve glass for toolbars, tab bars, floating controls and cards; avoid nesting | Glass only on bars, floating controls and floating cards (sheet, popover, layers panel, login card). Never on lists, tables, forms or the results panel. No nesting; inner controls are tints, not blur. |
+| 1 | `GlassEffectContainer`, `glassEffectUnion`: sibling glass merges into one shape | Adjacent glass controls share **one** surface with inner dividers: the map control stack (zoom, my location), the status chips floating over the map (one level-1 rail), the Legend chip with scale and attribution, the language switch (one track, one thumb), the phone tab bar. Never a row of separate floating pills. |
+| 2 | Reserve glass for toolbars, tab bars, floating controls and cards; avoid nesting | Glass only on bars, floating controls and floating cards (sheet, popover, login card). Never on lists, tables, forms or the results panel. No nesting; inner controls are tints, not blur. |
 | 3 | `.glass` and `.glassProminent` | **Prominent** (primary): Forest tint 0.80, white text, 1 px top highlight, soft bottom shade, no specular wash. **Plain** (secondary): Pale jade 0.72, Forest text. Inside a glass surface neither has a blur of its own; floating alone on the map a prominent control may take the blur. |
 | 4 | `.interactive()` | Controls respond, surfaces do not. Hover brightens (white .6 on icon buttons, lighter jade on plain) or, for prominent, deepens the tint to .90 so white text keeps its contrast. Pressed: inset shadow plus a darker fill. Focus: the double ring, unchanged. |
-| 5 | `glassEffectID` morphing, `withAnimation` | The sheet is one shape: its height morphs between peek, asset card and results list. The layers panel rises as a sheet on a phone and grows out of the layers button on desktop (width, height, radius, opacity). The search pill widens on focus while the chip rail fades. The language thumb slides. Duration `--dur: .3s`, easing `--ease: cubic-bezier(.2,.8,.2,1)`; content cross-fades in 0.25 s. Only size, radius, opacity and the thumb position change. Transitions are enabled after first paint (`.ready`) and stop under `prefers-reduced-motion`. Wireframes have a "Play transitions" switch (body class `still`). |
+| 5 | `glassEffectID` morphing, `withAnimation` | The sheet is one shape: its height morphs between peek, asset card and results list. The legend card grows out of its legend button (width, height, radius, opacity). The search pill widens on focus while the chip rail fades. The language thumb slides. Duration `--dur: .3s`, easing `--ease: cubic-bezier(.2,.8,.2,1)`; content cross-fades in 0.25 s. Only size, radius, opacity and the thumb position change. Transitions are enabled after first paint (`.ready`) and stop under `prefers-reduced-motion`. Wireframes have a "Play transitions" switch (body class `still`). |
 | 6 | Look: reflection and depth | 1 px inner top highlight and a 48 px specular wash; blur 18 px; one shadow. |
 | 7 | Ensure accessibility contrast | Levels, plates and rules in this section; fallbacks below. |
 
@@ -182,7 +184,7 @@ Prominent contrast: white on Forest 0.80 over the worst backdrop (white) = **5.1
 
 Fallback is a variable swap, not a second set of rules: under `@supports not (backdrop-filter)` and `@media (prefers-reduced-transparency: reduce)`, `:root` sets `--g-l1/--g-l2/--g-chip` to `#F5F5F5`, `--g-tint/--g-ptint` to `#404E3B`, `--g-sec` to `#BAC8B1`, and `--g-spec`, `--p-shade`, `--g-hi`, `--hi-pri`, `--hi-sec` to none/transparent (and `--g-blur` to `none`).
 
-Layer count: the phone map shows header, control stack, chip rail, legend container, sheet and tab bar, but they sit side by side; at no point does one blurred surface sit behind another. The layers panel replaces the sheet (the sheet fades out) rather than stacking on it. On desktop, header (tinted), control stack, legend and popover or layers panel (one at a time) are separate regions.
+Layer count: the phone map shows header, control stack, chip rail, legend container, sheet and tab bar, but they sit side by side; at no point does one blurred surface sit behind another. On desktop, header (tinted), control stack, legend and popover (one at a time) are separate regions.
 
 ```css
 /* tokens */
@@ -227,7 +229,7 @@ White on the tinted bar (Forest .80) over a white backdrop (`#667162`): 5.1:1; t
 
 **What this means (the plate rule):**
 - Over map imagery, text on **level 1 is Ink only**. Text on level 2 and on chips is **Ink or Forest**. Slate ink, and anything paler, never sits directly on glass over imagery.
-- Where paler text is needed, it sits on a **plate**: a near-solid pill or rectangle with no blur (white .94 or Paper .92). Plates in Step A: the map search field (Ink 12.2:1, placeholder Slate ink 6.8:1), the district labels (Forest 6.8:1) and the "no photo" thumbnail (solid Paper).
+- Where paler text is needed, it sits on a **plate**: a near-solid pill or rectangle with no blur (white .94 or Paper .92). Plates in Step A: the map search field (Ink 12.2:1, placeholder Slate ink 6.8:1), and the "no photo" thumbnail (solid Paper).
 - Icons need 3:1. Forest icons on level 1 reach 3.07:1, so they pass; on level 2 and on chips they reach 4.6–5.0.
 - Controls: secondary button (Pale jade .72) over level 2 over black: Forest 4.9:1. Segmented track (Pale jade .85) over level 1 over black: Forest 4.7:1. Round glass icon button (Paper .78) over black: Forest icon 4.8:1.
 - On screens with a known light backdrop (login, dashboard), level 2 allows Slate ink as well (5.4:1 on login).
@@ -262,7 +264,7 @@ White on the tinted bar (Forest .80) over a white backdrop (`#667162`): 5.1:1; t
 | `--bar`, `--on-bar` | Forest 0.80, white | `#1E261C` 0.86, Mist | Desktop top bar |
 | `--g-hi`, `--g-spec`, `--g-edge` | white .5 / .3 / .3 | white .12 / .08 / .14 | Top highlight, specular wash, rim (fainter in dark) |
 | `--shadow` | Ink .16 | black .45 | The one shadow level |
-| `--plate`, `--plate-2` | white .94, Paper .92 | `#1E261C` .94 / .92 | Search pill, district labels, scale plate |
+| `--plate`, `--plate-2` | white .94, Paper .92 | `#1E261C` .94 / .92 | Search pill, scale plate |
 | `--ring-in` / `--ring-out` | Paper / Forest | Night / Pale jade | Focus double ring |
 | `--good` `--maint` `--out` | `#15803D` `#F0B323` `#B3261E` | `#22C55E` `#F0B323` `#E5564B` | Status shapes (white outline on all three) |
 | `--on-good` | `#FFFFFF` | `#151B14` (Ink) | Check mark inside the Good circle (D-078) |
@@ -378,7 +380,7 @@ The primary action sits on the **start** side of its container (right in Arabic,
 
 ### Map tools (D-077)
 
-The control stack is one glass container: zoom in, zoom out, divider, my location, layers. Buttons are 38 px visible with 18 px icons and a 44 px tap area (a 3 px extension on each side). The **layers panel** holds only the boundary switches (Districts, Municipalities) and the "unavailable" warning. The **legend** is a separate tiny glass icon button (`list-bullets`, 32 px visible, 44 px tap area, accessible name "Legend / دليل الرموز") that morphs into a small legend card: the three status shapes with labels, a marker row and a cluster row. Tapping the button again, its close, or Esc collapses it; while open the button's glass merges into the card. The scale bar and the Esri attribution are their own small plate. Sizes and timings use the morph rules of section 4a.
+The control stack is one glass container: zoom in, zoom out, divider, my location. Buttons are 38 px visible with 18 px icons and a 44 px tap area (a 3 px extension on each side). The **legend** is a separate tiny glass icon button (`list-bullets`, 32 px visible, 44 px tap area, accessible name "Legend / دليل الرموز") that morphs into a small legend card: the three status shapes with labels, a marker row and a cluster row. Tapping the button again, its close, or Esc collapses it; while open the button's glass merges into the card. The scale bar and the Esri attribution are their own small plate. Sizes and timings use the morph rules of section 4a.
 
 **Chips** (map status filter, list quick filters): 40 px pill (44 px tap area), Ink on Mist; selected = white on Forest. **Revision 5 (D-077): the status filter chips carry the name only** (All, Good condition, Needs maintenance, Out of service), no shape, on the phone rail and in the desktop panel; the shapes stay on markers, result rows and the legend card (NFR-014: status is never colour alone, and the chip's label already says it). Over the map (revision 4) the chips live together in **one level-1 glass rail**: unselected chips are transparent with Ink text, the selected chip is prominent glass (Forest tint, white text). On the solid desktop panel they stay solid (Mist and Forest).
 
@@ -397,7 +399,6 @@ One family: **Phosphor Icons, Regular weight** (MIT, `brand/icons/LICENSE`). The
 | Zoom in, Add asset | `plus` |
 | Zoom out | `minus` |
 | My location | `crosshair` |
-| Layers | `stack` |
 | Legend (D-077) | `list-bullets` |
 | Theme: System / Light / Dark (D-075) | `desktop` / `sun` / `moon` |
 | Close | `x` |
@@ -414,7 +415,7 @@ Step B adds the others it needs from the 52 in `brand/icons/` (for example `uplo
 | Component | Default | Loading | Empty | Error | Disabled | Success |
 |---|---|---|---|---|---|---|
 | List / table | Paper rows | Skeleton rows in the same shape | Message key and one action | Error banner and Try again; filters kept | — | — |
-| Map | Clusters, then markers | "Loading assets…" pill (Forest); base map stays usable | Level-2 card with `msg.no_assets` and Clear filters | Level-2 card with the message and Try again | Boundary switches disabled, with `msg.boundaries_unavailable` | — |
+| Map | Clusters, then markers | "Loading assets…" pill (Forest); base map stays usable | Level-2 card with `msg.no_assets` and Clear filters | Level-2 card with the message and Try again | — | — |
 | Form field | White, Slate green border, 14 px corners | — | — | 2 px Out-of-service border, message under the field, `aria-invalid` | Mist fill | — |
 | Banner | Info (tint + icon), warning, error or success tint with an icon and text | — | — | — | — | — |
 | Sheet / dialog | Level-2 glass, scrim `rgba(38,47,35,.5)` | — | — | — | — | — |
@@ -429,10 +430,9 @@ Further rules:
 - **Base map:** Esri hybrid (D-033). The map is never mirrored.
 - **Asset marker:** a white 28 px round badge with the category icon in Forest (street light `lightbulb`, sign `signpost`, bench `armchair`, bin `trash`) and a 16 px status badge on the corner (green circle + check, amber triangle + "!", red square + X). Selected: 36 px with a 3 px Forest ring and a 2 px white outer ring. Tap area 44 px.
 - **Cluster:** a white disc with the count (Ink, 0.85em, bold) and an outer 6 px donut split by the status mix in green, amber and red with white gaps (a slice is never thinner than 8%; one status = a solid ring). Sizes by count: under 100 = 44 px, under 1,000 = 52 px, 1,000 or more = 60 px. Accessible name lists the number per status label. A cluster is never tinted by the brand colours.
-- **Controls:** one glass chip stack (Paper .80, 1 px rim, one shadow) on the **start** side at both widths (right in Arabic; D-066), 44 px buttons: zoom in, zoom out, divider, my location, layers. Buttons inside are flat. The layers button opens the layers panel with the boundary switches and the legend (phone: bottom sheet; desktop: popover). A small Legend chip (the three shapes + label) on the start side opens the same panel. A small plate at the bottom start shows the scale bar and "Esri, Maxar" attribution. The status chips are on top (phone) or in the results panel (desktop).
-- **Phone layout:** slim glass header; search pill with the filter button inside; one row of scrollable status chips; bottom sheet with a grab handle. Peek = result count and Add asset (Data Entry and Admin). The handle (tap or drag) expands the sheet to a half-height results list, the same rows as the desktop panel; the Assets tab keeps the full list. A selected marker turns the sheet into the asset card (photo, number, name, category, status, View details). The sheet is level 2; dragging has button alternatives (the handle and the close button).
+- **Controls:** one glass chip stack (Paper .80, 1 px rim, one shadow) on the **start** side at both widths (right in Arabic; D-066), 44 px buttons: zoom in, zoom out, divider, my location. Buttons inside are flat. A small Legend chip (the three shapes + label) on the start side opens the legend card. A small plate at the bottom start shows the scale bar and "Esri, Maxar" attribution. The status chips are on top (phone) or in the results panel (desktop).
+- **Phone layout:** slim glass header; search pill with the filter button inside; one row of scrollable status chips; bottom sheet with a grab handle. Peek = result count and Add asset (System Administrator only). The handle (tap or drag) expands the sheet to a half-height results list, the same rows as the desktop panel; the Assets tab keeps the full list. A selected marker turns the sheet into the asset card (photo, number, name, category, status, View details). The sheet is level 2; dragging has button alternatives (the handle and the close button).
 - **Desktop layout:** a solid start-side panel (360 px) with search, status chips, count and a result list synced with the map (hover or focus on a row rings its marker; click selects it and opens the popover); the map fills the rest with a popover on the selected marker.
-- **Boundaries:** white outlines with labels on a Paper plate (.92) in Forest. An English district without an English name shows its Arabic name (D-064).
 - **Location picking: fixed centre pin**, used everywhere.
   - The pin stays at the centre of the visible map and the user pans the map under it. In the build, ArcGIS `view.padding` keeps the centre clear of the bars.
   - Tapping a point centres it. The coordinates update live, typing coordinates moves the map, and "Use my current location" centres on GPS.
@@ -446,16 +446,14 @@ The wireframes mark new keys with "+" (toggle "Show text keys"). The BA adds the
 - **Brand and navigation:** `app.name`, `app.name_other`, `lang.switch` (now the accessible name of the language segmented control: "Language" / "اللغة"; the two options show "العربية" and "English" in their own language), `nav.main`, `nav.map`, `nav.assets`, `nav.more`, `nav.account`, `nav.categories`, `nav.back_assets`, `action.back`, `action.close`, `action.retry`, `action.prev`, `action.next`, `action.saving`.
 - **Login:** `login.show_password`, `login.busy`, `login.help`, `msg.session_ended`.
 - **List and search:** `search.placeholder`, `filter.all`, `filter.from`, `filter.to`, `filter.remove`, `filter.show`, `filter.show_plain`, `list.count`, `list.range`, `list.pages`, `loading`, `msg.load_failed`.
-- **Map:** `map.loading`, `map.zoom_in`, `map.zoom_out`, `map.locate`, `map.controls`, `map.scale`, `sheet.toggle`, `list.results`, `filter.all` (`layer.source` from revision 2 is dropped).
-- **Asset:** `photo.count`, `photo.rules`, `asset.deleted_by_on`, `asset.outside_my_districts`, `asset.delete_title`, `asset.delete_body`, `asset.restore_title`, `asset.restore_body`, `asset.edit_title`, `msg.asset_saved`, `msg.asset_restored`, `msg.check_fields`.
+- **Map:** `map.loading`, `map.zoom_in`, `map.zoom_out`, `map.locate`, `map.controls`, `map.scale`, `sheet.toggle`, `list.results`, `filter.all`.
+- **Asset:** `photo.rules`, `asset.delete_title`, `asset.delete_body`, `asset.edit_title`, `msg.asset_saved`, `msg.check_fields`.
 - **Form and location:** `cat.choose`, `field.optional`, `loc.none`, `loc.set_on_map`, `loc.finding`, `loc.use_this`, `loc.tip`, `loc.coords_hint`, `nearby.title`, `nearby.m`, `form.discard_title`, `form.discard_body`, `form.discard`, `form.keep_editing`.
-- **Categories:** `category.assets`, `category.asset_count`, `category.add`, `category.edit`, `category.list_hint`, `category.distance_hint`, `category.distance_edit_hint`, `category.delete_title`, `category.empty`, `unit.m`, `msg.category_saved`.
+- **Categories:** `category.assets`, `category.asset_count`, `category.add`, `category.edit`, `category.delete_title`, `category.empty`, `msg.category_saved`.
 - **Dashboard:** `dash.zero`.
-- **Import:** `import.choose_csv`, `import.choose_photos`, `import.size_mb`, `import.photos_chosen`, `import.total`, `import.need_csv`, `import.uploading`, `import.rows_done`, `import.keep_open`, `import.saved_nearby_label`, `import.duplicate_label`, `import.unused_label`, `import.rows_to_check`, `import.row`, `import.col_row`, `import.col_result`, `import.col_reason`, `import.go_assets`, `import.another`.
-- **Users:** `user.state`, `user.new`, `user.edit`, `user.new_password`, `user.reset_hint`, `user.deactivate_title`, `user.deactivate_body`, `role.admin_desc`, `role.data_entry_desc`, `role.viewer_desc`, `geofence.on_n`, `geofence.toggle`, `geofence.hint`, `geofence.search`, `msg.user_saved`.
-- **Deleted assets and history:** `deleted.by`, `deleted.on`, `deleted.by_on`, `hist.created`, `hist.created_import`, `hist.edited`, `hist.deleted`, `hist.restored`, `hist.photo_added`, `hist.photo_removed`, `hist.photo_count`, `hist.nearby_confirmed`.
+- **Users:** `user.state`, `user.new`, `user.edit`, `user.new_password`, `user.reset_hint`, `user.deactivate_title`, `user.deactivate_body`, `role.admin_desc`, `role.viewer_desc`, `msg.user_saved`.
 
-Category and district names in the wireframes are data, not keys (prefixed `data:`).
+Category names in the wireframes are data, not keys (prefixed `data:`).
 
 ## 10. RTL rules (applied in every screen)
 
@@ -463,8 +461,7 @@ Category and district names in the wireframes are data, not keys (prefixed `data
 - Back and next arrows, the end-bubble arrow on primary buttons, and the old → new arrow mirror; other icons don't.
 - The segmented control and every button row follow the reading direction; the language options keep their own script and `lang` attribute.
 - Asset numbers, coordinates and usernames are shown in LTR isolates. Names and notes use `<bdi>`.
-- Arabic-Indic digits are used in Arabic. Dates are Hijri and Gregorian in Riyadh time.
-- On the desktop asset list, the registration date cell shows the Gregorian date, with the Hijri date as a tooltip and on tap.
+- Arabic-Indic digits are used in Arabic. Dates are Gregorian, DD/MM/YYYY, in Riyadh time.
 
 ## 11. Step B patterns (all 13 screens; added in Step B3)
 
@@ -474,36 +471,26 @@ These patterns were first drawn in screens 02 to 05 and 07 to 13. Each one is us
 
 - **Content screens** (02 to 05, 07 to 13): a large `h1.ttl` (1.25em, weight 600) sits **in the content**, below the header. The phone header holds only the brand mark (or a Back button on pushed pages), a spacer, the language switch and the account button, so a long Arabic title never clips at 360 px.
 - **The full-bleed map (06)** keeps its title in the header, because the map is the page and there is no content block to hold a title.
-- **Pushed pages** on a phone (details, form, deleted assets, history, users form): Back button first in the header, no tab bar (`.app.nob`, `--b:0`). On desktop the same pages have the top bar plus a text Back button above the title.
+- **Pushed pages** on a phone (details, form, users form): Back button first in the header, no tab bar (`.app.nob`, `--b:0`). On desktop the same pages have the top bar plus a text Back button above the title.
 - **Shell:** `.app` is the frame; `.pg` is the scroller; the glass header, top bar and tab bar are `position:absolute` over it so content scrolls under the glass. `--t` = 56 px phone, 64 px desktop; `--b` = 64 px with the tab bar, 0 without. `.main` has `padding-block-start: var(--t) + 16px`.
 
 ### 11.2 Action bar on asset details (04)
 
-- Order from the start side (D-076): **Edit** (the one primary), **History** (secondary, Admin only), then **Delete** as an icon button (`trash`, Admin only) last. Data Entry sees Edit only; a Viewer sees no actions; a geofenced user on an asset outside their districts sees the note `asset.outside_my_districts` instead of Edit.
+- Order from the start side (D-076): **Edit** (the one primary), then **Delete** as an icon button (`trash`, System Administrator only) last. A Viewer sees no actions.
 - Phone: a glass action bar pinned to the bottom of the pushed page (no tab bar). Desktop: the same three controls in a row under the title.
-- A deleted asset (Admin) swaps the bar for **Restore** (primary) and **History**.
 
 ### 11.3 Dialogs and the confirm order
 
 - One component: bottom sheet on a phone (full width, top corners 24 px), centred 480 px card on desktop; level-2 glass with a Forest-tinted scrim `--scrim`; title (1.25em), solid body for any form fields or long text, footer of buttons.
 - **Order, start side first (D-076):** the confirm is first (primary), Cancel second. DOM order is the same, so Tab reaches the primary first.
-- **Initial focus:** on a destructive or hard-to-undo confirm (delete, deactivate, restore, discard, reset) **Cancel has the focus** (`autofocus`). On a plain form dialog (add or edit category, reset password) focus starts in the first field.
+- **Initial focus:** on a destructive or hard-to-undo confirm (delete, deactivate, discard, reset) **Cancel has the focus** (`autofocus`). On a plain form dialog (add or edit category, reset password) focus starts in the first field.
 - **A destructive confirm stays a Forest primary** with the consequence in its label ("Delete asset", "Deactivate"); it is never red. The danger is carried by the title, the body text and the icon.
 - While a dialog is open the bars under the scrim turn solid (one blurred layer at a time, phone-safe).
 - Esc closes; the close button is an icon button at the end of the header where there is no Cancel.
-- **Restore dialog (04 and 11, same text):** title `asset.restore_title`, body `asset.restore_body`, buttons Restore (icon `arrow-counter-clockwise`) then Cancel; toast `msg.asset_restored`.
 
 ### 11.4 Toasts
 
-A pill (48 px tall) at the bottom, above the tab bar when there is one, on the start side on desktop. `--text` fill with `--bg` text, an icon (`check-circle`) and one short sentence, `role="status"`. It confirms an action that finished (saved, restored, deleted) and names the same verb as the button. It holds no action and never takes focus.
-
-### 11.5 Stepper (09 import)
-
-A real sequence, so it is numbered: three steps (Upload, Check, Report). Current step = filled `--primary-solid` circle with the number; done = `--sel` circle with a check; later = outlined circle. Each step is also named in text, and the current one has `aria-current="step"`. A line joins the steps. Do not use numbered markers anywhere the content is not a sequence.
-
-### 11.6 Before / after cells (12 history)
-
-Every changed field is two cells, **Before** (strike-through, muted) and **After** (bold, `--sel-soft` fill, 1 px `--line-strong` border), each carrying its own label on a phone. Desktop: three columns (field, Before, After) with one column header per entry. The meaning is carried by the labels and the strike-through, never by the tint. Created entries use a two-column field/value list. Values in LTR (coordinates, numbers) are isolates; status values keep their shape and label.
+A pill (48 px tall) at the bottom, above the tab bar when there is one, on the start side on desktop. `--text` fill with `--bg` text, an icon (`check-circle`) and one short sentence, `role="status"`. It confirms an action that finished (saved, deleted) and names the same verb as the button. It holds no action and never takes focus.
 
 ### 11.7 KPI cards and chart tokens (08 dashboard)
 
@@ -536,8 +523,7 @@ The four chart colours are the brand greens, never the status colours, so a cate
 ### 11.9 Other shared components
 
 - **Account menu** (every screen, `.acc`): who and role, theme switch (System / Light / Dark, each with icon, label and a check on the selected one, US-052 AC3), language switch, Log out (`sign-out`, secondary). Role-specific name and username are LTR isolates.
-- **Switch** (`.swt`, 52 x 32 px, thumb moves, the line under the label says On or Off) for geofencing; **role cards** (`.ro`, radios with a one-line description); **district chips** (44 px, removable) and a solid checkbox list.
-- **Result pills** (`.res`, 09): icon plus label (check, map-pin, stack, x-circle, image), tinted by the banner tokens. Deliberately different from the status shapes.
+- **Role cards** (`.ro`, radios with a one-line description; System Administrator and Viewer).
 - **Saved bar** (phone forms): glass bar with Save first, then Cancel.
 - **Desktop top bar links:** 12 px horizontal padding, 8 px gap, so the English Admin bar fits at 1366 px.
 - **Category list:** one list of ids and names for every screen (`lights`, `trees`, `signs`, `bins`; keys `data:cat.*`), so 03, 06, 07 and 08 agree.
@@ -560,7 +546,7 @@ Every loading, empty and error state has a container with `data-test="state-load
 - **No hard `maxlength`** on any text field. Each limited field shows a **live counter** in its label row ("١٤٥ / ١٥٠" in Arabic, "145 / 150" in English), `aria-hidden` because the field's own message carries the meaning. Over the limit the counter and the field turn red (`--e-ink` text, 2 px `--out` border).
 - **Too long:** `msg.max_length` with the limit (`{n}`) under the field, and Save is **disabled** with the same message above it as the reason (`.ban.e`, `data-test="state-error"`). The server still enforces the limit.
 - **Coordinates:** `msg.latitude_invalid` or `msg.longitude_invalid` under the field, with the 2 px red border and `aria-invalid="true"`.
-- **Refused photo:** the slot shows the file name and `msg.photo_type` or `msg.photo_size` (10 MB).
+- **Refused photo:** the slot shows the file name and `msg.photo_type` or `msg.photo_size` (5 MB).
 - **Compact language toggle** in the phone headers of the forms and the location picker: one 44 px button, label "EN" in Arabic and "ع" in English, accessible name `lang.switch`. It is not a segmented control. The title beside it keeps its full width (`min-width: max-content` on the form header; the picker title may wrap to two lines).
 
 ## 12. Proposed text keys, consolidated (for the BA's glossary)
@@ -571,23 +557,20 @@ Every key below is marked proposed (+) in the wireframes ("Show text keys" shows
 |---|---|
 | Shell and account | `app.name`, `nav.main`, `nav.map`, `nav.assets`, `nav.more`, `nav.account`, `nav.categories`, `action.back`, `action.close`, `action.retry`, `action.logout`, `action.go_home`, `lang.switch`, `theme.label`, `theme.system` (تلقائي, until the BO answers Q-061), `theme.light`, `theme.dark`, `forbidden.title`, `nav.back_assets` (+) |
 | Lists and search | `search.placeholder`, `filter.all`, `filter.from`, `filter.to`, `filter.remove`, `filter.show`, `filter.show_plain`, `list.count`, `list.range`, `list.pages`, `loading`, `msg.load_failed`, `action.prev`, `action.next` |
-| Asset, form and location | `asset.outside_my_districts`, `asset.deleted_by_on`, `asset.delete_title`, `asset.delete_body`, `asset.restore_title`, `asset.restore_body`, `asset.edit_title`, `msg.asset_saved`, `msg.asset_restored`, `msg.check_fields`, `photo.open1`, `photo.open2`, `photo.open3`, `photo.count`, `photo.rules`, `photo.remove`, `cat.choose`, `field.optional`, `loc.accuracy`, `loc.tip`, `loc.none`, `loc.set_on_map`, `loc.use_this`, `loc.finding`, `loc.coords_hint`, `nearby.title`, `nearby.m`, `form.discard_title`, `form.discard_body`, `form.discard`, `form.keep_editing`, `action.restore`, `asset.details` (+), `action.saving` (+), `msg.asset_deleted` (+), `msg.latitude_invalid` (+), `msg.longitude_invalid` (+), `msg.photo_size` (+), `msg.max_length` (+) |
+| Asset, form and location | `asset.delete_title`, `asset.delete_body`, `asset.edit_title`, `msg.asset_saved`, `msg.check_fields`, `photo.rules`, `photo.remove`, `cat.choose`, `field.optional`, `loc.accuracy`, `loc.tip`, `loc.none`, `loc.set_on_map`, `loc.use_this`, `loc.finding`, `loc.coords_hint`, `nearby.title`, `nearby.m`, `form.discard_title`, `form.discard_body`, `form.discard`, `form.keep_editing`, `asset.details` (+), `action.saving` (+), `msg.asset_deleted` (+), `msg.latitude_invalid` (+), `msg.longitude_invalid` (+), `msg.photo_size` (+), `msg.max_length` (+) |
 | Map | `map.loading`, `map.zoom_in`, `map.zoom_out`, `map.locate`, `map.controls`, `map.scale`, `sheet.toggle`, `list.results`, `legend.marker`, `legend.cluster` |
-| Categories (07) | `category.assets`, `category.asset_count`, `category.add`, `category.edit`, `category.list_hint`, `category.distance_hint`, `category.distance_edit_hint`, `category.delete_title`, `category.delete_body`, `category.empty`, `unit.m`, `msg.category_saved` |
+| Categories (07) | `category.assets`, `category.asset_count`, `category.add`, `category.edit`, `category.delete_title`, `category.delete_body`, `category.empty`, `msg.category_saved` |
 | Dashboard (08) | `dash.zero`, `dash.share`, `dash.view` |
-| Import (09) | `import.steps`, `import.step_upload`, `import.step_check`, `import.step_report`, `import.template`, `import.template_hint`, `import.csv_label`, `import.photos_label`, `import.choose_csv`, `import.choose_photos`, `import.size_mb`, `import.photos_chosen`, `import.photos_hint`, `import.total`, `import.total_label`, `import.need_csv`, `import.uploading`, `import.rows_done`, `import.keep_open`, `import.saved_nearby_label`, `import.duplicate_label`, `import.unused_label`, `import.rows_to_check`, `import.row`, `import.col_row`, `import.col_result`, `import.col_reason`, `import.go_assets`, `import.another`, `import.step2_hint` (+), `import.step3_hint` (+) |
-| Users (10) | `user.state`, `user.new`, `user.edit`, `user.new_password`, `user.reset_hint`, `user.deactivate_title`, `user.deactivate_body`, `role.admin_desc`, `role.data_entry_desc`, `role.viewer_desc`, `geofence.on_n`, `geofence.toggle`, `geofence.hint`, `geofence.search`, `msg.user_saved`, `msg.geofence_role_invalid` (+) |
-| Deleted assets and history (11, 12) | `deleted.by`, `deleted.on`, `deleted.by_on`, `hist.created`, `hist.created_import`, `hist.edited`, `hist.deleted`, `hist.restored`, `hist.before`, `hist.after`, `hist.photo_added`, `hist.photo_removed`, `hist.photo_count`, `hist.nearby_confirmed` |
+| Users (10) | `user.state`, `user.new`, `user.edit`, `user.new_password`, `user.reset_hint`, `user.deactivate_title`, `user.deactivate_body`, `role.admin_desc`, `role.viewer_desc`, `msg.user_saved` |
 
-Category, district and municipality names in the wireframes are data, not keys (prefixed `data:`).
+Category names in the wireframes are data, not keys (prefixed `data:`).
 
-**Review-fix pass (TASK-004, D-080 to D-083).** The keys marked (+) above were missing from this list and are now added. The four D-081 message keys (`msg.latitude_invalid`, `msg.longitude_invalid`, `msg.photo_size`, `msg.max_length`) are already in the glossary; they are listed so that every key a screen draws is in one list. `msg.geofence_role_invalid` (D-083) is the 422 message for geofencing set on an Admin or Viewer account. It has no screen state: the geofence switch is only drawn on Data Entry accounts, so the message can only come from the server. The BA confirms the Arabic and English text when the key is added to the glossary.
+**Review-fix pass (TASK-004, D-080 to D-083).** The keys marked (+) above were missing from this list and are now added. The four D-081 message keys (`msg.latitude_invalid`, `msg.longitude_invalid`, `msg.photo_size`, `msg.max_length`) are already in the glossary; they are listed so that every key a screen draws is in one list.
+## 13. Components of screens 01, 06 and 08 (revision 7)
 
-## 13. Release 1.1.0 components (TASK-026, revision 6)
+Screens 01 (login), 06 (map) and 08 (dashboard) use the components below. Revision 7 keeps only the dashboard parts that the requirements ask for (total, status and category), and the map has no switches of its own. Each one uses only the token names that exist in `app/web/src/styles/tokens.css` and the page CSS (`login.css`, `map-page.css`, `dashboard.css`). **No new tokens were added.** Nothing here overrides sections 2 to 11; where a 1.1.0 component needs a rule that section 4 or 11 does not cover, it is stated here. The screen notes of 01, 06 and 08 (revision 6) show where each component is used.
 
-Release 1.1.0 (D-091 to D-094) changed three screens: the login (01), the map (06) and the dashboard (08). The built components are below. Each one uses only the token names that exist in `app/web/src/styles/tokens.css` and the page CSS (`login.css`, `map-page.css`, `dashboard.css`). **No new tokens were added.** Nothing here overrides sections 2 to 11; where a 1.1.0 component needs a rule that section 4 or 11 does not cover, it is stated here. The screen notes of 01, 06 and 08 (revision 6) show where each component is used.
-
-Text keys used by these components are already in the app's `ar.json` and `en.json` (the BA adds them to the glossary in the next revision): `map.filters`, `map.filters_status`, `action.clear_filters`, `filter.all`, `popup.group_title`, `popup.back_to_list`, `popup.zoom_to`, `popup.last_edited`, `popup.loading`, `login.tagline`, `login.credit`, `dash.total`, `dash.share`, `dash.added_30d`, `dash.map`, `dash.map_open`, `dash.monthly`, `dash.top_municipalities`, `dash.no_municipalities`, `dash.recent`, `dash.no_recent`, `dash.zero`. Arabic plural forms for counts ("{n} أصل") are the BA's to check against the plural rules.
+Text keys used by these components are already in the app's `ar.json` and `en.json` (the BA adds them to the glossary in the next revision): `map.filters`, `map.filters_status`, `action.clear_filters`, `filter.all`, `popup.group_title`, `popup.back_to_list`, `popup.zoom_to`, `popup.last_edited`, `popup.loading`, `login.tagline`, `login.credit`, `dash.total`, `dash.share`, `dash.zero`. Arabic plural forms for counts ("{n} أصل") are the BA's to check against the plural rules.
 
 ### 13.1 Map filter panel (06, CR-01 and CR-02)
 
@@ -595,9 +578,9 @@ Text keys used by these components are already in the app's `ar.json` and `en.js
 - **Panel surface:** glass level 2, `background: var(--g-spec), var(--plate-2)`, `-webkit-backdrop-filter` and `backdrop-filter: var(--g-blur)`, border `1px solid var(--g-edge)`, shadow `var(--shadow)` and `var(--g-hi)`. Corners 24 px. Desktop: under the search pill, the pill's width, scrolls inside when tall. Phone: a sheet above the bottom sheet, top corners 24 px, at most 64 dvh. The chips and the fields are solid (the panel is glass, its content is not).
 - **Header:** title `map.filters` (1.1em, 700) and a 44 px close button (Phosphor `x`, `action.close`) at the end side.
 - **Status group:** a fieldset with a visible legend `map.filters_status` (600). Three chips, each a `button` with `aria-pressed`, 44 px tall, icon (`check-circle`, `warning-circle`, `x-circle` from the status shapes) and label. Unpressed: `--surface-2` fill, `--text`. Pressed: `--p-shade`, `--primary-solid`, `--on-primary`, `--hi-pri` (the prominent rule of section 4a; a pressed chip is a choice, not a status). "All" clears the three.
-- **Fields:** category, district, municipality and dates, in the list's order, from the same filter store. Date fields follow section 11 (Gregorian with the Hijri date under each).
+- **Fields:** category and the registration dates (from and to), in the list's order, from the same filter store. Dates are DD/MM/YYYY (section 10).
 - **Footer:** `--g-spec`, `--glass-2`, top border `--line-g`. Live count `{n} assets` (`role="status"`, tabular numerals), and Clear filters (secondary plain glass, `x-circle`, `action.clear_filters`). With no match the count reads 0 and the map shows `msg.no_assets` (section 7).
-- **Behaviour:** the panel opens and closes with a 200 ms ease (none under `prefers-reduced-motion`). Esc, the close button and a second press on the filter button close it. Focus moves into the panel on open and returns to the filter button on close. The layers panel, the legend card and the filter panel are never open together; opening one closes the others.
+- **Behaviour:** the panel opens and closes with a 200 ms ease (none under `prefers-reduced-motion`). Esc, the close button and a second press on the filter button close it. Focus moves into the panel on open and returns to the filter button on close. The legend card and the filter panel are never open together; opening one closes the other.
 - **Mobile:** the chips wrap in two rows; the panel body scrolls inside the sheet, the footer stays visible.
 - **RTL:** the panel is on the start side (desktop) and the close button on the end side. Chip order follows the reading direction. The check icon is not mirrored.
 
@@ -606,8 +589,8 @@ Text keys used by these components are already in the app's `ar.json` and `en.js
 - **Root:** `data-test="popup"`. Glass level 2 on `--plate-2` (0.92, nearly solid, so the text stays readable over imagery), `--g-blur`, `--g-edge`, `--g-hi`, shadow `0 12px 32px` in `--text` at 22 %. Width 340 px (never wider than the map minus 24 px), corners 24 px.
 - **Pointer:** an 18 px rotated square in `--plate-2` with a `--g-edge` border on the two sides that face outward. `data-side="above"` (default) or `"below"`; the page flips it below the marker when there is no room above. Its horizontal position follows the marker (`--px`).
 - **Follows the map:** the page re-places the popup on every pan and zoom. It does not move the map unless the marker is hidden; then it pans once to reveal it.
-- **Content (same fields on desktop and phone):** photo thumbnail 56 px, 16 px corners (first photo; tap opens the details; without a photo the dashed `.none` placeholder shows `import.no_photo`); asset number; name as text (`bdi`); category chip; status (shape and label); a definition list (label column 7.2em in `--text-2`, value 600): district, municipality, registration date (Gregorian with the Hijri date under it), coordinates (LTR isolate, section 10), last edited (or the dash when none).
-- **Actions:** one row. View details = primary (prominent glass, flex to fill). Edit = secondary (plain glass), **shown only when the server returns `can_edit`** (role and geofence, D-004; hidden, not greyed). Zoom to asset = a 44 px icon button **with a visible label** (`popup.zoom_to`) on phone, and on desktop as well (see review finding 2 in the team board).
+- **Content (same fields on desktop and phone):** photo thumbnail 56 px, 16 px corners (first photo; tap opens the details; without a photo the dashed `.none` placeholder shows `photo.none`); asset number; name as text (`bdi`); category chip; status (shape and label); a definition list (label column 7.2em in `--text-2`, value 600): registration date (DD/MM/YYYY), coordinates (LTR isolate, section 10).
+- **Actions:** one row. View details = primary (prominent glass, flex to fill). Edit = secondary (plain glass), **shown only when the server returns `can_edit`** (System Administrator only; hidden, not greyed). Zoom to asset = a 44 px icon button **with a visible label** (`popup.zoom_to`) on phone, and on desktop as well (see review finding 2 in the team board).
 - **Close:** a 44 px close button at the end side and Esc. The popup is a non-modal card; focus does not move into it unless the user tabs into it.
 - **Loading:** the body shows skeleton rows and `popup.loading` until the details arrive. **Error:** a banner inside the card with Try again (section 11.8).
 - **Phone:** the same card is the bottom sheet's asset card (`.mp-sheet .mp-card`, at most 58 dvh, scrolls inside, View details first in the start side, D-076).
@@ -635,8 +618,7 @@ Text keys used by these components are already in the app's `ar.json` and `en.js
 
 - **Surface:** solid card (`.db-card`): `--surface`, 1 px `--line`, 24 px corners, 16 px padding. Total assets is the one prominent tile: `--primary-solid` with `--on-primary` (no glass).
 - **Content:** a label with the status shape where the tile is a status; a 2em numeral (tabular); a share bar (track `--surface-2`, fill `--good`, `--maint` or `--out`, never colour alone, the shape and the share percentage are printed); "View" with a mirrored caret.
-- **Link:** the whole tile is one link (44 px or taller) to the list with the filter in the hash. Hover uses `--sel-soft` only on hover-capable pointers. Added in the last 30 days links to `#from=`/`#to=` for the last 30 Riyadh days.
-- **Grid:** 2 columns on a phone (Total full width), 2 columns on a tablet, 5 across on desktop.
+- **Link:** the whole tile is one link (44 px or taller) to the list with the filter in the hash. Hover uses `--sel-soft` only on hover-capable pointers.- **Grid:** 2 columns on a phone (Total full width), 2 columns on a tablet, 5 across on desktop.
 
 ### 13.6 Status donut (08, CR-05)
 
@@ -645,24 +627,11 @@ Text keys used by these components are already in the app's `ar.json` and `en.js
 - **Slices:** hover (pointer only) shows the value; a click opens the filtered list. Slices are not in the tab order, because the legend covers the same links.
 - **Colour rule:** the three status colours are the only colours in the donut, and each status has its shape and label in the legend (section 3). The slices are supplementary.
 
-### 13.7 Bar list (08, CR-05: categories and top 10 municipalities)
+### 13.7 Bar list (08, categories)
 
 - **Rows:** a whole-row link, 48 px or taller, with the label on the start side and the value on the end side, on one line. Names are `bdi` (they are data).
 - **Bars:** a thin track in `--surface-2` and one fill, grown from the start side (`inline-size` as a share of the largest row). **Single colour:** the fill is `--c1` (Forest in light, Pale jade in dark) with no pattern. Each row carries its name and its number, so colour is not the only cue. This is an accepted simplification of section 11.7, which set four chart colours for a multi-series use; a single series does not need them.
 - **Sorted:** from the highest count down; rows with 0 still show (categories).
-- **Top 10 municipalities:** the same component, titled `dash.top_municipalities` with the number 10; each row links to the list filtered by municipality (`#municipality=`). Empty: `dash.no_municipalities`.
-
-### 13.8 Monthly columns (08, CR-05)
-
-- **Chart:** 12 Riyadh months, zero filled, a column per month in `--c1`, the value printed above each column, a baseline in `--line-g`, `role="img"` with an `aria-label` listing the months.
-- **Labels:** the Gregorian month short name, with the Hijri month name under it in Arabic (`small`, `--text-2`). The year is shown under the first month of each year.
-- **Phone:** the labels must not overlap at 360 and 375 px. Built fix: a phone shows every third month name (the newest always) and hides the Hijri line; every column stays a link (review finding 10).
-- **Links:** D-092 rule 4 says every figure links to the filtered list. Each column and month name links to the list for that month (`#from=`/`#to=`) (review finding 9; Lead decision Q-076, built).
-
-### 13.9 Recent assets (08, CR-05)
-
-- **Rows:** 60 px or taller link rows with the status shape, the number (LTR isolate), the name (`bdi`), and the registration date (Gregorian, with the Hijri date in the tooltip, section 10). Each row opens the details.
-- **Empty:** `dash.no_recent`. **Loading:** skeleton rows in the same shape.
 
 ### 13.10 Accepted deviations from the 1.0.0 designs (for the record)
 
@@ -671,4 +640,3 @@ Text keys used by these components are already in the app's `ar.json` and `en.js
 | Login theme switch is full width under the form (TB-035) | Accepted. Section 4 of the wireframe shows the same width. |
 | Bars use one colour, no pattern (13.7) | Accepted. Each row is labelled; one series needs no pattern. |
 | Donut slices are not in the tab order (13.6) | Accepted. The legend rows cover the same links. |
-| Top 10 municipalities are back on the dashboard | Required by D-091 and D-092 (CR-05). It supersedes the exclusion of D-080 for this screen. |
