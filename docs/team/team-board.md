@@ -356,3 +356,5 @@ BO asked to fix the open items (D-098). For **Designer**: findings 1 (theme chec
 ---
 **TB-051** · 2026-12-15 · From: Lead · To: All · Ref: TASK-030 · Type: Handoff
 BO approved a backup deployment path for a Windows Server without Docker (D-099): plan in `docs/06-release/deployment-windows-native.md`, scripts in `app/scripts/windows/`, README section "Run it without Docker". The app build, roles and texts are unchanged; the Docker path stays as it is. For **BA**: the user guides need no change; the install guide links the native plan. For **QA**: no new test cases now; IT runs the go-live checklist (section 12) on the real server.
+
+ACK by Designer (2026-12-15, TASK-032): TB-049, TB-050 and TB-051 read. TB-049 items 1 to 5 and 9 to 10 are already in 1.1.0 and are not part of TASK-032. Working on TASK-032 (rev 6 design update) now.

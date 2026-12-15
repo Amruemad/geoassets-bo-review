@@ -7,3 +7,4 @@ Real clock times taken when work starts and ends. **Human** time, **AI working**
 | 2026-12-15 | C1b: apply answers, fix leftovers, record approval | Lead (Sonnet 5.5) | 13:00:13 | 13:01:04 | 51 s between first and last command | not separable | n/a | — | context 285k at start | 0 |
 
 Note: start and end are the clock times of the first and last command of the step. Time spent reading and writing between commands is not separated; this will be improved with a per-step timer from the next step.
+| 2026-12-15 | C2: Product Design update (TASK-032) | Designer agent (Haiku) | 13:02 | (running) | | | | | | |
