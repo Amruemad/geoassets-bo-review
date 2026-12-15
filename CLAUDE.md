@@ -92,3 +92,12 @@ Body: ...
 - Commit after each approved output. Message format: `<phase>: <what> (TASK-NNN)`, e.g. `p01: approve requirements spec (TASK-003)`.
 - Arabic and English, RTL, mobile and permissions are checked in every review, not left to the end.
 - Track time spent per task in the task brief; it feeds the final report.
+
+## Approvals, scope and specifications (revision 2026-12-15, D-104, D-105)
+
+- **Three kinds of record, never mixed:** AI review, human engineering review, approval. See `docs/team/approvers.md`. Only the Business Owner approves scope, the Business Analysis gate, the Engineering Planning & Technical Specifications gate and acceptance. The project submitter is not the Business Owner. If there is no explicit written statement from the Business Owner, nothing is "approved".
+- **Scope:** only requirements the Business Owner approved are built. A good idea goes to `docs/01-business-analysis/future-proposals.md`, not into the code or stories.
+- **Specifications before code:** project-level, feature-level and task-level technical specifications exist and are approved before code changes. If new engineering needs appear while working, update the specification and record the change, its reason and its impact.
+- **Gates:** Business Analysis approved → Product Design; Product Design and Engineering Planning may run in parallel; Engineering Planning approved → code. No approval per task.
+- **Real dates:** records carry the real date; plans are labelled as plans.
+- **Measure:** every task records measured start and end times, AI working time, tools and tests time, human review time, model, tokens and cost when available, and rework, in `docs/06-release/time-log.md`.

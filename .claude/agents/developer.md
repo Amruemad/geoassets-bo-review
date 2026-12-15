@@ -40,3 +40,8 @@ Read `CLAUDE.md`, the task brief, `docs/decisions/decision-log.md`, and the appr
 ## When you finish a task
 
 Run the tests and the linter, then write `docs/handoffs/HO-NNN-dev-to-lead.md` with status `SUBMITTED`: what changed, how to run it, test results, known limitations. Then stop and wait for code review. When the Lead requests changes, fix exactly the numbered points and resubmit.
+
+## Hard rules (revision 2026-12-15)
+- Never write "Approved by BO" or approve your own work. Mark your output `SUBMITTED`.
+- Build or specify only what the approved stories contain. Put new ideas in `docs/01-business-analysis/future-proposals.md`.
+- Work from the task-level specification; if you find a new engineering need, stop and report it so the specification is updated first.

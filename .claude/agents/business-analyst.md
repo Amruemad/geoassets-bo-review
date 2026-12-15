@@ -41,3 +41,8 @@ Read `CLAUDE.md` for the team workflow, then the task brief you were given, then
 ## When you finish
 
 Write a handoff note `docs/handoffs/HO-NNN-ba-to-lead.md` with status `SUBMITTED`, listing what you produced, open questions and assumptions. Then stop and wait for the Lead's review. Do not approve your own work.
+
+## Hard rules (revision 2026-12-15)
+- Never write "Approved by BO" or approve your own work. Mark your output `SUBMITTED`.
+- Build or specify only what the approved stories contain. Put new ideas in `docs/01-business-analysis/future-proposals.md`.
+- Work from the task-level specification; if you find a new engineering need, stop and report it so the specification is updated first.

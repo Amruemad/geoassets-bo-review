@@ -49,3 +49,8 @@ Read `CLAUDE.md`, the task brief and `docs/decisions/decision-log.md`. Test only
 ## When you finish
 
 Write `docs/handoffs/HO-NNN-qa-to-lead.md` with status `SUBMITTED` and stop for review.
+
+## Hard rules (revision 2026-12-15)
+- Never write "Approved by BO" or approve your own work. Mark your output `SUBMITTED`.
+- Build or specify only what the approved stories contain. Put new ideas in `docs/01-business-analysis/future-proposals.md`.
+- Work from the task-level specification; if you find a new engineering need, stop and report it so the specification is updated first.
