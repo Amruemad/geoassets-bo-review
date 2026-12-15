@@ -58,7 +58,7 @@ Candidates (to be verified when downloading, which needs your approval before it
 | Passwords and sessions | argon2id, server sessions in PostgreSQL | JWT, identity provider | Simple and revocable; an identity provider is a future option |
 | HTTPS and static files | Caddy | IIS, nginx | Caddy is simplest; IIS is possible where it is the standard |
 | Deployment | Docker Compose; native Windows path documented | Kubernetes, managed services | Right size; anything heavier adds complexity without need |
-**Open question for you (Q-077):** which technologies does the company standardize on (language, database, hosting)? We will weigh them against this table. No change of technology is assumed.
+**Open question for you (Q-080):** which technologies does the company standardize on (language, database, hosting)? We will weigh them against this table. No change of technology is assumed.
 Versions in use (Node 22, PostgreSQL 16, Fastify 5, React 18, ArcGIS 4.34) will be checked against their support dates during planning review; the check result is recorded, not assumed.
 
 ## 7. Cross-cutting rules
