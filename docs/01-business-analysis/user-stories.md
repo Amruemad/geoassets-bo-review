@@ -1,4 +1,4 @@
-# GeoAssets — User Stories (Revision 6, submitted for Business Owner approval, 2026-12-14)
+# GeoAssets — User Stories (Revision 6, approved by the Business Owner 2026-12-15 after the listed corrections)
 
 Only the approved scope of D-103 is listed here. Everything else is in [future-proposals.md](future-proposals.md). Story and AC numbers are kept from revision 5 so that existing test cases still trace; removed criteria leave gaps. `admin1`, `admin2` are System Administrators; `viewer1`, `viewer2` are Viewers.
 
@@ -118,7 +118,7 @@ Epic: EP-01 · Role: admin, viewer · Priority: Must (D-065)
 - AC1 — Given 4 wrong passwords in a row for `admin1`, When the 5th attempt is correct, Then `admin1` logs in and the counter resets.
 - AC2 — Given 5 wrong passwords in a row for `admin1`, When the correct password is entered, Then refused with `msg.account_locked`.
 - AC3 — Given `admin1` was locked 14 min ago, Then a correct login is still refused; at 15 min 01 s, Then it succeeds.
-- AC4 — Given `admin1` is locked, When `admin1` resets `admin1`'s password, Then `admin1` can log in with the new password.
+- AC4 — Given `admin2` is locked, When another administrator `admin1` resets `admin2`'s password, Then the lock is cleared and `admin2` can log in with the new password. A locked administrator cannot reset their own password; secure recovery of the only administrator's access is specified in Engineering Planning.
 - AC5 — Given 5 wrong attempts for the non-existent `nobody`, When a 6th attempt is made, Then the response is the same `msg.account_locked` as for a locked real user (CG-10).
 
 ### US-009 · Add an asset
@@ -166,11 +166,11 @@ Epic: EP-02 · Role: admin · Priority: Must
 **So that** wrongly placed assets (e.g. swapped coordinates) don't enter the data
 
 **Acceptance criteria**
-- AC1 — Given P (Dammam), Al Khobar, Dhahran, or the Dammam Corniche, Al Khobar Corniche and Tarout Island test points, When saving, Then the asset is saved.
 - AC5 — Given `admin1` sends the API request directly with a location outside Saudi Arabia, Then it is refused (server-side check).
 - AC8 — Given locations in Riyadh, Jeddah, Abha, Tabuk and Dammam, Then each is accepted.
-- AC9 — Given Manama, Doha, Kuwait City or open sea, Then refused "location must be inside Saudi Arabia" on create and on edit, also when the nearby warning was confirmed.
+- AC9 — Given Manama, Doha or Kuwait City, Then refused "location must be inside Saudi Arabia" on create and on edit, also when the nearby warning was confirmed.
 - AC10 — Given a swapped latitude and longitude that falls outside the Kingdom, Then refused.
+- AC11 — The check uses the chosen source of the Kingdom's boundary exactly. No tolerance margin and no extra rule for coastal or marine points is added.
 
 ### US-012 · Attach one optional photo
 Epic: EP-02 · Role: admin · Priority: Must
@@ -181,7 +181,7 @@ Epic: EP-02 · Role: admin · Priority: Must
 
 **Acceptance criteria**
 - AC5 — Given a `.gif`, a `.heic`, or a `.jpg` whose content is not an image, Then refused `msg.photo_type`; a PNG is accepted.
-- AC6 — Given a 10 MB JPG is saved, Then the stored file is smaller than the original and opens in Chrome, Edge and Safari.
+- AC6 — Given a 5 MB JPG is saved, Then the stored file is smaller than the original and opens in Chrome, Edge and Safari.
 - AC10 — AC-UI for the photo area (thumbnails, Remove, messages).
 - AC11 — Given no photo, When saving, Then the asset is saved.
 - AC12 — Given one photo, Then it is saved and no second photo can be added; a direct request with 2 photos is refused.
@@ -204,7 +204,6 @@ Epic: EP-02 · Role: admin · Priority: Must
 - AC5 — Given `GA-000010` is soft-deleted, When a Street lights asset is saved at its location, Then no warning.
 - AC6 — Given the warning, When I choose Cancel, Then nothing is saved and the form keeps every value and photo.
 - AC8 — Given 7 Street lights assets within 10 m of the new location, Then the dialog lists the 5 nearest, nearest first.
-- AC10 — Given a category at 1 m with an asset at P, Then N-01 warns and N-01x doesn't; given a category at 100 m, Then N-100 warns and N-100x doesn't.
 - AC11 — Given a nearby case sent to the API without the Save anyway confirmation, Then the response lists the nearby assets and nothing is saved.
 - AC12 — Given a location that fails an earlier check (outside Saudi Arabia), Then that message is shown and no nearby warning.
 - AC13 — AC-UI for the warning dialog (distances in Arabic-Indic digits in Arabic; names as literal text).
@@ -239,7 +238,7 @@ Epic: EP-02 · Role: admin · Priority: Must
 **Acceptance criteria**
 - AC1 — Given `GA-000010` on its details, When `admin1` chooses Delete, Then a dialog shows `GA-000010` and "Street light A" with Delete and Cancel.
 - AC2 — Given the dialog, When Cancel, Then nothing changes.
-- AC3 — Given the dialog, When Delete, Then `GA-000010` no longer appears in the list, search, map, dashboard counts or category asset count, and appears in Deleted assets (US-044).
+- AC3 — Given the dialog, When Delete, Then `GA-000010` no longer appears in the list, search, map, dashboard counts or category asset count.
 - AC4 — Given `GA-000010` was deleted, Then its record and photo are still stored.
 - AC5 — Given `GA-000010` was deleted, Then its details and photo return `404` for every user, including `admin1`.
 - AC7 — AC-UI for the delete dialog.
@@ -256,7 +255,7 @@ Epic: EP-02 · Role: admin · Priority: Must
 - AC1 — Given location permission is allowed and the device reports P, When I tap "Use my current location", Then the map and the fields show 26.420700 / 50.088800.
 - AC2 — Given permission is refused, Then `msg.location_denied` appears and the form stays usable.
 - AC3 — Given no position within 15 seconds, Then `msg.location_timeout` appears.
-- AC4 — Given the device reports Riyadh, When saving, Then refused `msg.outside_province` (US-011).
+- AC4 — Given the device reports Riyadh, When saving, Then refused as outside Saudi Arabia (US-011).
 - AC5 — AC-UI for the button and messages.
 
 ### US-017 · Register an asset in the field on a phone
@@ -282,7 +281,7 @@ Epic: EP-03 · Role: admin, viewer · Priority: Must
 **So that** I can find and review assets without the map
 
 **Acceptance criteria**
-- AC1 — Given only 10,000 non-deleted assets exist, When `viewer1` opens the list, Then it shows asset number, name, category, status, registration date, the total 10,000 (Arabic ١٠٬٠٠٠), is paged per the Phase 02 design, and meets NFR-006 (≤ 2 s under the Phase 03 test conditions).
+- AC1 — Given only 10,000 non-deleted assets exist, When `viewer1` opens the list, Then it shows asset number, name, category, status, registration date, the total 10,000 (Arabic ١٠٬٠٠٠), is paged per the Phase 02 design, and meets N-01 (≤ 3 s page load, ≤ 2 s search under the Phase 03 test conditions).
 - AC2 — Given 10,001 assets of which 1 is soft-deleted, Then the total is 10,000 and the deleted asset is not listed.
 - AC3 — Given no assets match, Then `msg.no_assets`.
 - AC4 — Given the Arabic UI, Then category and status show in Arabic; in English, in English.
@@ -328,7 +327,7 @@ Epic: EP-03 · Role: admin, viewer · Priority: Should (reason: D-026 defines ho
 **I want** to filter assets by registration date range
 **So that** I see what was registered in a given period
 
-> Open point OP-2: the brief asks for search and filter but does not name a date filter.
+> Decided (OP-2): kept. The range includes the start and end days in Riyadh time; either bound may be used alone.
 
 **Acceptance criteria**
 - AC1 — Given assets registered on 2026-12-01, 2026-12-05 and 2026-12-10 (Riyadh), When I filter 2026-12-05 to 2026-12-10, Then the last two (both ends inclusive).
@@ -336,6 +335,7 @@ Epic: EP-03 · Role: admin, viewer · Priority: Should (reason: D-026 defines ho
 - AC3 — Given the picker, Then it uses the Gregorian calendar and shows the chosen values as DD/MM/YYYY.
 - AC4 — Given "from" later than "to", Then `msg.date_range_invalid` and the filter isn't applied.
 - AC5 — AC-UI for the date filter.
+- AC6 — Given only "from" or only "to" is chosen, Then the filter applies that one bound, inclusive, in Riyadh time.
 
 ### US-023 · View an asset's details
 Epic: EP-03 · Role: admin, viewer · Priority: Must
@@ -359,7 +359,7 @@ Epic: EP-04 · Role: admin, viewer · Priority: Must
 **So that** I understand where assets are and which need attention
 
 **Acceptance criteria**
-- AC1 — Given only 10,000 non-deleted assets, When `viewer1` opens the map on desktop, Then the Esri hybrid base map (satellite with labels) shows and all 10,000 assets appear in clusters whose counts total 10,000, within NFR-006 (≤ 3 s under the Phase 03 test conditions).
+- AC1 — Given only 10,000 non-deleted assets, When `viewer1` opens the map on desktop, Then the Esri hybrid base map (satellite with labels) shows and all 10,000 assets appear in clusters whose counts total 10,000, within N-01 (≤ 3 s under the Phase 03 test conditions).
 - AC3 — Given one asset of each status, Then each marker has a different colour **and** icon shape, and a legend lists the 3 statuses in the UI language.
 - AC4 — Given a soft-deleted asset, Then it isn't on the map.
 - AC5 — Given a network capture while using the map, Then the only external requests are Esri tile/SDK-service requests, none carries asset data, and their `Referer` is the app's origin only (NFR-008).
@@ -417,11 +417,11 @@ Epic: EP-04 · Role: admin, viewer · Priority: Must
 Epic: EP-05 · Role: admin · Priority: Must
 
 **As a** System Administrator
-**I want** to see all categories with their nearby distance and number of assets
+**I want** to see all categories with their number of assets
 **So that** I know which categories exist and how they are set up
 
 **Acceptance criteria**
-- AC1 — Given a new installation, Then the list shows أعمدة الإنارة / Street lights, الأشجار / Trees, اللوحات الإرشادية / Guide signs, each 10 m and 0 assets.
+- AC1 — Given a new installation, Then the list shows أعمدة الإنارة / Street lights, الأشجار / Trees, اللوحات الإرشادية / Guide signs, each with 0 assets.
 - AC2 — Given 6 Street lights assets of which 1 is soft-deleted, Then Street lights shows 5.
 - AC4 — AC-UI for the category list.
 
@@ -429,26 +429,26 @@ Epic: EP-05 · Role: admin · Priority: Must
 Epic: EP-05 · Role: admin · Priority: Must
 
 **As a** System Administrator
-**I want** to add a category with Arabic and English names and a nearby distance
+**I want** to add a category with Arabic and English names
 **So that** new types of assets can be registered
 
 **Acceptance criteria**
 - AC1 — Given an Arabic and an English name, When saved, Then the category appears in the list and the asset form.
 - AC2 — Given the English or the Arabic name empty, Then `msg.required` on it and nothing saved; 60 characters → saved; 61 → `msg.max_length` (60).
-- AC4 — Given Arabic name `الاشجار` (no hamza) or English name `trees`, Then `msg.category_exists` (D-040).
+- AC4 — Given the English name ` trees ` (extra spaces) or `TREES` while `Trees` exists, Then `msg.category_exists`. Given the Arabic name `الاشجار` (no hamza) while `الأشجار` exists, Then it is accepted and stored as typed.
 - AC6 — Given English name `<script>x</script>`, Then it shows as literal text wherever category names appear.
 - AC8 — AC-UI for the category form.
-- AC9 — Uniqueness is per language on the name itself (trimmed; English ignores letter case). Arabic search normalization does not apply to uniqueness.
+- AC9 — Uniqueness is per language on the trimmed name: English ignores letter case; Arabic is compared as typed. Arabic search normalization never changes stored names or uniqueness.
 
 ### US-030 · Edit a category
 Epic: EP-05 · Role: admin · Priority: Must
 
 **As a** System Administrator
-**I want** to change a category's names or nearby distance
-**So that** the nearby warning fits that type of asset
+**I want** to change a category's names
+**So that** category names stay correct
 
 **Acceptance criteria**
-- AC3 — Given I rename the English name to `Street lamps`, Then in English the category list, asset form drop-down, filter panel, asset details, map popup, dashboard and the Excel template drop-down show `Street lamps`; existing assets keep their category.
+- AC3 — Given I rename the English name to `Street lamps`, Then in English the category list, asset form drop-down, filter panel, asset details, map popup and dashboard show `Street lamps`; existing assets keep their category.
 - AC6 — AC-UI for the edit form.
 
 ### US-031 · Delete an unused category
@@ -475,10 +475,10 @@ Epic: EP-06 · Role: admin, viewer · Priority: Must
 - AC1 — Given only 10 non-deleted assets (6 Street lights, 4 Trees, 0 Guide signs; 5 Good condition, 3 Needs maintenance, 2 Out of service) and 1 soft-deleted asset, When `admin1` opens the dashboard, Then total 10; Street lights 6, Trees 4, Guide signs 0; Good condition 5, Needs maintenance 3, Out of service 2.
 - AC2 — Given `admin1` adds a Trees asset and reopens the dashboard, Then total 11 and Trees 5.
 - AC3 — Given 0 assets, Then total 0, every category and every status shows 0, and the chart area shows no error.
-- AC4 — Given 10,000 assets, Then it meets NFR-006 (≤ 2 s under the Phase 03 conditions).
+- AC4 — Given 10,000 assets, Then it meets N-01 (page load ≤ 3 s under the documented test conditions).
 - AC5 — Given the Arabic UI, Then numbers use Arabic-Indic digits and labels are Arabic; statuses are labelled with text.
 - AC7 — AC-UI for the dashboard.
-- AC8 — KPI tiles. Given the data of AC1 (5 Good condition, 3 Needs maintenance, 2 Out of service), Then the tiles show Total 10 (`dash.total`); Good condition 5 with 50%; Needs maintenance 3 with 30%; Out of service 2 with 20%; and "Added in the last 30 days" (`dash.added_30d`: "Added in the last {n} days", n = 30) with the number of assets registered in the last 30 Riyadh days, today included. Percentages are whole numbers, rounded half up (as built). In Arabic the numbers use Arabic-Indic digits and the ٪ sign.
+- AC8 — KPI tiles. Given the data of AC1 (5 Good condition, 3 Needs maintenance, 2 Out of service), Then the tiles show Total 10 (`dash.total`); Good condition 5 with 50%; Needs maintenance 3 with 30%; Out of service 2 with 20%.
 - AC9 — Status donut. Given the data of AC1, Then the donut has one slice per status in its status colour, the total 10 in the centre (`dash.total`), and a legend with each status's count and share (`dash.share`: "Share of the total for each status"). Hovering or focusing a slice shows its value. Pressing a slice or a legend row opens the asset list filtered to that status (US-020).
 - AC10 — Assets by category. Then the bars are horizontal, sorted from the largest count, each labelled with its count; with the AC1 data, Street lights (6) is first, Trees (4) second and Guide signs (0) last. Pressing a bar opens the asset list filtered to that category.
 - AC19 — The dashboard shows only: total assets, assets by category and assets by status (non-deleted assets). Other figures and filters are future proposals.
@@ -506,12 +506,12 @@ Epic: EP-10 · Role: admin, viewer · Priority: Must
 **I want** numbers shown in Arabic-Indic digits, and to type either form of digits
 **So that** the Arabic screens read naturally and my keyboard always works
 
-> Open point OP-1: Arabic-Indic digits are kept unless you say otherwise.
+> Decided (OP-1): Arabic-Indic digits are kept in the Arabic interface, with correct input, search and display.
 
 **Acceptance criteria**
-- AC1 — Given Arabic, Then counts, asset numbers, coordinates, distances and dates show Arabic-Indic digits (e.g. `GA-٠٠٠١٢٣`, `٢٦٫٤٢٠٧٠٠`, `١٠ م`); in English, Western digits.
-- AC2 — Given the coordinate fields, nearby-distance field, search box and date filter, When I type `١٥` or `15`, Then both are accepted and stored/searched as `15`.
-- AC3 — Given the API, CSV report, Excel template and URLs, Then only Western digits (e.g. `/assets/GA-000123`).
+- AC1 — Given Arabic, Then counts, asset numbers, coordinates and dates show Arabic-Indic digits (e.g. `GA-٠٠٠١٢٣`, `٢٦٫٤٢٠٧٠٠`); in English, Western digits.
+- AC2 — Given the coordinate fields, search box and date filter, When I type `١٥` or `15`, Then both are accepted and stored/searched as `15`.
+- AC3 — Given the API and URLs, Then only Western digits (e.g. `/assets/GA-000123`).
 - AC4 — Given an asset number or coordinates inside an Arabic sentence, Then they display left-to-right and aren't reordered.
 
 ### US-048 · Show dates in the Gregorian calendar
@@ -532,6 +532,6 @@ Epic: EP-10 · Role: admin, viewer, and a visitor who is not logged in · Priori
 **I want** to use the system in a light or a dark theme, following my device by default
 **So that** the screens are comfortable to read in bright daylight and at night
 
-> Optional design improvement, not mandatory (your decision 17).
+> Decided (OP-5): kept as an optional design improvement.
 
 **Acceptance criteria**
