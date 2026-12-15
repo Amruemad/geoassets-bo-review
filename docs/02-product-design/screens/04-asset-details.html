@@ -248,8 +248,8 @@ dt{font-size:.85em;font-weight:600;color:var(--text-2)}dd{margin:0;color:var(--t
 <div class="wf" dir="ltr"><b>04 Asset details</b>
 <button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
 <button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
-<label>Role <select data-sel="role"><option value="admin">System Administrator</option><option value="de">Data Entry</option><option value="de2">Data Entry, geofenced, asset outside districts</option><option value="viewer">Viewer</option></select></label>
-<label>State <select data-sel="state"><option value="default">Details</option><option value="saved">Just saved (toast)</option><option value="photo">Photo full size</option><option value="nophoto">Imported asset, no photo</option><option value="delete">Delete dialog (admin)</option><option value="deleted">Deleted asset (admin)</option><option value="restore">Restore dialog (admin)</option><option value="removed">Deleted (toast, then not found)</option><option value="fresh">Never edited (last edited: dash)</option><option value="restored">Restored (toast)</option><option value="loading">Loading</option><option value="notfound">Not found</option></select></label>
+<label>Role <select data-sel="role"><option value="admin">System Administrator</option><option value="viewer">Viewer</option></select></label>
+<label>State <select data-sel="state"><option value="default">Details</option><option value="saved">Just saved (toast)</option><option value="photo">Photo full size</option><option value="nophoto">Asset without a photo</option><option value="delete">Delete dialog (admin)</option><option value="removed">Deleted (toast, then not found)</option><option value="loading">Loading</option><option value="notfound">Not found</option></select></label>
 <button type="button" data-go="acct" data-acct aria-expanded="false">Account menu (theme switch)</button>
 <label>Theme <select data-sel="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 <label><input type="checkbox" id="keys"> Show text keys</label>
@@ -261,13 +261,11 @@ dt{font-size:.85em;font-weight:600;color:var(--text-2)}dd{margin:0;color:var(--t
  <span class="brand"><svg class="bm d" style="width:32px;height:32px" aria-hidden="true"><use href="#mark-d"/></svg><span data-k="app.name"></span></span>
  <a class="n" href="06-map.html" data-k="nav.map"></a>
  <a class="n" href="03-asset-list.html" aria-current="page" data-k="nav.assets"></a>
- <a class="n" href="09-import.html" data-ro="admin de de2" data-k="action.import"></a>
- <a class="n" href="07-categories.html" data-ro="admin de de2" data-k="nav.categories"></a>
- <a class="n" href="08-dashboard.html" data-ro="admin" data-k="dashboard"></a>
+ <a class="n" href="07-categories.html" data-ro="admin" data-k="nav.categories"></a>
+ <a class="n" href="08-dashboard.html" data-ro="admin viewer" data-k="dashboard"></a>
  <a class="n" href="10-users.html" data-ro="admin" data-k="users"></a>
- <a class="n" href="11-deleted-assets.html" data-ro="admin" data-k="deleted_assets"></a>
  <span class="sp"></span>
- <a class="btn pri inv" href="05-asset-form.html" data-ro="admin de de2"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
+ <a class="btn pri inv" href="05-asset-form.html" data-ro="admin"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
  <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
  <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
 </nav>
@@ -280,8 +278,8 @@ dt{font-size:.85em;font-weight:600;color:var(--text-2)}dd{margin:0;color:var(--t
 
 <div class="acc" id="acc" role="dialog" aria-labelledby="acch" data-test="account-menu" hidden>
  <div class="who"><span class="av"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><div>
-  <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="de">خالد الدوسري</bdi><bdi data-ro="de2">فهد الغامدي</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
-  <small><bdi dir="ltr" data-ro="admin">admin1</bdi><bdi dir="ltr" data-ro="de">de1</bdi><bdi dir="ltr" data-ro="de2">de2</bdi><bdi dir="ltr" data-ro="viewer">viewer1</bdi> <span data-ro="admin" data-k="role.admin"></span><span data-ro="de de2" data-k="role.data_entry"></span><span data-ro="viewer" data-k="role.viewer"></span></small></div></div>
+  <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
+  <small><bdi dir="ltr" data-ro="admin">admin1</bdi><bdi dir="ltr" data-ro="viewer">viewer1</bdi> <span data-ro="admin" data-k="role.admin"></span><span data-ro="viewer" data-k="role.viewer"></span></small></div></div>
  <div class="fl"><span class="lbl" data-k="theme.label"></span>
   <div class="seg s3" role="group" data-al="theme.label" data-test="theme-switch">
    <button type="button" data-s="theme:system"><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg><span data-k="theme.system"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
@@ -299,10 +297,8 @@ dt{font-size:.85em;font-weight:600;color:var(--text-2)}dd{margin:0;color:var(--t
   <a class="btn" href="03-asset-list.html"><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-left"/></svg><span data-k="nav.assets"></span></a>
   <span class="sp"></span>
   <div class="grp">
-   <a class="btn pri" href="05-asset-form.html#state=edit" data-ro="admin de" data-st="!deleted !restore" data-test="edit"><svg class="ph" aria-hidden="true"><use href="#ph-pencil-simple"/></svg><span data-k="action.edit"></span></a>
-   <button class="btn pri" data-ro="admin" data-st="deleted restore" data-go="restore" data-test="restore"><svg class="ph" aria-hidden="true"><use href="#ph-arrow-counter-clockwise"/></svg><span data-k="action.restore"></span></button>
-   <a class="btn sec" href="12-change-history.html" data-ro="admin" data-test="history"><svg class="ph" aria-hidden="true"><use href="#ph-clock-counter-clockwise"/></svg><span data-k="action.history"></span></a>
-   <button class="btn" data-ro="admin" data-st="!deleted !restore" data-go="delete" data-test="delete"><svg class="ph" aria-hidden="true"><use href="#ph-trash"/></svg><span data-k="action.delete"></span></button>
+   <a class="btn pri" href="05-asset-form.html#state=edit" data-ro="admin" data-test="edit"><svg class="ph" aria-hidden="true"><use href="#ph-pencil-simple"/></svg><span data-k="action.edit"></span></a>
+   <button class="btn" data-ro="admin" data-go="delete" data-test="delete"><svg class="ph" aria-hidden="true"><use href="#ph-trash"/></svg><span data-k="action.delete"></span></button>
   </div>
  </div>
 
@@ -311,15 +307,12 @@ dt{font-size:.85em;font-weight:600;color:var(--text-2)}dd{margin:0;color:var(--t
  <div class="body" data-st="loading" aria-busy="true" data-al="loading" data-test="state-loading"><div class="card"><span class="sk" style="height:200px;border-radius:16px"></span><span class="sk" style="width:60%;height:20px;margin-block-start:16px"></span><span class="sk" style="width:40%;margin-block-start:8px"></span><span class="sk" style="margin-block-start:16px"></span><span class="sk" style="width:80%;margin-block-start:8px"></span></div></div>
 
  <div class="body" data-st="!notfound !loading">
-  <div class="card" style="grid-column:1/-1;padding:8px 16px;background:none" data-st="deleted restore" data-ro="admin"><div class="ban i" role="status"><svg class="ph" aria-hidden="true"><use href="#ph-trash"/></svg><p><b data-k="asset.deleted"></b> <span data-k="asset.deleted_by_on" data-a='{"who":["نورة العتيبي","نورة العتيبي"]}'></span> <span data-t="2026-12-10T09:30:00+03:00" data-m="time"></span></p></div></div>
-  <div style="grid-column:1/-1" data-ro="de2"><div class="ban i" role="status"><svg class="ph" aria-hidden="true"><use href="#ph-info"/></svg><p data-k="asset.outside_my_districts" data-a='{"districts":["العليا، الملز","Al Olaya, Al Malaz"]}'></p></div></div>
 
   <section class="card gal" aria-label="" data-al="asset.photos">
    <div class="gal" data-st="!nophoto">
     <button class="hero" data-go="photo" data-al="photo.open1" data-test="photo"></button>
-    <div class="thumbs"><button class="pt" aria-current="true" data-go="photo" data-al="photo.open1" style="background:linear-gradient(135deg,var(--ph-1),var(--ph-2))"></button><button class="pt" data-go="photo" data-al="photo.open2" style="background:linear-gradient(45deg,var(--ph-2),var(--ph-1))"></button><button class="pt" data-go="photo" data-al="photo.open3" style="background:linear-gradient(200deg,var(--ph-1),var(--ph-2))"></button></div>
    </div>
-   <div class="nophoto" data-st="nophoto" data-test="no-photo"><svg class="ph big" style="width:32px;height:32px" aria-hidden="true"><use href="#ph-image"/></svg><span data-k="import.no_photo"></span></div>
+   <div class="nophoto" data-st="nophoto" data-test="no-photo"><svg class="ph big" style="width:32px;height:32px" aria-hidden="true"><use href="#ph-image"/></svg><span data-k="photo.none"></span></div>
   </section>
 
   <section class="card" data-test="details">
@@ -330,30 +323,21 @@ dt{font-size:.85em;font-weight:600;color:var(--text-2)}dd{margin:0;color:var(--t
     <div><dt data-k="coordinates"></dt><dd><bdi dir="ltr"><span data-d="26.420700"></span>, <span data-d="50.088800"></span></bdi></dd></div>
     <div><dt data-k="asset.notes"></dt><dd><bdi dir="auto">بجانب المدخل الشمالي لحديقة الكورنيش.</bdi></dd></div>
     <div><dt data-k="asset.registered_at"></dt><dd data-t="2026-12-01T10:15:00+03:00" data-m="full"></dd></div>
-    <div><dt data-k="asset.created_by"></dt><dd><bdi>خالد الدوسري</bdi></dd></div>
-    <div data-st="!fresh"><dt data-k="asset.last_edited_by"></dt><dd><bdi>نورة العتيبي</bdi></dd></div>
-    <div data-st="!fresh"><dt data-k="asset.last_edited_at"></dt><dd data-t="2026-12-09T14:20:00+03:00" data-m="time"></dd></div>
-    <!-- F-12: an asset that has never been edited shows a dash, not an empty value (state fresh) -->
-    <div data-st="fresh"><dt data-k="asset.last_edited_by"></dt><dd data-test="last-edited-empty">—</dd></div>
-    <div data-st="fresh"><dt data-k="asset.last_edited_at"></dt><dd data-test="last-edited-empty">—</dd></div>
    </dl>
   </section>
  </div>
 </main>
 
-<!-- phone action bar: only when the role has an action. Primary first (start side), then History, then Delete -->
+<!-- phone action bar: only when the role has an action. Edit first (start side), then Delete as an icon button -->
 <div class="acts on-phone" id="acts" data-test="actions" data-st="!notfound !loading !photo">
- <a class="btn pri" href="05-asset-form.html#state=edit" data-ro="admin de" data-st="!deleted !restore" data-test="edit"><svg class="ph" aria-hidden="true"><use href="#ph-pencil-simple"/></svg><span data-k="action.edit"></span></a>
- <button class="btn pri" data-ro="admin" data-st="deleted restore" data-go="restore" data-test="restore"><svg class="ph" aria-hidden="true"><use href="#ph-arrow-counter-clockwise"/></svg><span data-k="action.restore"></span></button>
- <a class="btn sec" href="12-change-history.html" data-ro="admin" data-test="history"><svg class="ph" aria-hidden="true"><use href="#ph-clock-counter-clockwise"/></svg><span data-k="action.history"></span></a>
- <button class="btn ic" data-ro="admin" data-st="!deleted !restore" data-go="delete" data-al="action.delete" data-test="delete"><svg class="ph" aria-hidden="true"><use href="#ph-trash"/></svg></button>
+ <a class="btn pri" href="05-asset-form.html#state=edit" data-ro="admin" data-test="edit"><svg class="ph" aria-hidden="true"><use href="#ph-pencil-simple"/></svg><span data-k="action.edit"></span></a>
+ <button class="btn ic" data-ro="admin" data-go="delete" data-al="action.delete" data-test="delete"><svg class="ph" aria-hidden="true"><use href="#ph-trash"/></svg></button>
 </div>
 
 <!-- photo viewer -->
 <div class="viewer" data-st="photo" role="dialog" aria-modal="true" data-al="asset.photos" data-test="photo-viewer">
- <div class="vh"><span data-k="photo.count" data-a='{"i":1,"n":3}'></span><button class="btn ic gl" data-go="default" data-al="action.close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
+ <div class="vh"><span></span><button class="btn ic gl" data-go="default" data-al="action.close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
  <div class="img" role="img" data-al="photo.open1"></div>
- <div class="vf"><button class="btn ic gl" data-al="action.prev"><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button><button class="btn ic gl" data-al="action.next"><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-left"/></svg></button></div>
 </div>
 
 <!-- delete dialog: Delete first (start side), Cancel after and focused -->
@@ -364,16 +348,7 @@ dt{font-size:.85em;font-weight:600;color:var(--text-2)}dd{margin:0;color:var(--t
  <div class="acts2"><a class="btn pri" href="03-asset-list.html" data-test="confirm"><svg class="ph" aria-hidden="true"><use href="#ph-trash"/></svg><span data-k="action.delete"></span></a><button class="btn sec" data-go="default" autofocus data-test="cancel"><span data-k="action.cancel"></span></button></div>
 </div></div>
 
-<!-- restore dialog -->
-<div class="scrim" data-st="restore" data-ro="admin"><div class="sheet dlg" role="alertdialog" aria-modal="true" aria-labelledby="rh" aria-describedby="rd" data-test="restore-dialog">
- <h2 id="rh" data-k="asset.restore_title"></h2>
- <div class="what"><b><bdi dir="ltr" data-d="GA-000010"></bdi></b> · <bdi>Street light A</bdi></div>
- <p id="rd" data-k="asset.restore_body"></p>
- <div class="acts2"><button class="btn pri" data-go="restored" data-test="confirm"><svg class="ph" aria-hidden="true"><use href="#ph-arrow-counter-clockwise"/></svg><span data-k="action.restore"></span></button><button class="btn sec" data-go="deleted" autofocus data-test="cancel"><span data-k="action.cancel"></span></button></div>
-</div></div>
-
 <div class="toast gl2" role="status" data-st="saved" data-test="toast"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="msg.asset_saved"></span></div>
-<div class="toast gl2" role="status" data-st="restored" data-test="toast"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="msg.asset_restored"></span></div>
 <!-- F-11: after Delete the asset leaves the lists; the toast confirms it (state removed; the page behind shows Asset not found) -->
 <div class="toast gl2" role="status" data-kind="removed" data-test="toast"><svg class="ph" aria-hidden="true"><use href="#ph-check-circle"/></svg><span data-k="msg.asset_deleted"></span></div>
 
@@ -382,48 +357,44 @@ dt{font-size:.85em;font-weight:600;color:var(--text-2)}dd{margin:0;color:var(--t
 <section class="note" dir="ltr">
 <h2>Screen note: 04 Asset details</h2>
 <ul>
-<li><b>Stories:</b> US-023 (all fields: photos, name, status with shape and label, category, number, coordinates, small map, notes, registration date in Hijri and Gregorian, Created by, Last edited by and on; a photo opens full size; actions by role; deleted and not-found cases; <code>import.no_photo</code> for an imported asset), US-015 (delete dialog with the number and name, Delete and Cancel), US-045 (restore with confirmation and Cancel), US-039 AC4 (a geofenced user: Edit hidden on an asset outside their districts), US-043 (the History link, Admin only), US-047, US-048, US-046, US-052.</li>
-<li><b>Actions by role (US-023 AC3, US-003 AC6; hidden, not greyed out):</b> Viewer none (no action bar at all); Data Entry Edit; Data Entry with geofencing on and the asset outside their districts: nothing, plus a one-line note naming the districts (proposed key, see HO); Admin Edit, History, Delete. A deleted asset (Admin only, reached from Deleted assets or its URL): a neutral "Deleted" banner, Restore and History, no Edit and no Delete. Data Entry and Viewer get <code>msg.not_found</code> for a deleted asset (the state bar shows that when the role is not Admin).</li>
-<li><b>One primary action:</b> Edit (Restore on a deleted asset). Phone: a glass action bar at the bottom with the primary first (start side, D-076), History next (secondary) and Delete last as an icon button (tertiary). Desktop: the same three at the end of the title row, primary first; the inverse Add asset pill in the top bar is global navigation, not this page's action. The tab bar is hidden on this pushed page; the back arrow returns to the list or map with its filters and scroll kept.</li>
-<li><b>Phone layout (375 px):</b> glass header (back, the asset number as an LTR isolate, language switch, account), one solid card with a hero photo and three thumbnails, then name, status shape and label, category, and the facts list on the same card (location with a small non-interactive map, coordinates, notes, dates, people). Name and notes are in <code>bdi</code>. <b>Desktop:</b> two cards side by side: photos on one, details and the map on the other.</li>
-<li><b>Dialogs:</b> a glass level-2 sheet over a scrim (a bottom sheet on a phone, centred on desktop). Confirm first, Cancel second (D-076); Cancel has the initial focus because the confirm changes data. A destructive confirm stays Forest; the consequence is in the text ("the record is kept and can be restored"). Delete returns to the list with a toast; Restore stays on the asset and shows a toast; no nearby check runs on restore (A-03). While a dialog is open on a phone, the header and action bar under the scrim turn solid so glass never sits on glass.</li>
-<li><b>Photo viewer:</b> a solid dark stage with glass round buttons (close, previous, next) and the counter "1 of 3". Previous and next arrows mirror in Arabic. The small map is not interactive so it never fights the page scroll.</li>
+<li><b>Stories:</b> US-023 (number, name, category, status with shape and label, location with coordinates, one photo, notes and registration date in DD/MM/YYYY; the photo opens full size; actions by role; not-found case), US-015 (delete dialog with the number and name, Delete and Cancel; AC3 to AC5), US-003 AC6, US-047, US-048, US-046, US-052.</li>
+<li><b>Actions by role (US-023 AC3, US-003 AC6; hidden, not greyed out):</b> Viewer none (no action bar at all); System Administrator Edit and Delete. A deleted asset returns <code>msg.not_found</code> to every user, the Administrator included (US-015 AC5).</li>
+<li><b>One primary action:</b> Edit (System Administrator only). Phone: a glass action bar at the bottom with Edit first (start side, D-076) and Delete last as an icon button (tertiary). Desktop: the same two at the end of the title row, Edit first; the inverse Add asset pill in the top bar is global navigation, not this page's action. The tab bar is hidden on this pushed page; the back arrow returns to the list or map with its filters and scroll kept.</li>
+<li><b>Phone layout (375 px):</b> glass header (back, the asset number as an LTR isolate, language switch, account), one solid card with one photo, then name, status shape and label, category, and the facts list on the same card (location with a small non-interactive map, coordinates, notes, registration date). Name and notes are in <code>bdi</code>. <b>Desktop:</b> two cards side by side: photos on one, details and the map on the other.</li>
+<li><b>Dialogs:</b> a glass level-2 sheet over a scrim (a bottom sheet on a phone, centred on desktop). Confirm first, Cancel second (D-076); Cancel has the initial focus because the confirm changes data. A destructive confirm stays Forest; the consequence is in the text ("it will disappear from lists, the map, search and the dashboard"). Delete returns to the list with a toast. While a dialog is open on a phone, the header and action bar under the scrim turn solid so glass never sits on glass.</li>
+<li><b>Photo viewer:</b> a solid dark stage with one glass round button (close). One photo per asset, so there are no previous and next buttons. The small map is not interactive so it never fights the page scroll.</li>
 <li><b>Glass (D-067):</b> glass on the header, tab-less action bar, desktop bar, dialogs, toast and account menu only. The cards, facts, photos, map and dialog summary are solid.</li>
-<li><b>States:</b> default; just saved (toast); photo viewer; imported asset with no photo (dashed placeholder and <code>import.no_photo</code>); delete and restore dialogs; deleted asset; restored (toast); loading (skeleton on the same card); not found (<code>msg.not_found</code> and one action, Back to assets). <b>Deleted (toast):</b> after Delete the toast <code>msg.asset_deleted</code> ("Asset deleted.") sits over the not-found page, which is what the list returns the user to (F-11). <b>Never edited:</b> Last edited by and Last edited on show a dash (F-12). The restore dialog's asset line uses the same separator as 11 ("GA-… · name"), so the two dialogs match word for word (TF-09). State hooks: <code>state-loading</code>, <code>state-error</code> (not found).</li>
-<li><b>Test hooks:</b> <code>data-test</code> = <code>details</code>, <code>photo</code>, <code>photo-viewer</code>, <code>no-photo</code>, <code>actions</code> (phone bar), <code>edit</code>, <code>history</code>, <code>delete</code>, <code>restore</code>, <code>delete-dialog</code>, <code>restore-dialog</code>, <code>confirm</code>, <code>cancel</code>, <code>toast</code>, <code>not-found</code>, <code>back</code>, <code>account-menu</code>, <code>theme-switch</code>, <code>logout</code>. Helpers are <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
-<li><b>Pre-delivery checklist:</b> Phosphor only, no emoji; tokens only, light and dark; status shape plus label; targets at least 44 px (thumbnails 64 px); focus rings; reduced motion and transparency; logical CSS; the back, previous and next arrows mirror, the lock, trash and pencil icons do not.</li>
+<li><b>States:</b> default; just saved (toast); photo viewer; asset without a photo (dashed placeholder and <code>photo.none</code>); delete dialog; loading (skeleton on the same card); not found (<code>msg.not_found</code> and one action, Back to assets). <b>Deleted (toast):</b> after Delete the toast <code>msg.asset_deleted</code> ("Asset deleted.") sits over the not-found page, which is what the list returns the user to (F-11). State hooks: <code>state-loading</code>, <code>state-error</code> (not found).</li>
+<li><b>Test hooks:</b> <code>data-test</code> = <code>details</code>, <code>photo</code>, <code>photo-viewer</code>, <code>no-photo</code>, <code>actions</code> (phone bar), <code>edit</code>, <code>delete</code>, <code>delete-dialog</code>, <code>confirm</code>, <code>cancel</code>, <code>toast</code>, <code>not-found</code>, <code>back</code>, <code>account-menu</code>, <code>theme-switch</code>, <code>logout</code>. Helpers are <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
+<li><b>Pre-delivery checklist:</b> Phosphor only, no emoji; tokens only, light and dark; status shape plus label; targets at least 44 px (the photo tile is one large target); focus rings; reduced motion and transparency; logical CSS; the back, previous and next arrows mirror, the lock, trash and pencil icons do not.</li>
 </ul>
-<table><tr><th>Element</th><th>admin</th><th>data entry</th><th>data entry (geofenced, asset outside)</th><th>viewer</th></tr>
-<tr><td>Photos, facts, map</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td>Edit</td><td>yes</td><td>yes</td><td>hidden</td><td>hidden</td></tr><tr><td>Change history</td><td>yes</td><td>hidden</td><td>hidden</td><td>hidden</td></tr><tr><td>Delete, Restore</td><td>yes</td><td>hidden</td><td>hidden</td><td>hidden</td></tr><tr><td>A deleted asset</td><td>visible with Restore</td><td>not found</td><td>not found</td><td>not found</td></tr></table>
+<table><tr><th>Element</th><th>System Administrator</th><th>Viewer</th></tr>
+<tr><td>Photo, facts, map</td><td>yes</td><td>yes</td></tr><tr><td>Edit</td><td>yes</td><td>hidden</td></tr><tr><td>Delete</td><td>yes</td><td>hidden</td></tr></table>
 </section>
 
 <script>
 const K={
 '+lang.switch':['اللغة','Language'],'+theme.label':['المظهر','Theme'],'+theme.system':['تلقائي','System'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
 '+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],'+nav.back_assets':['العودة إلى الأصول','Back to assets'],
-'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],
-'action.logout':['تسجيل الخروج','Log out'],'action.edit':['تعديل','Edit'],'action.delete':['حذف','Delete'],'action.cancel':['إلغاء','Cancel'],'action.restore':['استعادة','Restore'],'action.history':['سجل التغييرات','Change history'],
-'+action.close':['إغلاق','Close'],'+action.prev':['السابق','Previous'],'+action.next':['التالي','Next'],
-'asset.photos':['صور الأصل','Asset photos'],'+photo.open1':['الصورة ١','Photo 1'],'+photo.open2':['الصورة ٢','Photo 2'],'+photo.open3':['الصورة ٣','Photo 3'],'+photo.count':['{i} من {n}','{i} of {n}'],
+'action.add_asset':['إضافة أصل','Add asset'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],
+'action.logout':['تسجيل الخروج','Log out'],'action.edit':['تعديل','Edit'],'action.delete':['حذف','Delete'],'action.cancel':['إلغاء','Cancel'],
+'+action.close':['إغلاق','Close'],
+'asset.photos':['صور الأصل','Asset photos'],'+photo.open1':['الصورة','Photo'],'+photo.none':['لا توجد صورة','No photo'],
 'asset.location':['الموقع الجغرافي','Location'],'coordinates':['الإحداثيات','Coordinates'],'asset.notes':['الملاحظات','Notes'],'asset.registered_at':['تاريخ التسجيل','Registration date'],
-'asset.created_by':['أُنشئ بواسطة','Created by'],'asset.last_edited_by':['آخر تعديل بواسطة','Last edited by'],'asset.last_edited_at':['تاريخ آخر تعديل','Last edited on'],
-'asset.deleted':['محذوف','Deleted'],'+asset.deleted_by_on':['حذفه {who} في','by {who} on'],
-'status.good':['بحالة جيدة','Good condition'],'data:cat.lights':['أعمدة الإنارة','Street lights'],'import.no_photo':['لا توجد صورة','No photo'],
-'+asset.outside_my_districts':['هذا الأصل خارج الأحياء المسندة إليك ({districts})، لذا يمكنك عرضه دون تعديله.','This asset is outside your assigned districts ({districts}), so you can view it but not edit it.'],
+'status.good':['بحالة جيدة','Good condition'],'data:cat.lights':['أعمدة الإنارة','Street lights'],
 '+asset.delete_title':['حذف هذا الأصل؟','Delete this asset?'],
-'+asset.delete_body':['سيختفي من القوائم والخريطة والبحث ولوحة المؤشرات، ويبقى سجله محفوظًا ويمكن استعادته.','It will disappear from lists, the map, search and the dashboard. Its record is kept and it can be restored.'],
-'+asset.restore_title':['استعادة هذا الأصل؟','Restore this asset?'],
-'+asset.restore_body':['سيعود الأصل إلى القائمة والخريطة برقمه وحالته وصوره السابقة.','The asset returns to the list and the map with its old number, status and photos.'],
-'+msg.asset_saved':['تم حفظ الأصل.','Asset saved.'],'+msg.asset_restored':['تمت استعادة الأصل.','Asset restored.'],'+msg.asset_deleted':['تم حذف الأصل.','Asset deleted.'],
+'+asset.delete_body':['سيختفي من القوائم والخريطة والبحث ولوحة المؤشرات.','It will disappear from lists, the map, search and the dashboard.'],
+'+msg.asset_saved':['تم حفظ الأصل.','Asset saved.'],'+msg.asset_deleted':['تم حذف الأصل.','Asset deleted.'],
 'msg.not_found':['الأصل غير موجود.','Asset not found.'],'+loading':['جارٍ التحميل','Loading'],
-'role.admin':['مدير النظام','System Administrator'],'role.data_entry':['مستخدم إدخال البيانات','Data Entry user'],'role.viewer':['مستخدم الاستعراض','Viewer']
+'role.admin':['مدير النظام','System Administrator'],'role.viewer':['مستخدم الاستعراض','Viewer']
 };
 const P=new Set();for(const k of Object.keys(K))if(k[0]=='+'){K[k.slice(1)]=K[k];P.add(k.slice(1));delete K[k]}
 const $$=q=>document.querySelectorAll(q),$=q=>document.querySelector(q);
 const S={lang:'ar',w:375,state:'',role:'',acct:false,theme:(()=>{try{return localStorage.getItem('ga-theme')||'system'}catch(e){return 'system'}})()},L=()=>S.lang=='ar';
 const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
 const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
-function df(iso,m){const d=new Date(iso),z={timeZone:'Asia/Riyadh',dateStyle:'long'},h=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-islamic-umalqura-nu-arab':'en-GB-u-ca-islamic-umalqura',z).format(d),g=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-gregory-nu-arab':'en-GB',z).format(d),t=new Intl.DateTimeFormat(L()?'ar-SA-u-nu-arab':'en-GB',{timeZone:'Asia/Riyadh',timeStyle:'short'}).format(d);return h+' — '+g+(m=='time'?(L()?'، ':', ')+t:'')}
+/* Gregorian DD/MM/YYYY in Riyadh time (US-048) */
+function df(iso){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date(iso)),g=t=>p.find(x=>x.type==t).value;return dg(g('day')+'/'+g('month')+'/'+g('year'))}
 function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x in a){let r=a[x];r=Array.isArray(r)?r[L()?0:1]:typeof r=='number'?nf(r):'⁦'+dg(r)+'⁩';s=s.split('{'+x+'}').join(r)}return s}
 const ok=(l,v)=>{const a=l.split(' ');return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
 const MQ=matchMedia('(prefers-color-scheme:dark)');
@@ -433,20 +404,19 @@ MQ.addEventListener&&MQ.addEventListener('change',()=>{if(S.theme=='system')appl
 function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';applyTheme();
  const dv=$('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
  $('#acc').hidden=!S.acct;$$('[data-acct]').forEach(b=>b.setAttribute('aria-expanded',String(!!S.acct)));
- /* a deleted asset is only visible to the Admin; everyone else gets "not found" */
  /* state removed: the asset was just deleted, so the page shows "not found" and the toast says so (F-11) */
- const V=((['deleted','restore'].includes(S.state)&&S.role!='admin')||S.state=='removed')?'notfound':S.state;
- const del=['deleted','restore'].includes(V),can=S.role=='admin'||S.role=='de';
+ const V=S.state=='removed'?'notfound':S.state;
+ const can=S.role=='admin';
  $('#app').classList.toggle('noacts',!(can&&!['notfound','loading'].includes(V)));
  $$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(e.dataset.a));e.classList.toggle('prop',P.has(e.dataset.k))});
  $$('[data-ph]').forEach(e=>e.placeholder=tx(e.dataset.ph));$$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al)));
- $$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));$$('[data-t]').forEach(e=>e.textContent=df(e.dataset.t,e.dataset.m));
+ $$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));$$('[data-t]').forEach(e=>e.textContent=df(e.dataset.t));
  $$('[data-st],[data-ro]').forEach(e=>{e.hidden=!((!e.dataset.st||ok(e.dataset.st,V))&&(!e.dataset.ro||ok(e.dataset.ro,S.role)))});
  $$('[data-kind=removed]').forEach(e=>e.hidden=S.state!='removed');
  /* the phone action bar is shown only if at least one action is visible */
  const ac=$('#acts');if(!ac.hidden&&![...ac.children].some(c=>!c.hidden))ac.hidden=true;
  $$('[data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
-document.addEventListener('keydown',e=>{if(e.key=='Escape'){if(S.acct){S.acct=false;R()}else if(['photo','delete','restore'].includes(S.state)){S.state=S.state=='restore'?'deleted':'default';R()}}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){if(S.acct){S.acct=false;R()}else if(['photo','delete'].includes(S.state)){S.state='default';R()}}});
 $$('.wf [data-sel]').forEach(s=>{if(s.dataset.sel!='theme')S[s.dataset.sel]=s.value});
 {const q=new URLSearchParams(location.hash.slice(1));for(const k of['lang','w','role','state','theme']){let v=q.get(k);if(v==null)continue;if(k=='role'||k=='state'){const s=document.querySelector('.wf [data-sel='+k+']');if(!s||![...s.options].some(o=>o.value==v))continue}S[k]=k=='w'?+v:v}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){let[k,v]=b.dataset.s.split(':');S[k]=k=='w'?+v:v;R();return}

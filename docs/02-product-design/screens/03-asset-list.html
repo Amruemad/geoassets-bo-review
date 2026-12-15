@@ -255,6 +255,7 @@ fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}legend{padding:0;font-we
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <!-- Icon sprite: Phosphor Icons, Regular weight (MIT), the official SVGs from brand/icons/sprite.svg. Filled paths: fill is currentColor, no stroke. Only the icons this screen uses. -->
+<symbol id="ph-squares-four" viewBox="0 0 256 256"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></symbol>
 <symbol id="ph-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
 <symbol id="ph-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
 <symbol id="ph-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
@@ -286,8 +287,8 @@ fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}legend{padding:0;font-we
 <div class="wf" dir="ltr"><b>03 Asset list</b>
 <button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
 <button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
-<label>Role <select data-sel="role"><option value="admin">System Administrator</option><option value="de">Data Entry</option><option value="de2">Data Entry, geofenced</option><option value="viewer">Viewer</option></select></label>
-<label>State <select data-sel="state"><option value="default">All assets (page 1)</option><option value="filtered">Filtered: Street lights + Needs maintenance</option><option value="filters">Filter sheet open (phone)</option><option value="daterr">Filter: date range invalid</option><option value="nobound">Filter: boundaries unavailable</option><option value="loading">Loading</option><option value="empty">No match</option><option value="none">No assets yet</option><option value="error">Load failed</option></select></label>
+<label>Role <select data-sel="role"><option value="admin">System Administrator</option><option value="viewer">Viewer</option></select></label>
+<label>State <select data-sel="state"><option value="default">All assets (page 1)</option><option value="filtered">Filtered: Street lights + Needs maintenance</option><option value="filters">Filter sheet open (phone)</option><option value="daterr">Filter: date range invalid</option><option value="loading">Loading</option><option value="empty">No match</option><option value="none">No assets yet</option><option value="error">Load failed</option></select></label>
 <button type="button" data-go="acct" data-acct aria-expanded="false">Account menu (theme switch)</button>
 <label>Theme <select data-sel="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 <label><input type="checkbox" id="keys"> Show text keys</label>
@@ -299,13 +300,11 @@ fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}legend{padding:0;font-we
  <span class="brand"><svg class="bm d" style="width:32px;height:32px" aria-hidden="true"><use href="#mark-d"/></svg><span data-k="app.name"></span></span>
  <a class="n" href="06-map.html" data-k="nav.map"></a>
  <a class="n" href="03-asset-list.html" aria-current="page" data-k="nav.assets"></a>
- <a class="n" href="09-import.html" data-ro="admin de" data-k="action.import"></a>
- <a class="n" href="07-categories.html" data-ro="admin de" data-k="nav.categories"></a>
- <a class="n" href="08-dashboard.html" data-ro="admin" data-k="dashboard"></a>
+ <a class="n" href="07-categories.html" data-ro="admin" data-k="nav.categories"></a>
+ <a class="n" href="08-dashboard.html" data-ro="admin viewer" data-k="dashboard"></a>
  <a class="n" href="10-users.html" data-ro="admin" data-k="users"></a>
- <a class="n" href="11-deleted-assets.html" data-ro="admin" data-k="deleted_assets"></a>
  <span class="sp"></span>
- <a class="btn pri inv" href="05-asset-form.html" data-ro="admin de" data-test="add-asset"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
+ <a class="btn pri inv" href="05-asset-form.html" data-ro="admin" data-test="add-asset"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
  <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
  <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
 </nav>
@@ -319,8 +318,8 @@ fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}legend{padding:0;font-we
 
 <div class="acc" id="acc" role="dialog" aria-labelledby="acch" data-test="account-menu" hidden>
  <div class="who"><span class="av"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><div>
-  <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="de">خالد الدوسري</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
-  <small><bdi dir="ltr" data-ro="admin">admin1</bdi><bdi dir="ltr" data-ro="de">de1</bdi><bdi dir="ltr" data-ro="viewer">viewer1</bdi> <span data-ro="admin" data-k="role.admin"></span><span data-ro="de" data-k="role.data_entry"></span><span data-ro="viewer" data-k="role.viewer"></span></small></div></div>
+  <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
+  <small><bdi dir="ltr" data-ro="admin">admin1</bdi><bdi dir="ltr" data-ro="viewer">viewer1</bdi> <span data-ro="admin" data-k="role.admin"></span><span data-ro="viewer" data-k="role.viewer"></span></small></div></div>
  <div class="fl"><span class="lbl" data-k="theme.label"></span>
   <div class="seg s3" role="group" data-al="theme.label" data-test="theme-switch">
    <button type="button" data-s="theme:system"><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg><span data-k="theme.system"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
@@ -344,8 +343,8 @@ fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}legend{padding:0;font-we
   <div class="tools"><label class="sbox" data-test="search"><svg class="ph" aria-hidden="true"><use href="#ph-magnifying-glass"/></svg><input type="search" data-ph="search.placeholder" data-al="search" inputmode="search"><button type="button" class="btn ic fb on-phone" data-go="filters" aria-haspopup="dialog" data-al="filter" data-test="filter-button"><svg class="ph" aria-hidden="true"><use href="#ph-funnel"/></svg><span class="badge" data-st="filtered" data-badge data-n="2"></span></button></label></div>
   <div class="chips" data-chips data-test="chips" data-al="asset.status"></div>
   <div class="arow">
-   <a class="btn pri on-phone" href="05-asset-form.html" data-ro="admin de" data-test="add-asset"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
-   <p class="count" role="status" data-st="default filters daterr nobound" data-test="result-count" data-k="list.count" data-a='{"n":10000}'></p>
+   <a class="btn pri on-phone" href="05-asset-form.html" data-ro="admin" data-test="add-asset"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a>
+   <p class="count" role="status" data-st="default filters daterr" data-test="result-count" data-k="list.count" data-a='{"n":10000}'></p>
    <p class="count" role="status" data-st="filtered" data-cnt data-test="result-count" data-k="list.count" data-a='{"n":2}'></p>
    <p class="count" role="status" data-st="loading" data-test="state-loading" data-k="loading"></p>
   </div>
@@ -354,7 +353,7 @@ fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}legend{padding:0;font-we
   <div class="msg err" role="alert" data-st="error" data-test="error"><div class="ban e"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.load_failed" data-test="state-error"></p></div><button class="btn sec" data-go="default"><span data-k="action.retry"></span></button></div>
   <div class="msg" role="status" data-st="empty" data-test="empty"><svg class="ph big" aria-hidden="true"><use href="#ph-magnifying-glass"/></svg><p data-k="msg.no_assets" data-test="state-empty"></p><button class="btn sec" data-go="default"><span data-k="action.clear_filters"></span></button></div>
   <div class="msg" role="status" data-st="none" data-test="empty"><svg class="ph big" aria-hidden="true"><use href="#ph-map-pin"/></svg><p data-k="msg.no_assets" data-test="state-empty"></p>
-   <div class="acts" data-ro="admin de"><a class="btn pri" href="05-asset-form.html"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a><a class="btn sec" href="09-import.html"><svg class="ph" aria-hidden="true"><use href="#ph-upload-simple"/></svg><span data-k="import_csv"></span></a></div></div>
+   <div class="acts" data-ro="admin"><a class="btn pri" href="05-asset-form.html"><svg class="ph" aria-hidden="true"><use href="#ph-plus"/></svg><span data-k="action.add_asset"></span></a></div></div>
 
   <ul class="rows" data-st="loading" aria-busy="true" data-al="loading" data-test="state-loading">
    <li class="skrow"><span class="thumb"></span><span class="g"><span class="sk" style="width:70%"></span><span class="sk" style="width:45%"></span></span></li>
@@ -362,12 +361,12 @@ fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}legend{padding:0;font-we
    <li class="skrow"><span class="thumb"></span><span class="g"><span class="sk" style="width:75%"></span><span class="sk" style="width:40%"></span></span></li>
   </ul>
 
-  <ul class="rows on-phone" id="rows-ph" data-test="asset-list" data-st="default filters daterr nobound filtered"></ul>
-  <div class="tw on-desk" data-st="default filters daterr nobound filtered"><table class="tbl" data-test="asset-table">
+  <ul class="rows on-phone" id="rows-ph" data-test="asset-list" data-st="default filters daterr filtered"></ul>
+  <div class="tw on-desk" data-st="default filters daterr filtered"><table class="tbl" data-test="asset-table">
    <thead><tr><th><span class="sr" data-k="asset.photos"></span></th><th data-k="asset.number"></th><th data-k="asset.name"></th><th data-k="asset.category"></th><th data-k="asset.status"></th><th data-k="asset.registered_at"></th></tr></thead>
    <tbody id="rows-dk"></tbody></table></div>
 
-  <nav class="pager" data-st="default filters daterr nobound" data-al="list.pages">
+  <nav class="pager" data-st="default filters daterr" data-al="list.pages">
    <button class="btn sec" disabled data-test="pager-prev"><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-left"/></svg><span data-k="action.prev"></span></button>
    <span data-k="list.range" data-a='{"from":1,"to":25,"total":10000}'></span>
    <button class="btn sec" data-test="pager-next"><span data-k="action.next"></span><svg class="ph flip" aria-hidden="true"><use href="#ph-caret-right"/></svg></button>
@@ -378,11 +377,12 @@ fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}legend{padding:0;font-we
 <nav class="bnav on-phone" data-al="nav.main">
  <a href="06-map.html"><svg class="ph" aria-hidden="true"><use href="#ph-map-trifold"/></svg><span data-k="nav.map"></span></a>
  <a href="03-asset-list.html" aria-current="page"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg><span data-k="nav.assets"></span></a>
- <a href="02-home-navigation.html#state=more" data-ro="admin de"><svg class="ph" aria-hidden="true"><use href="#ph-list"/></svg><span data-k="nav.more"></span></a>
+ <a href="08-dashboard.html" data-ro="viewer"><svg class="ph" aria-hidden="true"><use href="#ph-squares-four"/></svg><span data-k="dashboard"></span></a>
+ <a href="02-home-navigation.html#state=more" data-ro="admin"><svg class="ph" aria-hidden="true"><use href="#ph-list"/></svg><span data-k="nav.more"></span></a>
 </nav>
 
 <!-- phone filter sheet: glass shell (title, footer), solid body with the fields -->
-<div class="scrim on-phone" data-st="filters daterr nobound"><div class="sheet fsheet" role="dialog" aria-modal="true" aria-labelledby="fh" data-test="filter-sheet">
+<div class="scrim on-phone" data-st="filters daterr"><div class="sheet fsheet" role="dialog" aria-modal="true" aria-labelledby="fh" data-test="filter-sheet">
  <div class="sh"><h2 id="fh" data-k="filter"></h2><button class="btn ic" data-go="default" data-al="action.close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>
  <div class="sb" id="ff-ph"></div>
  <div class="sf">
@@ -397,20 +397,19 @@ fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}legend{padding:0;font-we
 <section class="note" dir="ltr">
 <h2>Screen note: 03 Asset list, search and filters</h2>
 <ul>
-<li><b>Stories:</b> US-018 (list with photo, name, number, category, status, date; total; 25 per page; no-photo marker AC5), US-019 (search by number or name; accepts Arabic-Indic digits), US-020 (category and status filters; OR within a filter, AND across; badge with the active-filter count on a phone AC6; Clear filters; the same filters on the map AC4), US-021 (district and municipality; disabled with <code>msg.boundaries_unavailable</code>), US-022 Should (registration date from to, Hijri date under each chosen value, <code>msg.date_range_invalid</code>), US-048 AC4 (short date cells on desktop), US-046, US-052.</li>
-<li><b>Roles:</b> all three roles see the same list (geofencing never limits viewing). Admin and Data Entry see Add asset; a Viewer sees no Add asset and, in the empty state, only the message.</li>
+<li><b>Stories:</b> US-018 (list with photo, name, number, category, status, date; total; 25 per page), US-019 (search by number or name; accepts Arabic-Indic digits), US-020 (category and status filters; OR within a filter, AND across; badge with the active-filter count on a phone AC6; Clear filters; the same filters on the map AC4), US-022 (registration date from and to, either alone, inclusive, DD/MM/YYYY; <code>msg.date_range_invalid</code>), US-048 AC4 (short date cells on desktop), US-046, US-052.</li>
+<li><b>Roles:</b> both roles see the same list. The System Administrator sees Add asset; a Viewer sees no Add asset and, in the empty state, only the message.</li>
 <li><b>One primary action:</b> Add asset. On a phone it is the first item of the row under the search and chips, on the start side (right in Arabic), with the count at the end (D-076; same pattern as the map's sheet). On desktop it is the inverse pill in the top bar. In the filter sheet the primary is <b>Show N results</b> (first, start side), Clear filters second.</li>
-<li><b>Filters match the map:</b> one search pill with the filter button inside it (the badge shows how many filters are on), then one row of <b>status chips with names only</b> (All, Good condition, Needs maintenance, Out of service; selected = Forest with white text), as D-077 says for the map. The chips are a quick single choice; the filter sheet (phone) and side panel (desktop) hold the full set: category (several), status (several, with the status shape and label), district, municipality, registration date. Chips and sheet stay in sync; if the sheet selects two statuses, no chip is pressed and the badge counts them. Switching Map and Assets keeps the filters (US-020 AC4).</li>
-<li><b>Dense rows, solid (D-067, D-072 "Data-Dense"):</b> phone rows are 72 px on one solid Paper card, a hairline between rows: 56 px photo (or the dashed <code>import.no_photo</code> placeholder), name (bold, in <code>bdi</code>) with the asset number at the end (LTR isolate), then status shape and label with the category, then the full Hijri and Gregorian date. The whole row is one link (at least 72 px). Desktop is a table: photo, number, name, category, status, date; 56 px rows, sticky look, numbers in tabular figures, hover tint. Created by and Last edited are not shown (US-018 AC6).</li>
+<li><b>Filters match the map:</b> one search pill with the filter button inside it (the badge shows how many filters are on), then one row of <b>status chips with names only</b> (All, Good condition, Needs maintenance, Out of service; selected = Forest with white text), as D-077 says for the map. The chips are a quick single choice; the filter sheet (phone) and side panel (desktop) hold the full set: category (several), status (several, with the status shape and label), registration date. Chips and sheet stay in sync; if the sheet selects two statuses, no chip is pressed and the badge counts them. Switching Map and Assets keeps the filters (US-020 AC4).</li>
+<li><b>Dense rows, solid (D-067, D-072 "Data-Dense"):</b> phone rows are 72 px on one solid Paper card, a hairline between rows: 56 px photo (an empty grey tile when there is no photo), name (bold, in <code>bdi</code>) with the asset number at the end (LTR isolate), then status shape and label with the category, then the registration date (DD/MM/YYYY). The whole row is one link (at least 72 px). Desktop is a table: photo, number, name, category, status, date; 56 px rows, sticky look, numbers in tabular figures, hover tint. Only the fields listed above are shown (US-018 AC6).</li>
 <li><b>Glass:</b> only the header, tab bar, desktop bar, account menu and the <b>shell</b> of the filter sheet (title row and the buttons row). The sheet's body, which holds the form fields, is a solid surface, as are the search pill, chips, rows, table and side panel. While the sheet is open, the bars under its scrim turn solid so glass never sits on glass.</li>
 <li><b>Paging:</b> 25 rows per page, newest first, Previous and Next (secondary) with "1 to 25 of 10,000" between; Previous is disabled on page 1. Numbered pages keep the browser Back button predictable (FR-020 leaves the page size to the design).</li>
-<li><b>Registration date filter (US-022):</b> two text fields in the UI date format (dd/mm/yyyy, Arabic-Indic digits in Arabic, always LTR) with the Hijri date under each; stacked one per line in the 270 px desktop panel, side by side in the phone sheet. The native browser date control is not used (its format follows the device, not the app). <b>Desktop table photo column:</b> every row with a photo shows a 48 px tile (mock image: gradient with the image icon); "No photo" only for assets without one.</li>
-<li><b>Dashboard drill-down (D-080):</b> on load the page reads <code>#status=good|maint|out|all</code> and <code>#category=&lt;key&gt;</code> (keys <code>lights</code>, <code>trees</code>, <code>signs</code>, <code>bins</code>, the same ids and names as screens 07 and 08) next to <code>lang, w, role, state, theme</code>. They become the active filters: the matching status chip is pressed (none if only a category), the checkbox is ticked in the panel and the sheet, the filter badge counts the active groups, the result count shows the matching rows, and each active filter has a removable tag. There is no municipality drill-down.</li>
-<li><b>Roles in the state bar:</b> Admin, Data Entry, Data Entry geofenced, Viewer. Geofencing does not change this page, so the geofenced user sees what Data Entry sees.</li>
-<li><b>Dates on desktop (US-048 AC4):</b> the table shows the Gregorian date; the Hijri date is the tooltip and opens under the date on tap (dotted underline). Phone rows show the full Hijri and Gregorian date on their last line because the row is a link.</li>
-<li><b>District picker:</b> 439 districts, so the build uses a type-to-filter combobox (shown as a select here); names in the UI language, sorted. An English district without an English name shows its Arabic name (D-064).</li>
-<li><b>States:</b> default; filtered (2 results, a removable Street lights tag and Clear filters); sheet open; date range invalid (red border, message, Show results disabled with the reason beside it); boundaries unavailable (warning in the sheet and panel, district and municipality disabled); loading (skeleton rows, a visible "Loading" count); no match (<code>msg.no_assets</code> and Clear filters); no assets yet (<code>msg.no_assets</code>, plus Add asset and Import for Admin and Data Entry only); load failed (error banner and Try again, with search and filters kept).</li>
-<li><b>Test hooks:</b> <code>data-test</code> = <code>search</code>, <code>chips</code>, <code>result-count</code>, <code>category</code>, <code>status</code>, <code>district</code>, <code>municipality</code>, <code>date-from</code>, <code>date-to</code>, <code>tag</code> (each active filter tag), <code>state-loading</code>, <code>state-empty</code>, <code>state-error</code> (on the message inside each container), <code>filter-button</code>, <code>filter-sheet</code>, <code>filter-panel</code>, <code>apply-filters</code>, <code>clear-filters</code>, <code>add-asset</code>, <code>asset-list</code> (phone), <code>asset-table</code> (desktop), <code>asset-row</code> (every row link), <code>pager-prev</code>, <code>pager-next</code>, <code>empty</code>, <code>error</code>, <code>account-menu</code>, <code>theme-switch</code>, <code>logout</code>. Helpers are <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
+<li><b>Registration date filter (US-022):</b> two text fields in DD/MM/YYYY (Arabic-Indic digits in Arabic, always LTR). Either field may be left empty, and each bound then applies alone, inclusive, in Riyadh time. Stacked one per line in the 270 px desktop panel, side by side in the phone sheet. The native browser date control is not used (its format follows the device, not the app). <b>Desktop table photo column:</b> every row with a photo shows a 48 px tile (mock image: gradient with the image icon); an asset without a photo shows an empty tile with no text.</li>
+<li><b>Dashboard drill-down (D-080):</b> on load the page reads <code>#status=good|maint|out|all</code> and <code>#category=&lt;key&gt;</code> (keys <code>lights</code>, <code>trees</code>, <code>signs</code>, <code>bins</code>, the same ids and names as screens 07 and 08) next to <code>lang, w, role, state, theme</code>. They become the active filters: the matching status chip is pressed (none if only a category), the checkbox is ticked in the panel and the sheet, the filter badge counts the active groups, the result count shows the matching rows, and each active filter has a removable tag.</li>
+<li><b>Roles in the state bar:</b> System Administrator and Viewer. The Viewer sees the same list and the same filters; they change no data.</li>
+<li><b>Dates (US-048):</b> every date is DD/MM/YYYY, Gregorian, Riyadh time, in the table, the rows and the filter fields.</li>
+<li><b>States:</b> default; filtered (2 results, a removable Street lights tag and Clear filters); sheet open; date range invalid (red border, message, Show results disabled with the reason beside it); loading (skeleton rows, a visible "Loading" count); no match (<code>msg.no_assets</code> and Clear filters); no assets yet (<code>msg.no_assets</code>, plus Add asset for the System Administrator only); load failed (error banner and Try again, with search and filters kept).</li>
+<li><b>Test hooks:</b> <code>data-test</code> = <code>search</code>, <code>chips</code>, <code>result-count</code>, <code>category</code>, <code>status</code>, <code>date-from</code>, <code>date-to</code>, <code>tag</code> (each active filter tag), <code>state-loading</code>, <code>state-empty</code>, <code>state-error</code> (on the message inside each container), <code>filter-button</code>, <code>filter-sheet</code>, <code>filter-panel</code>, <code>apply-filters</code>, <code>clear-filters</code>, <code>add-asset</code>, <code>asset-list</code> (phone), <code>asset-table</code> (desktop), <code>asset-row</code> (every row link), <code>pager-prev</code>, <code>pager-next</code>, <code>empty</code>, <code>error</code>, <code>account-menu</code>, <code>theme-switch</code>, <code>logout</code>. Helpers are <code>.on-phone</code> and <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
 <li><b>Pre-delivery checklist:</b> Phosphor icons only; every colour is a token with a light and a dark value; status = shape + label in rows, table and sheet; targets at least 44 px (tag remove buttons are 40 px with a 44 px area); double focus ring on every control; reduced motion and reduced transparency handled; logical CSS only (the caret arrows mirror in Arabic).</li>
 </ul>
 </section>
@@ -419,23 +418,20 @@ fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}legend{padding:0;font-we
 const K={
 '+lang.switch':['اللغة','Language'],'+theme.label':['المظهر','Theme'],'+theme.system':['تلقائي','System'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
 '+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.more':['المزيد','More'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],
-'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'import_csv':['استيراد من ملف CSV','Import from CSV'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],
+'action.add_asset':['إضافة أصل','Add asset'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],
 'action.logout':['تسجيل الخروج','Log out'],'+action.close':['إغلاق','Close'],'search':['البحث','Search'],'filter':['التصفية','Filter'],
 '+search.placeholder':['ابحث برقم الأصل أو اسمه','Search by asset number or name'],
 'asset.photos':['صور الأصل','Asset photos'],'asset.number':['رقم الأصل','Asset number'],'asset.name':['اسم الأصل','Asset name'],'asset.category':['التصنيف','Category'],'asset.status':['الحالة','Status'],'asset.registered_at':['تاريخ التسجيل','Registration date'],
 'status.good':['بحالة جيدة','Good condition'],'status.needs_maintenance':['يحتاج إلى صيانة','Needs maintenance'],'status.out_of_service':['خارج الخدمة','Out of service'],
-'district':['الحي','District'],'municipality':['البلدية','Municipality'],
 'data:cat.lights':['أعمدة الإنارة','Street lights'],'data:cat.trees':['الأشجار','Trees'],'data:cat.signs':['اللوحات الإرشادية','Guide signs'],'data:cat.bins':['حاويات النفايات','Waste bins'],
-'data:d.olaya':['العليا','Al Olaya'],'data:d.malaz':['الملز','Al Malaz'],
-'import.no_photo':['لا توجد صورة','No photo'],'action.clear_filters':['مسح عوامل التصفية','Clear filters'],
+'action.clear_filters':['مسح عوامل التصفية','Clear filters'],
 '+filter.all':['الكل','All'],'+filter.from':['من','From'],'+filter.to':['إلى','To'],'+filter.remove':['إزالة عامل التصفية','Remove filter'],
 '+filter.show':['عرض {n} نتيجة','Show {n} results'],'+filter.show_plain':['عرض النتائج','Show results'],
 '+list.count':['{n} أصل','{n} assets'],'+list.range':['{from}–{to} من {total}','{from}–{to} of {total}'],'+list.pages':['الصفحات','Pages'],
 '+action.prev':['السابق','Previous'],'+action.next':['التالي','Next'],'+action.retry':['إعادة المحاولة','Try again'],'+loading':['جارٍ التحميل','Loading'],
-'msg.no_assets':['لا توجد أصول.','No assets found.'],'msg.boundaries_unavailable':['حدود الأحياء والبلديات غير متاحة حاليًا.','District and municipality boundaries are not available.'],
-'msg.date_range_invalid':['يجب أن يكون تاريخ البداية قبل تاريخ النهاية.','The start date must be before the end date.'],
+'msg.no_assets':['لا توجد أصول.','No assets found.'],'msg.date_range_invalid':['يجب أن يكون تاريخ البداية قبل تاريخ النهاية.','The start date must be before the end date.'],
 '+msg.load_failed':['تعذّر تحميل البيانات. تحقق من الاتصال ثم حاول مرة أخرى.','The data couldn’t load. Check your connection and try again.'],
-'role.admin':['مدير النظام','System Administrator'],'role.data_entry':['مستخدم إدخال البيانات','Data Entry user'],'role.viewer':['مستخدم الاستعراض','Viewer']
+'role.admin':['مدير النظام','System Administrator'],'role.viewer':['مستخدم الاستعراض','Viewer']
 };
 const P=new Set();for(const k of Object.keys(K))if(k[0]=='+'){K[k.slice(1)]=K[k];P.add(k.slice(1));delete K[k]}
 const $$=q=>document.querySelectorAll(q),$=q=>document.querySelector(q);
@@ -444,11 +440,12 @@ const CATS=['lights','trees','signs','bins'];
 const S={lang:'ar',w:375,state:'',role:'',fs:'maint',fc:'lights',acct:false,theme:(()=>{try{return localStorage.getItem('ga-theme')||'system'}catch(e){return 'system'}})()},L=()=>S.lang=='ar';
 const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
 const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
-function df(iso,m){const d=new Date(iso),z={timeZone:'Asia/Riyadh',dateStyle:'long'},h=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-islamic-umalqura-nu-arab':'en-GB-u-ca-islamic-umalqura',z).format(d),g=new Intl.DateTimeFormat(L()?'ar-SA-u-ca-gregory-nu-arab':'en-GB',z).format(d);return m=='short'?[g,h]:m=='hij'?[h,'']:[h+' — '+g,'']}
-/* dates in the UI format: dd/mm/yyyy, Arabic-Indic digits in Arabic (US-022); Hijri date shown under the field */
+/* Gregorian DD/MM/YYYY in Riyadh time (US-048). Returns [text, ''] so the list code keeps one shape. */
+function df(iso){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date(iso)),g=t=>p.find(x=>x.type==t).value;return [dg(g('day')+'/'+g('month')+'/'+g('year')),'']}
+/* dates in the UI format: dd/mm/yyyy, Arabic-Indic digits in Arabic (US-022) */
 const fd=v=>dg(v.split('-').reverse().join('/'));
 function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x in a){let r=a[x];r=Array.isArray(r)?r[L()?0:1]:typeof r=='number'?nf(r):'⁦'+dg(r)+'⁩';s=s.split('{'+x+'}').join(r)}return s}
-const ok=(l,v)=>{const a=l.split(' ');if(v=='de2'&&!a.includes('de2'))v='de';return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
+const ok=(l,v)=>{const a=l.split(' ');return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
 const MQ=matchMedia('(prefers-color-scheme:dark)');
 /* theme (D-075): System follows the device and keeps following it; Light and Dark override. Saved on the device only. */
 function applyTheme(){const h=document.documentElement;h.dataset.theme=S.theme=='system'?(MQ.matches?'dark':'light'):S.theme;try{localStorage.setItem('ga-theme',S.theme)}catch(e){}}
@@ -462,19 +459,16 @@ const A=[
 {no:'GA-000120',nm:'عمود إنارة 4',c:'lights',s:'maint',p:0,t:'2026-12-01T11:00:00+03:00'}];
 const SS={good:['s-good','status.good'],maint:['s-maint','status.needs_maintenance'],out:['s-out','status.out_of_service']};
 const CH=[['all','filter.all'],['good',SS.good[1]],['maint',SS.maint[1]],['out',SS.out[1]]];
-const thumb=a=>a.p?'<span class="thumb" aria-hidden="true"><svg class="ph" aria-hidden="true"><use href="#ph-image"/></svg></span>':'<span class="thumb none" data-k="import.no_photo"></span>';
+const thumb=a=>a.p?'<span class="thumb" aria-hidden="true"><svg class="ph" aria-hidden="true"><use href="#ph-image"/></svg></span>':'<span class="thumb none" aria-hidden="true"></span>';
 const stl=a=>'<span class="st"><svg class="sy" aria-hidden="true"><use href="#'+SS[a.s][0]+'"/></svg><span data-k="'+SS[a.s][1]+'"></span></span>';
 /* filter fields: one template for the phone sheet and the desktop panel */
-function FF(f){const nb=S.state=='nobound',de=S.state=='daterr';
+function FF(f){const dr=S.state=='daterr';
  const cb=(on,inner)=>'<label class="opt"><input type="checkbox"'+(on?' checked':'')+'>'+inner+'</label>';
- const d1=de?'2026-12-10':'2026-12-05',d2=de?'2026-12-05':'2026-12-10';
- const dt=(k,v,e)=>'<label><span class="hint" data-k="'+k+'"></span><input class="in'+(e?' bad':'')+'" data-test="'+(k=='filter.from'?'date-from':'date-to')+'" type="text" inputmode="numeric" dir="ltr" placeholder="'+dg('dd/mm/yyyy')+'" value="'+fd(v)+'"'+(e?' aria-invalid="true"':'')+'><span class="hij" data-t="'+v+'T12:00:00+03:00" data-m="hij"></span></label>';
+ const d1=dr?'2026-12-10':'2026-12-05',d2=dr?'2026-12-05':'2026-12-10';
+ const dt=(k,v,e)=>'<label><span class="hint" data-k="'+k+'"></span><input class="in'+(e?' bad':'')+'" data-test="'+(k=='filter.from'?'date-from':'date-to')+'" type="text" inputmode="numeric" dir="ltr" placeholder="'+dg('dd/mm/yyyy')+'" value="'+fd(v)+'"'+(e?' aria-invalid="true"':'')+'></label>';
  return '<fieldset data-test="category"><legend data-k="asset.category"></legend>'+CATS.map(c=>cb(f&&S.fc==c,'<span data-k="data:cat.'+c+'"></span>')).join('')+'</fieldset>'
  +'<fieldset data-test="status"><legend data-k="asset.status"></legend>'+['good','maint','out'].map(s=>cb(f&&S.fs==s,'<svg class="sy" aria-hidden="true"><use href="#'+SS[s][0]+'"/></svg><span data-k="'+SS[s][1]+'"></span>')).join('')+'</fieldset>'
- +(nb?'<div class="ban w" role="status"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><p data-k="msg.boundaries_unavailable"></p></div>':'')
- +'<label class="fld"><span class="lb" data-k="district"></span><select class="in" data-test="district"'+(nb?' disabled':'')+'><option data-k="filter.all"></option>'+(nb?'':'<option data-k="data:d.olaya"></option><option data-k="data:d.malaz"></option>')+'</select></label>'
- +'<label class="fld"><span class="lb" data-k="municipality"></span><select class="in" data-test="municipality"'+(nb?' disabled':'')+'><option data-k="filter.all"></option></select></label>'
- +'<fieldset><legend data-k="asset.registered_at"></legend><div class="two">'+dt('filter.from',d1,de)+dt('filter.to',d2,de)+'</div>'+(de?'<p class="ferr" role="alert"><svg class="ph" style="width:18px;height:18px" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.date_range_invalid"></span></p>':'')+'</fieldset>'}
+ +'<fieldset><legend data-k="asset.registered_at"></legend><div class="two">'+dt('filter.from',d1,dr)+dt('filter.to',d2,dr)+'</div>'+(dr?'<p class="ferr" role="alert"><svg class="ph" style="width:18px;height:18px" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.date_range_invalid"></span></p>':'')+'</fieldset>'}
 function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';applyTheme();
  const dv=$('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
  $('#acc').hidden=!S.acct;$$('[data-acct]').forEach(b=>b.setAttribute('aria-expanded',String(!!S.acct)));
@@ -484,7 +478,7 @@ function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr
  $$('[data-show]').forEach(e=>e.dataset.a=JSON.stringify({n:vis.length}));
  $('#tags').innerHTML=(S.fs!='all'?'<span class="tag" data-test="tag"><svg class="sy" aria-hidden="true"><use href="#'+SS[S.fs][0]+'"/></svg><span data-k="'+SS[S.fs][1]+'"></span><button type="button" class="btn ic" data-rm="fs" data-al="filter.remove"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></span>':'')+(S.fc?'<span class="tag" data-test="tag"><span data-k="data:cat.'+S.fc+'"></span><button type="button" class="btn ic" data-rm="fc" data-al="filter.remove"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></span>':'')+'<button type="button" class="btn" data-go="default"><span data-k="action.clear_filters"></span></button>';
  $('#rows-ph').innerHTML=vis.map(a=>'<li><a class="row" data-test="asset-row" href="04-asset-details.html">'+thumb(a)+'<span class="rt"><span class="l1"><b><bdi>'+a.nm+'</bdi></b><span class="no"><bdi dir="ltr">'+dg(a.no)+'</bdi></span></span><span class="l2">'+stl(a)+'<span data-k="data:cat.'+a.c+'"></span></span><span class="l3">'+df(a.t,'full')[0]+'</span></span></a></li>').join('');
- $('#rows-dk').innerHTML=vis.map(a=>{const[g,hj]=df(a.t,'short');return '<tr data-test="asset-row"><td>'+thumb(a)+'</td><td><a href="04-asset-details.html"><bdi dir="ltr">'+dg(a.no)+'</bdi></a></td><td><a href="04-asset-details.html"><bdi>'+a.nm+'</bdi></a></td><td data-k="data:cat.'+a.c+'"></td><td>'+stl(a)+'</td><td><button type="button" class="dt" title="'+hj+'">'+g+'</button></td></tr>'}).join('');
+ $('#rows-dk').innerHTML=vis.map(a=>{const[g,hj]=df(a.t,'short');return '<tr data-test="asset-row"><td>'+thumb(a)+'</td><td><a href="04-asset-details.html"><bdi dir="ltr">'+dg(a.no)+'</bdi></a></td><td><a href="04-asset-details.html"><bdi>'+a.nm+'</bdi></a></td><td data-k="data:cat.'+a.c+'"></td><td>'+stl(a)+'</td><td>'+g+'</td></tr>'}).join('');
  $('#ff-ph').innerHTML=FF(fl);$('#ff-desk').innerHTML=FF(fl);
  $$('[data-chips]').forEach(c=>{c.innerHTML='';CH.forEach(([k,key])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.chip=k;b.setAttribute('aria-pressed',String(k=='all'?(!fl||S.fs=='all'):(fl&&S.fs==k)));b.innerHTML='<span data-k="'+key+'"></span>';c.appendChild(b)})});
  $$('[data-k]').forEach(e=>{e.textContent=tx(e.dataset.k,e.dataset.a&&JSON.parse(e.dataset.a));e.classList.toggle('prop',P.has(e.dataset.k))});

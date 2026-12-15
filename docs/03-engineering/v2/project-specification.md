@@ -66,7 +66,7 @@ Versions in use (Node 22, PostgreSQL 16, Fastify 5, React 18, ArcGIS 4.34) will 
 - **Secure recovery of the only administrator (US-008 AC4):** a command-line tool run on the server by someone with access to the machine, `npm run reset-admin -- <username>`, sets a new password and clears the lock; it writes a security log line. No self-service reset while locked.
 - **Technical and security logging:** structured JSON on standard output with request id, time, method, path, status, duration, user id and role. Security events logged: login success and failure, lockout, user created, role changed, user deactivated, password reset, 401, 403. Never logged: passwords, session ids, photos. Logs rotate through the container runtime. This is operational logging, not a business audit history.
 - **Dates:** stored as timestamps; shown as DD/MM/YYYY in Riyadh time; Arabic-Indic digits in the Arabic interface; filters by Riyadh day.
-- **Errors:** unchanged `{code, message, field?, params?, errors?}`. Message keys for removed features are deleted; one new key `msg.outside_country` replaces `msg.outside_province`.
+- **Errors:** unchanged `{code, message, field?, params?, errors?}`. Message keys for removed features are deleted; one new key `msg.outside_saudi` replaces `msg.outside_province`.
 
 ## 8. Quality and test conditions
 - **Test conditions are documented:** reference machine, browser, network, data size (10,000 assets), seed script, and the date of the run, in the test report. Targets: pages ≤3 s, search and filters ≤2 s.

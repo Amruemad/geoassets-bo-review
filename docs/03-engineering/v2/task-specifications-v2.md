@@ -34,7 +34,7 @@ Branch for all code: `release/2.0.0`, created from `implementation` only after a
 - **Change:** replace `boundaries/*` with a small module: `loadCountry(file)`, `isInsideKingdom(db, lng, lat)`, `boundaryLoaded(db)`; remove `place.ts` geofence branch, `checkPlace` becomes the Kingdom check; remove `routes` for boundaries; remove `/api/boundaries*` registrations; web: remove `AssetMap` service layers, `resilience.ts` boundary loader, `PickerMap` districts, `districts.ts`, layer switches, filter fields for district and municipality.
 - **Data:** migration part C keeps `boundary` with only `layer='country'`; delete other rows.
 - **Source:** chosen as in project specification section 5; file, licence and accuracy test committed under `app/data/boundary/`. Downloading the file needs the Business Owner's approval first.
-- **Exceptions:** boundary missing → 503 `msg.boundaries_unavailable`; outside → 422 `msg.outside_country` (field `location`).
+- **Exceptions:** boundary missing → 503 `msg.boundaries_unavailable`; outside → 422 `msg.outside_saudi` (field `location`).
 - **Tests:** new tests with a fixture polygon and 30 recorded points; border point accepted; swapped coordinates refused. Delete `boundaries-*` and `picker-districts`. Done when the 30-point test passes.
 
 ## V2-T4 Remove history and deleted view; add logging (~45 min)

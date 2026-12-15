@@ -301,10 +301,10 @@ textarea.in{min-height:96px;resize:vertical}
 <div class="wf" dir="ltr"><b>05 Add / edit asset</b>
 <button data-s="lang:ar">العربية RTL</button><button data-s="lang:en">English LTR</button>
 <button data-s="w:360">360</button><button data-s="w:375">375</button><button data-s="w:1366">1366</button>
-<label>Role <select data-sel="role"><option value="de">Data Entry (de1)</option><option value="de2">Data Entry, geofenced (de2)</option><option value="admin">System Administrator</option><option value="viewer">Viewer (page refused)</option></select></label>
+<label>Role <select data-sel="role"><option value="admin">System Administrator</option><option value="viewer">Viewer (page refused)</option></select></label>
 <label>State <select data-sel="state">
-<optgroup label="Add"><option value="add">1 Empty form</option><option value="picker">2 Location picker (phone), nothing set</option><option value="pickerset">2b Picker: pin placed by panning</option><option value="pickergps">2c Picker: from GPS, with accuracy</option><option value="locating">Finding my location</option><option value="gps">GPS found (accuracy shown)</option><option value="denied">Location permission refused</option><option value="timeout">No position in 15 s</option><option value="filled">3 Filled, ready to save</option><option value="photos3">3 photos (Add photo hidden)</option><option value="photoerr">Photo refused (type)</option><option value="photosize">Photo too large (over 10 MB)</option><option value="coordsinv">Coordinates invalid (95, 181)</option><option value="toolong">Name too long (151 of 150)</option><option value="invalid">Save with missing fields</option><option value="outside">Outside the Eastern Province</option><option value="geofence">Outside my districts (de2)</option><option value="nobound">Boundaries unavailable (de2)</option><option value="nearby">Nearby-asset warning</option><option value="saving">Saving</option><option value="failed">Save failed (network)</option><option value="nocat">No categories</option><option value="discard">Cancel with unsaved input</option></optgroup>
-<optgroup label="Edit"><option value="edit">Edit GA-000010</option><option value="nophoto">Edit imported asset with no photo</option><option value="conflict">Edit conflict (409)</option></optgroup>
+<optgroup label="Add"><option value="add">1 Empty form</option><option value="picker">2 Location picker (phone), nothing set</option><option value="pickerset">2b Picker: pin placed by panning</option><option value="pickergps">2c Picker: from GPS, with accuracy</option><option value="locating">Finding my location</option><option value="gps">GPS found (accuracy shown)</option><option value="denied">Location permission refused</option><option value="timeout">No position in 15 s</option><option value="filled">3 Filled, ready to save</option><option value="photoerr">Photo refused (type)</option><option value="photosize">Photo too large (over 5 MB)</option><option value="coordsinv">Coordinates invalid (95, 181)</option><option value="toolong">Name too long (101 of 100)</option><option value="invalid">Save with missing fields</option><option value="outside">Outside Saudi Arabia</option><option value="nearby">Nearby-asset warning</option><option value="saving">Saving</option><option value="failed">Save failed (network)</option><option value="nocat">No categories</option><option value="discard">Cancel with unsaved input</option></optgroup>
+<optgroup label="Edit"><option value="edit">Edit GA-000010</option><option value="nophoto">Edit asset without a photo</option><option value="conflict">Edit conflict (409)</option></optgroup>
 </select></label>
 <button type="button" data-go="acct" data-acct aria-expanded="false">Account menu (theme switch)</button>
 <label>Theme <select data-sel="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -317,11 +317,9 @@ textarea.in{min-height:96px;resize:vertical}
  <span class="brand"><svg class="bm d" style="width:32px;height:32px" aria-hidden="true"><use href="#mark-d"/></svg><span data-k="app.name"></span></span>
  <a class="n" href="06-map.html" data-k="nav.map"></a>
  <a class="n" href="03-asset-list.html" aria-current="page" data-k="nav.assets"></a>
- <a class="n" href="09-import.html" data-k="action.import"></a>
  <a class="n" href="07-categories.html" data-k="nav.categories"></a>
- <a class="n" href="08-dashboard.html" data-ro="admin" data-k="dashboard"></a>
+ <a class="n" href="08-dashboard.html" data-ro="admin viewer" data-k="dashboard"></a>
  <a class="n" href="10-users.html" data-ro="admin" data-k="users"></a>
- <a class="n" href="11-deleted-assets.html" data-ro="admin" data-k="deleted_assets"></a>
  <span class="sp"></span>
  <div class="seg" role="group" data-al="lang.switch"><button type="button" lang="ar" data-s="lang:ar">العربية</button><button type="button" lang="en" data-s="lang:en">English</button></div>
  <button type="button" class="btn ic" data-go="acct" data-acct aria-expanded="false" data-al="nav.account"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></button>
@@ -335,8 +333,8 @@ textarea.in{min-height:96px;resize:vertical}
 
 <div class="acc" id="acc" role="dialog" aria-labelledby="acch" data-test="account-menu" hidden>
  <div class="who"><span class="av"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg></span><div>
-  <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="de">خالد الدوسري</bdi><bdi data-ro="de2">فهد الغامدي</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
-  <small><bdi dir="ltr" data-ro="admin">admin1</bdi><bdi dir="ltr" data-ro="de">de1</bdi><bdi dir="ltr" data-ro="de2">de2</bdi><bdi dir="ltr" data-ro="viewer">viewer1</bdi> <span data-ro="viewer" data-k="role.viewer"></span><span data-ro="admin" data-k="role.admin"></span><span data-ro="de de2" data-k="role.data_entry"></span></small></div></div>
+  <b id="acch"><bdi data-ro="admin">نورة العتيبي</bdi><bdi data-ro="viewer">سامي الشهري</bdi></b>
+  <small><bdi dir="ltr" data-ro="admin">admin1</bdi><bdi dir="ltr" data-ro="viewer">viewer1</bdi> <span data-ro="viewer" data-k="role.viewer"></span><span data-ro="admin" data-k="role.admin"></span></small></div></div>
  <div class="fl"><span class="lbl" data-k="theme.label"></span>
   <div class="seg s3" role="group" data-al="theme.label" data-test="theme-switch">
    <button type="button" data-s="theme:system"><svg class="ph" aria-hidden="true"><use href="#ph-desktop"/></svg><span data-k="theme.system"></span><svg class="ph ck" aria-hidden="true"><use href="#ph-check"/></svg></button>
@@ -350,7 +348,7 @@ textarea.in{min-height:96px;resize:vertical}
 
 <main class="page">
 <div class="fcol" data-ro="viewer" data-test="forbidden"><section class="card" style="justify-items:center;text-align:center"><svg class="ph" style="width:32px;height:32px;color:var(--text-accent)" aria-hidden="true"><use href="#ph-lock-key"/></svg><h1 data-k="forbidden.title"></h1><p style="margin:0" data-k="msg.forbidden"></p><a class="btn pri" href="06-map.html" data-test="back-home"><span data-k="action.go_home"></span></a></section></div>
-<form class="lay" onsubmit="return false" novalidate data-ro="admin de de2" data-test="asset-form">
+<form class="lay" onsubmit="return false" novalidate data-ro="admin" data-test="asset-form">
 <div class="fcol">
 
  <div class="ban e" role="alert" data-if="conflict" data-test="conflict"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><div><p data-k="msg.edit_conflict" data-test="state-error"></p><button type="button" class="btn sec" data-go="edit" data-test="reload"><span data-k="action.reload"></span></button></div></div>
@@ -360,15 +358,12 @@ textarea.in{min-height:96px;resize:vertical}
  <section class="card" data-if="edit"><dl class="ro">
   <div><dt data-k="asset.number"></dt><dd><bdi dir="ltr" data-d="GA-000010"></bdi></dd></div>
   <div><dt data-k="asset.registered_at"></dt><dd data-t="2026-12-01T10:15:00+03:00"></dd></div>
-  <div><dt data-k="asset.created_by"></dt><dd><bdi>خالد الدوسري</bdi></dd></div>
  </dl></section>
 
  <!-- LOCATION (D-079): fixed centre pin; phone opens the picker, desktop uses the map beside the form -->
  <section class="card" aria-labelledby="lh" data-test="location">
   <h2 class="h"><span id="lh" class="req" data-k="asset.location"></span></h2>
-  <div class="ban e" role="alert" data-if="outside" data-test="outside"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.outside_province" data-test="state-error"></p></div>
-  <div class="ban e" role="alert" data-if="geofence" data-test="geofence"><svg class="ph" aria-hidden="true"><use href="#ph-lock-key"/></svg><p data-k="msg.geofence_blocked" data-a='{"districts":["العليا، الملز","Al Olaya, Al Malaz"]}' data-test="state-error"></p></div>
-  <div class="ban e" role="alert" data-if="nobound"><svg class="ph" aria-hidden="true"><use href="#ph-lock-key"/></svg><p data-k="msg.boundaries_unavailable" data-test="state-error"></p></div>
+  <div class="ban e" role="alert" data-if="outside" data-test="outside"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.outside_saudi" data-test="state-error"></p></div>
   <div class="ban w" role="status" data-if="denied"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><p data-k="msg.location_denied" data-test="state-error"></p></div>
   <div class="ban w" role="status" data-if="timeout"><svg class="ph" aria-hidden="true"><use href="#ph-warning"/></svg><p data-k="msg.location_timeout" data-test="state-error"></p></div>
   <button type="button" class="prev none on-phone" data-if="!loc" data-go="picker" data-test="preview"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg><span data-k="loc.none"></span></button>
@@ -387,20 +382,18 @@ textarea.in{min-height:96px;resize:vertical}
   <p class="hint" data-k="loc.coords_hint"></p>
  </section>
 
- <!-- PHOTOS: 1 to 3 -->
+ <!-- PHOTO: one optional photo (R-06, US-012) -->
  <section class="card" aria-labelledby="phh" data-test="photos">
-  <h2 class="h"><span id="phh" class="req" data-k="asset.photos"></span><span class="opt-l" id="pcount"></span></h2>
-  <div class="ban w" role="status" data-if="nophoto"><svg class="ph" aria-hidden="true"><use href="#ph-camera"/></svg><p data-k="msg.photo_required"></p></div>
+  <h2 class="h"><span id="phh" data-k="asset.photos"></span><span class="opt-l" data-k="field.optional"></span></h2>
   <div class="photos" id="photos"></div>
-  <p class="ferr" data-if="invalid"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.photo_required"></span></p>
   <p class="hint" data-k="photo.rules"></p>
  </section>
 
  <!-- DETAILS -->
  <section class="card" aria-label="" data-al="asset.details">
-  <label class="fld"><span class="lb"><span class="req" data-k="asset.name"></span><span class="cnt" data-cnt-for="f-name" aria-hidden="true"></span></span><input class="in" id="f-name" dir="auto" data-max="150" data-test="name">
+  <label class="fld"><span class="lb"><span class="req" data-k="asset.name"></span><span class="cnt" data-cnt-for="f-name" aria-hidden="true"></span></span><input class="in" id="f-name" dir="auto" data-max="100" data-test="name">
    <span class="ferr" data-if="invalid"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.required"></span></span>
-   <span class="ferr" data-if="toolong" data-test="state-error"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.max_length" data-a='{"n":150}'></span></span></label>
+   <span class="ferr" data-if="toolong" data-test="state-error"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.max_length" data-a='{"n":100}'></span></span></label>
   <label class="fld"><span class="lb"><span class="req" data-k="asset.category"></span></span>
    <select class="in" id="f-cat" data-test="category"><option value="" data-k="cat.choose"></option><option value="lights" data-k="data:cat.lights"></option><option value="trees" data-k="data:cat.trees"></option><option value="signs" data-k="data:cat.signs"></option><option value="bins" data-k="data:cat.bins"></option></select>
    <span class="ferr" data-if="invalid"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><span data-k="msg.required"></span></span>
@@ -418,8 +411,6 @@ textarea.in{min-height:96px;resize:vertical}
 <!-- DESKTOP: the map column is the picker (same fixed centre pin), live beside the form -->
 <div class="mapcol on-desk">
  <div class="pmap" data-test="picker-map"><svg class="full" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#img-bg" width="1000" height="800"/></svg>
-  <svg class="full" viewBox="0 0 100 100" preserveAspectRatio="none" data-ro="de2" aria-hidden="true"><g fill="none" style="stroke:var(--map-line)" stroke-width="2.5" stroke-dasharray="8 5"><path vector-effect="non-scaling-stroke" d="M8 10 46 6 50 46 12 52z"/><path vector-effect="non-scaling-stroke" d="M50 46 78 40 76 86 46 90z"/></g></svg>
-  <span class="dlabel" data-ro="de2" style="inset-inline-start:28%;inset-block-start:28%" data-k="data:d.olaya"></span><span class="dlabel" data-ro="de2" style="inset-inline-start:62%;inset-block-start:66%" data-k="data:d.malaz"></span>
   <span class="mk" style="inset-inline-start:36%;inset-block-start:44%"><svg class="ph" aria-hidden="true"><use href="#ph-lightbulb"/></svg><svg class="sb" aria-hidden="true"><use href="#s-good"/></svg></span>
   <span class="mk" style="inset-inline-start:58%;inset-block-start:72%"><svg class="ph" aria-hidden="true"><use href="#ph-lightbulb"/></svg><svg class="sb" aria-hidden="true"><use href="#s-maint"/></svg></span>
   <span class="accr" data-if="gps"></span>
@@ -436,9 +427,9 @@ textarea.in{min-height:96px;resize:vertical}
 </form></main>
 
 <!-- footer bar (glass): Save first on the start side; Cancel after it (desktop; the phone has the close button) -->
-<div class="foot" data-ro="admin de de2" data-test="footer">
+<div class="foot" data-ro="admin" data-test="footer">
  <div class="ban e" role="alert" data-if="failed" data-test="save-failed"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.save_failed" data-test="state-error"></p></div>
- <div class="ban e" data-if="toolong" data-test="state-error"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.max_length" data-a='{"n":150}'></p></div>
+ <div class="ban e" data-if="toolong" data-test="state-error"><svg class="ph" aria-hidden="true"><use href="#ph-warning-circle"/></svg><p data-k="msg.max_length" data-a='{"n":100}'></p></div>
  <div class="r">
   <button type="button" class="btn pri" data-if="!saving !nocat !toolong" data-go="nearby" data-test="save"><span data-k="action.save"></span></button>
   <button type="button" class="btn pri" data-if="saving" aria-busy="true" data-test="save"><span data-k="action.saving" data-test="state-loading"></span></button>
@@ -450,8 +441,6 @@ textarea.in{min-height:96px;resize:vertical}
 <!-- PHONE: full-screen location picker (D-079): fixed centre pin, tap to recentre, coordinates typeable, Use my location with accuracy -->
 <div class="picker on-phone" data-if="picker pickerset pickergps" role="dialog" aria-modal="true" aria-labelledby="pk" data-test="picker">
  <div class="pmap" data-test="picker-map"><svg class="full" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#img-bg" width="1000" height="800"/></svg>
-  <svg class="full" viewBox="0 0 100 100" preserveAspectRatio="none" data-ro="de2" aria-hidden="true"><g fill="none" style="stroke:var(--map-line)" stroke-width="2.5" stroke-dasharray="8 5"><path vector-effect="non-scaling-stroke" d="M4 8 52 4 56 50 8 56z"/></g></svg>
-  <span class="dlabel" data-ro="de2" style="inset-inline-start:26%;inset-block-start:28%" data-k="data:d.olaya"></span>
   <span class="mk" style="inset-inline-start:30%;inset-block-start:38%"><svg class="ph" aria-hidden="true"><use href="#ph-lightbulb"/></svg><svg class="sb" aria-hidden="true"><use href="#s-good"/></svg></span>
   <span class="mk" style="inset-inline-start:70%;inset-block-start:30%"><svg class="ph" aria-hidden="true"><use href="#ph-lightbulb"/></svg><svg class="sb" aria-hidden="true"><use href="#s-maint"/></svg></span>
   <span class="pinbox"><span class="accr" data-if="pickergps" style="inset-block-start:50%"></span><span class="pin" data-pin-pk data-test="picker-pin"><span class="hd"><svg class="ph" aria-hidden="true"><use href="#ph-map-pin"/></svg></span><span class="stem"></span><span class="dot"></span></span></span>
@@ -503,22 +492,22 @@ textarea.in{min-height:96px;resize:vertical}
 <section class="note" dir="ltr">
 <h2>Screen note: 05 Add / edit asset</h2>
 <ul>
-<li><b>Stories:</b> US-009 (fields, no status preselected, <code>msg.no_categories</code>), US-010 (location on the map or typed; decimal input; Arabic-Indic digits and <code>٫</code> accepted), US-011 (outside the Eastern Province refused, <code>msg.outside_province</code>), US-012 (1 to 3 photos, remove, Add photo hidden at 3, camera or gallery), US-013 (nearby dialog), US-014 (edit: read-only number, date, Created by; <code>msg.edit_conflict</code>; a photo is required on an imported asset), US-016 (Use my current location, accuracy, <code>msg.location_denied</code>, 15 s <code>msg.location_timeout</code>), US-017 (the whole flow on a phone; Save anyway and Cancel visible without scrolling; <code>msg.save_failed</code> keeps the input; double-tap guard), US-038 and US-039 (geofence block, no Save anyway), US-041 Could (a geofenced user's own districts outlined and named on the map), US-046 AC2 (the language switch keeps the input), US-052.</li>
+<li><b>Stories:</b> US-009 (fields, no status preselected, <code>msg.no_categories</code>), US-010 (location on the map or typed; decimal input; Arabic-Indic digits and <code>٫</code> accepted), US-009 (name counter 100, notes 1,000), US-011 (outside Saudi Arabia refused, <code>msg.outside_saudi</code>), US-012 (one optional photo, JPG or PNG, 5 MB, remove, replace, camera or gallery), US-013 (nearby dialog, 10 m), US-014 (edit: read-only number and registration date; <code>msg.edit_conflict</code>), US-016 (Use my current location, accuracy, <code>msg.location_denied</code>, 15 s <code>msg.location_timeout</code>), US-017 (the whole flow on a phone; Save anyway and Cancel visible without scrolling; <code>msg.save_failed</code> keeps the input; double-tap guard), US-046 AC2 (the language switch keeps the input), US-052.</li>
 <li><b>Location picker (D-079): a fixed centre pin.</b> The pin never moves; the user pans the map under it. <b>Tap</b> on the map recentres on the tapped point. <b>Use my location</b> (Phosphor <code>crosshair</code>) recentres on the GPS position and shows its accuracy ("Accuracy ±8 m": a line under the buttons and a translucent circle on the map). The <b>coordinates</b> (6 decimals, always LTR, Arabic-Indic digits in the Arabic interface) are shown under the map and can be typed; typing moves the map. Until a location is set the pin is muted (grey head, no dot), the coordinate fields are empty and "Use this location" is disabled. Same interaction on the phone picker, the desktop map column and Edit (moving an asset). No marker dragging, so it works one-handed.</li>
-<li><b>Roles in the state bar:</b> Data Entry, Data Entry geofenced (district outlines, geofence messages), Admin, and Viewer. A Viewer never gets this form: a typed URL shows the refusal (same as screen 13) with one action, Back to home (US-003 AC4).</li>
+<li><b>Roles in the state bar:</b> System Administrator and Viewer. A Viewer never gets this form: a typed URL shows the refusal (same as screen 13) with one action, Back to home (US-003 AC4).</li>
 <li><b>Phone header:</b> close, the full title ("Add asset" / "Edit asset", never truncated, checked at 360 and 375 px), a compact language toggle and the account button. The toggle is one 44 px button (FR-052, D-081): it shows "EN" in Arabic and "ع" in English. The title takes the room left over (about 164 px at 360 px) and is set to its full width, so it does not clip. The picker header has the same toggle, and its title wraps to two lines if it needs to.</li>
-<li><b>Text limits (D-081, US-009 AC4 and AC6):</b> no hard <code>maxlength</code>. Each text field shows a live counter (for example "١٤٥ / ١٥٠") beside its label, and it turns red over the limit. The state <b>Name too long</b> shows <code>msg.max_length</code> under the name, the name field gets the red border, and Save is disabled with the same message above it as the reason. Notes are limited to 1,000 characters with the same counter.</li>
-<li><b>Coordinates invalid (US-010 AC5):</b> latitude 95 and longitude 181 show <code>msg.latitude_invalid</code> and <code>msg.longitude_invalid</code> under their fields, with a red border. Photo too large (US-012 AC4) shows <code>msg.photo_size</code> in the refused slot, beside the file name.</li>
+<li><b>Text limits (D-081, US-009 AC4 and AC6):</b> no hard <code>maxlength</code>. Each text field shows a live counter (for example "٨٥ / ١٠٠") beside its label, and it turns red over the limit. The state <b>Name too long</b> shows <code>msg.max_length</code> (100) under the name, the name field gets the red border, and Save is disabled with the same message above it as the reason. Notes are limited to 1,000 characters with the same counter.</li>
+<li><b>Coordinates invalid (US-010 AC5):</b> latitude 95 and longitude 181 show <code>msg.latitude_invalid</code> and <code>msg.longitude_invalid</code> under their fields, with a red border. Photo too large (US-012 AC13, over 5 MB) shows <code>msg.photo_size</code> in the refused slot, beside the file name.</li>
 <li><b>Phone structure:</b> one scrolling form of three solid cards: Location (first, because field staff stand next to the asset), Photos, Details (name, category, status, notes). The location card holds a static map preview (so it never fights page scrolling), "Use my current location" (secondary), "Set location on map" (tertiary) and the typeable coordinates. The preview or "Set location on map" opens the full-screen picker: a glass header (close, title), a glass tip, the tool stack on the start side (zoom, my location), the existing assets as markers for reference, and a glass bottom bar with the coordinate fields, the accuracy line and the primary <b>Use this location</b>. Close keeps the previous location. The pin sits at the centre of the visible map between the header and the bar (in the build: ArcGIS <code>view.padding</code>).</li>
 <li><b>One primary action: Save.</b> In the footer bar, first on the start side (right in Arabic, D-076); on desktop Cancel follows it as a tertiary button, and on a phone Cancel is the close button in the header (asks "Discard?" when there is unsaved input). The footer is level-1 glass over the scrolling form; an error line inside it is a solid banner so its text keeps contrast.</li>
 <li><b>Desktop (1366 px):</b> the form is a 560 px column on the start side; the live map with the same centre pin fills the rest, with the glass tip and tool stack on the map. No separate picker.</li>
-<li><b>Check order on Save (D-032 point 2):</b> fields, province boundary, geofence, photos, nearby. Field errors show under each field plus a summary banner on top, and focus moves to the first error. The province and geofence messages sit in the Location card. Neither offers Save anyway. A geofenced Data Entry user also sees their districts outlined and named on the map (US-041).</li>
+<li><b>Check order on Save:</b> fields, location inside Saudi Arabia, photo (optional, so it is checked only for type and size), nearby. Field errors show under each field plus a summary banner on top, and focus moves to the first error. The Saudi Arabia message sits in the Location card and offers no Save anyway.</li>
 <li><b>Nearby dialog:</b> a glass level-2 dialog (bottom sheet on a phone, centred on desktop) with the explanatory text and a solid list of up to 5 same-category assets, nearest first (status shape, name, number and status label, distance in whole metres). <b>Save anyway</b> (primary) first on the start side, Cancel second and focused (Cancel returns to the form with every value and photo kept). Both buttons are visible without scrolling on a phone (US-017 AC2).</li>
-<li><b>Photos:</b> each file is checked for type and size at once; a refused file shows its name and the reason in its slot. At 3 photos Add photo disappears and the counter reads 3 of 3. Remove buttons are round glass buttons over the photo.</li>
+<li><b>Photo:</b> one optional photo (JPG or PNG, 5 MB; US-012). The file is checked for type and size at once; a refused file shows its name and the reason in its slot. With a photo, Add photo disappears and the photo's Remove button is a round glass button over it. No photo is needed to save.</li>
 <li><b>Busy and failure:</b> Save shows "Saving…" with a spinner and ignores taps (one asset on a double tap). On a network error the message sits right above Save and every entry stays.</li>
-<li><b>Edit:</b> the same form, prefilled, with a solid read-only card on top (number, registration date, Created by). The nearby check runs only if the location or category changed (D-038). Conflict (409): a banner at the top with Reload (<code>msg.edit_conflict</code>).</li>
+<li><b>Edit:</b> the same form, prefilled, with a solid read-only card on top (number, registration date). The nearby check runs only if the location or category changed (D-038). Conflict (409): a banner at the top with Reload (<code>msg.edit_conflict</code>).</li>
 <li><b>Glass (D-067):</b> glass only on the header, footer bar, the picker's header, tip, tool stack and bottom bar, the desktop tip and stack, the dialogs and the account menu. Every field, the status choices, the photo grid, the read-only card and the nearby list are solid. While a dialog is open on a phone, the header and footer under the scrim turn solid. Fallback: opaque Paper surfaces.</li>
-<li><b>Test hooks:</b> <code>data-test</code> = <code>asset-form</code>, <code>location</code>, <code>preview</code>, <code>use-my-location</code>, <code>set-on-map</code>, <code>latitude</code>, <code>longitude</code>, <code>accuracy</code>, <code>picker</code>, <code>use-this-location</code>, <code>photos</code>, <code>name</code>, <code>category</code>, <code>status</code>, <code>notes</code>, <code>save</code>, <code>cancel</code>, <code>save-failed</code>, <code>summary</code>, <code>outside</code>, <code>geofence</code>, <code>conflict</code>, <code>nearby-dialog</code>, <code>nearby-list</code>, <code>save-anyway</code>, <code>cancel-nearby</code>, <code>discard-dialog</code>, <code>keep-editing</code>, <code>discard</code>, <code>account-menu</code>, <code>theme-switch</code>, <code>logout</code>, <code>lang-switch</code>, <code>picker-map</code> (the pan and tap surface, phone and desktop), <code>picker-pin</code>, <code>state-loading</code> (the Finding-location text and the Saving text), <code>state-empty</code> (no categories), <code>state-error</code> (every error message: save failed, conflict, location refused, timeout, outside the province, geofence, boundaries, name too long, coordinates, photo refused). Helpers: <code>.on-phone</code>, <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
+<li><b>Test hooks:</b> <code>data-test</code> = <code>asset-form</code>, <code>location</code>, <code>preview</code>, <code>use-my-location</code>, <code>set-on-map</code>, <code>latitude</code>, <code>longitude</code>, <code>accuracy</code>, <code>picker</code>, <code>use-this-location</code>, <code>photos</code>, <code>name</code>, <code>category</code>, <code>status</code>, <code>notes</code>, <code>save</code>, <code>cancel</code>, <code>save-failed</code>, <code>summary</code>, <code>outside</code>, <code>conflict</code>, <code>nearby-dialog</code>, <code>nearby-list</code>, <code>save-anyway</code>, <code>cancel-nearby</code>, <code>discard-dialog</code>, <code>keep-editing</code>, <code>discard</code>, <code>account-menu</code>, <code>theme-switch</code>, <code>logout</code>, <code>lang-switch</code>, <code>picker-map</code> (the pan and tap surface, phone and desktop), <code>picker-pin</code>, <code>state-loading</code> (the Finding-location text and the Saving text), <code>state-empty</code> (no categories), <code>state-error</code> (every error message: save failed, conflict, location refused, timeout, outside Saudi Arabia, name too long, coordinates, photo refused or too large). Helpers: <code>.on-phone</code>, <code>.on-desk</code>; <code>.ph</code> is icons only.</li>
 <li><b>Test point:</b> the sample asset P is Dammam, 26.420700, 50.088800; the outside example is 26.228500, 50.586000 (Manama).</li>
 <li><b>Pre-delivery checklist:</b> Phosphor only, no emoji; tokens only in both themes; status shape plus label in the choices, nearby list and map markers; targets at least 44 px (map tools 38 px with a 44 px area); double focus ring; reduced motion and transparency; logical CSS only; coordinates, numbers and the picker's map are LTR and never mirrored, the close, arrows and sign-out follow the rules.</li>
 </ul>
@@ -528,53 +517,51 @@ textarea.in{min-height:96px;resize:vertical}
 const K={
 '+lang.switch':['اللغة','Language'],'+theme.label':['المظهر','Theme'],'+theme.system':['تلقائي','System'],'+theme.light':['فاتح','Light'],'+theme.dark':['داكن','Dark'],
 '+app.name':['الأصول الجغرافية','GeoAssets'],'+nav.main':['القائمة الرئيسية','Main menu'],'+nav.map':['الخريطة','Map'],'+nav.assets':['الأصول','Assets'],'+nav.account':['الحساب','Account'],'+nav.categories':['التصنيفات','Categories'],
-'action.add_asset':['إضافة أصل','Add asset'],'action.import':['استيراد','Import'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],'deleted_assets':['الأصول المحذوفة','Deleted assets'],
+'action.add_asset':['إضافة أصل','Add asset'],'dashboard':['لوحة المؤشرات','Dashboard'],'users':['المستخدمون','Users'],
 '+asset.edit_title':['تعديل أصل','Edit asset'],'+asset.details':['بيانات الأصل','Asset details'],
 'action.cancel':['إلغاء','Cancel'],'action.save':['حفظ','Save'],'+action.saving':['جارٍ الحفظ…','Saving…'],'action.save_anyway':['حفظ على أي حال','Save anyway'],'action.reload':['إعادة التحميل','Reload'],'action.logout':['تسجيل الخروج','Log out'],
 'action.use_my_location':['استخدام موقعي الحالي','Use my current location'],'action.add_photo':['إضافة صورة','Add photo'],
-'asset.number':['رقم الأصل','Asset number'],'asset.registered_at':['تاريخ التسجيل','Registration date'],'asset.created_by':['أُنشئ بواسطة','Created by'],
+'asset.number':['رقم الأصل','Asset number'],'asset.registered_at':['تاريخ التسجيل','Registration date'],
 'asset.location':['الموقع الجغرافي','Location'],'latitude':['خط العرض','Latitude'],'longitude':['خط الطول','Longitude'],
 'asset.photos':['صور الأصل','Asset photos'],'asset.name':['اسم الأصل','Asset name'],'asset.category':['التصنيف','Category'],'asset.status':['الحالة','Status'],'asset.notes':['الملاحظات','Notes'],
 'status.good':['بحالة جيدة','Good condition'],'status.needs_maintenance':['يحتاج إلى صيانة','Needs maintenance'],'status.out_of_service':['خارج الخدمة','Out of service'],
 'data:cat.lights':['أعمدة الإنارة','Street lights'],'data:cat.trees':['الأشجار','Trees'],'data:cat.signs':['اللوحات الإرشادية','Guide signs'],'data:cat.bins':['حاويات النفايات','Waste bins'],
-'data:d.olaya':['العليا','Al Olaya'],'data:d.malaz':['الملز','Al Malaz'],
 '+cat.choose':['اختر التصنيف','Choose a category'],'+field.optional':['اختياري','Optional'],
 '+loc.none':['لم يُحدَّد الموقع بعد','No location set yet'],'+loc.set_on_map':['تحديد الموقع على الخريطة','Set location on map'],'+loc.finding':['جارٍ تحديد موقعك…','Finding your location…'],
 '+loc.use_this':['استخدام هذا الموقع','Use this location'],'+loc.tip':['حرّك الخريطة أو المس نقطة لتضع الدبوس عليها.','Move the map or tap a point to put the pin on it.'],
 '+loc.coords_hint':['أو اكتب الإحداثيات بالدرجات العشرية.','Or type the coordinates in decimal degrees.'],'+loc.accuracy':['الدقة ±{m} م','Accuracy ±{m} m'],
-'+photo.count':['{i} من {n}','{i} of {n}'],'+photo.rules':['من ١ إلى ٣ صور بصيغة JPG أو PNG، حتى ١٠ ميجابايت لكل صورة.','1 to 3 photos, JPG or PNG, up to 10 MB each.'],
+'+photo.rules':['صورة واحدة اختيارية بصيغة JPG أو PNG، بحد أقصى ٥ ميجابايت.','One optional photo, JPG or PNG, up to 5 MB.'],
 '+photo.remove':['إزالة الصورة {i}','Remove photo {i}'],
 '+map.zoom_in':['تكبير','Zoom in'],'+map.zoom_out':['تصغير','Zoom out'],'+map.controls':['أدوات الخريطة','Map controls'],
 '+nearby.title':['يوجد أصل قريب من التصنيف نفسه','A nearby asset has the same category'],'+nearby.m':['{d} م','{d} m'],
 '+form.discard_title':['تجاهل ما أدخلته؟','Discard your changes?'],'+form.discard_body':['ستُفقد البيانات والصور التي أضفتها.','The details and photos you added will be lost.'],'+form.discard':['تجاهل','Discard'],'+form.keep_editing':['متابعة التعديل','Keep editing'],
 '+msg.check_fields':['راجع الحقول المشار إليها أدناه.','Check the fields marked below.'],
 'msg.required':['هذا الحقل مطلوب.','This field is required.'],
-'msg.max_length':['الحد الأقصى {n} حرف.','Maximum {n} characters.'],'msg.latitude_invalid':['أدخل خط عرض صحيحًا بين -٩٠ و٩٠.','Enter a valid latitude between -90 and 90.'],'msg.longitude_invalid':['أدخل خط طول صحيحًا بين -١٨٠ و١٨٠.','Enter a valid longitude between -180 and 180.'],'msg.photo_size':['يجب ألا يتجاوز حجم الصورة ١٠ ميجابايت.','Each photo must be 10 MB or less.'],'msg.location_required':['الموقع مطلوب.','Location is required.'],
-'msg.outside_province':['الموقع خارج المنطقة الشرقية. اختر موقعًا داخل المنطقة الشرقية.','This location is outside the Eastern Province. Choose a location inside the Eastern Province.'],
-'msg.geofence_blocked':['لا يمكنك حفظ أصل خارج الأحياء المسندة إليك: {districts}.','You can only save assets inside your assigned districts: {districts}.'],
-'msg.boundaries_unavailable':['حدود الأحياء والبلديات غير متاحة حاليًا.','District and municipality boundaries are not available.'],
+'msg.max_length':['الحد الأقصى {n} حرف.','Maximum {n} characters.'],'msg.latitude_invalid':['أدخل خط عرض صحيحًا بين -٩٠ و٩٠.','Enter a valid latitude between -90 and 90.'],'msg.longitude_invalid':['أدخل خط طول صحيحًا بين -١٨٠ و١٨٠.','Enter a valid longitude between -180 and 180.'],'msg.photo_size':['يجب ألا يتجاوز حجم الصورة ٥ ميجابايت.','The photo must be 5 MB or less.'],'msg.location_required':['الموقع مطلوب.','Location is required.'],
+'msg.outside_saudi':['يجب أن يكون الموقع داخل المملكة العربية السعودية.','The location must be inside Saudi Arabia.'],
 'msg.nearby_warning':['توجد أصول من التصنيف نفسه ضمن {distance} م من هذا الموقع. هل تريد الحفظ على أي حال؟','There are assets of the same category within {distance} m of this location. Save anyway?'],
-'msg.photo_required':['أضف صورة واحدة على الأقل.','Add at least one photo.'],'msg.photo_type':['الصيغ المقبولة: JPG أو PNG.','Only JPG or PNG photos.'],
+'msg.photo_type':['الصيغ المقبولة: JPG أو PNG.','Only JPG or PNG photos.'],
 'msg.no_categories':['لا توجد تصنيفات. أضف تصنيفًا أولًا من صفحة التصنيفات.','There are no categories. Add one first on the Categories page.'],
 'msg.save_failed':['تعذّر الحفظ. تحقق من الاتصال ثم حاول مرة أخرى؛ بياناتك محفوظة في النموذج.','Couldn’t save. Check your connection and try again; your entries are kept.'],
 'msg.edit_conflict':['عدّل مستخدم آخر هذا الأصل بعد أن فتحته. أعد التحميل ثم عدّل مرة أخرى.','Someone else changed this asset after you opened it. Reload and edit again.'],
 'msg.location_denied':['الوصول إلى الموقع غير مفعّل. حدّد الموقع على الخريطة.','Location access is off. Set the location on the map.'],
 'msg.location_timeout':['تعذّر تحديد موقعك. حدّد الموقع على الخريطة.','Couldn’t get your location. Set the location on the map.'],
 'forbidden.title':['لا يمكنك فتح هذه الصفحة','You can’t open this page'],'action.go_home':['العودة إلى الرئيسية','Back to home'],'msg.forbidden':['ليست لديك صلاحية لتنفيذ هذا الإجراء.','You don’t have permission to do this.'],'role.viewer':['مستخدم الاستعراض','Viewer'],
-'role.admin':['مدير النظام','System Administrator'],'role.data_entry':['مستخدم إدخال البيانات','Data Entry user']
+'role.admin':['مدير النظام','System Administrator']
 };
 const P=new Set();for(const k of Object.keys(K))if(k[0]=='+'){K[k.slice(1)]=K[k];P.add(k.slice(1));delete K[k]}
 const $$=q=>document.querySelectorAll(q),$=q=>document.querySelector(q);
 const S={lang:'ar',w:375,state:'',role:'',acct:false,theme:(()=>{try{return localStorage.getItem('ga-theme')||'system'}catch(e){return 'system'}})()},L=()=>S.lang=='ar';
 const dg=s=>L()?String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
 const nf=n=>new Intl.NumberFormat(L()?'ar-SA-u-nu-arab':'en-GB').format(n);
-function df(iso){const d=new Date(iso),z={timeZone:'Asia/Riyadh',dateStyle:'long'};return new Intl.DateTimeFormat(L()?'ar-SA-u-ca-islamic-umalqura-nu-arab':'en-GB-u-ca-islamic-umalqura',z).format(d)+' — '+new Intl.DateTimeFormat(L()?'ar-SA-u-ca-gregory-nu-arab':'en-GB',z).format(d)}
+/* Gregorian DD/MM/YYYY in Riyadh time (US-048) */
+function df(iso){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date(iso)),g=t=>p.find(x=>x.type==t).value;return dg(g('day')+'/'+g('month')+'/'+g('year'))}
 function tx(k,a){const v=K[k];let s=v?v[L()?0:1]:'⟦'+k+'⟧';if(a)for(const x in a){let r=a[x];r=Array.isArray(r)?r[L()?0:1]:typeof r=='number'?nf(r):'⁦'+dg(r)+'⁩';s=s.split('{'+x+'}').join(r)}return s}
 const ok=(l,v)=>{const a=l.split(' ');return a[0][0]=='!'?!a.includes('!'+v):a.includes(v)};
 /* data-if: flags of the current state; "!x" = flag x is not set; several tokens = any one of them (or none of the listed "!x") */
 const okF=(l,fl)=>{const a=l.split(' ');return a[0][0]=='!'?!a.some(x=>fl.includes(x.slice(1))):a.some(x=>fl.includes(x))};
 /* D-081 live counters: count code points, show "n / max" beside the label; over the limit the counter and the field turn red. Typing updates it at once. */
-const LONG='عمود إنارة على الطريق الدائري الشمالي، المدخل الشرقي '.repeat(4).slice(0,151);
+const LONG='عمود إنارة على الطريق الدائري الشمالي، المدخل الشرقي '.repeat(4).slice(0,101);
 function cnt(){$$('[data-max]').forEach(e=>{const m=+e.dataset.max,n=[...e.value].length,c=$('[data-cnt-for="'+e.id+'"]');if(c){c.textContent=dg(n)+' / '+dg(m);c.classList.toggle('over',n>m)}if(e.id=='f-name')e.classList.toggle('bad',n>m||e.dataset.need=='1')})}
 document.addEventListener('input',e=>{if(e.target.hasAttribute('data-max'))cnt()});
 const MQ=matchMedia('(prefers-color-scheme:dark)');
@@ -585,16 +572,16 @@ MQ.addEventListener&&MQ.addEventListener('change',()=>{if(S.theme=='system')appl
 const EMPTY=['add','invalid','nocat','locating','denied','timeout','picker','pickerset','pickergps'],EDIT=['edit','nophoto','conflict'];
 function photosHTML(n,err,show){let h='';for(let i=1;i<=n;i++)h+='<div class="slot"><button type="button" class="btn ic gl rm" data-test="photo-remove" data-al="photo.remove" data-i="'+i+'"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></button></div>';
  if(err)h+='<div class="slot bad" role="alert" data-test="state-error"><span><bdi dir="ltr">'+(err=='size'?'IMG_2240.jpg':'IMG_2231.heic')+'</bdi><br><span data-k="'+(err=='size'?'msg.photo_size':'msg.photo_type')+'"></span></span></div>';
- if(n<3&&!err)h+='<button type="button" class="slot add" data-test="add-photo"><svg class="ph" aria-hidden="true"><use href="#ph-camera"/></svg><span data-k="action.add_photo"></span></button>';
- if(n<3&&err)h+='<button type="button" class="slot add" data-test="add-photo"><svg class="ph" aria-hidden="true"><use href="#ph-camera"/></svg><span data-k="action.add_photo"></span></button>';return h}
+ if(n<1&&!err)h+='<button type="button" class="slot add" data-test="add-photo"><svg class="ph" aria-hidden="true"><use href="#ph-camera"/></svg><span data-k="action.add_photo"></span></button>';
+ if(n<1&&err)h+='<button type="button" class="slot add" data-test="add-photo"><svg class="ph" aria-hidden="true"><use href="#ph-camera"/></svg><span data-k="action.add_photo"></span></button>';return h}
 function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr';applyTheme();
  const dv=$('.device');dv.style.setProperty('--w',S.w+'px');dv.style.setProperty('--h',(S.w>1000?768:720)+'px');
  $('#acc').hidden=!S.acct;$$('[data-acct]').forEach(b=>b.setAttribute('aria-expanded',String(!!S.acct)));
  const V=S.state,filled=!EMPTY.includes(V),loc=filled&&V!='coordsinv',edit=EDIT.includes(V),ploc=['pickerset','pickergps'].includes(V);
- const pn=V=='photos3'?3:(EMPTY.includes(V)||V=='nophoto')?0:2;
+ const pn=(EMPTY.includes(V)||V=='nophoto')?0:1;
  const fl=[V,loc?'loc':'noloc',edit?'edit':'add'];if(['gps','pickergps'].includes(V))fl.push('gps');
  /* photos */
- $('#photos').innerHTML=photosHTML(pn,V=='photoerr'?'type':V=='photosize'?'size':'');$('#pcount').textContent=tx('photo.count',{i:pn,n:3});
+ $('#photos').innerHTML=photosHTML(pn,V=='photoerr'?'type':V=='photosize'?'size':'');
  /* values */
  /* the picker states show the sample point in the form fields too (they sit under the picker); coordsinv types 95 and 181 */
  const lat=V=='outside'?'26.228500':'26.420700',lon=V=='outside'?'50.586000':'50.088800',cs=loc||ploc,ci=V=='coordsinv';
@@ -608,7 +595,7 @@ function R(){const h=document.documentElement;h.lang=S.lang;h.dir=L()?'rtl':'ltr
  $$('[data-ph]').forEach(e=>e.placeholder=tx(e.dataset.ph));$$('[data-al]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.al,e.dataset.i&&{i:+e.dataset.i})));
  $$('[data-d]').forEach(e=>e.textContent=dg(e.dataset.d));$$('[data-t]').forEach(e=>e.textContent=df(e.dataset.t));
  $$('[data-if],[data-ro]').forEach(e=>{e.hidden=!((!e.dataset.if||okF(e.dataset.if,fl))&&(!e.dataset.ro||ok(e.dataset.ro,S.role)))});
- cnt();$$('.wf option[value=geofence],.wf option[value=nobound]').forEach(o=>o.disabled=S.role!='de2');$$('[data-langtoggle]').forEach(b=>b.textContent=L()?'EN':'ع');
+ cnt();$$('[data-langtoggle]').forEach(b=>b.textContent=L()?'EN':'ع');
  $$('[data-s]').forEach(b=>{const[k,v]=b.dataset.s.split(':');b.setAttribute('aria-pressed',String(S[k])==v)});$$('.wf [data-sel]').forEach(s=>s.value=S[s.dataset.sel])}
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){if(S.acct){S.acct=false;R()}else if(['nearby','discard'].includes(S.state)){S.state='filled';R()}}});
 $$('.wf [data-sel]').forEach(s=>{if(s.dataset.sel!='theme')S[s.dataset.sel]=s.value});
