@@ -1,6 +1,6 @@
 # Task-level technical specifications, correction cycle (version 2.0.0)
 
-**Revision 2 · 2026-12-16 · corrections 1–8 applied.** Written before any code change. Each task is one branch commit group, reviewed before the next starts. "Tests first": changed rules get their test rewritten before the code. Estimates are AI working time, rough, and are compared with measured time afterwards. Review: AI review by the Lead; human engineering review pending.
+**Revision 3 · 2026-12-16 · BO approved revision 2 (D-107); his four points applied; corrections 1–8 applied.** Written before any code change. Each task is one branch commit group, reviewed before the next starts. "Tests first": changed rules get their test rewritten before the code. Estimates are AI working time, rough, and are compared with measured time afterwards. Review: AI review by the Lead; human engineering review pending.
 
 Branch for all code: `release/2.0.0`, created from `implementation` only after approval.
 
@@ -41,12 +41,12 @@ Parallel work (selective): T2 and T4 and T7 and T9 touch different files and may
 - **Contract:** the import endpoints return 404.
 - **Tests:** delete `imports-*` (6 server), web `import`; keep all asset tests. Done when lint, build and tests pass and `npm ls` shows no removed library.
 
-## V2-T3 Country boundary (~90 min)
-- **Select and verify the source** by the procedure in project specification section 5 (validity, comparison between sources and with the Business Owner's map service, a stratified test of at least 2,000 points, licence). Output: `docs/03-engineering/v2/boundary-selection.md` with the numbers and every disagreement explained, and the file with its licence under `app/data/boundary/`. A pass of a few points is not accepted as proof (correction 7).
+## V2-T3 Country boundary (~45 min)
+- **Source (simplified, BO 2026-12-16):** one suitable public source with its licence recorded, a validity check, and an automated test with a representative set of about 40 points (cities, near-border inside and outside, coast and island, open sea, swapped coordinates), as in project specification section 5. Output: `docs/03-engineering/v2/boundary-selection.md` (about one page) and the file with its licence under `app/data/boundary/`.
 - **Change:** new module `country`: `loadCountry(file)`, `isInsideKingdom(db, lng, lat)`, `boundaryLoaded(db)`; `checkPlace` becomes the Kingdom check; stop calling the old geofence and layer code. The old `boundaries/*` code and tables are removed in V2-T10 after nothing calls them. Web: remove `AssetMap` service layers, boundary loader in `resilience.ts`, `PickerMap` districts, `districts.ts`, layer switches, district and municipality filter fields.
 - **Data (expand):** a `country` row in `boundary`; old rows stay until V2-T10.
 - **Exceptions:** boundary missing → 503 `msg.boundaries_unavailable`; outside → 422 `msg.outside_saudi` (field `location`).
-- **Tests:** the stratified point test as a fixture-based automated test (expected results from the more detailed source); border point accepted; swapped coordinates refused; coast and island cases. **Done when** the boundary-selection report is complete, the 2,000-point test passes with every disagreement explained, and the licence is recorded.
+- **Done when** the representative test passes with every expectation met, and the source, date, hash and licence are recorded.
 
 ## V2-T4 Remove history and deleted view; add logging (~45 min)
 - **Change:** delete `modules/history`, `recordHistory` calls (create, edit, delete); remove `listDeleted`, restore, deleted route and view; asset details of a deleted asset return 404 for everyone; web pages `history`, `deleted`, nav items, links; enable the Fastify JSON logger with redaction; add security log events (project specification section 7).
@@ -57,14 +57,14 @@ Parallel work (selective): T2 and T4 and T7 and T9 touch different files and may
 ## V2-T5 Asset rules (~75 min)
 - **Change:** `NAME_MAX` 100; photo count 1 and 5 MB (`MAX_PHOTO_BYTES`, `PHOTO_MAX`, `checkPhotos`, upload limits, photo slot); **fixed nearby radius 10 m as a constant, no category lookup** (this removes the last use of the category distance, a precondition for V2-T6 and V2-T10); date display DD/MM/YYYY and no Hijri in `format.ts`; Created by and Last edited by removed from views; date filter with a single bound allowed.
 - **Duplicate-safe create (correction 4):** `request_id` accepted on create (`uuid`, required from the new web form, optional for old clients), unique per user; repeat returns the existing asset; the nearby-confirmation request runs all checks again.
-- **Photo consistency (correction 3):** temporary file → transaction → commit → rename → delete old file after commit; orphan sweep; failure paths as in feature F2.
+- **Photo consistency (correction 3):** unique new file name written before the commit; old file deleted only after the commit; recovery sweep; failure paths as in feature F2.
 - **Data (expand):** migration 003B adds `asset.request_id` with a unique index (user, request_id). Extra photos (position greater than 1) are only removed in V2-T10.
-- **Tests:** rewrite `assets-create`, `assets-edit`, `asset-form-rules`, `assetDates`, `format`, `asset-form`. New: name 100 and 101; photo 5 MB and 5 MB + 1; nearby at 10.00 m and 10.01 m; edit excludes itself; date range one bound; **same create sent five times creates one asset**; response lost then retried; confirmation after permission removed gives 403; confirmation after another asset appeared asks again; photo: failure inside the transaction leaves no file; replacement keeps the old file until commit; failed delete is logged and swept; kill between commit and rename is detected by the sweep.
-- **Done when** all pass and no file in `tmp/` remains after the failure tests.
+- **Tests:** rewrite `assets-create`, `assets-edit`, `asset-form-rules`, `assetDates`, `format`, `asset-form`. New: name 100 and 101; photo 5 MB and 5 MB + 1; nearby at 10.00 m and 10.01 m; edit excludes itself; date range one bound; **same create sent five times creates one asset**; response lost then retried; confirmation after permission removed gives 403; confirmation after another asset appeared asks again; photo: failure inside the transaction leaves no new file and the old photo intact; replacement keeps the old file until the commit; failed delete is logged and swept; a process stop between the file write and the commit leaves the old photo valid and the unused file is swept; the sweep never removes a file younger than one hour or one that a row references, and reports missing files.
+- **Done when** all pass and no unreferenced file older than one hour remains after the sweep.
 
 ## V2-T6 Categories (~30 min)
 - **Change:** remove `nearby_distance_m` from service, rules, routes, view, web form; new unique indexes; messages.
-- **Data (expand):** migration 003C adds the new unique indexes. Duplicate names that would break them are listed first (a read-only check in T0) and renamed with a numbered suffix inside the migration, after the backup; documented. The column `nearby_distance_m` is dropped in V2-T10, not here.
+- **Data (expand):** migration 003C adds the new unique indexes **only if the duplicate check finds nothing**. The check runs first as a read-only report (in T0 and again before the migration) listing every pair of categories whose names collide under the new rules (English ignoring case and spaces; Arabic trimmed). **If any exist, the migration stops without changing anything, the report is shown to the administrator and the Business Owner, and a person corrects the names.** No category is ever renamed automatically or silently. The column `nearby_distance_m` is dropped in V2-T10, not here.
 - **Precondition:** V2-T5 is done, so no code reads the column. A search for `nearby_distance_m` must show only the migration and tests of the old behaviour.
 - **Tests:** rewrite `categories` (server and web); add `Trees`/` trees ` and Arabic-as-typed cases. Delete `arabic-sql` test of uniqueness; keep the search-normalization test.
 - **Done when:** the cases of US-029 AC4, AC9 pass.
