@@ -92,6 +92,7 @@ Parallel work (selective): T2 and T4 and T7 and T9 touch different files and may
 
 ## V2-T11 Verification, documents, release (~90 min)
 - Re-map test cases; run **all** mandatory tests; end-to-end and permission checks; performance with the documented conditions and 10,000 assets (and the 50,000-asset information run); retest every defect; regression for each area touched (area map in the QA plan); traceability check by script; update user guides (Arabic, English), install guides, release notes, restore runbook and glossary; version 2.0.0; QA report; Business Owner acceptance.
+- **Real-phone check (BO reviewer question, 2026-12-16):** on a physical phone on the same network, open the app over its HTTPS address, log in, reload, add an asset with GPS and a photo, switch language, log out; check that the cookie is `HttpOnly` and `Secure`, that the session survives reloads and ends at logout or idle time, and what happens when the phone opens a different address of the same server (no session, by design). Result and phone model are recorded in the test report.
 - **Done when** every point of the definition of done in the project specification, section 8, holds with evidence, and the Business Owner accepts in writing.
 
 ## Total
