@@ -12,7 +12,7 @@ The quality gate and MoSCoW steps are adapted from 45ck/business-analysis-skills
 
 | Level | ID | Contains | GitHub |
 |---|---|---|---|
-| Epic | `EP-NN` | One feature area, e.g. Asset registration, Map, Categories, Dashboard, Users and geofencing, Import | Issue labelled `type:epic` + `phase:NN` |
+| Epic | `EP-NN` | One feature area, e.g. Asset registration, Map, Categories, Dashboard, Users | Issue labelled `type:epic` + `phase:NN` |
 | User story | `US-NNN` | One user-visible behavior that can be delivered on its own | Issue labelled `type:story` + `role:*` + `priority:*`, linked to its epic |
 | Subtask | `ST-NNN` | One technical or design step of a story, about half a day of work or less | Task list in the story issue, or a `type:subtask` issue |
 | Requirement | `FR-NNN`, `NFR-NNN`, `BR-NNN` | The specification text a story satisfies | In `requirements-spec.md` |
@@ -27,7 +27,7 @@ IDs are never reused or renumbered. A dropped item is marked `WITHDRAWN`.
 Epic: EP-02 Asset registration · Role: data_entry, admin · Priority: Must
 Traces to: FR-014, BR-003 · Decision: D-002
 
-**As a** Data Entry user
+**As a** System Administrator
 **I want** to be warned when I place an asset close to an existing asset of the same category
 **So that** the same asset isn't registered twice
 
@@ -83,3 +83,7 @@ Check the whole set and report the result as a table of **issue · severity (Hig
 7. **Prioritized:** every story has a MoSCoW priority, and the Musts fit the timeline.
 
 Finish with **Ready** or **Not ready** and the list of fixes needed to become ready. Fix the High-severity items first. Don't rewrite the whole document.
+
+
+## Scope rule (2026-12-15)
+Write stories only for requirements the Business Owner approved. New ideas go to `docs/01-business-analysis/future-proposals.md`. Never mark a story "approved" unless the Business Owner said so in writing; use SUBMITTED or AI REVIEWED.

@@ -110,3 +110,12 @@ Earlier answers: several districts per user (D-019); assets live in PostgreSQL/P
 - Likely technical direction to evaluate in Phase 03 (not decided): one web app + PostgreSQL/PostGIS, map with clustering, server-side permission checks, i18n with RTL.
 - Log time per task — needed for the final report. Time so far: ~3 h of setup, analysis and skill review on 2026-12-10.
 - Commit messages: `<phase>: <what> (TASK-NNN)`.
+
+
+## Status 2026-12-16 (correction cycle for the Business Owner)
+- Branch `correction/phase-01`. The original implementation stays on `implementation` (organisation repo untouched, not pushed).
+- Approved: Business Analysis rev 6 (D-105, 2026-12-15); Product Design functional direction and Engineering direction (D-106, 2026-12-16).
+- Done: specifications revision 2 in `docs/03-engineering/v2/` with the BO's eight corrections; version check (Node 22 ends 2027-04-30, so V2-T0 upgrades to Node 24); skills (`role-permissions`, `geo-postgis`, `bilingual-rtl`, `user-stories-ac`) and agents carry the v2 rules; TASK-033 and TASK-034 briefs.
+- **Waiting:** (1) the project submitter's human engineering review of the specifications, to be recorded in TASK-033; (2) a person's visual review of the design. **No code before (1).**
+- Then: run TASK-034, V2-T0 first (backup and restore drill, Node 24). Parallel agents only for T2, T4, T7, T9 after T1.
+- Public review repo: `Amruemad/geoassets-bo-review` (main = review pack, `implementation` = original). Use `-c http.postBuffer=1048576 -c pack.threads=1` for git there.

@@ -6,7 +6,7 @@
 | Assignee | product-designer (model: haiku) |
 | Depends on | Business Analysis rev 6, BO APPROVED 2026-12-15 (D-105) |
 | Can run in parallel with | TASK-033 (Engineering Planning, Lead) |
-| Status | OPEN |
+| Status | SUBMITTED, AI reviewed 2026-12-16 (108 renders, 0 defects after 2 fixes). BO approved the functional direction 2026-12-16; **visual review by a person: PENDING** |
 | Time spent | Lead records launch and return clock times in `docs/06-release/time-log.md` |
 
 ## Goal
