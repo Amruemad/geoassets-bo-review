@@ -1,7 +1,7 @@
 # Project-level technical specification, version 2.0.0
 
-**Draft for Business Owner approval · 2026-12-15 · Lead: Technical Lead (Claude Sonnet 5.5).** Basis: Business Analysis revision 6 (approved), the existing application (release 1.2.1, branch `implementation`). No code changes until this and the [feature designs](feature-design-v2.md) and [task specifications](task-specifications-v2.md) are approved.
-Review record: AI review by the Lead only. **Human engineering review: pending.**
+**Revision 2 · 2026-12-16 · corrections 1–8 of the Business Owner's review applied.** First draft 2026-12-15. Lead: Technical Lead (Claude Sonnet 5.5). Basis: Business Analysis revision 6 (approved), the existing application (release 1.2.1, branch `implementation`). No code changes until this and the [feature designs](feature-design-v2.md) and [task specifications](task-specifications-v2.md) are approved.
+Review record: AI review by the Lead. **Human engineering review: pending (required by the Business Owner before code starts).** Business Owner decisions of 2026-12-16: keep the current technology; Q-080 answered; Q-081 answered (public boundary sources may be downloaded without asking each time, if no cost or obligation).
 
 ## 1. Approach
 Correct the existing application. Keep everything that serves the approved scope; remove the unapproved features from the code; do not rewrite sound parts. The original stays on branch `implementation`.
@@ -19,15 +19,16 @@ Correct the existing application. Keep everything that serves the approved scope
 | Change history, deleted-assets view, restore | Remove; add technical and security logging | Decisions 7, 8 |
 | Backup, restore, HTTPS packaging | Keep as engineering recommendations | Decision 18 |
 
-## 3. Target data model (migration 003)
-- `app_user`: role limited to `admin`, `viewer`; drop `geofence_on`; drop table `user_district`. Existing `data_entry` users (none are expected in a new install) are converted to `viewer` by the migration.
-- `boundary` → holds one row, `layer = 'country'`, the Kingdom boundary; other layers deleted. Loaded from a file bundled with the application (section 5).
-- `category`: drop `nearby_distance_m`; replace unique indexes by `btrim(name_ar)` and `lower(btrim(name_en))`.
-- `asset`: unchanged columns. `created_by`, `updated_by`, `updated_at` stay in the database for integrity and logs but are not displayed. Soft delete unchanged.
+## 3. Target data model (expand first, contract last)
+Migrations follow two steps so nothing is dropped while code still uses it (correction 2): **expand** (migration 003, additive or safe conversions, run at the start) and **contract** (migration 004, drops, run only in task V2-T10 after a code search proves nothing references the dropped item). Every migration that deletes or converts data first needs the backup in section 11.
+- (expand) `app_user`: role limited to `admin`, `viewer`; drop `geofence_on`; drop table `user_district`. Existing `data_entry` users (none are expected in a new install) are converted to `viewer` by the migration.
+- (expand then contract) `boundary` → holds one row, `layer = 'country'`, the Kingdom boundary; other layers deleted. Loaded from a file bundled with the application (section 5).
+- (expand: new indexes) (contract: drop `nearby_distance_m`) `category`: replace unique indexes by `btrim(name_ar)` and `lower(btrim(name_en))`.
+- `asset`: new column `request_id uuid` (expand, unique per creating user, see 7) and otherwise unchanged columns. `created_by`, `updated_by`, `updated_at` stay in the database for integrity and logs but are not displayed. Soft delete unchanged.
 - `asset_photo`: `position` must be 1 (one photo per asset).
-- Drop `asset_history`, `import_job`. The `geo_app` grants are simplified.
+- (contract) Drop `asset_history`, `import_job`. The `geo_app` grants are simplified.
 - Kept: `session`, `login_throttle`, `schema_migrations`.
-The migration is written to be re-runnable and is tested on a database with release 1.2.1 data.
+Both migrations run in one transaction each, are re-runnable, and are tested on a restored copy of a database with release 1.2.1 data before use. Rollback = restore from the backup taken just before (section 11).
 
 ## 4. Target API (changes only; the error format and statuses are unchanged)
 | Endpoint | Change |
@@ -46,7 +47,12 @@ The migration is written to be re-runnable and is tested on a database with rele
 Requirement: inside the Kingdom, exact polygon test, no tolerance margin, no extra coastal rule.
 Criteria: accuracy near the border and coast, coverage of islands, licence permitting redistribution inside the app, file size, ease of verification.
 Candidates (to be verified when downloading, which needs your approval before it happens): geoBoundaries ADM0 for Saudi Arabia (open licence with attribution); Natural Earth admin-0 (public domain, coarser scale); OpenStreetMap-derived data (share-alike licence); GADM (licence restricts commercial use, so excluded).
-**Recommendation:** geoBoundaries ADM0 if its accuracy test passes; otherwise Natural Earth at the finest scale. Test: 30 known points near borders and coasts, with the result and the licence text recorded in the specification. The chosen file is committed to the repository with its licence and loaded by `npm run db:load-boundary`. The point test is `ST_Covers` on the stored polygon; a point on the border counts as inside. The accepted limits of the source's accuracy are documented, not hidden by a margin.
+**Selection and verification (correction 7), done inside task V2-T3, not assumed now:**
+1. Download each candidate once and record URL, date, file hash and licence text (public sources may be downloaded without asking again, if free and with no obligation beyond attribution; the Business Owner, 2026-12-16).
+2. Validity: the polygon is valid, closed, in WGS 84, and covers the mainland and the main islands (Farasan, Tarout, and the Gulf and Red Sea islands that belong to the Kingdom).
+3. Accuracy is **not** judged by a handful of points. Two independent measures: (a) compare the candidates with each other and with the Business Owner's map service outline: area difference and a symmetric-difference map, listing every region where they disagree by more than 1 km; (b) a stratified test of at least 2,000 points: 500 random points well inside, 500 well outside (neighbouring countries and open sea), 500 within 5 km of the land border, 500 within 5 km of the coast, plus every city and town centre in a public gazetteer. The expected result for each point comes from the more detailed source, and every disagreement is listed and explained.
+4. The chosen source is the one with the smallest unexplained disagreement and a licence that allows use and redistribution inside the app. The result, the known accuracy limits and the licence are written in `docs/03-engineering/v2/boundary-selection.md` and stated in the release notes. No tolerance margin is added.
+5. The point test is `ST_Covers` on the stored polygon (border counts as inside), using the GiST index.
 
 ## 6. Technology review and alternatives
 | Layer | Current | Alternatives considered | Assessment |
@@ -58,20 +64,60 @@ Candidates (to be verified when downloading, which needs your approval before it
 | Passwords and sessions | argon2id, server sessions in PostgreSQL | JWT, identity provider | Simple and revocable; an identity provider is a future option |
 | HTTPS and static files | Caddy | IIS, nginx | Caddy is simplest; IIS is possible where it is the standard |
 | Deployment | Docker Compose; native Windows path documented | Kubernetes, managed services | Right size; anything heavier adds complexity without need |
-**Open question for you (Q-080):** which technologies does the company standardize on (language, database, hosting)? We will weigh them against this table. No change of technology is assumed.
-Versions in use (Node 22, PostgreSQL 16, Fastify 5, React 18, ArcGIS 4.34) will be checked against their support dates during planning review; the check result is recorded, not assumed.
+**Q-080 answered 2026-12-16:** the company uses ASP.NET Core, React, Oracle, SQL Server, Esri, Windows Server and IIS. The Business Owner confirmed that the current technology stays and that the trial does not impose a technology. Maintainability notes: React and Esri match the company; the company can host the app on Windows Server behind IIS using the documented native path; a later move to ASP.NET Core or SQL Server is possible because the API contract, the SQL and the rules are documented and tested, but it is not planned.
+**Version support check (2026-12-16, from public sources, to be re-checked at release):**
+| Component | In use | Finding | Decision |
+|---|---|---|---|
+| Node.js | 22 LTS | Maintenance only; end of life 2027-04-30, about four months after release | Upgrade to **Node 24 LTS** in V2-T0 (runtime and Docker image); run all tests |
+| PostgreSQL | 16 | Supported until 2028-11-09 | Keep; plan a move to 17 or 18 in 2027 |
+| Fastify | 5 | Current major; version 4 was retired 2025-06-30 | Keep |
+| React | 18 | No end-of-life date, but only critical security fixes are backported; 19 is current | Keep for v2.0.0 (no functional gain justifies rework); upgrade to 19 listed as a future maintenance item |
+| ArcGIS Maps SDK for JavaScript | 4.34 | Esri moved to semantic versioning with 5.x; says earlier releases are not affected; no retirement date for 4.34 found | Keep; check Esri's lifecycle page in V2-T0 and record the date; upgrade to 5.x listed as a future item |
+| PostGIS, Caddy, sharp, argon2, zod | as installed | `npm audit` and the image tags are checked in V2-T0 | Fix high or critical findings |
 
 ## 7. Cross-cutting rules
 - **Security:** server checks on every route; Origin check on writes; 8 h session, 60 min idle; lockout 5 failures for 15 min; argon2id; parameterized SQL; output escaped by React.
-- **Secure recovery of the only administrator (US-008 AC4):** a command-line tool run on the server by someone with access to the machine, `npm run reset-admin -- <username>`, sets a new password and clears the lock; it writes a security log line. No self-service reset while locked.
+- **Secure recovery of the only administrator (US-008 AC4; correction 5):** command `npm run reset-admin -- <username>` (inside the app container: `docker compose exec app npm run reset-admin -- <username>`). It works only for a user with role `admin`, and only for someone with command-line access to the server, which is the proof of authority.
+  - The new password is **never** on the command line and never printed back. It is read from a hidden prompt (twice), or, with `--generate`, a random 20-character password is created and shown once on the terminal and not logged.
+  - It must pass the normal password rules, then is hashed with argon2id like any other.
+  - In one transaction it sets the hash, clears the lock and failed-attempt counters, **deletes every session of that user**, and marks the password as "must change at next login" (field `must_change_password`, expand migration).
+  - One security log line: event `admin_recovery`, username, operating-system user, time. No password, hash or session id in any log. Failure (unknown user, not an admin, weak password) exits with code 1 and also logs one line.
+  - Documented in the install guide; tested (locked admin, old sessions rejected, log content, no secret in output or logs).
 - **Technical and security logging:** structured JSON on standard output with request id, time, method, path, status, duration, user id and role. Security events logged: login success and failure, lockout, user created, role changed, user deactivated, password reset, 401, 403. Never logged: passwords, session ids, photos. Logs rotate through the container runtime. This is operational logging, not a business audit history.
 - **Dates:** stored as timestamps; shown as DD/MM/YYYY in Riyadh time; Arabic-Indic digits in the Arabic interface; filters by Riyadh day.
 - **Errors:** unchanged `{code, message, field?, params?, errors?}`. Message keys for removed features are deleted; one new key `msg.outside_saudi` replaces `msg.outside_province`.
 
-## 8. Quality and test conditions
+## 8. Quality, test conditions and definition of done (correction 6)
 - **Test conditions are documented:** reference machine, browser, network, data size (10,000 assets), seed script, and the date of the run, in the test report. Targets: pages ≤3 s, search and filters ≤2 s.
-- **Re-verification:** no earlier result counts. All automated tests are re-run; test cases are re-mapped (about 189 retired, 212 reviewed, 117 kept); the user guides and install guides are updated for 2.0.0.
-- **Automated tests:** tests of removed features are deleted; tests of changed rules are rewritten first (test first), then the code.
+- **Re-verification:** no earlier result counts. Test cases are re-mapped (about 189 retired, 212 reviewed, 117 kept); user guides and install guides are updated for 2.0.0.
+- **Tests first** for changed rules; tests of removed features are deleted.
+- **Definition of done for release 2.0.0 (all must hold, not only "no P1 defect"):**
+  1. Every mandatory test passes in a clean run: server, web, migration, permission matrix, bilingual key parity, end-to-end, performance, backup and restore, recovery command.
+  2. Every defect found is fixed, **retested**, and logged with its fix commit; no defect of any severity is open without a Business Owner decision.
+  3. Regression runs for every area touched by a change (the area map is in the QA plan), with results attached.
+  4. Every approved story has at least one passing test case; traceability from requirement to story, task, test case, defect and release is complete and checked by script.
+  5. Evidence is attached for each claim: test report, screenshots, logs, timings under the documented conditions.
+  6. Migration verified twice: on a restored copy of release 1.2.1 data and on a clean install; restore drill passed.
+  7. Boundary selection report, dependency check and version check recorded.
+  8. Documents for 2.0.0 are updated, and the Business Owner accepts in writing.
 
-## 9. Dependencies and order
-See the task list. Order: roles → import removal → country boundary → history removal and logging → asset rules → categories → dashboard → pages → recovery tool → verification and release.
+## 9. Dependencies and order (correction 2)
+Rule: **code first, schema last.** Order: safety net and platform (T0) → roles → import code removal → country boundary → history code removal and logging → asset rules (removes the use of the category distance) → categories (removes the field from API and pages only after the asset rules no longer read it) → dashboard → pages → recovery tool → **contract migration** (drops, after a search proves no use) → verification and release. A task may remove a column, table or component only in V2-T10, after `grep` over code, SQL and tests returns no reference to it.
+
+## 10. Growth without extra build (correction 8)
+Designed so that growth needs configuration, not rework; nothing is built beyond the approved scale (10,000 assets, 50 accounts):
+- **Spatial:** GiST index on the geography column; nearby query uses the index (`ST_DWithin`); map loading is a compact bounding-box query with a limit and a stable order, so a later switch to viewport tiles changes one query.
+- **Search:** one normalized name column with a trigram index (`pg_trgm`) so search stays fast beyond 10,000 assets without changes to the API.
+- **Lists:** keyset or offset pagination behind the same `page` parameter; counts are computed once per request.
+- **Map data:** compact JSON, status and category as small integers, gzip on the wire; clustering stays in the browser.
+- **Measured, not guessed:** the performance test also runs at 50,000 assets once, and the result is reported as information (not a requirement), so the first bottleneck is known.
+
+## 11. Backup, restore and migration safety (correction 1)
+Before any migration that deletes or converts data (003 conversions, 004 drops):
+1. `npm run backup` creates a labelled `pg_dump` (custom format) and a copy of `data/photos/`, with SHA-256 checksums, in `backups/pre-migration-<date>/`.
+2. **Restore drill:** the dump is restored into a scratch database and the photos into a scratch folder; row counts per table and the checksum of the photo list are compared with the source. The migration may only run if this passes.
+3. The migration runs in a transaction on the real database; on any error nothing changes.
+4. After the migration the same counts are checked (assets, users, categories, photos), and the application tests run on it.
+5. Rollback = stop the app, restore the dump and photo copy, start the previous release. Documented as `docs/06-release/restore-runbook.md` and tested once for 2.0.0.
+The nightly backup service stays as an engineering recommendation (decision 18).
+
