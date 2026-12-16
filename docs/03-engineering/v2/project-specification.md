@@ -123,3 +123,23 @@ Before any migration that deletes or converts data (003 conversions, 004 drops):
 5. Rollback = stop the app, restore the dump and photo copy, start the previous release. Documented as `docs/06-release/restore-runbook.md` and tested once for 2.0.0.
 The nightly backup service stays as an engineering recommendation (decision 18).
 
+## 12. Technical gaps, risks and how removed features would return
+**Gaps and risks we know of (stated so the plan is honest; none blocks v2.0.0):**
+| # | Gap or risk | Impact | Treatment |
+|---|---|---|---|
+| G1 | One server, one database, no high availability | An outage stops the service | Accepted for a trial; documented; backup and restore runbook (section 11) |
+| G2 | Backups stay on the same machine unless copied | Disk loss loses data and backups | Runbook says copy backups off the machine; recommendation only (decision 18) |
+| G3 | The base map and its tiles come from Esri over the internet | No internet: no base map | Notice in the UI; markers and data still work |
+| G4 | Anyone can lock a known username with 5 wrong passwords | Denial of service on one account | Accepted for a trial; per-address rate limit listed as a future hardening item; admin recovery command exists |
+| G5 | Photos on local disk | No sharing between servers | Fine at this size; recovery sweep (F2); object storage is a future option |
+| G6 | `tls internal` certificate must be trusted once on each phone | GPS needs HTTPS; an untrusted certificate blocks it | Install guide step; a real domain with a public certificate removes it |
+| G7 | Search is a `LIKE` scan on normalized names | Slower beyond tens of thousands of assets | Measured at 10,000 (and an information run at 50,000); trigram index is the planned fix (section 10), not built now |
+| G8 | Boundary file accuracy is that of its source | Points very near the border or coast may differ from the official line | Stated in the release notes; no margin added (BO) |
+| G9 | No business audit history, no restore of deleted assets | Cannot see who changed what or undo a delete | Approved scope (decisions 7, 8); technical and security logs only |
+| G10 | No password reset by email | A forgotten password needs an administrator | Administrator resets users; command-line recovery for the administrator |
+
+**Removed features: why, and how each would be built if the Business Owner adds it later** (the old code and tests stay on branch `implementation` and can be reused):
+- **Geofencing and user districts.** Removed because decision 9 puts geofencing in the future proposals and decision 11 limits the boundary check to the Kingdom. Design if added: a table `user_area(user_id, boundary_id)` and a per-user switch; the same server function that checks the Kingdom also checks `ST_Covers(area, point)` for the new location and, on edit, the old one; admins are never limited; area polygons come from a boundary file or the Business Owner's map service; an area picker on the user form; every refusal returns `msg.outside_area`.
+- **Change history.** Removed by decision 8 (business audit history is future). Design if added: an append-only table `asset_history(asset_id, user_id, action, changes jsonb old/new, at)` written by the service in the **same transaction** as the change, with update and delete revoked from the application role; `GET /api/assets/:id/history` for administrators; a history tab on the details page.
+- **Deleted-assets view and restore.** Removed by decision 7 (soft delete only). Design if added: `GET /api/assets/deleted` for administrators (`deleted_at IS NOT NULL`, paged) and `POST /api/assets/:id/restore` that clears `deleted_at`, re-runs the category, Kingdom and nearby checks (a restored asset may now be next to a new one), and writes a history row; the soft-delete column and the category-deletion rule (deleted assets count) already support it.
+
