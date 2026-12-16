@@ -25,7 +25,7 @@ The human user acts as the **Business Owner (BO)**: all business decisions and e
 | 01 Business Analysis | Business Analyst | `docs/01-business-analysis/` | Lead review → **BO approval** |
 | 02 Product Design | Product Designer | `docs/02-product-design/` | Lead review → **BO approval** |
 | 03 Engineering Planning | Technical Lead | `docs/03-engineering/` | **BO approval** of scope and timeline |
-| 04 Implementation | Developer | `app/`, `docs/04-implementation/` | Lead code review per task |
+| 04 Implementation | Developer | `app/`, `docs/04-implementation/` | AI review per task by the Lead; human code review where the submitter chooses; no per-task approval |
 | 05 Testing & QA | QA Engineer | `docs/05-testing/` | Lead review → **BO acceptance** |
 | 06 Release & Delivery | Developer + Lead | `docs/06-release/` | **BO sign-off** |
 
@@ -38,9 +38,9 @@ but its work stays `DRAFT` until the inputs it depends on are approved.
 2. **Launch.** Start the assigned agent with the brief path. Tasks with no dependency between them are launched **in parallel** (background), in the same message.
 3. **Submit.** The agent writes its output and a handoff note in `docs/handoffs/` with status `SUBMITTED`, then stops. Agents never approve their own work.
 4. **Review.** Check the output against the brief's acceptance checklist and the requirements. Decide:
-   - `APPROVED` — record it in `docs/approvals/approval-log.md`.
+   - `AI REVIEWED – ACCEPTED` — write the review in the task brief's review notes. This is an AI review, **not an approval**; the approval log holds only the Business Owner's decisions (phase gates, scope, acceptance).
    - `CHANGES REQUESTED` — send specific, numbered feedback to the same agent (SendMessage, so it keeps its context).
-5. **Gate.** At the end of a phase, present a short summary to the BO and ask for approval. Record the answer in the approval log.
+5. **Gate.** At a gate (Business Analysis, Engineering Planning & Technical Specifications, final acceptance), present a short summary to the BO and ask for an explicit written decision. Record it in the approval log with its date. No approval per task or routine step.
 
 ## How agents communicate
 
@@ -89,7 +89,7 @@ Body: ...
 - Business questions go to the BO, with a suggested default. Never decide business rules on the BO's behalf; log any temporary assumption as `ASSUMPTION` in the decision log.
 - Keep it simple. Reject over-engineering (extra services, abstractions or features beyond the requirements).
 - Every approval and decision is written down; the history must be reviewable in Git.
-- Commit after each approved output. Message format: `<phase>: <what> (TASK-NNN)`, e.g. `p01: approve requirements spec (TASK-003)`.
+- Commit after each reviewed output. Message format: `<phase>: <what> (TASK-NNN)`, e.g. `p01: requirements spec revision 6 (TASK-003)`.
 - Arabic and English, RTL, mobile and permissions are checked in every review, not left to the end.
 - Track time spent per task in the task brief; it feeds the final report.
 

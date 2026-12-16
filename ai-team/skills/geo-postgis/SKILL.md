@@ -12,7 +12,7 @@ Source of truth: requirements revision 6 and `docs/03-engineering/v2/project-spe
 - Store longitude, latitude in that order in PostGIS; the UI and API show latitude first (watch for swaps).
 
 ## Inside Saudi Arabia (R-05)
-- One polygon, the Kingdom boundary, chosen and **verified** in task V2-T3 (validity, comparison between sources, a stratified test of at least 2,000 points, licence). A few points never prove accuracy.
+- One polygon, the Kingdom boundary, one suitable public source with its licence recorded, a valid polygon, and an automated test with a representative set of about 40 points (task V2-T3). Proportionate to a trial; known accuracy limits are stated, not hidden.
 - Test: `ST_Covers(boundary, point)`; a point on the border is inside. **No tolerance margin and no extra rule for coastal or marine points.** Error `msg.outside_saudi`, field `location`, on create and on edit, also after the nearby warning was confirmed.
 - The check runs on the server; the UI only mirrors it.
 
@@ -27,6 +27,6 @@ Source of truth: requirements revision 6 and `docs/03-engineering/v2/project-spe
 - Create requests carry a `request_id`; repeats return the same asset.
 
 ## Test checklist
-- [ ] Border and coast cases from the boundary-selection report; swapped coordinates refused.
+- [ ] The representative set of the boundary-selection report passes; swapped coordinates refused.
 - [ ] 10.00 m warns, 10.01 m does not; other category does not; deleted asset does not; edit excludes itself.
 - [ ] 10,000 assets on the map within the documented limits.

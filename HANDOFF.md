@@ -119,3 +119,7 @@ Earlier answers: several districts per user (D-019); assets live in PostgreSQL/P
 - **Waiting:** (1) the project submitter's human engineering review of the specifications, to be recorded in TASK-033; (2) a person's visual review of the design. **No code before (1).**
 - Then: run TASK-034, V2-T0 first (backup and restore drill, Node 24). Parallel agents only for T2, T4, T7, T9 after T1.
 - Public review repo: `Amruemad/geoassets-bo-review` (main = review pack, `implementation` = original). Use `-c http.postBuffer=1048576 -c pack.threads=1` for git there.
+
+### Update 2026-12-16 (later)
+- BO approved the specifications revision 2 (D-107) and asked four changes, applied in revision 3: photo crash safety (unique name before commit, sweep), category duplicates shown not renamed, simplified boundary (one source, about 40 points), method consistency (CLAUDE.md step 4 no longer records task approvals).
+- **Do not start code until the submitter says "start"** and the human engineering review is recorded in TASK-033. Then begin with V2-T0.

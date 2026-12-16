@@ -1,6 +1,6 @@
 # Project-level technical specification, version 2.0.0
 
-**Revision 2 · 2026-12-16 · corrections 1–8 of the Business Owner's review applied.** First draft 2026-12-15. Lead: Technical Lead (Claude Sonnet 5.5). Basis: Business Analysis revision 6 (approved), the existing application (release 1.2.1, branch `implementation`). No code changes until this and the [feature designs](feature-design-v2.md) and [task specifications](task-specifications-v2.md) are approved.
+**Revision 3 · 2026-12-16 · BO approved revision 2 (D-107); his four points applied; corrections 1–8 of the Business Owner's review applied.** First draft 2026-12-15. Lead: Technical Lead (Claude Sonnet 5.5). Basis: Business Analysis revision 6 (approved), the existing application (release 1.2.1, branch `implementation`). No code changes until this and the [feature designs](feature-design-v2.md) and [task specifications](task-specifications-v2.md) are approved.
 Review record: AI review by the Lead. **Human engineering review: pending (required by the Business Owner before code starts).** Business Owner decisions of 2026-12-16: keep the current technology; Q-080 answered; Q-081 answered (public boundary sources may be downloaded without asking each time, if no cost or obligation).
 
 ## 1. Approach
@@ -23,7 +23,7 @@ Correct the existing application. Keep everything that serves the approved scope
 Migrations follow two steps so nothing is dropped while code still uses it (correction 2): **expand** (migration 003, additive or safe conversions, run at the start) and **contract** (migration 004, drops, run only in task V2-T10 after a code search proves nothing references the dropped item). Every migration that deletes or converts data first needs the backup in section 11.
 - (expand) `app_user`: role limited to `admin`, `viewer`; drop `geofence_on`; drop table `user_district`. Existing `data_entry` users (none are expected in a new install) are converted to `viewer` by the migration.
 - (expand then contract) `boundary` → holds one row, `layer = 'country'`, the Kingdom boundary; other layers deleted. Loaded from a file bundled with the application (section 5).
-- (expand: new indexes) (contract: drop `nearby_distance_m`) `category`: replace unique indexes by `btrim(name_ar)` and `lower(btrim(name_en))`.
+- (expand: new indexes, only after the duplicate check passes; never renamed automatically) (contract: drop `nearby_distance_m`) `category`: replace unique indexes by `btrim(name_ar)` and `lower(btrim(name_en))`.
 - `asset`: new column `request_id uuid` (expand, unique per creating user, see 7) and otherwise unchanged columns. `created_by`, `updated_by`, `updated_at` stay in the database for integrity and logs but are not displayed. Soft delete unchanged.
 - `asset_photo`: `position` must be 1 (one photo per asset).
 - (contract) Drop `asset_history`, `import_job`. The `geo_app` grants are simplified.
@@ -47,11 +47,11 @@ Both migrations run in one transaction each, are re-runnable, and are tested on 
 Requirement: inside the Kingdom, exact polygon test, no tolerance margin, no extra coastal rule.
 Criteria: accuracy near the border and coast, coverage of islands, licence permitting redistribution inside the app, file size, ease of verification.
 Candidates (to be verified when downloading, which needs your approval before it happens): geoBoundaries ADM0 for Saudi Arabia (open licence with attribution); Natural Earth admin-0 (public domain, coarser scale); OpenStreetMap-derived data (share-alike licence); GADM (licence restricts commercial use, so excluded).
-**Selection and verification (correction 7), done inside task V2-T3, not assumed now:**
-1. Download each candidate once and record URL, date, file hash and licence text (public sources may be downloaded without asking again, if free and with no obligation beyond attribution; the Business Owner, 2026-12-16).
-2. Validity: the polygon is valid, closed, in WGS 84, and covers the mainland and the main islands (Farasan, Tarout, and the Gulf and Red Sea islands that belong to the Kingdom).
-3. Accuracy is **not** judged by a handful of points. Two independent measures: (a) compare the candidates with each other and with the Business Owner's map service outline: area difference and a symmetric-difference map, listing every region where they disagree by more than 1 km; (b) a stratified test of at least 2,000 points: 500 random points well inside, 500 well outside (neighbouring countries and open sea), 500 within 5 km of the land border, 500 within 5 km of the coast, plus every city and town centre in a public gazetteer. The expected result for each point comes from the more detailed source, and every disagreement is listed and explained.
-4. The chosen source is the one with the smallest unexplained disagreement and a licence that allows use and redistribution inside the app. The result, the known accuracy limits and the licence are written in `docs/03-engineering/v2/boundary-selection.md` and stated in the release notes. No tolerance margin is added.
+**Selection and verification (simplified by the Business Owner, 2026-12-16: this is a practical trial, so the work stays proportionate):**
+1. Take one suitable public source (geoBoundaries ADM0 first; Natural Earth if it does not pass). Record URL, date, file hash and licence in `docs/03-engineering/v2/boundary-selection.md` (about one page).
+2. Check the file is a valid polygon in WGS 84 and covers the mainland and the main islands.
+3. A **representative test set** of about 40 points: major cities (Riyadh, Jeddah, Dammam, Abha, Tabuk, Madinah, Makkah, Al Khobar, Dhahran); the Gulf coast points and Tarout Island; points just inside and just outside the land border (Bahrain, Qatar, Kuwait, Jordan, Yemen, Oman, UAE); open sea; a swapped latitude and longitude. Expected results are written next to each point and the test is automated.
+4. The source's known accuracy limits are stated in the release notes. No tolerance margin and no extra rule for coastal or marine points.
 5. The point test is `ST_Covers` on the stored polygon (border counts as inside), using the GiST index.
 
 ## 6. Technology review and alternatives
@@ -83,6 +83,8 @@ Candidates (to be verified when downloading, which needs your approval before it
   - In one transaction it sets the hash, clears the lock and failed-attempt counters, **deletes every session of that user**, and marks the password as "must change at next login" (field `must_change_password`, expand migration).
   - One security log line: event `admin_recovery`, username, operating-system user, time. No password, hash or session id in any log. Failure (unknown user, not an admin, weak password) exits with code 1 and also logs one line.
   - Documented in the install guide; tested (locked admin, old sessions rejected, log content, no secret in output or logs).
+- **Duplicate-safe saving (correction 4):** every create request carries a client-generated `request_id` (UUID, made when the form opens and kept for retries). The server stores it on the asset with a unique index per user. If the same `request_id` arrives again, the server returns the asset already created (same status, same body) and creates nothing. The nearby-confirmation request uses the same `request_id` and **runs every check again** (session, role, field rules, inside the Kingdom, photo, nearby), never trusting the earlier answer. Edits are protected by the `version` number (409 on a second submit), and a delete is naturally repeatable. Test: send the same create five times, one with the response dropped, and count one asset.
+- **Photo and file consistency (correction 3):** see feature F2. Rule: a photo file is written under its own new unique name **before** the database commit, and the old file is never touched until the commit succeeded, so a crash or failure at any step can leave an unused file but never a missing photo. A recovery sweep removes unused files and reports missing ones.
 - **Technical and security logging:** structured JSON on standard output with request id, time, method, path, status, duration, user id and role. Security events logged: login success and failure, lockout, user created, role changed, user deactivated, password reset, 401, 403. Never logged: passwords, session ids, photos. Logs rotate through the container runtime. This is operational logging, not a business audit history.
 - **Dates:** stored as timestamps; shown as DD/MM/YYYY in Riyadh time; Arabic-Indic digits in the Arabic interface; filters by Riyadh day.
 - **Errors:** unchanged `{code, message, field?, params?, errors?}`. Message keys for removed features are deleted; one new key `msg.outside_saudi` replaces `msg.outside_province`.
@@ -98,7 +100,7 @@ Candidates (to be verified when downloading, which needs your approval before it
   4. Every approved story has at least one passing test case; traceability from requirement to story, task, test case, defect and release is complete and checked by script.
   5. Evidence is attached for each claim: test report, screenshots, logs, timings under the documented conditions.
   6. Migration verified twice: on a restored copy of release 1.2.1 data and on a clean install; restore drill passed.
-  7. Boundary selection report, dependency check and version check recorded.
+  7. Boundary source, licence and the representative test set recorded; dependency check and version check recorded.
   8. Documents for 2.0.0 are updated, and the Business Owner accepts in writing.
 
 ## 9. Dependencies and order (correction 2)
