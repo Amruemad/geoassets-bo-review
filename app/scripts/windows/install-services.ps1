@@ -4,7 +4,7 @@
     .\install-services.ps1              # install dependencies, build, migrate, (re)install and start the services
     .\install-services.ps1 -SkipBuild   # node_modules and web\dist were copied in already (offline server)
 
-  Needs: Node.js 22 LTS (>= 22.9), nssm.exe and caddy.exe on PATH (or -Nssm / -Caddy), setup-database.ps1 done.
+  Needs: Node.js 24 LTS (>= 24), nssm.exe and caddy.exe on PATH (or -Nssm / -Caddy), setup-database.ps1 done.
   Makes three things that start on boot:
     GeoAssets-API      Windows service: the Node API on port 3000 (logs: DATA_DIR\logs\api*.log)
     GeoAssets-Web      Windows service: Caddy, HTTPS on 443 and HTTP on 80, serves web\dist, proxies /api
@@ -25,7 +25,7 @@ $node = (Get-Command node.exe).Source
 $Nssm = (Get-Command $Nssm).Source
 $Caddy = (Get-Command $Caddy).Source
 $nodeVersion = [version]((& $node -v).TrimStart('v'))
-if ($nodeVersion -lt [version]'22.9.0') { throw "Node.js $nodeVersion is too old; install Node.js 22 LTS." }
+if ($nodeVersion -lt [version]'24.0.0') { throw "Node.js $nodeVersion is too old; install Node.js 24 LTS." }
 $pgService = (Get-Service 'postgresql*' | Select-Object -First 1).Name
 if (-not $pgService) { throw 'No PostgreSQL service found. Install PostgreSQL 16 first.' }
 

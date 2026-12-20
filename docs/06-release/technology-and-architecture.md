@@ -64,7 +64,7 @@ Every technology decision was made against these requirements and BO decisions, 
  Phone / PC browser ──HTTPS──► Caddy (HTTPS certificate, port 443)
                                   │
                                   ▼
-                       GeoAssets app (Node.js 22 + Fastify)
+                       GeoAssets app (Node.js 24 + Fastify)
                        ├─ serves the web pages (React) and the map SDK files
                        ├─ /api/*   the JSON API, protected by a session cookie
                        └─ /photos/ asset photos, permission-checked
@@ -103,7 +103,7 @@ Four Docker containers: `db`, `app`, `caddy`, `backup`. `.\start.ps1` starts the
 
 | Layer | Technology (version) | Why we chose it | Alternatives considered |
 |---|---|---|---|
-| Language | **TypeScript** on server and pages, **Node.js 22 LTS** | One language end to end: the map SDK is JavaScript, so the pages had to be JavaScript, and using it on the server too means shared rules and one skill set. TypeScript catches mistakes before they run. LTS means long-term security updates. | Python/Django, C#/.NET, Java/Spring: all good, but they would mean two languages and duplicated validation |
+| Language | **TypeScript** on server and pages, **Node.js 24 LTS** | One language end to end: the map SDK is JavaScript, so the pages had to be JavaScript, and using it on the server too means shared rules and one skill set. TypeScript catches mistakes before they run. LTS means long-term security updates. | Python/Django, C#/.NET, Java/Spring: all good, but they would mean two languages and duplicated validation |
 | API server | **Fastify 5** | Small and fast, with built-in request validation, file uploads (photos, CSV, ZIP) and cookie sessions. Little code to maintain. | Express (older, fewer built-ins), NestJS (heavier abstractions than this size needs) |
 | Database | **PostgreSQL 16 + PostGIS 3.4** | Free and open source, and the reference database for spatial data. It handles "is this point inside the Eastern Province / this district" (`ST_Covers`), distance in real metres for the nearby check (`geography`), repair of invalid polygons from the service (`ST_MakeValid`), and fast spatial indexes. The spike found the province polygon in the service is invalid; PostGIS repairs it. | SQL Server (licence cost, weaker spatial functions), MySQL (weaker spatial support), MongoDB (no proper geometry repair or transactions for our rules) |
 | Database access | **node-postgres (`pg`) with plain, parameterised SQL**, SQL migration files | The spatial rules are SQL by nature; an ORM would hide them and make them slower to check. Parameterised queries block SQL injection (NFR-007). | Prisma, TypeORM: convenient for simple tables, awkward for PostGIS |

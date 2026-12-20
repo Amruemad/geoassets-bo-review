@@ -3,7 +3,7 @@
 # No secrets are copied in: .env files are excluded by Dockerfile.dockerignore and arrive at run time.
 
 # ---- 1. dependencies and sources (shared by both targets) ----
-FROM node:22-bookworm-slim AS build
+FROM node:24-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY shared/package.json shared/
@@ -20,7 +20,7 @@ COPY docker/precompress.mjs docker/precompress.mjs
 RUN npm exec -w @geoassets/web -- vite build && node docker/precompress.mjs web/dist
 
 # ---- 2. the app: Fastify API, started from TypeScript with tsx ----
-FROM node:22-bookworm-slim AS app
+FROM node:24-bookworm-slim AS app
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build /app/package.json /app/package-lock.json ./

@@ -24,7 +24,7 @@ The scripts use their own Docker project, `geoassets-stack` (database on host po
 - A Windows machine that stays on, with a fixed LAN address (ask IT for a DHCP reservation, for example `192.168.1.50`) and, if possible, an internal name such as `geoassets.office.local`. Avoid names ending in `.local` if Android phones are used; a name that ends in `.lan` or your office domain is safer.
 - Docker Desktop, running.
 - The release package `geoassets-1.0.0.zip`: unzip it, for example to `D:\GeoAssets`, and work in its `app` folder. (If you use `git clone` on Windows instead, keep the file `.gitattributes`: without it Git gives the `.sh` scripts Windows line endings and the `app` and `backup` containers fail to start with `set: Illegal option -` or `bad interpreter`.)
-- Node.js 22 is **not** needed to run the system. It is needed only for the optional test-data seed (section 9).
+- Node.js 24 is **not** needed to run the system. It is needed only for the optional test-data seed (section 9).
 
 Nothing is installed system-wide by these steps.
 
@@ -143,7 +143,7 @@ To only **test** a backup without touching live data, give a scratch database na
 
 ## 9. Test data (not for the live system)
 
-`tools/seed/seed-10k.mjs` adds 10,000 sample assets (names `SEED10K-00001` and so on, no photos) spread over the districts of the Eastern Province, for speed tests. Needs Node.js 22, `npm install` in `app`, the boundaries loaded and one administrator. From `app`:
+`tools/seed/seed-10k.mjs` adds 10,000 sample assets (names `SEED10K-00001` and so on, no photos) spread over the districts of the Eastern Province, for speed tests. Needs Node.js 24, `npm install` in `app`, the boundaries loaded and one administrator. From `app`:
 
 ```bash
 npm run seed:10k          # adds them (running it again replaces the earlier seed)

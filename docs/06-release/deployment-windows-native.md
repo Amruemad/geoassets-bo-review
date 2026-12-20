@@ -17,7 +17,7 @@ containers (see section 2). This plan installs the same four parts directly on W
 | Docker container | Native Windows replacement | Starts on boot as |
 |---|---|---|
 | `db` (postgis/postgis:16-3.4) | PostgreSQL 16 + PostGIS 3.4 (official Windows installer) | Windows service `postgresql-x64-16` |
-| `app` (node:22, `app-start.sh`) | Node.js 22 LTS running the same server code | Windows service `GeoAssets-API` (via NSSM) |
+| `app` (node:24, `app-start.sh`) | Node.js 24 LTS running the same server code | Windows service `GeoAssets-API` (via NSSM) |
 | `caddy` (caddy:2, `Caddyfile`) | Caddy 2 for Windows, same rules | Windows service `GeoAssets-Web` (via NSSM) |
 | `backup` (`backup.sh`) | `backup.ps1`, same backup format | Scheduled task `GeoAssets-Backup` |
 
@@ -55,7 +55,7 @@ Use one path per server, never both at once (both want ports 80 and 443).
 | Windows Server | 2019, 2022 or 2025 | has `tar.exe` (backups) and PowerShell 5.1 | |
 | PostgreSQL | **16.x** (latest 16 minor) | the Docker image is `postgis/postgis:16-3.4`; backups use `pg_dump` 16 | EDB installer from postgresql.org |
 | PostGIS | **3.4** bundle for PostgreSQL 16 | same as the Docker image | Stack Builder (comes with the installer): *Spatial Extensions* |
-| Node.js | **22 LTS** (>= 22.9) | `app/package.json` engines; the image is `node:22` | nodejs.org, Windows x64 MSI |
+| Node.js | **24 LTS** (>= 24) | `app/package.json` engines; the image is `node:24` | nodejs.org, Windows x64 MSI |
 | Caddy | **2.x** Windows amd64 | the image is `caddy:2` | caddyserver.com/download or the GitHub release zip; put `caddy.exe` in `C:\Tools` |
 | NSSM | 2.24 | runs Node and Caddy as Windows services | nssm.cc; put `win64\nssm.exe` in `C:\Tools` |
 
@@ -156,7 +156,7 @@ npm run db:load-boundaries
 (the boundaries need the internet to reach the BO's map service; the app works without them and the command can be
 run again later, as with `start.ps1`).
 
-**Offline server** (no internet for `npm ci`): build on a Windows x64 PC with Node 22 (`npm ci`, then the build steps
+**Offline server** (no internet for `npm ci`): build on a Windows x64 PC with Node 24 (`npm ci`, then the build steps
 above), copy the whole `app` folder **with** `node_modules` and `web\dist`, and run `.\install-services.ps1 -SkipBuild`.
 Build on Windows x64: `argon2` and `sharp` carry native files for the platform they were installed on.
 

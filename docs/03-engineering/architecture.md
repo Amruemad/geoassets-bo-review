@@ -20,7 +20,7 @@
 
 | Layer | Choice | Why |
 |---|---|---|
-| Language | **TypeScript** on both sides, Node.js 22 LTS | One language for the API, the pages and the shared validation rules. The ArcGIS SDK is JavaScript. Node is already installed. |
+| Language | **TypeScript** on both sides, Node.js 24 LTS | One language for the API, the pages and the shared validation rules. The ArcGIS SDK is JavaScript. Node is already installed. |
 | API server | **Fastify 5** | Small and fast, with built-in schema validation, multipart uploads and cookie sessions. |
 | Database | **PostgreSQL 16 + PostGIS 3.4** (`postgis/postgis:16-3.4` image) | D-020. Geography distance, `ST_Covers`, `ST_MakeValid` and GiST indexes cover every spatial rule. |
 | DB access | **`pg` (node-postgres) with plain parameterized SQL** and SQL migration files | The spatial queries are SQL anyway, and an ORM would hide them. Parameterized queries are required (NFR-007). |
@@ -40,7 +40,7 @@
  Phone / PC browser ──HTTPS──► Caddy (443, tls internal)
                                   │
                                   ▼
-                       GeoAssets app (Node 22, Fastify)
+                       GeoAssets app (Node 24, Fastify)
                        ├─ serves the built React pages and @arcgis/core assets
                        ├─ /api/*  JSON API (session cookie)
                        └─ /photos/* (permission-checked)

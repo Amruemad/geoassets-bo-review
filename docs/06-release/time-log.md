@@ -12,6 +12,6 @@ Note: start and end are the clock times of the first and last command of the ste
 | 2026-12-15 | C3: Engineering Planning drafts (project, feature, task specs, method changes) | Lead (Sonnet 5.5) | 13:02:00 | 13:03:45 | 1 min 45 s between first and last command | not separable | n/a | — | context ~300k | 0 |
 | 2026-12-16 | C3b: apply 8 BO corrections, version check, skills and records | Lead (Sonnet 5.5) | 13:46 | 13:51 | ~5 min | not separable | 4 web searches | n/a | n/a | 0 |
 | 2026-12-16 | C3c: apply BO points 1-4 (photos, category duplicates, simplified boundary, method consistency), fix two missing paragraphs | Lead (Sonnet 5.5) | 14:25 | 14:35 | ~10 min | not separable | n/a | n/a | n/a | 1 omission of mine corrected (two paragraphs of the project specification were not saved the first time; found by search) |
-| 2026-12-20 | V2-T0 environment: Docker Desktop start, Node 24 install, image pull | Lead | 15:21 | in progress | | | | | | |
-| 2026-12-20 | V2-T0 safety net, Node 24, versions (TASK-034-T0) | Developer agent (Sonnet) | 15:24 | (running) | | | | | | |
-
+| 2026-12-20 | V2-T0 environment: Docker Desktop start, Node 24 install, image pull | Lead | 15:21 | ~15:40 | ~19 min | ~3 min | waits for installs, Docker start (first start failed) and image pull (one TLS timeout, retried) | n/a | n/a | Docker Desktop had to be started twice |
+| 2026-12-20 | V2-T0 safety net, Node 24, versions (TASK-034-T0) | Developer agent (Sonnet) | 15:23 | 15:49 | 26 min (agent reports 24 min 55 s) | ~25 min | included (baseline tests, Node 24 tests, builds, drills) | n/a | 98,808 subagent tokens, 43 tool calls | 1 false-pass bug in own drill, fixed by the agent |
+| 2026-12-20 | V2-T0 Lead review: re-ran drill, failure drill, duplicates, lint, build, full tests on Node 24 | Lead (Sonnet 5.5) | 15:46 | 15:53 | 7 min | ~2 min | ~5 min (tests) | n/a | n/a | 1 doc line fixed |

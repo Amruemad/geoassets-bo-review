@@ -9,7 +9,7 @@
     "web"
   ],
   "engines": {
-    "node": ">=22.9.0"
+    "node": ">=24.0.0"
   },
   "scripts": {
     "build": "npm run build --workspaces --if-present",
@@ -17,6 +17,9 @@
     "lint": "eslint .",
     "dev:server": "npm run dev -w @geoassets/server",
     "dev:web": "npm run dev -w @geoassets/web",
+    "backup": "node scripts/safety-net.mjs backup",
+    "restore-drill": "node scripts/safety-net.mjs restore-drill",
+    "categories:duplicates": "npm run categories:duplicates -w @geoassets/server",
     "db:migrate": "npm run db:migrate -w @geoassets/server",
     "db:load-boundaries": "npm run db:load-boundaries -w @geoassets/server",
     "db:reset:test": "npm run db:reset:test -w @geoassets/server",
@@ -28,7 +31,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
-    "@types/node": "^22.19.0",
+    "@types/node": "^24.0.0",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^5.0.0",

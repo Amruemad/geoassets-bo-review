@@ -23,7 +23,7 @@ Most Windows Servers can't run our Linux Docker images. Check first on the serve
 docker info --format '{{.OSType}}'   # "linux" → use start.ps1 above; anything else or an error → native path below
 ```
 
-The native path installs PostgreSQL 16 + PostGIS 3.4, Node.js 22, Caddy 2 and NSSM once, then, as Administrator:
+The native path installs PostgreSQL 16 + PostGIS 3.4, Node.js 24, Caddy 2 and NSSM once, then, as Administrator:
 
 ```powershell
 cd app\scripts\windows

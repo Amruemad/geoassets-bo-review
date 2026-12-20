@@ -6,7 +6,7 @@ Architecture: `docs/03-engineering/architecture.md`. Database: `docker compose` 
 ## Prerequisites
 
 - Docker Desktop (running).
-- Node.js 22.9 or later (`node -v`).
+- Node.js 24 LTS or later (`node -v`).
 
 Nothing is installed system-wide: npm packages stay in `app/node_modules`.
 
