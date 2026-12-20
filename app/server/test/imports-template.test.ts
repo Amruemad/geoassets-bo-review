@@ -51,7 +51,7 @@ function zipText(buf: Buffer): Promise<string> {
 
 describe('Excel template (US-033)', () => {
   it('AC1 is an .xlsx whose data sheet has the header and 3 sample rows, one with a photo file name', async () => {
-    const { wb, res } = await load(w.c.de);
+    const { wb, res } = await load(w.c.admin2);
     expect(res.headers['content-type']).toBe('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     expect(String(res.headers['content-disposition'])).toContain('attachment');
     const ws = wb.worksheets[0]!;
@@ -62,7 +62,7 @@ describe('Excel template (US-033)', () => {
   });
 
   it('AC2 has a drop-down of the category names and of the 3 statuses, and no newer functions', async () => {
-    const { wb, bytes } = await load(w.c.de);
+    const { wb, bytes } = await load(w.c.admin2);
     const ws = wb.worksheets[0]!;
     const validations = Object.entries((ws as unknown as { dataValidations: { model: Record<string, { type: string; formulae: string[] }> } }).dataValidations.model);
     const category = validations.find(([range]) => range.startsWith('B2'))!;
@@ -79,12 +79,12 @@ describe('Excel template (US-033)', () => {
 
   it('AC3 lists a category that was added today', async () => {
     await addCategory('T9 Waste bins', 10);
-    const { wb } = await load(w.c.de);
+    const { wb } = await load(w.c.admin2);
     expect(wb.getWorksheet('Lists')!.getColumn(1).values.map(String)).toContain('ت T9 Waste bins');
   });
 
   it('AC4 explains the rules in Arabic and in English on the instructions sheet', async () => {
-    const { wb } = await load(w.c.de);
+    const { wb } = await load(w.c.admin2);
     const text = wb.worksheets[1]!.getSheetValues().flat().map((v) => String(v ?? '')).join('\n');
     expect(text).toMatch(/[ء-ي]/);
     expect(text).toContain('Eastern Province');
@@ -96,31 +96,31 @@ describe('Excel template (US-033)', () => {
   });
 
   it('AC5 (automatic part) the sample rows saved as CSV import as 3 saved rows with the named sample photo', async () => {
-    const { wb } = await load(w.c.de);
+    const { wb } = await load(w.c.admin2);
     const ws = wb.worksheets[0]!;
     const rows: string[][] = [];
     ws.eachRow((r) => rows.push(HEADER.map((_, i) => String(r.getCell(i + 1).value ?? ''))));
     const named = rows.find((r, i) => i > 0 && r[6] !== '')![6]!;
     const report = await runImport(w.t.app, {
-      cookie: w.c.de, csv: Buffer.from(toCsv(rows), 'utf8'), photos: [{ name: named, data: await jpeg(), type: 'image/jpeg' }],
+      cookie: w.c.admin2, csv: Buffer.from(toCsv(rows), 'utf8'), photos: [{ name: named, data: await jpeg(), type: 'image/jpeg' }],
     });
     expect(report.counts).toMatchObject({ saved: 3, rejected: 0, duplicate: 0 });
     expect((await savedAssets()).filter((a) => a.photos === '1')).toHaveLength(1);
     expect(parse(toCsv(rows))).toHaveLength(4);
   });
 
-  it('AC6 a Viewer gets 403 and a logged-out request gets 401; a Data Entry user and an administrator get the file', async () => {
+  it('AC6 a Viewer gets 403 and a logged-out request gets 401; an administrator gets the file', async () => {
     expect((await fetchTemplate(w.c.viewer)).statusCode).toBe(403);
     expect((await fetchTemplate(undefined)).statusCode).toBe(401);
     expect((await fetchTemplate(w.c.admin)).statusCode).toBe(200);
-    expect((await inject(w.t.app, 'POST', '/api/imports/template.xlsx', w.c.de, undefined)).status).toBe(405);
+    expect((await inject(w.t.app, 'POST', '/api/imports/template.xlsx', w.c.admin2, undefined)).status).toBe(405);
   });
 });
 
 describe('Excel template in English', () => {
   it('lists the English category and status names for an English user', async () => {
-    await owner.query("UPDATE app_user SET language = 'en' WHERE id = $1", [w.de.id]);
-    const { wb } = await load(w.c.de);
+    await owner.query("UPDATE app_user SET language = 'en' WHERE id = $1", [w.admin2.id]);
+    const { wb } = await load(w.c.admin2);
     const lists = wb.getWorksheet('Lists')!;
     expect(lists.getColumn(1).values.map(String)).toEqual(expect.arrayContaining(['Trees', 'Street lights']));
     expect(lists.getColumn(2).values.map(String)).toEqual(expect.arrayContaining(['Good condition', 'Needs maintenance', 'Out of service']));

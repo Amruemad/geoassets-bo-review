@@ -98,7 +98,7 @@ export const PASSWORD = 'Field2026';
 
 // Test users all start with "t_" so cleanup never touches anyone else's rows.
 export async function createUser(
-  fields: { role?: 'admin' | 'data_entry' | 'viewer'; active?: boolean; language?: 'ar' | 'en'; password?: string; name?: string } = {},
+  fields: { role?: 'admin' | 'viewer'; active?: boolean; language?: 'ar' | 'en'; password?: string; name?: string } = {},
 ): Promise<FixtureUser> {
   const username = `t_${Date.now().toString(36)}_${(counter++).toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
   const password = fields.password ?? PASSWORD;
@@ -107,7 +107,7 @@ export async function createUser(
     [
       username,
       fields.name ?? `Name ${username}`,
-      fields.role ?? 'data_entry',
+      fields.role ?? 'viewer',
       await hashPassword(password),
       fields.active ?? true,
       fields.language ?? 'ar',
@@ -137,21 +137,4 @@ export async function keepOnlyTheseAdminsActive(ids: number[]): Promise<void> {
 export async function sessionCount(userId: number): Promise<number> {
   const { rows } = await owner.query<{ n: string }>('SELECT count(*) AS n FROM session WHERE user_id = $1', [userId]);
   return Number(rows[0]!.n);
-}
-
-/** Inserts a district boundary and returns its id (the boundary loader is TASK-008a). */
-export async function createDistrict(code: string, nameAr: string, nameEn: string | null): Promise<number> {
-  const { rows } = await owner.query<{ id: string }>(
-    `INSERT INTO boundary (layer, muni_code, code, name_ar, name_en, geom)
-     VALUES ('district', 't_muni', $1, $2, $3, ST_Multi(ST_MakeEnvelope(50.0, 26.0, 50.1, 26.1, 4326)))
-     ON CONFLICT (layer, muni_code, code) DO UPDATE SET name_ar = EXCLUDED.name_ar
-     RETURNING id`,
-    [code, nameAr, nameEn],
-  );
-  return Number(rows[0]!.id);
-}
-
-export async function removeTestDistricts(): Promise<void> {
-  await owner.query("DELETE FROM user_district WHERE boundary_id IN (SELECT id FROM boundary WHERE muni_code = 't_muni')");
-  await owner.query("DELETE FROM boundary WHERE muni_code = 't_muni'");
 }

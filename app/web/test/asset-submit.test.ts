@@ -40,9 +40,10 @@ describe('what a refusal means for the page', () => {
   it('422 outside the Eastern Province is its own banner (US-011)', () => {
     expect(interpretFailure(422, { code: 'msg.outside_province', field: 'location' })).toEqual({ kind: 'outside' });
   });
-  it('403 geofence names the districts', () => {
-    expect(interpretFailure(403, { code: 'msg.geofence_blocked', params: { districts: 'العليا' } })).toEqual({ kind: 'geofence', params: { districts: 'العليا' } });
+  it('a 403 is a plain failure, not a special case', () => {
+    expect(interpretFailure(403, { code: 'msg.forbidden' })).toEqual({ kind: 'failed' });
   });
+
   it('503 boundaries unavailable', () => {
     expect(interpretFailure(503, { code: 'msg.boundaries_unavailable' })).toEqual({ kind: 'nobound' });
   });

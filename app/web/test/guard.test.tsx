@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { ADMIN, DE, VIEWER, installApi, loggedOut, me, renderApp, useLang } from './helpers';
+import { ADMIN, VIEWER, installApi, loggedOut, me, renderApp, useLang } from './helpers';
 
 beforeEach(async () => {
   window.localStorage.clear();
@@ -20,8 +20,8 @@ describe('route guards (role-permissions)', () => {
     expect(screen.queryByTestId('add-user')).toBeNull();
   });
 
-  it('Data Entry typing /dashboard or /users sees the no-permission page', async () => {
-    installApi(me(DE));
+  it('Viewer typing /dashboard sees the no-permission page until the dashboard task opens it to viewers', async () => {
+    installApi(me(VIEWER));
     renderApp('/dashboard');
     expect(await screen.findByTestId('forbidden')).toBeTruthy();
   });
@@ -48,13 +48,13 @@ describe('route guards (role-permissions)', () => {
   });
 
   it('a 403 from the API shows the no-permission page', async () => {
-    installApi({ ...me(DE), 'GET /api/categories': () => ({ status: 403, json: { code: 'msg.forbidden', message: 'x' } }) });
+    installApi({ ...me(ADMIN), 'GET /api/categories': () => ({ status: 403, json: { code: 'msg.forbidden', message: 'x' } }) });
     renderApp('/categories');
     expect(await screen.findByTestId('forbidden')).toBeTruthy();
   });
 
   it('a 401 from the API sends the user to login', async () => {
-    installApi({ ...me(DE), 'GET /api/categories': () => ({ status: 401, json: { code: 'msg.unauthorized', message: 'x' } }) });
+    installApi({ ...me(ADMIN), 'GET /api/categories': () => ({ status: 401, json: { code: 'msg.unauthorized', message: 'x' } }) });
     renderApp('/categories');
     expect(await screen.findByTestId('login-form')).toBeTruthy();
   });
@@ -68,14 +68,6 @@ describe('menu by role (a Viewer never sees admin items, US-003 AC6)', () => {
     expect(menuLabels()).toEqual(['Map', 'Assets']);
     expect(screen.queryByTestId('more')).toBeNull();
     expect(screen.queryByTestId('add-asset')).toBeNull();
-  });
-
-  it('Data Entry: adds Import and Categories and Add asset', async () => {
-    installApi(me(DE));
-    renderApp('/map');
-    await waitFor(() => expect(screen.getAllByTestId('menu-item').length).toBeGreaterThan(0));
-    expect(menuLabels()).toEqual(['Map', 'Assets', 'Import', 'Categories']);
-    expect(screen.getByTestId('add-asset')).toBeTruthy();
   });
 
   it('Admin: every section', async () => {

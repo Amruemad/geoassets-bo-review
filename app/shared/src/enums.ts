@@ -8,7 +8,6 @@ export const STATUS = {
 // D-003 and role-permissions: one role per user.
 export const ROLE = {
   admin: 'admin',
-  data_entry: 'data_entry',
   viewer: 'viewer',
 } as const;
 

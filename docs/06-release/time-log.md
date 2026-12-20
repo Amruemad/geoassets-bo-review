@@ -15,3 +15,6 @@ Note: start and end are the clock times of the first and last command of the ste
 | 2026-12-20 | V2-T0 environment: Docker Desktop start, Node 24 install, image pull | Lead | 15:21 | ~15:40 | ~19 min | ~3 min | waits for installs, Docker start (first start failed) and image pull (one TLS timeout, retried) | n/a | n/a | Docker Desktop had to be started twice |
 | 2026-12-20 | V2-T0 safety net, Node 24, versions (TASK-034-T0) | Developer agent (Sonnet) | 15:23 | 15:49 | 26 min (agent reports 24 min 55 s) | ~25 min | included (baseline tests, Node 24 tests, builds, drills) | n/a | 98,808 subagent tokens, 43 tool calls | 1 false-pass bug in own drill, fixed by the agent |
 | 2026-12-20 | V2-T0 Lead review: re-ran drill, failure drill, duplicates, lint, build, full tests on Node 24 | Lead (Sonnet 5.5) | 15:46 | 15:53 | 7 min | ~2 min | ~5 min (tests) | n/a | n/a | 1 doc line fixed |
+| 2026-12-20 | V2-T1 roles and users (TASK-034-T1) | Developer agent (Sonnet) | 15:52 | 16:26 | 34 min (agent reports 34 min 17 s) | ~29 min | included (backup, drill, migration, three suites) | n/a | 296,639 subagent tokens, 123 tool calls | 1 failing run fixed by the agent |
+| 2026-12-20 | V2-T1 Lead review: grep, lint, build, full suite, migration read | Lead (Sonnet 5.5) | 16:27 | 16:31 | 4 min | ~1 min | ~3 min (tests) | n/a | n/a | 0 |
+

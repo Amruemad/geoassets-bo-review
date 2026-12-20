@@ -2,9 +2,6 @@ import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 're
 import { Icon } from '../components/Icon';
 import type { Lang } from '../i18n';
 import { startView } from './coords';
-import type { UserDistrict } from '../districts';
-import { BOUNDARY_LAYERS, BOUNDARY_SERVICE, labelExpression } from './sdk';
-import { readTokens } from './symbols';
 import { getPosition } from './geolocation';
 import { loadSdk, type Sdk } from './sdk';
 import type MapViewType from '@arcgis/core/views/MapView.js';
@@ -27,26 +24,12 @@ interface Props {
   onPick: (lat: number, lng: number) => void;
   /** The GPS accuracy ring under the pin. */
   accuracy?: boolean;
-  /** A geofenced Data Entry user's own districts, outlined with their names (US-041, FR-047). */
-  districts?: readonly UserDistrict[];
-}
-
-// `(MUNICIPALITY_NAME = 105 AND DISTRICT_NAME = 230) OR …` for the BO map service's district layer. Both codes are
-// integers there; anything else is left out, so no text from the database ever reaches the query.
-export function districtWhere(districts: readonly UserDistrict[] | undefined): string | null {
-  const parts = (districts ?? [])
-    .filter((d) => d.code !== undefined && /^\d{1,9}$/.test(d.code) && (d.muni_code == null || /^\d{1,9}$/.test(d.muni_code)))
-    .map((d) => (d.muni_code ? `(MUNICIPALITY_NAME = ${d.muni_code} AND DISTRICT_NAME = ${d.code})` : `(DISTRICT_NAME = ${d.code})`));
-  return parts.length ? parts.join(' OR ') : null;
 }
 
 // The location picker (D-079): a fixed centre pin and a map that moves under it. Panning, zooming or tapping the map
 // puts the pin on that point; typed coordinates and Use my location call setCenter. The pin is page markup, so it
 // never mirrors, and the map is never mirrored (direction: ltr on the container).
-export const PickerMap = forwardRef<PickerHandle, Props>(function PickerMap({ lat, lng, lang, label, padding, onPick, accuracy, districts }, ref) {
-  const where = districtWhere(districts);
-  const whereRef = useRef(where);
-  whereRef.current = where;
+export const PickerMap = forwardRef<PickerHandle, Props>(function PickerMap({ lat, lng, lang, label, padding, onPick, accuracy }, ref) {
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<MapViewType | null>(null);
   const sdk = useRef<Sdk | null>(null);
@@ -94,39 +77,6 @@ export const PickerMap = forwardRef<PickerHandle, Props>(function PickerMap({ la
           }).catch(() => undefined);
         }
         v.ui.add(new s.Attribution({ view: v }), 'bottom-trailing');
-        // US-041: the user's own districts from the BO map service, outlined in the accent colour with their names. If the
-        // service fails the picker still works (the save rule is on the server).
-        if (whereRef.current) {
-          const tk = readTokens();
-          const own = new s.FeatureLayer({
-            url: `${BOUNDARY_SERVICE}/${BOUNDARY_LAYERS.district.id}`,
-            definitionExpression: whereRef.current,
-            outFields: ['*'],
-            minScale: 0,
-            maxScale: 0,
-            listMode: 'hide',
-            popupEnabled: false,
-            // White outline and a light veil: it reads on dark imagery and on sand alike.
-            renderer: { type: 'simple', symbol: { type: 'simple-fill', color: [255, 255, 255, 0.14], outline: { color: [255, 255, 255, 0.95], width: 3 } } },
-            labelingInfo: [
-              {
-                labelExpressionInfo: { expression: labelExpression('district', lang) },
-                symbol: { type: 'text', color: tk.ink, haloColor: tk.line, haloSize: 2, font: { size: 13, weight: 'bold', family: 'Arial Unicode MS' } },
-              },
-            ] as never,
-          } as never);
-          v.map?.add(own);
-          host.current?.setAttribute('data-own-districts', String(districts?.length ?? 0));
-          // A new asset with no location yet opens on the districts, so the user starts inside their area.
-          // Waits for the view: on a phone the map opens in a sheet and has no size until the sheet is shown.
-          if (start.current.lat === null)
-            void v
-              .when()
-              .then(() => s.reactiveUtils.whenOnce(() => v.ready && v.width > 0))
-              .then(() => own.queryExtent())
-              .then((r) => (r.extent && !touched.current && !cancelled ? v.goTo(r.extent.expand(1.2), { duration: 0 }) : undefined))
-              .catch(() => undefined);
-        }
         const mark = () => void (touched.current = true);
         v.on('drag', (e) => e.action === 'start' && mark());
         v.on('mouse-wheel', mark);

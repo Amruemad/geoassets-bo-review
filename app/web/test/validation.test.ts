@@ -38,10 +38,10 @@ describe('validateCategoryForm', () => {
   });
 });
 
-const okUser = { full_name: 'Sara K', username: 'sara.k', password: 'Start2026', role: 'data_entry' as const, geofence_on: false, districts: [] as number[] };
+const okUser = { full_name: 'Sara K', username: 'sara.k', password: 'Start2026', role: 'viewer' as const };
 
 describe('validateUserForm (create)', () => {
-  it('accepts a valid Data Entry user with geofencing off', () => {
+  it('accepts a valid Viewer', () => {
     expect(validateUserForm(okUser, { creating: true }).errors).toEqual({});
   });
 
@@ -70,18 +70,10 @@ describe('validateUserForm (create)', () => {
   });
 });
 
-describe('validateUserForm (geofencing, D-030, D-049)', () => {
-  it('needs at least one district when geofencing is on for a Data Entry user', () => {
-    const { errors } = validateUserForm({ ...okUser, geofence_on: true, districts: [] }, { creating: true });
-    expect(errors.districts).toEqual({ code: 'msg.select_district' });
-  });
-
-  it('passes with a district', () => {
-    expect(validateUserForm({ ...okUser, geofence_on: true, districts: [4] }, { creating: true }).errors).toEqual({});
-  });
-
-  it('ignores geofencing for an Admin or Viewer (the section is not shown)', () => {
-    expect(validateUserForm({ ...okUser, role: 'viewer', geofence_on: true, districts: [] }, { creating: true }).errors).toEqual({});
+describe('validateUserForm (edit)', () => {
+  it('accepts an Admin, and refuses an unknown role being absent', () => {
+    expect(validateUserForm({ ...okUser, role: 'admin' }, { creating: true }).errors).toEqual({});
+    expect(validateUserForm({ ...okUser, role: null }, { creating: false }).errors.role).toEqual({ code: 'msg.required' });
   });
 
   it('does not ask for name, username or password when editing', () => {

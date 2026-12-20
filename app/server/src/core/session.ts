@@ -14,7 +14,6 @@ export interface SessionUser {
   username: string;
   full_name: string;
   role: Role;
-  geofence_on: boolean;
   language: Lang;
 }
 
@@ -57,7 +56,7 @@ export class SessionStore {
         WHERE s.sid = $1 AND u.id = s.user_id AND u.active
           AND s.created_at + $2::float8 * interval '1 minute' > now()
           AND s.last_seen_at + $3::float8 * interval '1 minute' > now()
-        RETURNING u.id, u.username, u.full_name, u.role, u.geofence_on, u.language`,
+        RETURNING u.id, u.username, u.full_name, u.role, u.language`,
       [key, this.limits.sessionMaxMinutes, this.limits.sessionIdleMinutes],
     );
     if (rows.length === 0) {

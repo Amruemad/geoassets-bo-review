@@ -226,11 +226,10 @@ export interface World {
   t: TestApp;
   fx: Fixture;
   admin: FixtureUser;
-  de: FixtureUser; // Data Entry, geofencing off
-  de2: FixtureUser; // Data Entry, geofencing on, district A only
-  de3: FixtureUser; // Data Entry, geofencing on, districts A and B
+  admin2: FixtureUser; // a second administrator
+  admin3: FixtureUser; // a third administrator
   viewer: FixtureUser;
-  c: { admin: string; de: string; de2: string; de3: string; viewer: string };
+  c: { admin: string; admin2: string; admin3: string; viewer: string };
   lights: number;
   trees: number;
   signs: number;
@@ -245,24 +244,20 @@ export async function startWorld(): Promise<{ t: TestApp; photos: ReturnType<typ
 export async function resetWorld(t: TestApp): Promise<World> {
   await cleanupAll();
   const fx = await loadGeography();
-  const [admin, de, de2, de3, viewer] = [
+  const [admin, admin2, admin3, viewer] = [
     await createUser({ role: 'admin', name: 'Admin One' }),
-    await createUser({ role: 'data_entry', name: 'De One' }),
-    await createUser({ role: 'data_entry', name: 'De Two' }),
-    await createUser({ role: 'data_entry', name: 'De Three' }),
+    await createUser({ role: 'admin', name: 'Admin Two' }),
+    await createUser({ role: 'admin', name: 'Admin Three' }),
     await createUser({ role: 'viewer', name: 'Viewer One' }),
   ];
-  await owner.query('UPDATE app_user SET geofence_on = true WHERE id = ANY($1::bigint[])', [[de2.id, de3.id]]);
-  await owner.query('INSERT INTO user_district (user_id, boundary_id) VALUES ($1, $2), ($3, $2), ($3, $4)', [de2.id, fx.districtA, de3.id, fx.districtB]);
   const c = {
     admin: await loginAs(t.app, admin),
-    de: await loginAs(t.app, de),
-    de2: await loginAs(t.app, de2),
-    de3: await loginAs(t.app, de3),
+    admin2: await loginAs(t.app, admin2),
+    admin3: await loginAs(t.app, admin3),
     viewer: await loginAs(t.app, viewer),
   };
   return {
-    t, fx, admin, de, de2, de3, viewer, c,
+    t, fx, admin, admin2, admin3, viewer, c,
     lights: await categoryId('Street lights'),
     trees: await categoryId('Trees'),
     signs: await categoryId('Guide signs'),

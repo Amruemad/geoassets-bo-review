@@ -10,10 +10,8 @@ export interface UserRow {
   id: number;
   username: string;
   full_name: string;
-  role: 'admin' | 'data_entry' | 'viewer';
+  role: 'admin' | 'viewer';
   active: boolean;
-  geofence_on: boolean;
-  districts: { id: number; name_ar: string; name_en: string | null }[];
 }
 
 export type UsersLoad = { state: 'loading' } | { state: 'error' } | { state: 'ready'; users: UserRow[] };
@@ -48,9 +46,6 @@ export function Users() {
   const location = useLocation();
   const [load, reload] = useUsers();
   const [toast, setToast] = useState(Boolean((location.state as { saved?: boolean } | null)?.saved));
-
-  const summary = (u: UserRow) =>
-    u.role !== 'data_entry' ? '—' : u.geofence_on ? t('geofence.on_n', { n: u.districts.length }) : t('geofence.off');
 
   return (
     <>
@@ -87,7 +82,7 @@ export function Users() {
                   <span className="grow">
                     <b><bdi>{u.full_name}</bdi></b>
                     <small><bdi dir="ltr">{u.username}</bdi></small>
-                    <small>{u.role === 'data_entry' ? `${t('role.data_entry')} · ${summary(u)}` : t(`role.${u.role}`)}</small>
+                    <small>{t(`role.${u.role}`)}</small>
                   </span>
                   <Status active={u.active} />
                   <Icon name="ph-caret-right" flip />
@@ -102,7 +97,6 @@ export function Users() {
                   <th>{t('user.full_name')}</th>
                   <th>{t('user.username')}</th>
                   <th>{t('user.role')}</th>
-                  <th>{t('geofencing')}</th>
                   <th>{t('user.state')}</th>
                   <th>{t('action.edit')}</th>
                 </tr>
@@ -113,7 +107,6 @@ export function Users() {
                     <td><bdi>{u.full_name}</bdi></td>
                     <td><bdi dir="ltr">{u.username}</bdi></td>
                     <td>{t(`role.${u.role}`)}</td>
-                    <td>{summary(u)}</td>
                     <td><Status active={u.active} /></td>
                     <td>
                       <button type="button" className="btn" onClick={() => navigate(`/users/${u.id}`)}>

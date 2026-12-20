@@ -22,32 +22,32 @@ const run = (cookie: string, rows: Cells[]) => runImport(w.t.app, { cookie, csv:
 describe('import a CSV and validate its rows (US-034)', () => {
   it('AC1 saves 5 valid rows with Arabic names, new asset numbers, the importer and no photo', async () => {
     const names = ['عمود ١', 'عمود ٢', 'أشجار الحديقة', 'لوحة إرشادية', 'شجرة النخيل'];
-    const report = await run(w.c.de, names.map((name, i) => base(i, { name })));
+    const report = await run(w.c.admin2, names.map((name, i) => base(i, { name })));
     expect(report.counts).toMatchObject({ saved: 5, saved_nearby: 0, duplicate: 0, rejected: 0, no_photo: 5 });
     const saved = await savedAssets();
     expect(saved.map((a) => a.name)).toEqual(names);
     expect(new Set(saved.map((a) => a.asset_no)).size).toBe(5);
     expect(saved.every((a) => a.photos === '0')).toBe(true);
     const created = await owner.query('SELECT created_by, registered_at FROM asset ORDER BY id DESC LIMIT 5');
-    expect(created.rows.every((r) => Number(r.created_by) === w.de.id)).toBe(true);
+    expect(created.rows.every((r) => Number(r.created_by) === w.admin2.id)).toBe(true);
     expect(Math.abs(Date.now() - created.rows[0].registered_at.getTime())).toBeLessThan(60_000);
   });
 
   it('AC2 reads the same file without a BOM identically', async () => {
-    const res = await runImport(w.t.app, { cookie: w.c.de, csv: utf8(csvText([base(1, { name: 'أشجار الحديقة' })]), false) });
+    const res = await runImport(w.t.app, { cookie: w.c.admin2, csv: utf8(csvText([base(1, { name: 'أشجار الحديقة' })]), false) });
     expect(res.counts.saved).toBe(1);
     expect((await savedAssets())[0]!.name).toBe('أشجار الحديقة');
   });
 
   it('AC3 reads a Windows-1256 file (Excel 2016 "CSV") character for character', async () => {
     const names = ['أشجار الحديقة', 'عمود إنارة 12', 'لوحة الإرشاد']; // Windows-1256 has no Arabic-Indic digits
-    const report = await runImport(w.t.app, { cookie: w.c.de, csv: windows1256(csvText(names.map((name, i) => base(i, { name, category: 'الأشجار' })))) });
+    const report = await runImport(w.t.app, { cookie: w.c.admin2, csv: windows1256(csvText(names.map((name, i) => base(i, { name, category: 'الأشجار' })))) });
     expect(report.counts.saved).toBe(3);
     expect((await savedAssets()).map((a) => a.name)).toEqual(names);
   });
 
   it('AC4 saves the valid rows and rejects the others with a reason each', async () => {
-    const report = await run(w.c.de, [
+    const report = await run(w.c.admin2, [
       base(1), // row 2 valid
       base(2, { name: '' }), // 3
       base(3, { category: 'Bridges' }), // 4
@@ -67,13 +67,13 @@ describe('import a CSV and validate its rows (US-034)', () => {
   });
 
   it('AC5 reads coordinates typed with Arabic-Indic digits', async () => {
-    await run(w.c.de, [base(1, { latitude: '٢٦٫٤٢٠٧', longitude: '٥٠٫٠٨٨٨' })]);
+    await run(w.c.admin2, [base(1, { latitude: '٢٦٫٤٢٠٧', longitude: '٥٠٫٠٨٨٨' })]);
     const [a] = await savedAssets();
     expect([a!.lat, a!.lng]).toEqual([26.4207, 50.0888]);
   });
 
   it('AC6 accepts the status as a label in either language or as a code, and the category in either language', async () => {
-    const report = await run(w.c.de, [
+    const report = await run(w.c.admin2, [
       base(1, { status: 'يحتاج إلى صيانة', category: 'الأشجار' }),
       base(2, { status: 'Needs maintenance', category: 'Trees' }),
       base(3, { status: 'needs_maintenance', category: 'trees' }),
@@ -86,7 +86,7 @@ describe('import a CSV and validate its rows (US-034)', () => {
   });
 
   it('refuses an overlong name and notes with a reason, and reads empty coordinates as a missing location', async () => {
-    const report = await run(w.c.de, [
+    const report = await run(w.c.admin2, [
       base(1, { name: 'x'.repeat(151) }),
       base(2, { notes: 'y'.repeat(1001) }),
       base(3, { longitude: '' }),
@@ -101,17 +101,17 @@ describe('import a CSV and validate its rows (US-034)', () => {
   });
 
   it('AC9 saves a name that looks like HTML as literal text', async () => {
-    const report = await run(w.c.de, [base(1, { name: '<img src=x onerror=alert(1)>' })]);
+    const report = await run(w.c.admin2, [base(1, { name: '<img src=x onerror=alert(1)>' })]);
     expect(report.counts.saved).toBe(1);
     expect((await savedAssets())[0]!.name).toBe('<img src=x onerror=alert(1)>');
   });
 
   it('AC10 writes a "Created by import" history entry for each saved row, with the importer', async () => {
-    await run(w.c.de, [base(1), base(2)]);
+    await run(w.c.admin2, [base(1), base(2)]);
     for (const a of await savedAssets()) {
       const h = await historyOf(Number(a.id));
       expect(h).toHaveLength(1);
-      expect(h[0]).toMatchObject({ action: 'import', user_id: String(w.de.id) });
+      expect(h[0]).toMatchObject({ action: 'import', user_id: String(w.admin2.id) });
       expect(h[0]!.changes.name).toEqual({ old: null, new: a.name });
       expect(h[0]!.nearby_confirmed).toBeNull();
     }
@@ -119,14 +119,14 @@ describe('import a CSV and validate its rows (US-034)', () => {
 
   it('a rejected row leaves no asset, no history and no photo behind', async () => {
     const before = await owner.query('SELECT (SELECT count(*) FROM asset) a, (SELECT count(*) FROM asset_history) h');
-    await run(w.c.de, [base(1, { name: '' })]);
+    await run(w.c.admin2, [base(1, { name: '' })]);
     const after = await owner.query('SELECT (SELECT count(*) FROM asset) a, (SELECT count(*) FROM asset_history) h');
     expect(after.rows[0]).toEqual(before.rows[0]);
   });
 
   it('keeps going after a rejected row and numbers rows with the header as row 1 (blank lines still count)', async () => {
     const text = csvText([base(1)]) + '\r\n\r\n' + csvText([base(2, { name: '' }), base(3)]).split('\r\n').slice(1).join('\r\n');
-    const report = await runImport(w.t.app, { cookie: w.c.de, csv: text });
+    const report = await runImport(w.t.app, { cookie: w.c.admin2, csv: text });
     expect(report.counts).toMatchObject({ saved: 2, rejected: 1 });
     expect(reasons(report)).toEqual(['4:import.name_required']);
   });
@@ -134,7 +134,7 @@ describe('import a CSV and validate its rows (US-034)', () => {
 
 describe('whole-file refusals (US-034 AC7, AC8)', () => {
   const refuse = async (csv: Buffer | string | null, reason: string, status = 422) => {
-    const res = await postImport(w.t.app, { cookie: w.c.de, csv });
+    const res = await postImport(w.t.app, { cookie: w.c.admin2, csv });
     expect(res.status, res.raw).toBe(status);
     expect(res.body.code).toBe('msg.import_file_invalid');
     expect(res.body.errors[0].code).toBe(reason);
@@ -154,8 +154,8 @@ describe('whole-file refusals (US-034 AC7, AC8)', () => {
   it('refuses a request with no CSV file', () => refuse(null, 'msg.import_reason_no_csv'));
 
   it('writes the refusal in the language of the user', async () => {
-    await owner.query("UPDATE app_user SET language = 'en' WHERE id = $1", [w.de.id]);
-    const res = await postImport(w.t.app, { cookie: w.c.de, csv: 'name;category' });
+    await owner.query("UPDATE app_user SET language = 'en' WHERE id = $1", [w.admin2.id]);
+    const res = await postImport(w.t.app, { cookie: w.c.admin2, csv: 'name;category' });
     expect(res.body.message).toMatch(/can't be imported/i);
     expect(res.body.errors[0].message).toMatch(/Comma delimited/);
   });
@@ -164,7 +164,7 @@ describe('whole-file refusals (US-034 AC7, AC8)', () => {
     const { multipart } = await import('./assets-helpers');
     const { payload, contentType } = multipart({}, [{ name: 'a.csv', data: Buffer.from(csvText([base(1), base(2)])), type: 'text/csv', field: 'csv' }]);
     const { inject } = await import('./assets-helpers');
-    const res = await inject(w.t.app, 'POST', '/api/imports', w.c.de, payload.subarray(0, payload.length - 40), contentType);
+    const res = await inject(w.t.app, 'POST', '/api/imports', w.c.admin2, payload.subarray(0, payload.length - 40), contentType);
     expect(res.status).toBe(400);
     expect(res.body.code).toBe('msg.upload_failed');
     expect(await savedAssets()).toHaveLength(0);
@@ -179,7 +179,7 @@ describe('exact duplicates are skipped and near rows flagged (US-035)', () => {
   });
   // The report lists only the rows that need a look, so a plain saved row has no entry: it shows as { result: 'saved' }.
   const one = async (row: Cells): Promise<Partial<Report['rows'][number]>> => {
-    const report = await run(w.c.de, [row]);
+    const report = await run(w.c.admin2, [row]);
     return report.rows[0] ?? { result: report.counts.saved === 1 ? 'saved' : 'none' };
   };
 
@@ -215,7 +215,7 @@ describe('exact duplicates are skipped and near rows flagged (US-035)', () => {
   });
 
   it('AC6 saves a different name about 3 m away and flags it nearby; the history does not claim a confirmation', async () => {
-    const report = await run(w.c.de, [{ ...lightsAtP, name: 'Street light B', latitude: String(PT.n03.lat) }]);
+    const report = await run(w.c.admin2, [{ ...lightsAtP, name: 'Street light B', latitude: String(PT.n03.lat) }]);
     expect(report.counts).toMatchObject({ saved: 0, saved_nearby: 1 });
     const mine = (await savedAssets()).find((a) => a.name === 'Street light B')!;
     expect((await historyOf(Number(mine.id)))[0]!.nearby_confirmed).toBeNull();
@@ -232,14 +232,14 @@ describe('exact duplicates are skipped and near rows flagged (US-035)', () => {
 
   it('AC9 reports a repeated row of the same file as a duplicate of the asset made from the first', async () => {
     const fresh = { name: 'New light', category: 'Street lights', status: 'good', latitude: String(PT.inB.lat), longitude: String(PT.inB.lng) };
-    const report = await run(w.c.de, [fresh, fresh]);
+    const report = await run(w.c.admin2, [fresh, fresh]);
     const first = (await savedAssets()).find((a) => a.name === 'New light')!;
     expect(report.counts).toMatchObject({ saved: 1, duplicate: 1 });
     expect(report.rows[0]).toMatchObject({ row: 3, result: 'duplicate', asset_no: first.asset_no });
   });
 
   it('AC10 flags a row about 3 m from an earlier row of the same file', async () => {
-    const report = await run(w.c.de, [
+    const report = await run(w.c.admin2, [
       { name: 'Tree 1', category: 'Trees', status: 'good', latitude: '26.4', longitude: '50.12' },
       { name: 'Tree 2', category: 'Trees', status: 'good', latitude: '26.400027', longitude: '50.12' },
     ]);
@@ -260,7 +260,7 @@ describe('exact duplicates are skipped and near rows flagged (US-035)', () => {
   });
 });
 
-describe('geofencing applies to every row (US-040)', () => {
+describe('no geofence on import rows (V2-T1; US-040 is removed with the import in V2-T2)', () => {
   const rows = (): Cells[] => [
     { name: 'B-OL', category: 'Trees', status: 'good', latitude: '26.40', longitude: '50.06' },
     { name: 'P', category: 'Trees', status: 'good', latitude: String(PT.p.lat), longitude: String(PT.p.lng) },
@@ -268,42 +268,26 @@ describe('geofencing applies to every row (US-040)', () => {
     { name: 'Al Khobar', category: 'Trees', status: 'good', latitude: String(PT.khobar.lat), longitude: String(PT.khobar.lng) },
   ];
 
-  it('AC1 saves 3 rows for a geofenced user and rejects the one outside the districts', async () => {
-    const report = await run(w.c.de2, rows());
-    expect(report.counts).toMatchObject({ saved: 3, rejected: 1 });
-    expect(report.rows[0]).toMatchObject({ row: 5, reason_code: 'import.outside_districts' });
-    expect(report.rows[0]!.reason).toContain('العليا');
+  it('saves all 4 rows, including the one outside every district, for any administrator', async () => {
+    expect((await run(w.c.admin3, rows())).counts.saved).toBe(4);
+    expect((await run(w.c.admin, rows().map((r) => ({ ...r, name: `${r.name} 2`, latitude: String(Number(r.latitude) + 0.01) })))).counts.saved).toBe(4);
   });
 
-  it('AC2 saves all 4 for an administrator', async () => {
-    expect((await run(w.c.admin, rows())).counts.saved).toBe(4);
-  });
-
-  it('AC3 reports a Riyadh row as outside the province, not the districts', async () => {
-    const report = await run(w.c.de2, [{ ...rows()[0]!, latitude: String(PT.riyadh.lat), longitude: String(PT.riyadh.lng) }]);
+  it('reports a Riyadh row as outside the province', async () => {
+    const report = await run(w.c.admin3, [{ ...rows()[0]!, latitude: String(PT.riyadh.lat), longitude: String(PT.riyadh.lng) }]);
     expect(report.rows[0]!.reason_code).toBe('import.outside_province');
   });
 
-  it('a user with two districts can import into both; geofencing off works anywhere', async () => {
-    const both = await run(w.c.de3, [rows()[1]!, { ...rows()[1]!, name: 'in B', latitude: String(PT.inB.lat), longitude: String(PT.inB.lng) }]);
-    expect(both.counts.saved).toBe(2);
-    expect((await run(w.c.de, [rows()[3]!])).counts.saved).toBe(1);
-  });
-
-  it('refuses the whole import with 503 when a geofenced user imports and no district is loaded', async () => {
-    await owner.query("DELETE FROM user_district WHERE boundary_id IN (SELECT id FROM boundary WHERE layer = 'district')");
+  it('still imports when no district boundary is loaded', async () => {
     await owner.query("DELETE FROM boundary WHERE layer = 'district'");
-    const res = await postImport(w.t.app, { cookie: w.c.de2, csv: csvText([base(1)]) });
-    expect(res.status).toBe(503);
-    expect(res.body.code).toBe('msg.boundaries_unavailable');
-    expect(await savedAssets()).toHaveLength(0);
+    expect((await run(w.c.admin3, [base(1)])).counts.saved).toBe(1);
   });
 });
 
 describe('the report counts', () => {
   it('US-050 AC1 shows saved, saved nearby, duplicate and rejected and lists only the non-plain rows', async () => {
     await seedAsset(w.admin.id, { name: 'Tree 1', category_id: w.trees, point: { lat: 26.4, lng: 50.12 } });
-    const report = await run(w.c.de, [
+    const report = await run(w.c.admin2, [
       { name: 'T a', category: 'Trees', status: 'good', ...spot(1) },
       { name: 'T b', category: 'Trees', status: 'good', ...spot(2) },
       { name: 'T c', category: 'Trees', status: 'good', ...spot(3) },
@@ -318,8 +302,8 @@ describe('the report counts', () => {
   });
 
   it('writes reasons in the user language', async () => {
-    await owner.query("UPDATE app_user SET language = 'en' WHERE id = $1", [w.de.id]);
-    const report = await run(w.c.de, [base(1, { name: '' })]);
+    await owner.query("UPDATE app_user SET language = 'en' WHERE id = $1", [w.admin2.id]);
+    const report = await run(w.c.admin2, [base(1, { name: '' })]);
     expect(report.rows[0]!.reason).toBe('The name is required.');
     expect(report.rows[0]!.reason_code).toBe('import.name_required');
   });

@@ -44,7 +44,6 @@ export type Failure =
   | { kind: 'nearby'; nearby: Nearby[] }
   | { kind: 'conflict' }
   | { kind: 'outside' }
-  | { kind: 'geofence'; params?: Record<string, string | number> }
   | { kind: 'nobound' }
   | { kind: 'fields'; errors: FieldErrors<AssetField> }
   | { kind: 'failed' };
@@ -56,7 +55,6 @@ export function interpretFailure(status: number, body: Record<string, unknown>):
   if (status === 409 && code === 'msg.nearby_warning') return { kind: 'nearby', nearby: (body.nearby as Nearby[]) ?? [] };
   if (status === 409 && code === 'msg.edit_conflict') return { kind: 'conflict' };
   if (code === 'msg.outside_province') return { kind: 'outside' };
-  if (status === 403 && code === 'msg.geofence_blocked') return { kind: 'geofence', params: body.params as Record<string, string | number> | undefined };
   if (status === 503 && code === 'msg.boundaries_unavailable') return { kind: 'nobound' };
   if (status === 422) {
     const list = Array.isArray(body.errors) ? (body.errors as { field: string; code: string; params?: Record<string, number> }[]) : body.field ? [{ field: String(body.field), code }] : [];

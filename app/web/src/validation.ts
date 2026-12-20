@@ -46,8 +46,6 @@ export interface UserForm {
   username: string;
   password: string;
   role: Role | null;
-  geofence_on: boolean;
-  districts: number[];
 }
 
 export const isValidPassword = (p: string): boolean => p.length >= 8 && p.length <= 200 && /\p{L}/u.test(p) && /\p{Nd}/u.test(p);
@@ -55,8 +53,8 @@ export const isValidPassword = (p: string): boolean => p.length >= 8 && p.length
 export function validateUserForm(
   form: UserForm,
   { creating }: { creating: boolean },
-): { errors: FieldErrors<'full_name' | 'username' | 'password' | 'role' | 'districts'> } {
-  const errors: FieldErrors<'full_name' | 'username' | 'password' | 'role' | 'districts'> = {};
+): { errors: FieldErrors<'full_name' | 'username' | 'password' | 'role'> } {
+  const errors: FieldErrors<'full_name' | 'username' | 'password' | 'role'> = {};
   if (creating) {
     const name = form.full_name.trim();
     if (!name) errors.full_name = { code: 'msg.required' };
@@ -65,8 +63,5 @@ export function validateUserForm(
     if (!isValidPassword(form.password)) errors.password = { code: 'msg.password_rule' };
   }
   if (!form.role) errors.role = { code: 'msg.required' };
-  if (form.role === 'data_entry' && form.geofence_on && form.districts.length === 0) {
-    errors.districts = { code: 'msg.select_district' };
-  }
   return { errors };
 }

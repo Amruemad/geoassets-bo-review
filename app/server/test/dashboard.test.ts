@@ -52,7 +52,7 @@ describe('GET /api/dashboard (US-032)', () => {
     expect(r.body.total).toBe(r.body.by_status.good + r.body.by_status.maint + r.body.by_status.out);
   });
 
-  it.each([['de'], ['de2'], ['viewer']] as const)('refuses %s with 403 (D-014)', async (who) => {
+  it.each([['viewer']] as const)('refuses %s with 403 until the dashboard task opens it to viewers (D-014)', async (who) => {
     const r = await dash(w.c[who]);
     expect(r.status).toBe(403);
     expect(r.body.code).toBe('msg.forbidden');

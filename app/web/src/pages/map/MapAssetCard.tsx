@@ -31,7 +31,7 @@ interface Props {
 }
 
 // CR-03 (D-091, D-092): the asset's properties, in the popup anchored on the map (desktop) and in the bottom sheet (phone).
-// The popup shows the same fields in both; Edit only when the server says this user may edit this asset (role and geofence).
+// The popup shows the same fields in both; Edit only when the server says this user may edit this asset (the administrator role).
 export function MapAssetCard({ asset, details, category, onClose, onZoom, onBack }: Props) {
   const { t, lang, digits } = useT();
   const place = (p: MapDetails['district']) => (p ? (lang === 'ar' ? p.name_ar : p.name_en) : '—');

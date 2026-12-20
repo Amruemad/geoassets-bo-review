@@ -4,7 +4,6 @@ import { useAuth } from '../../auth';
 import { Icon } from '../../components/Icon';
 import { StaticMap } from '../../map/StaticMap';
 import { useFormChrome } from '../../components/Shell';
-import { districtNames } from '../../districts';
 import { Toast } from '../../components/Toast';
 import { useT } from '../../useT';
 import { Coordinates, ErrorBanner, catName, useLoad, type AssetDetails as Asset } from './common';
@@ -65,7 +64,6 @@ export function AssetDetails() {
   const a = load.data.asset;
   const isAdmin = user?.role === 'admin';
   const canEdit = a.can_edit && !a.deleted;
-  const outside = user?.role === 'data_entry' && !a.can_edit && !a.deleted;
   const photo = viewer !== null ? a.photos[viewer] : undefined;
 
   const actions = (
@@ -118,14 +116,6 @@ export function AssetDetails() {
                 <b>{t('asset.deleted')}</b>{' '}
                 {a.deleted_by && a.deleted_at ? `${t('asset.deleted_by_on', { who: a.deleted_by.full_name })} ${formatDateTime(a.deleted_at, lang)}` : ''}
               </p>
-            </div>
-          </div>
-        )}
-        {outside && (
-          <div className="ad-full">
-            <div className="ban i" role="status" data-test="outside-districts">
-              <Icon name="ph-info" />
-              <p>{user?.districts?.length ? t('asset.outside_my_districts_named', { districts: districtNames(user.districts, lang) }) : t('asset.outside_my_districts')}</p>
             </div>
           </div>
         )}

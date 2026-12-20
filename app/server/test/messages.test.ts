@@ -19,7 +19,7 @@ describe('server messages (bilingual-rtl: identical keys, no hard-coded text)', 
     for (const key of [
       'msg.login_failed', 'msg.account_locked', 'msg.forbidden', 'msg.unauthorized', 'msg.username_taken',
       'msg.username_rule', 'msg.password_rule', 'msg.last_admin', 'msg.required', 'msg.max_length',
-      'msg.select_district', 'msg.geofence_role_invalid', 'msg.user_not_found', 'msg.bad_request',
+      'msg.user_not_found', 'msg.bad_request',
       'msg.method_not_allowed', 'msg.route_not_found', 'msg.server_error',
     ]) {
       expect(Object.keys(ar), key).toContain(key);

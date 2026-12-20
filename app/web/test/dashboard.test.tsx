@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { forwardRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ADMIN, DE, VIEWER, installApi, me, renderApp, useLang } from './helpers';
+import { ADMIN, VIEWER, installApi, me, renderApp, useLang } from './helpers';
 
 // The map panel is the real map page's component; jsdom cannot draw it, so the mock shows what the dashboard hands to it.
 vi.mock('../src/map/AssetMap', () => ({
@@ -284,7 +284,7 @@ describe('dashboard states', () => {
     expect(await screen.findByTestId('state-loading')).toBeTruthy();
   });
 
-  it.each([['Data Entry', DE], ['Viewer', VIEWER]])('%s gets the no-permission page and no request to the dashboard', async (_n, user) => {
+  it.each([['Viewer', VIEWER]])('%s gets the no-permission page (until the dashboard task opens it) and no request to the dashboard', async (_n, user) => {
     const calls = installApi({ ...me(user), ...dash() });
     renderApp('/dashboard');
     expect(await screen.findByTestId('forbidden')).toBeTruthy();

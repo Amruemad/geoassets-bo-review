@@ -28,7 +28,7 @@ async function inTx<T>(load: boolean, fn: () => Promise<T>): Promise<T> {
 
 async function newUser(): Promise<number> {
   const r = await client.query<{ id: string }>(
-    "INSERT INTO app_user (username, full_name, role, password_hash) VALUES ('geo_' || md5(random()::text), 'Geo', 'data_entry', 'x') RETURNING id",
+    "INSERT INTO app_user (username, full_name, role, password_hash) VALUES ('geo_' || md5(random()::text), 'Geo', 'viewer', 'x') RETURNING id",
   );
   return Number(r.rows[0]!.id);
 }
@@ -72,7 +72,7 @@ describe('district lookup (FR-029)', () => {
     }));
 });
 
-describe('geofence (US-038, US-039, D-019, D-036)', () => {
+describe('user district lookup (no route calls it any more; removed with the boundary code)', () => {
   it('allows inside, allows on the border, blocks outside, allows in the second district', () =>
     inTx(true, async () => {
       const user = await newUser();

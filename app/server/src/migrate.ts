@@ -8,6 +8,8 @@ export const MIGRATIONS_DIR = fileURLToPath(new URL('../migrations/', import.met
 export interface MigrateOptions {
   /** When set, the app role geo_app gets LOGIN and this password (D-086). Never logged. */
   appDbPassword?: string;
+  /** Receives each NOTICE a migration raises (for example the users it converted), so the command can print it. */
+  onNotice?: (message: string) => void;
 }
 
 // Applies every migrations/NNN_*.sql file that is not yet recorded, in file-name order.
@@ -24,6 +26,8 @@ export async function migrate(
     await client.query(
       'CREATE TABLE IF NOT EXISTS schema_migrations (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())',
     );
+    // Only the migration files' own notices are forwarded, not the "already exists, skipping" of the line above.
+    if (options.onNotice) client.on('notice', (n) => options.onNotice!(n.message ?? ''));
     const files = (await readdir(dir)).filter((f) => /^\d{3}_.+\.sql$/.test(f)).sort();
     const applied: string[] = [];
     for (const file of files) {

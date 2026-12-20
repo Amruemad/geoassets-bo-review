@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { USER_CHANGE_LOCK } from '../src/modules/users/service';
 import {
-  call, cleanupTestData, createDistrict, createUser, keepOnlyTheseAdminsActive, loginAs, makeApp, owner,
-  removeTestDistricts, sessionCount, PASSWORD, type FixtureUser, type TestApp,
+  call, cleanupTestData, createUser, keepOnlyTheseAdminsActive, loginAs, makeApp, owner,
+  sessionCount, PASSWORD, type FixtureUser, type TestApp,
 } from './helpers';
 
 let t: TestApp;
@@ -13,13 +13,11 @@ beforeAll(async () => {
   t = await makeApp();
 });
 afterAll(async () => {
-  await removeTestDistricts();
   await cleanupTestData();
   await t.close();
   await owner.end();
 });
 beforeEach(async () => {
-  await removeTestDistricts();
   await cleanupTestData();
   admin = await createUser({ role: 'admin' });
   adminCookie = await loginAs(t.app, admin);
@@ -28,20 +26,22 @@ beforeEach(async () => {
 const create = (body: Record<string, unknown>) =>
   call(t.app, 'POST', '/api/users', { cookie: adminCookie, body });
 const valid = (over: Record<string, unknown> = {}) => ({
-  username: 't_sara.k', full_name: 'Sara K', role: 'data_entry', password: 'Start2026', ...over,
+  username: 't_sara.k', full_name: 'Sara K', role: 'viewer', password: 'Start2026', ...over,
 });
 const userCount = async () => Number((await owner.query("SELECT count(*) AS n FROM app_user WHERE username LIKE 't\\_%'")).rows[0].n);
 
 describe('US-004 create a user', () => {
-  it('AC1: creates the user, who appears in the list as Data Entry, active, geofencing off, and can log in', async () => {
+  it('AC1: creates the user, who appears in the list as Viewer and active, with no geofence or districts fields, and can log in', async () => {
     const res = await create(valid());
     expect(res.status).toBe(201);
     expect(res.body.user).toMatchObject({
-      username: 't_sara.k', full_name: 'Sara K', role: 'data_entry', active: true, geofence_on: false, districts: [],
+      username: 't_sara.k', full_name: 'Sara K', role: 'viewer', active: true,
     });
+    expect(res.body.user).not.toHaveProperty('geofence_on');
+    expect(res.body.user).not.toHaveProperty('districts');
     const list = await call(t.app, 'GET', '/api/users', { cookie: adminCookie });
     expect(list.body.users.find((u: { username: string }) => u.username === 't_sara.k')).toMatchObject({
-      role: 'data_entry', active: true, geofence_on: false,
+      role: 'viewer', active: true,
     });
     const login = await call(t.app, 'POST', '/api/auth/login', { body: { username: 't_sara.k', password: 'Start2026' } });
     expect(login.status).toBe(200);
@@ -132,22 +132,27 @@ describe('US-004 create a user', () => {
     expect(res.body.code).toBe(res.body.errors[0].code);
   });
 
-  it('can create a Data Entry user with geofencing and districts in one request (FR-005)', async () => {
-    const d1 = await createDistrict('d1', 'العليا', 'Al Olaya');
-    const res = await create(valid({ geofence_on: true, districts: [d1] }));
-    expect(res.status).toBe(201);
-    expect(res.body.user).toMatchObject({ geofence_on: true });
-    expect(res.body.user.districts).toEqual([{ id: d1, name_ar: 'العليا', name_en: 'Al Olaya' }]);
+  it('V2-T1: Data Entry is no longer a role; creating one is 422 msg.required on role and nothing is created', async () => {
+    const res = await create(valid({ role: 'data_entry' }));
+    expect(res.status).toBe(422);
+    expect(res.body).toMatchObject({ code: 'msg.required', field: 'role' });
+    expect(await userCount()).toBe(1);
   });
 
-  it('geofencing on an admin or viewer at creation is 422 msg.geofence_role_invalid (D-083)', async () => {
-    const d1 = await createDistrict('d1', 'العليا', 'Al Olaya');
-    for (const role of ['admin', 'viewer']) {
-      const res = await create(valid({ role, geofence_on: true, districts: [d1] }));
-      expect(res.status).toBe(422);
-      expect(res.body.code).toBe('msg.geofence_role_invalid');
-    }
-    expect(await userCount()).toBe(1);
+  it('V2-T1: geofence_on and districts in the body are ignored, not saved and not returned', async () => {
+    const res = await create(valid({ geofence_on: true, districts: [1, 2] }));
+    expect(res.status).toBe(201);
+    expect(res.body.user).not.toHaveProperty('geofence_on');
+    expect(res.body.user).not.toHaveProperty('districts');
+    const row = (await owner.query("SELECT geofence_on FROM app_user WHERE username = 't_sara.k'")).rows[0];
+    expect(row.geofence_on).toBe(false);
+    expect((await owner.query("SELECT count(*) AS n FROM user_district WHERE user_id IN (SELECT id FROM app_user WHERE username = 't_sara.k')")).rows[0].n).toBe('0');
+  });
+
+  it('can create an administrator', async () => {
+    const res = await create(valid({ username: 't_boss', role: 'admin' }));
+    expect(res.status).toBe(201);
+    expect(res.body.user.role).toBe('admin');
   });
 
   it('a malformed JSON body is 400 msg.bad_request, not a crash', async () => {
@@ -160,13 +165,14 @@ describe('US-004 create a user', () => {
 });
 
 describe('GET /api/users (FR-006)', () => {
-  it('lists username, full name, role, active, geofencing and districts for every user', async () => {
-    const de = await createUser({ role: 'data_entry', active: false });
+  it('lists username, full name, role and active for every user, without geofence or districts', async () => {
+    const de = await createUser({ role: 'viewer', active: false });
     const res = await call(t.app, 'GET', '/api/users', { cookie: adminCookie });
     expect(res.status).toBe(200);
     expect(res.body.users.find((u: { id: number }) => u.id === de.id)).toMatchObject({
-      username: de.username, role: 'data_entry', active: false, geofence_on: false, districts: [],
+      username: de.username, role: 'viewer', active: false,
     });
+    expect(res.raw).not.toMatch(/geofence_on|districts/);
   });
 });
 
@@ -175,37 +181,44 @@ describe('US-005 change a role', () => {
     call(t.app, 'PUT', `/api/users/${id}`, { cookie, body });
 
   it('AC1: the list shows the new role and the next write by the user is 403 (same session)', async () => {
-    const de = await createUser({ role: 'data_entry' });
+    const de = await createUser({ role: 'admin' });
     const cookie = await loginAs(t.app, de);
     expect((await put(de.id, { role: 'viewer' })).body.user.role).toBe('viewer');
-    // a role-gated route that data_entry could reach is not available to viewer; users routes check the role now
+    // the next call by the same session is checked against the new role
     const refused = await call(t.app, 'POST', '/api/users', { cookie, body: valid() });
     expect(refused.status).toBe(403);
     const me = await call(t.app, 'GET', '/api/auth/me', { cookie });
     expect(me.body.user.role).toBe('viewer');
   });
 
-  it('AC2: changing a geofenced Data Entry user to admin turns geofencing off and clears districts; back to Data Entry stays off', async () => {
-    const d1 = await createDistrict('d1', 'العليا', 'Al Olaya');
-    const de2 = await createUser({ role: 'data_entry' });
-    expect((await put(de2.id, { geofence_on: true, districts: [d1] })).status).toBe(200);
-    const toAdmin = await put(de2.id, { role: 'admin' });
-    expect(toAdmin.body.user).toMatchObject({ role: 'admin', geofence_on: false, districts: [] });
-    expect((await owner.query('SELECT count(*) AS n FROM user_district WHERE user_id = $1', [de2.id])).rows[0].n).toBe('0');
-    const back = await put(de2.id, { role: 'data_entry' });
-    expect(back.body.user).toMatchObject({ role: 'data_entry', geofence_on: false, districts: [] });
+  it('AC2: a role value other than admin or viewer is refused and the user keeps the role', async () => {
+    const v = await createUser({ role: 'viewer' });
+    for (const role of ['data_entry', 'Admin', '', null, 5]) {
+      const res = await put(v.id, { role });
+      expect(res.status).toBe(422);
+      expect(res.body).toMatchObject({ code: 'msg.required', field: 'role' });
+    }
+    expect((await owner.query('SELECT role FROM app_user WHERE id = $1', [v.id])).rows[0].role).toBe('viewer');
+  });
+
+  it('geofence_on and districts in an edit are ignored', async () => {
+    const v = await createUser({ role: 'viewer' });
+    const res = await put(v.id, { role: 'admin', geofence_on: true, districts: [1] });
+    expect(res.status).toBe(200);
+    expect(res.body.user).not.toHaveProperty('geofence_on');
+    expect((await owner.query('SELECT geofence_on FROM app_user WHERE id = $1', [v.id])).rows[0].geofence_on).toBe(false);
   });
 
   it('AC3: the last active admin cannot be demoted (msg.last_admin); with a second admin it can', async () => {
     await keepOnlyTheseAdminsActive([admin.id]);
-    const refused = await put(admin.id, { role: 'data_entry' });
+    const refused = await put(admin.id, { role: 'viewer' });
     expect(refused.status).toBe(422);
     expect(refused.body.code).toBe('msg.last_admin');
     expect((await owner.query('SELECT role FROM app_user WHERE id = $1', [admin.id])).rows[0].role).toBe('admin');
     const admin2 = await createUser({ role: 'admin' });
-    const ok = await put(admin.id, { role: 'data_entry' });
+    const ok = await put(admin.id, { role: 'viewer' });
     expect(ok.status).toBe(200);
-    expect(ok.body.user.role).toBe('data_entry');
+    expect(ok.body.user.role).toBe('viewer');
     void admin2;
   });
 
@@ -338,80 +351,3 @@ describe('US-007 deactivate and reactivate', () => {
   });
 });
 
-describe('US-037 geofencing settings, server side (D-030, D-049, D-070)', () => {
-  const put = (id: number, body: Record<string, unknown>) => call(t.app, 'PUT', `/api/users/${id}`, { cookie: adminCookie, body });
-
-  it('AC1: geofencing on with two districts shows on the user', async () => {
-    const [d1, d2] = [await createDistrict('d1', 'العليا', 'Al Olaya'), await createDistrict('d2', 'الملز', null)];
-    const de2 = await createUser();
-    const res = await put(de2.id, { geofence_on: true, districts: [d1, d2] });
-    expect(res.status).toBe(200);
-    expect(res.body.user.geofence_on).toBe(true);
-    expect(res.body.user.districts).toEqual([
-      { id: d1, name_ar: 'العليا', name_en: 'Al Olaya' },
-      { id: d2, name_ar: 'الملز', name_en: null },
-    ]);
-  });
-
-  it('AC2: on with no district is 422 msg.select_district and nothing is saved', async () => {
-    const de2 = await createUser();
-    for (const body of [{ geofence_on: true }, { geofence_on: true, districts: [] }]) {
-      const res = await put(de2.id, body);
-      expect(res.status).toBe(422);
-      expect(res.body.code).toBe('msg.select_district');
-    }
-    expect((await owner.query('SELECT geofence_on FROM app_user WHERE id = $1', [de2.id])).rows[0].geofence_on).toBe(false);
-  });
-
-  it('a district id that is not a loaded district is 422 msg.select_district', async () => {
-    const de2 = await createUser();
-    const res = await put(de2.id, { geofence_on: true, districts: [987654321] });
-    expect(res.status).toBe(422);
-    expect(res.body.code).toBe('msg.select_district');
-  });
-
-  it('AC3: turning it off keeps the user and clears the districts', async () => {
-    const d1 = await createDistrict('d1', 'العليا', 'Al Olaya');
-    const de2 = await createUser();
-    await put(de2.id, { geofence_on: true, districts: [d1] });
-    const off = await put(de2.id, { geofence_on: false });
-    expect(off.body.user).toMatchObject({ geofence_on: false, districts: [] });
-  });
-
-  it('replacing the districts replaces the whole list (AC6 precondition)', async () => {
-    const [d1, d2] = [await createDistrict('d1', 'العليا', 'Al Olaya'), await createDistrict('d2', 'الملز', 'Al Malaz')];
-    const de2 = await createUser();
-    await put(de2.id, { geofence_on: true, districts: [d1] });
-    const res = await put(de2.id, { districts: [d2] });
-    expect(res.body.user.districts.map((d: { id: number }) => d.id)).toEqual([d2]);
-    expect(res.body.user.geofence_on).toBe(true);
-  });
-
-  it('AC4 / TC-464: geofencing on an admin or viewer is 422 msg.geofence_role_invalid and no district rows exist', async () => {
-    const d1 = await createDistrict('d1', 'العليا', 'Al Olaya');
-    for (const role of ['admin', 'viewer'] as const) {
-      const u = await createUser({ role });
-      const res = await put(u.id, { geofence_on: true, districts: [d1] });
-      expect(res.status).toBe(422);
-      expect(res.body.code).toBe('msg.geofence_role_invalid');
-      expect((await owner.query('SELECT count(*) AS n FROM user_district WHERE user_id = $1', [u.id])).rows[0].n).toBe('0');
-    }
-    const de = await createUser({ role: 'data_entry' });
-    expect((await put(de.id, { geofence_on: true, districts: [d1] })).status).toBe(200);
-  });
-
-  it('turning geofencing on in the same request that makes the user an admin is 422', async () => {
-    const d1 = await createDistrict('d1', 'العليا', 'Al Olaya');
-    const de = await createUser();
-    const res = await put(de.id, { role: 'admin', geofence_on: true, districts: [d1] });
-    expect(res.status).toBe(422);
-    expect(res.body.code).toBe('msg.geofence_role_invalid');
-    expect((await owner.query('SELECT role FROM app_user WHERE id = $1', [de.id])).rows[0].role).toBe('data_entry');
-  });
-
-  it('a request that changes the role to viewer and sends geofence_on=false is fine', async () => {
-    const de = await createUser();
-    const res = await put(de.id, { role: 'viewer', geofence_on: false });
-    expect(res.status).toBe(200);
-  });
-});

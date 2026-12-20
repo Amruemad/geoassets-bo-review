@@ -70,7 +70,7 @@ describe('text keys used in the source', () => {
   });
 
   it('every dynamic key family (role.*, theme.*) exists in both languages', () => {
-    for (const k of ['role.admin', 'role.data_entry', 'role.viewer', 'role.admin_desc', 'role.data_entry_desc', 'role.viewer_desc', 'theme.system', 'theme.light', 'theme.dark', 'category.name_ar', 'category.name_en']) {
+    for (const k of ['role.admin', 'role.viewer', 'role.admin_desc', 'role.viewer_desc', 'theme.system', 'theme.light', 'theme.dark', 'category.name_ar', 'category.name_en']) {
       expect(arKeys[k], k).toBeDefined();
       expect(enKeys[k], k).toBeDefined();
     }

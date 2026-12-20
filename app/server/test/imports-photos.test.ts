@@ -27,7 +27,7 @@ describe('import photos together with the CSV (US-049)', () => {
   it('AC1 attaches two uploaded images to the row and compresses them like manual uploads', async () => {
     const big = await jpeg(2400, 1800);
     const report = await runImport(w.t.app, {
-      cookie: w.c.de,
+      cookie: w.c.admin2,
       csv: csvText([row(1, { photo_1: 'pole12.jpg', photo_2: 'pole12b.png' })]),
       photos: [up('pole12.jpg', big), up('pole12b.png', await jpeg(300, 200, 'png'), 'image/png')],
     });
@@ -46,7 +46,7 @@ describe('import photos together with the CSV (US-049)', () => {
       { name: 'survey/pole12b.png', data: await jpeg(100, 100, 'png') },
     ]);
     const report = await runImport(w.t.app, {
-      cookie: w.c.de,
+      cookie: w.c.admin2,
       csv: csvText([row(1, { photo_1: 'pole12.jpg', photo_2: 'pole12b.png' })]),
       photos: [up('survey.zip', zip, 'application/zip')],
     });
@@ -56,7 +56,7 @@ describe('import photos together with the CSV (US-049)', () => {
 
   it('AC3 rejects a row that names a photo that was not uploaded, and still processes the other rows', async () => {
     const report = await runImport(w.t.app, {
-      cookie: w.c.de,
+      cookie: w.c.admin2,
       csv: csvText([row(1, { photo_1: 'missing.jpg' }), row(2, { photo_1: 'ok.jpg' })]),
       photos: [up('ok.jpg', await jpeg())],
     });
@@ -67,7 +67,7 @@ describe('import photos together with the CSV (US-049)', () => {
 
   it('AC4 rejects a GIF, a text file named .jpg, and a photo of 10,485,761 bytes; accepts 10,485,760 bytes', async () => {
     const report = await runImport(w.t.app, {
-      cookie: w.c.de,
+      cookie: w.c.admin2,
       csv: csvText([
         row(1, { photo_1: 'pic.gif' }), row(2, { photo_1: 'fake.jpg' }), row(3, { photo_1: 'big.jpg' }), row(4, { photo_1: 'edge.jpg' }),
       ]),
@@ -84,13 +84,13 @@ describe('import photos together with the CSV (US-049)', () => {
   });
 
   it('AC5 saves a row with no photo names and marks it "no photo"', async () => {
-    const report = await runImport(w.t.app, { cookie: w.c.de, csv: csvText([row(1)]) });
+    const report = await runImport(w.t.app, { cookie: w.c.admin2, csv: csvText([row(1)]) });
     expect(report.counts).toMatchObject({ saved: 1, no_photo: 1 });
   });
 
   it('AC6 matches names ignoring case; two rows naming one file get a copy each; an unnamed photo is counted as unused', async () => {
     const report = await runImport(w.t.app, {
-      cookie: w.c.de,
+      cookie: w.c.admin2,
       csv: csvText([row(1, { photo_1: 'POLE12.JPG' }), row(2, { photo_1: 'pole12.jpg' })]),
       photos: [up('pole12.jpg', await jpeg()), up('spare.jpg', await jpeg()), up('spare2.png', await jpeg(50, 50, 'png'))],
     });
@@ -105,34 +105,33 @@ describe('import photos together with the CSV (US-049)', () => {
     const csv = utf8(csvText([row(1, { photo_1: 'a.jpg' })]));
     const photo = await jpeg();
     process.env.IMPORT_MAX_UPLOAD_BYTES = String(csv.length + photo.length);
-    const ok = await runImport(w.t.app, { cookie: w.c.de, csv, photos: [up('a.jpg', photo)] });
+    const ok = await runImport(w.t.app, { cookie: w.c.admin2, csv, photos: [up('a.jpg', photo)] });
     expect(ok.counts.saved).toBe(1);
     process.env.IMPORT_MAX_UPLOAD_BYTES = String(csv.length + photo.length - 1);
-    const res = await postImport(w.t.app, { cookie: w.c.de, csv, photos: [up('a.jpg', photo)] });
+    const res = await postImport(w.t.app, { cookie: w.c.admin2, csv, photos: [up('a.jpg', photo)] });
     expect(res.status).toBe(413);
     expect(res.body.code).toBe('msg.import_file_invalid');
     expect(res.body.errors[0].code).toBe('msg.import_reason_upload_too_large');
     expect(await savedAssets()).toHaveLength(1);
   });
 
-  it('AC8 rejects a row outside the province or the districts for its location and stores none of its photos', async () => {
+  it('AC8 rejects a row outside the province for its location and stores none of its photos', async () => {
     const before = filesIn(ctx.photos.dir).length;
     const photo = await jpeg();
     const report = await runImport(w.t.app, {
-      cookie: w.c.de2,
+      cookie: w.c.admin3,
       csv: csvText([
         row(1, { latitude: '24.7136', longitude: '46.6753', photo_1: 'a.jpg' }),
-        row(2, { latitude: '26.2794', longitude: '50.198', photo_1: 'a.jpg' }),
       ]),
       photos: [up('a.jpg', photo)],
     });
-    expect(report.rows.map((r) => r.reason_code)).toEqual(['import.outside_province', 'import.outside_districts']);
+    expect(report.rows.map((r) => r.reason_code)).toEqual(['import.outside_province']);
     expect(filesIn(ctx.photos.dir).length).toBe(before);
     expect(await photoRows()).toHaveLength(0);
   });
 
   it('puts a rejected row first when its location is wrong even if its photo is also missing (form order)', async () => {
-    const report = await runImport(w.t.app, { cookie: w.c.de, csv: csvText([row(1, { latitude: '24.7136', longitude: '46.6753', photo_1: 'nope.jpg' })]) });
+    const report = await runImport(w.t.app, { cookie: w.c.admin2, csv: csvText([row(1, { latitude: '24.7136', longitude: '46.6753', photo_1: 'nope.jpg' })]) });
     expect(report.rows[0]!.reason_code).toBe('import.outside_province');
   });
 
@@ -141,7 +140,7 @@ describe('import photos together with the CSV (US-049)', () => {
     for (const name of ['../../evil.jpg', 'C:\\evil.jpg', '/etc/evil.jpg']) {
       const zip = makeZip([{ name: 'ok.jpg', data: await jpeg() }, { name, data: await jpeg() }]);
       const res = await postImport(w.t.app, {
-        cookie: w.c.de, csv: csvText([row(1, { photo_1: 'ok.jpg' })]), photos: [up('s.zip', zip, 'application/zip')],
+        cookie: w.c.admin2, csv: csvText([row(1, { photo_1: 'ok.jpg' })]), photos: [up('s.zip', zip, 'application/zip')],
       });
       expect(res.status, name).toBe(422);
       expect(res.body.errors[0].code).toBe('msg.import_reason_zip_invalid');
@@ -153,7 +152,7 @@ describe('import photos together with the CSV (US-049)', () => {
   it('reads a ZIP whose folders use backslashes, and stores files under random names only', async () => {
     const zip = makeZip([{ name: 'survey\\pole.jpg', data: await jpeg() }]);
     const report = await runImport(w.t.app, {
-      cookie: w.c.de, csv: csvText([row(1, { photo_1: 'pole.jpg' })]), photos: [up('s.zip', zip, 'application/zip')],
+      cookie: w.c.admin2, csv: csvText([row(1, { photo_1: 'pole.jpg' })]), photos: [up('s.zip', zip, 'application/zip')],
     });
     expect(report.counts.saved).toBe(1);
     for (const p of await photoRows()) expect(p.file_name).toMatch(/^[0-9a-f-]{36}\.jpg$/);
@@ -161,7 +160,7 @@ describe('import photos together with the CSV (US-049)', () => {
 
   it('a damaged ZIP is refused as a whole file', async () => {
     const res = await postImport(w.t.app, {
-      cookie: w.c.de,
+      cookie: w.c.admin2,
       csv: csvText([row(1, { photo_1: 'a.jpg' })]),
       photos: [up('broken.zip', Buffer.concat([Buffer.from('PK\x03\x04'), Buffer.alloc(40, 1)]), 'application/zip')],
     });

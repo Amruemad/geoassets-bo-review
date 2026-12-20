@@ -1,6 +1,5 @@
 import type { Role } from '@geoassets/shared';
-import { normalizeArabic } from '@geoassets/shared';
-import { useEffect, useMemo, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { api, ApiError } from '../api';
 import { Dialog } from '../components/Dialog';
@@ -11,46 +10,11 @@ import { useT } from '../useT';
 import { Banner, FieldError, Loading, serverFieldErrors } from './fields';
 import { useUsers, type UserRow } from './Users';
 
-interface District {
-  id: number;
-  name_ar: string;
-  name_en: string;
-  muni_code: string | null;
-}
+type Field = 'full_name' | 'username' | 'password' | 'role';
+const FIELDS: readonly Field[] = ['full_name', 'username', 'password', 'role'];
+const ROLES: Role[] = ['admin', 'viewer'];
 
-interface Municipality {
-  code: string;
-  name_ar: string;
-  name_en: string;
-}
-
-type Field = 'full_name' | 'username' | 'password' | 'role' | 'districts';
-const FIELDS: readonly Field[] = ['full_name', 'username', 'password', 'role', 'districts'];
-const ROLES: Role[] = ['admin', 'data_entry', 'viewer'];
-
-// The district list and whether the boundary copy is loaded (US-037). Only fetched once the role is Data Entry.
-function useDistricts(enabled: boolean) {
-  const [state, setState] = useState<{ status: 'idle' | 'loading' | 'ready' | 'error'; list: District[]; munis: Municipality[]; loaded: boolean }>({
-    status: 'idle',
-    list: [],
-    munis: [],
-    loaded: true,
-  });
-  useEffect(() => {
-    if (!enabled || state.status !== 'idle') return;
-    setState((s) => ({ ...s, status: 'loading' }));
-    Promise.all([
-      api<{ boundaries: District[] }>('/api/boundaries?layer=district'),
-      api<{ loaded: boolean }>('/api/boundaries/status'),
-      api<{ boundaries: Municipality[] }>('/api/boundaries?layer=municipality'),
-    ])
-      .then(([b, s, m]) => setState({ status: 'ready', list: b.boundaries, munis: m.boundaries, loaded: s.loaded && b.boundaries.length > 0 }))
-      .catch(() => setState({ status: 'error', list: [], munis: [], loaded: false }));
-  }, [enabled, state.status]);
-  return state;
-}
-
-// Screen 10, form (US-004 to US-007, US-037). New user at /users/new, edit at /users/:id. Admin only.
+// Screen 10, form (US-004 to US-007). New user at /users/new, edit at /users/:id. Admin only.
 export function UserFormPage() {
   const { id } = useParams();
   const { t } = useT();
@@ -83,7 +47,7 @@ export function UserFormPage() {
 }
 
 function UserFormBody({ user, others }: { user: UserRow | undefined; others: UserRow[] }) {
-  const { t, lang, errorText } = useT();
+  const { t, errorText } = useT();
   const navigate = useNavigate();
   const creating = !user;
   const [form, setForm] = useState<Form>({
@@ -91,52 +55,16 @@ function UserFormBody({ user, others }: { user: UserRow | undefined; others: Use
     username: user?.username ?? '',
     password: '',
     role: user?.role ?? null,
-    geofence_on: user?.geofence_on ?? false,
-    districts: user?.districts.map((d) => d.id) ?? [],
   });
   const [errors, setErrors] = useState<FieldErrors<Field>>({});
   const [failure, setFailure] = useState<ApiError | null>(null);
   const [busy, setBusy] = useState(false);
   const [dialog, setDialog] = useState<'none' | 'reset' | 'deactivate'>('none');
-  const [search, setSearch] = useState('');
 
-  const isDE = form.role === 'data_entry';
-  const dist = useDistricts(isDE);
-  const unavailable = isDE && dist.status !== 'idle' && dist.status !== 'loading' && !dist.loaded;
   // The last active admin keeps the role and stays active (US-005 AC3, US-007 AC4).
   const lastAdmin = !!user && user.role === 'admin' && user.active && !others.some((o) => o.role === 'admin' && o.active);
 
   const set = <K extends keyof Form>(key: K, value: Form[K]) => setForm((f) => ({ ...f, [key]: value }));
-  const districtName = (d: { name_ar: string; name_en: string | null }) => (lang === 'ar' ? d.name_ar : d.name_en || d.name_ar);
-
-  // Some district names repeat in different municipalities (43 of 433): those show their municipality too, so the
-  // admin picks the right one.
-  const repeated = useMemo(() => {
-    const seen = new Map<string, number>();
-    for (const d of dist.list) seen.set(d.name_ar, (seen.get(d.name_ar) ?? 0) + 1);
-    return new Set([...seen].filter(([, n]) => n > 1).map(([name]) => name));
-  }, [dist.list]);
-  const muniName = (code: string | null) => {
-    const m = dist.munis.find((x) => x.code === code);
-    return m ? districtName(m) : null;
-  };
-
-  const known = new Map<number, string>();
-  for (const d of user?.districts ?? []) known.set(d.id, districtName(d));
-  for (const d of dist.list) {
-    const muni = repeated.has(d.name_ar) ? muniName(d.muni_code) : null;
-    known.set(d.id, muni ? `${districtName(d)} (${muni})` : districtName(d));
-  }
-
-  const shown = useMemo(() => {
-    const q = normalizeArabic(search).toLowerCase();
-    if (!q) return dist.list;
-    return dist.list.filter((d) => normalizeArabic(d.name_ar).toLowerCase().includes(q) || d.name_en.toLowerCase().includes(q));
-  }, [dist.list, search]);
-
-  function toggleDistrict(id: number) {
-    set('districts', form.districts.includes(id) ? form.districts.filter((x) => x !== id) : [...form.districts, id]);
-  }
 
   async function send(path: string, method: 'POST' | 'PUT', body: unknown): Promise<boolean> {
     setBusy(true);
@@ -160,18 +88,15 @@ function UserFormBody({ user, others }: { user: UserRow | undefined; others: Use
     setErrors(found);
     setFailure(null);
     if (Object.keys(found).length > 0) return;
-    const on = isDE && form.geofence_on;
-    const geo = { geofence_on: on, districts: on ? form.districts : [] };
     if (creating) {
       await send('/api/users', 'POST', {
         full_name: form.full_name.trim(),
         username: form.username.trim().toLowerCase(),
         password: form.password,
         role: form.role,
-        ...geo,
       });
     } else {
-      await send(`/api/users/${user.id}`, 'PUT', { role: form.role, ...geo });
+      await send(`/api/users/${user.id}`, 'PUT', { role: form.role });
     }
   }
 
@@ -292,7 +217,7 @@ function UserFormBody({ user, others }: { user: UserRow | undefined; others: Use
                   value={r}
                   checked={form.role === r}
                   disabled={lastAdmin}
-                  onChange={() => setForm((f) => ({ ...f, role: r, geofence_on: r === 'data_entry' ? f.geofence_on : false, districts: r === 'data_entry' ? f.districts : [] }))}
+                  onChange={() => set('role', r)}
                 />
                 <span>
                   <b>{t(`role.${r}`)}</b>
@@ -303,84 +228,6 @@ function UserFormBody({ user, others }: { user: UserRow | undefined; others: Use
             <FieldError issue={errors.role} t={t} />
           </fieldset>
         </section>
-
-        {isDE && (
-          <section className="cd" data-test="geofence" aria-labelledby="gfh">
-            <h2 id="gfh">
-              <Icon name="ph-polygon" />
-              <span>{t('geofencing')}</span>
-            </h2>
-            {unavailable && (
-              <Banner kind="w" icon="ph-warning-circle" testId="state-error">
-                <p>{t('msg.boundaries_unavailable')}</p>
-              </Banner>
-            )}
-            <label className="swr">
-              <span className="sl">
-                <b>{t('geofence.toggle')}</b>
-                <small>{t(form.geofence_on ? 'geofence.on' : 'geofence.off')}</small>
-              </span>
-              <input
-                className="swt"
-                type="checkbox"
-                role="switch"
-                data-test="geofence-switch"
-                checked={form.geofence_on}
-                disabled={unavailable}
-                onChange={(e) => set('geofence_on', e.target.checked)}
-              />
-            </label>
-            <p className="hint">{t('geofence.hint')}</p>
-
-            {form.geofence_on && (
-              <div data-test="district-picker">
-                <span className="lb" style={{ marginBlockStart: 16 }}>{t('assigned_districts')}</span>
-                <div className="dchips">
-                  {form.districts.map((id) => {
-                    const name = known.get(id) ?? String(id);
-                    return (
-                      <span className="dchip" key={id} data-test="district-chip">
-                        <bdi>{name}</bdi>
-                        <button type="button" className="btn ic" aria-label={`${t('action.remove')} ${name}`} disabled={unavailable} onClick={() => toggleDistrict(id)}>
-                          <Icon name="ph-x" />
-                        </button>
-                      </span>
-                    );
-                  })}
-                </div>
-                {!unavailable && (
-                  <>
-                    <div className="srch">
-                      <Icon name="ph-magnifying-glass" />
-                      <input
-                        className="in"
-                        type="search"
-                        placeholder={t('geofence.search')}
-                        aria-label={t('geofence.search')}
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                      />
-                    </div>
-                    <div className={`dlist${errors.districts ? ' bad' : ''}`} role="group" aria-label={t('assigned_districts')}>
-                      {dist.status === 'loading' && <Loading label={t('loading')} />}
-                      {dist.status === 'ready' && shown.length === 0 && <p className="hint" style={{ padding: '8px 16px' }}>{t('geofence.none_found')}</p>}
-                      {shown.map((d) => (
-                        <label key={d.id}>
-                          <input type="checkbox" checked={form.districts.includes(d.id)} onChange={() => toggleDistrict(d.id)} />
-                          <span>
-                            {districtName(d)}
-                            {repeated.has(d.name_ar) && muniName(d.muni_code) && <small className="hint" style={{ display: 'block', margin: 0 }}>{muniName(d.muni_code)}</small>}
-                          </span>
-                        </label>
-                      ))}
-                    </div>
-                  </>
-                )}
-                <FieldError issue={errors.districts} t={t} />
-              </div>
-            )}
-          </section>
-        )}
 
         {!creating && (
           <section className="cd">

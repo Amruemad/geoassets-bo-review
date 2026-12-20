@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { ADMIN, DE, VIEWER, installApi, me, renderApp, useLang, type Recorded } from './helpers';
+import { ADMIN, VIEWER, installApi, me, renderApp, useLang, type Recorded } from './helpers';
 
 const ROW = (over: Record<string, unknown>) => ({
   id: 10, asset_no: 'GA-000010', name: 'Street light A', status: 'good', category: { id: 1, name_ar: 'أعمدة الإنارة', name_en: 'Street lights' },
@@ -68,8 +68,8 @@ describe('deleted assets (US-044, US-045, admin only)', () => {
     expect(calls.some((c: Recorded) => c.method === 'POST' && c.path === '/api/assets/10/restore')).toBe(true);
   });
 
-  it('is not available to Data Entry or a Viewer: no menu item, the no-permission page, no request', async () => {
-    for (const user of [DE, VIEWER]) {
+  it('is not available to a Viewer: no menu item, the no-permission page, no request', async () => {
+    for (const user of [VIEWER]) {
       const calls = installApi({ ...me(user) });
       renderApp('/deleted');
       await waitFor(() => expect(screen.getByTestId('forbidden')).toBeTruthy());

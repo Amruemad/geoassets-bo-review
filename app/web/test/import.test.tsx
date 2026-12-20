@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { pollSettings } from '../src/pages/import/ImportPage';
-import { ADMIN, DE, VIEWER, installApi, me, renderApp, useLang } from './helpers';
+import { ADMIN, VIEWER, installApi, me, renderApp, useLang } from './helpers';
 
 // A stand-in for XMLHttpRequest: the page uses it for the upload percentage. The test plays the server.
 class FakeXHR {
@@ -68,7 +68,7 @@ beforeEach(async () => {
 });
 afterEach(cleanup);
 
-async function open(user = DE, extra: Record<string, () => { json?: unknown; status?: number } | Promise<{ json?: unknown; status?: number }>> = {}) {
+async function open(user = ADMIN, extra: Record<string, () => { json?: unknown; status?: number } | Promise<{ json?: unknown; status?: number }>> = {}) {
   installApi({ ...me(user), ...extra });
   renderApp('/import');
   return screen.findByTestId('import-steps');
@@ -148,7 +148,7 @@ describe('import page: upload, progress and report (US-050)', () => {
     let release: () => void = () => undefined;
     const gate = new Promise<void>((r) => (release = r));
     let polls = 0;
-    await open(DE, {
+    await open(ADMIN, {
       'GET /api/imports/5': async () => {
         if (polls++ < 1) return { json: { import: { ...REPORT, status: 'running', processed: 3, total: 10, rows: [], finished_at: null } } };
         await gate; // the job stays "running" until the test lets it finish
@@ -174,7 +174,7 @@ describe('import page: upload, progress and report (US-050)', () => {
   });
 
   it('lists only the rows that need a look, with the result in words and the server\'s reason', async () => {
-    await open(DE, routes());
+    await open(ADMIN, routes());
     pickCsv();
     start();
     FakeXHR.last.respond(202, { import: { id: 5, status: 'running', total: 7, processed: 0 } });
@@ -192,7 +192,7 @@ describe('import page: upload, progress and report (US-050)', () => {
   });
 
   it('offers View assets and Download report (the server CSV), and Import another file starts again', async () => {
-    await open(DE, routes());
+    await open(ADMIN, routes());
     pickCsv();
     start();
     FakeXHR.last.respond(202, { import: { id: 5, status: 'running', total: 7, processed: 0 } });
@@ -208,7 +208,7 @@ describe('import page: upload, progress and report (US-050)', () => {
   });
 
   it('shows a stopped job as an error above what was saved so far', async () => {
-    await open(DE, routes({ ...REPORT, status: 'failed' }));
+    await open(ADMIN, routes({ ...REPORT, status: 'failed' }));
     pickCsv();
     start();
     FakeXHR.last.respond(202, { import: { id: 5, status: 'running', total: 7, processed: 0 } });
@@ -218,7 +218,7 @@ describe('import page: upload, progress and report (US-050)', () => {
 
   it('shows Arabic-Indic digits and Arabic labels in Arabic', async () => {
     await useLang('ar');
-    await open(DE, routes());
+    await open(ADMIN, routes());
     pickCsv();
     start();
     FakeXHR.last.respond(202, { import: { id: 5, status: 'running', total: 7, processed: 0 } });
@@ -263,7 +263,7 @@ describe('import page: refusals (US-034 AC7, US-050)', () => {
     expect((await screen.findByTestId('state-error')).textContent).toContain('Nothing was saved');
   });
 
-  it('a geofenced user with no district boundaries loaded sees the server message', async () => {
+  it('the boundaries being unavailable shows the server message', async () => {
     await sent();
     FakeXHR.last.respond(503, { code: 'msg.boundaries_unavailable', message: 'x' });
     expect((await screen.findByTestId('state-error')).textContent).toBeTruthy();
@@ -272,7 +272,7 @@ describe('import page: refusals (US-034 AC7, US-050)', () => {
 });
 
 describe('import page: roles', () => {
-  it('an administrator can import too', async () => {
+  it('an administrator can import', async () => {
     await open(ADMIN);
     expect(screen.getByTestId('choose-csv')).toBeTruthy();
   });

@@ -63,7 +63,6 @@ function errorReason(err: unknown, row: CsvRow, log: FastifyBaseLogger): StoredR
     if (err.extra.errors) return fieldReason(err.extra.errors, row);
     switch (err.code) {
       case 'msg.outside_province': return rejected(row, 'import.outside_province');
-      case 'msg.geofence_blocked': return rejected(row, 'import.outside_districts', err.extra.params);
       case 'msg.import_photo_missing': return rejected(row, 'import.photo_missing', err.extra.params);
       case 'msg.photo_type': return rejected(row, 'import.photo_type');
       case 'msg.photo_size': return rejected(row, 'import.photo_size');

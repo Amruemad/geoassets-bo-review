@@ -2,7 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { call, cleanupTestData, createUser, loginAs, makeApp, owner, type TestApp } from './helpers';
 
 let t: TestApp;
-let admin: string, de: string, viewer: string;
+let admin: string, admin2: string, viewer: string;
 
 const SEED = ['أعمدة الإنارة', 'الأشجار', 'اللوحات الإرشادية'];
 
@@ -26,11 +26,11 @@ beforeEach(async () => {
   await cleanupCategories();
   await cleanupTestData();
   admin = await loginAs(t.app, await createUser({ role: 'admin' }));
-  de = await loginAs(t.app, await createUser({ role: 'data_entry' }));
+  admin2 = await loginAs(t.app, await createUser({ role: 'admin' }));
   viewer = await loginAs(t.app, await createUser({ role: 'viewer' }));
 });
 
-const create = (body: Record<string, unknown>, cookie = de) => call(t.app, 'POST', '/api/categories', { cookie, body });
+const create = (body: Record<string, unknown>, cookie = admin2) => call(t.app, 'POST', '/api/categories', { cookie, body });
 const valid = (over: Record<string, unknown> = {}) => ({ name_ar: 'ت_حاويات النفايات', name_en: 'T_Waste bins', nearby_distance_m: 10, ...over });
 const rowCount = async () => Number((await owner.query('SELECT count(*) AS n FROM category')).rows[0].n);
 
@@ -45,7 +45,7 @@ async function addAsset(categoryId: number, deleted = false): Promise<void> {
 
 describe('US-028 view the categories', () => {
   it('AC1: a new installation lists the three seed categories, 10 m and 0 assets each', async () => {
-    const res = await call(t.app, 'GET', '/api/categories', { cookie: de });
+    const res = await call(t.app, 'GET', '/api/categories', { cookie: admin2 });
     expect(res.status).toBe(200);
     const seed = res.body.categories.filter((c: { name_ar: string }) => SEED.includes(c.name_ar));
     expect(seed.map((c: { name_en: string }) => c.name_en).sort()).toEqual(['Guide signs', 'Street lights', 'Trees']);
@@ -56,7 +56,7 @@ describe('US-028 view the categories', () => {
     const id = (await create(valid())).body.category.id;
     for (let i = 0; i < 5; i++) await addAsset(id);
     await addAsset(id, true);
-    const res = await call(t.app, 'GET', '/api/categories', { cookie: de });
+    const res = await call(t.app, 'GET', '/api/categories', { cookie: admin2 });
     expect(res.body.categories.find((c: { id: number }) => c.id === id).asset_count).toBe(5);
   });
 
@@ -70,7 +70,7 @@ describe('US-028 view the categories', () => {
 });
 
 describe('US-029 add a category', () => {
-  it('AC1: creates it and it appears in the list; admin and data entry both may', async () => {
+  it('AC1: creates it and it appears in the list; an administrator may', async () => {
     const res = await create(valid());
     expect(res.status).toBe(201);
     expect(res.body.category).toMatchObject({ name_ar: 'ت_حاويات النفايات', name_en: 'T_Waste bins', nearby_distance_m: 10, asset_count: 0 });
@@ -157,7 +157,7 @@ describe('US-029 add a category', () => {
   });
 
   it('answers in the language of the user, with the message key in code', async () => {
-    const en = await loginAs(t.app, await createUser({ role: 'data_entry', language: 'en' }));
+    const en = await loginAs(t.app, await createUser({ role: 'admin', language: 'en' }));
     const res = await create(valid({ name_en: '' }), en);
     expect(res.body.message).toBe('This field is required.');
     expect((await create(valid({ name_en: '' }))).body.message).toBe('هذا الحقل مطلوب.');
@@ -165,7 +165,7 @@ describe('US-029 add a category', () => {
 });
 
 describe('US-030 edit a category', () => {
-  const edit = (id: number, body: Record<string, unknown>, cookie = de) => call(t.app, 'PUT', `/api/categories/${id}`, { cookie, body });
+  const edit = (id: number, body: Record<string, unknown>, cookie = admin2) => call(t.app, 'PUT', `/api/categories/${id}`, { cookie, body });
 
   it('AC1 and AC3: changes the distance and the names; the id and the assets stay', async () => {
     const id = (await create(valid())).body.category.id;
@@ -210,7 +210,7 @@ describe('US-030 edit a category', () => {
 
   it('an unknown or malformed id is 404 msg.category_not_found', async () => {
     for (const id of ['999999', 'abc', '1e3']) {
-      const res = await call(t.app, 'PUT', `/api/categories/${id}`, { cookie: de, body: valid() });
+      const res = await call(t.app, 'PUT', `/api/categories/${id}`, { cookie: admin2, body: valid() });
       expect(res.status, id).toBe(404);
       expect(res.body.code).toBe('msg.category_not_found');
     }
@@ -226,19 +226,19 @@ describe('US-030 edit a category', () => {
 });
 
 describe('US-031 delete an unused category', () => {
-  const del = (id: number, cookie = de) => call(t.app, 'DELETE', `/api/categories/${id}`, { cookie });
+  const del = (id: number, cookie = admin2) => call(t.app, 'DELETE', `/api/categories/${id}`, { cookie });
 
   it('AC1: an unused category is deleted and leaves the list', async () => {
     const id = (await create(valid())).body.category.id;
     expect((await del(id)).status).toBe(200);
-    const list = await call(t.app, 'GET', '/api/categories', { cookie: de });
+    const list = await call(t.app, 'GET', '/api/categories', { cookie: admin2 });
     expect(list.body.categories.find((c: { id: number }) => c.id === id)).toBeUndefined();
   });
 
   it('AC2: a category with assets is refused with 409 msg.category_in_use showing the count', async () => {
     const id = (await create(valid())).body.category.id;
     for (let i = 0; i < 4; i++) await addAsset(id);
-    const res = await del(id, await loginAs(t.app, await createUser({ role: 'data_entry', language: 'en' })));
+    const res = await del(id, await loginAs(t.app, await createUser({ role: 'admin', language: 'en' })));
     expect(res.status).toBe(409);
     expect(res.body).toMatchObject({ code: 'msg.category_in_use', params: { count: 4 } });
     expect(res.body.message).toContain('4');

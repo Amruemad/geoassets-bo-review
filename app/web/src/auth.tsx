@@ -1,7 +1,6 @@
 import type { Role } from '@geoassets/shared';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { api, setApiHandlers } from './api';
-import type { UserDistrict } from './districts';
 import i18n, { LANG_KEY, type Lang } from './i18n';
 import { clearFilters } from './pages/assets/filterStore';
 
@@ -10,10 +9,7 @@ export interface User {
   username: string;
   full_name: string;
   role: Role;
-  geofence_on: boolean;
   language: Lang;
-  /** Only a geofenced Data Entry user has any: the pages name them in messages. */
-  districts?: UserDistrict[];
 }
 
 interface AuthValue {

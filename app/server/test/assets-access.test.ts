@@ -43,10 +43,10 @@ describe('delete and restore (US-015, US-044, US-045)', () => {
     expect((await get(w.c.admin, '/api/assets')).body.total).toBe(0);
   });
 
-  it('US-015 AC5 and US-023 AC4 non-admins get 404 for the asset and its photos; admins still see them', async () => {
+  it('US-015 AC5 and US-023 AC4 a viewer gets 404 for the asset and its photos; admins still see them', async () => {
     const a = await create();
     await inject(w.t.app, 'DELETE', `/api/assets/${a.id}`, w.c.admin, undefined);
-    for (const c of [w.c.viewer, w.c.de]) {
+    for (const c of [w.c.viewer]) {
       expect((await get(c, `/api/assets/${a.id}`)).status).toBe(404);
       expect((await get(c, a.photos[0].url)).status).toBe(404);
     }
@@ -97,8 +97,8 @@ describe('delete and restore (US-015, US-044, US-045)', () => {
 });
 
 describe('permission matrix for the asset routes (role-permissions, TC-367…TC-376 style)', () => {
-  type Who = 'admin' | 'de' | 'viewer' | 'anon';
-  const everyone: Who[] = ['admin', 'de', 'viewer'];
+  type Who = 'admin' | 'viewer' | 'anon';
+  const everyone: Who[] = ['admin', 'viewer'];
   interface Row {
     row: string;
     run: (cookie: string | undefined, id: number, photoUrl: string) => ReturnType<typeof inject>;
@@ -110,8 +110,8 @@ describe('permission matrix for the asset routes (role-permissions, TC-367…TC-
     { row: 'GET /assets/map', run: (c) => get(c, '/api/assets/map'), allowed: everyone },
     { row: 'GET /assets/:id', run: (c, id) => get(c, `/api/assets/${id}`), allowed: everyone },
     { row: 'GET /photos/:file', run: (c, _id, url) => get(c, url), allowed: everyone },
-    { row: 'POST /assets', run: (c) => { const f = form(); return inject(w.t.app, 'POST', '/api/assets', c, f.payload, f.contentType); }, allowed: ['admin', 'de'] },
-    { row: 'PUT /assets/:id', run: (c, id) => { const f = multipart({ category_id: w.lights, status: 'maint', version: 1 }); return inject(w.t.app, 'PUT', `/api/assets/${id}`, c, f.payload, f.contentType); }, allowed: ['admin', 'de'] },
+    { row: 'POST /assets', run: (c) => { const f = form(); return inject(w.t.app, 'POST', '/api/assets', c, f.payload, f.contentType); }, allowed: ['admin'] },
+    { row: 'PUT /assets/:id', run: (c, id) => { const f = multipart({ category_id: w.lights, status: 'maint', version: 1 }); return inject(w.t.app, 'PUT', `/api/assets/${id}`, c, f.payload, f.contentType); }, allowed: ['admin'] },
     { row: 'DELETE /assets/:id', run: (c, id) => inject(w.t.app, 'DELETE', `/api/assets/${id}`, c, undefined), allowed: ['admin'] },
     { row: 'POST /assets/:id/restore', run: (c, id) => inject(w.t.app, 'POST', `/api/assets/${id}/restore`, c, undefined), allowed: ['admin'] },
     { row: 'GET /assets/deleted', run: (c) => get(c, '/api/assets/deleted'), allowed: ['admin'] },
@@ -121,7 +121,7 @@ describe('permission matrix for the asset routes (role-permissions, TC-367…TC-
   const cookieOf = (who: Who) => (who === 'anon' ? undefined : w.c[who]);
 
   for (const r of rows) {
-    for (const who of ['admin', 'de', 'viewer', 'anon'] as Who[]) {
+    for (const who of ['admin', 'viewer', 'anon'] as Who[]) {
       const allowed = r.allowed.includes(who);
       it(`${r.row} as ${who}: ${allowed ? 'allowed' : who === 'anon' ? '401' : '403'}`, async () => {
         const a = await create();
@@ -150,11 +150,11 @@ describe('permission matrix for the asset routes (role-permissions, TC-367…TC-
 describe('history is read only (US-042 AC8, US-043)', () => {
   it('lists entries newest first with the user, action, changes and category names', async () => {
     const a = await create();
-    await sendAsset(w.t.app, 'PUT', `/api/assets/${a.id}`, w.c.de, { category_id: w.trees, version: 1 });
+    await sendAsset(w.t.app, 'PUT', `/api/assets/${a.id}`, w.c.admin2, { category_id: w.trees, version: 1 });
     const r = await get(w.c.admin, `/api/assets/${a.id}/history`);
     expect(r.status).toBe(200);
     expect(r.body.history.map((h: { action: string }) => h.action)).toEqual(['edit', 'create']);
-    expect(r.body.history[0].user.full_name).toBe('De One');
+    expect(r.body.history[0].user.full_name).toBe('Admin Two');
     expect(r.body.history[0].changes.category_id).toEqual({
       old: { id: w.lights, name_ar: 'أعمدة الإنارة', name_en: 'Street lights' },
       new: { id: w.trees, name_ar: 'الأشجار', name_en: 'Trees' },
@@ -170,7 +170,7 @@ describe('history is read only (US-042 AC8, US-043)', () => {
   it('any role sending PUT, PATCH, POST or DELETE to the history route is not 2xx and changes nothing', async () => {
     const a = await create();
     const before = await historyCount();
-    for (const cookie of [w.c.admin, w.c.de, w.c.viewer, undefined]) {
+    for (const cookie of [w.c.admin, w.c.admin2, w.c.viewer, undefined]) {
       for (const method of ['PUT', 'PATCH', 'POST', 'DELETE']) {
         const res = await inject(w.t.app, method, `/api/assets/${a.id}/history`, cookie, undefined);
         expect(res.status, `${method}`).toBeGreaterThanOrEqual(400);
@@ -195,7 +195,7 @@ describe('history is read only (US-042 AC8, US-043)', () => {
 describe('photo route safety (US-012 AC9)', () => {
   it('serves a stored photo as an image to any logged-in role', async () => {
     const a = await create();
-    for (const c of [w.c.admin, w.c.de, w.c.viewer]) {
+    for (const c of [w.c.admin, w.c.admin2, w.c.viewer]) {
       const r = await get(c, a.photos[0].url);
       expect(r.status).toBe(200);
       expect(r.headers['content-type']).toContain('image/jpeg');
@@ -222,12 +222,12 @@ describe('photo route safety (US-012 AC9)', () => {
 describe('details (US-023)', () => {
   it('AC1 returns the data the page shows, with names of the people and the category in both languages', async () => {
     const a = await create();
-    await sendAsset(w.t.app, 'PUT', `/api/assets/${a.id}`, w.c.de, { category_id: w.lights, status: 'maint', version: 1 });
+    await sendAsset(w.t.app, 'PUT', `/api/assets/${a.id}`, w.c.admin2, { category_id: w.lights, status: 'maint', version: 1 });
     const r = await get(w.c.viewer, `/api/assets/${a.id}`);
     expect(r.body.asset).toMatchObject({
       asset_no: a.asset_no, name: 'Street light A', status: 'maint', latitude: 26.4207, longitude: 50.0888,
       category: { name_ar: 'أعمدة الإنارة', name_en: 'Street lights' },
-      created_by: { full_name: 'Admin One' }, updated_by: { full_name: 'De One' }, can_edit: false,
+      created_by: { full_name: 'Admin One' }, updated_by: { full_name: 'Admin Two' }, can_edit: false,
     });
     expect(r.body.asset.deleted_by).toBeUndefined();
     expect(r.body.asset.photos[0].url).toMatch(/^\/api\/photos\/[0-9a-f-]{36}\.jpg$/);

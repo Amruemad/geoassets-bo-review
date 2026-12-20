@@ -4,8 +4,8 @@ import {
 } from './helpers';
 
 let t: TestApp;
-let admin: FixtureUser, de: FixtureUser, viewer: FixtureUser, target: FixtureUser;
-let cookies: { admin: string; data_entry: string; viewer: string; anon: undefined };
+let admin: FixtureUser, viewer: FixtureUser, target: FixtureUser;
+let cookies: { admin: string; viewer: string; anon: undefined };
 
 beforeAll(async () => {
   t = await makeApp();
@@ -17,15 +17,13 @@ afterAll(async () => {
 });
 beforeEach(async () => {
   await cleanupTestData();
-  [admin, de, viewer, target] = [
+  [admin, viewer, target] = [
     await createUser({ role: 'admin' }),
-    await createUser({ role: 'data_entry' }),
     await createUser({ role: 'viewer' }),
-    await createUser({ role: 'data_entry' }),
+    await createUser({ role: 'viewer' }),
   ];
   cookies = {
     admin: await loginAs(t.app, admin),
-    data_entry: await loginAs(t.app, de),
     viewer: await loginAs(t.app, viewer),
     anon: undefined,
   };
@@ -41,7 +39,7 @@ type Row = {
 };
 
 // The permission matrix rows for the auth and users routes (test-plan.md, TC-367…TC-376).
-const everyone: Who[] = ['admin', 'data_entry', 'viewer'];
+const everyone: Who[] = ['admin', 'viewer'];
 const rows: Row[] = [
   { tc: 'TC-368 POST /auth/logout', method: 'POST', url: () => '/api/auth/logout', body: () => undefined, allowed: everyone },
   { tc: 'TC-369 GET /auth/me', method: 'GET', url: () => '/api/auth/me', body: () => undefined, allowed: everyone },
@@ -51,7 +49,7 @@ const rows: Row[] = [
   { tc: 'TC-373 PUT /users/:id role', method: 'PUT', url: () => `/api/users/${target.id}`, body: () => ({ role: 'admin' }), allowed: ['admin'] },
   { tc: 'TC-374 PUT /users/:id active=false', method: 'PUT', url: () => `/api/users/${target.id}`, body: () => ({ active: false }), allowed: ['admin'] },
   { tc: 'TC-374 PUT /users/:id active=true', method: 'PUT', url: () => `/api/users/${target.id}`, body: () => ({ active: true }), allowed: ['admin'] },
-  { tc: 'TC-375 PUT /users/:id geofence', method: 'PUT', url: () => `/api/users/${target.id}`, body: () => ({ geofence_on: false, districts: [] }), allowed: ['admin'] },
+  { tc: 'TC-375 PUT /users/:id (geofence fields ignored)', method: 'PUT', url: () => `/api/users/${target.id}`, body: () => ({ geofence_on: false, districts: [] }), allowed: ['admin'] },
   { tc: 'TC-376 POST /users/:id/password', method: 'POST', url: () => `/api/users/${target.id}/password`, body: () => ({ password: 'Reset2026' }), allowed: ['admin'] },
 ];
 
@@ -64,7 +62,7 @@ async function snapshot() {
 describe('permission matrix: auth and users routes (US-003, NFR-007)', () => {
   for (const row of rows) {
     describe(row.tc, () => {
-      for (const who of ['admin', 'data_entry', 'viewer', 'anon'] as Who[]) {
+      for (const who of ['admin', 'viewer', 'anon'] as Who[]) {
         const ok = row.allowed.includes(who);
         const expected = ok ? 'allowed (2xx)' : who === 'anon' ? '401' : '403';
         it(`${who}: ${expected}`, async () => {
@@ -89,19 +87,20 @@ describe('permission matrix: auth and users routes (US-003, NFR-007)', () => {
   }
 
   it('TC-367 POST /auth/login is public (no session needed)', async () => {
-    const res = await call(t.app, 'POST', '/api/auth/login', { body: { username: de.username, password: PASSWORD } });
+    const res = await call(t.app, 'POST', '/api/auth/login', { body: { username: viewer.username, password: PASSWORD } });
     expect(res.status).toBe(200);
   });
 
-  it('US-003 AC3: de1 and viewer1 get 403 on the users endpoints; the other 403 areas are covered when their routes exist', async () => {
-    for (const who of ['data_entry', 'viewer'] as Who[]) {
-      expect((await call(t.app, 'GET', '/api/users', { cookie: cookies[who] })).status).toBe(403);
-    }
+  it('US-003 AC3: viewer1 gets 403 on the users endpoints; every other route is in permission-matrix.test.ts', async () => {
+    expect((await call(t.app, 'GET', '/api/users', { cookie: cookies.viewer })).status).toBe(403);
   });
 
-  it('US-003 AC7: after the admin changes de1 to Viewer, the next call by de1 is 403 (role read on every request)', async () => {
-    await call(t.app, 'PUT', `/api/users/${de.id}`, { cookie: cookies.admin, body: { role: 'viewer' } });
-    const res = await call(t.app, 'POST', '/api/users', { cookie: cookies.data_entry, body: { username: 't_x', full_name: 'X', role: 'viewer', password: 'Start2026' } });
+  it('US-003 AC7: after the admin changes admin2 to Viewer, the next call by admin2 is 403 (role read on every request)', async () => {
+    const admin2 = await createUser({ role: 'admin' });
+    const cookie2 = await loginAs(t.app, admin2);
+    expect((await call(t.app, 'GET', '/api/users', { cookie: cookie2 })).status).toBe(200);
+    await call(t.app, 'PUT', `/api/users/${admin2.id}`, { cookie: cookies.admin, body: { role: 'viewer' } });
+    const res = await call(t.app, 'POST', '/api/users', { cookie: cookie2, body: { username: 't_x', full_name: 'X', role: 'viewer', password: 'Start2026' } });
     expect(res.status).toBe(403);
   });
 
@@ -111,7 +110,7 @@ describe('permission matrix: auth and users routes (US-003, NFR-007)', () => {
   });
 
   it('US-006 AC4: password reset by a non-admin does not change the password', async () => {
-    await call(t.app, 'POST', `/api/users/${viewer.id}/password`, { cookie: cookies.data_entry, body: { password: 'Hacked2026' } });
+    await call(t.app, 'POST', `/api/users/${viewer.id}/password`, { cookie: cookies.viewer, body: { password: 'Hacked2026' } });
     expect((await call(t.app, 'POST', '/api/auth/login', { body: { username: viewer.username, password: PASSWORD } })).status).toBe(200);
   });
 });
@@ -146,7 +145,7 @@ describe('D-083 / TC-467: Origin check on every state-changing request', () => {
   });
 
   it('login and logout are also checked (login CSRF)', async () => {
-    const login = await call(t.app, 'POST', '/api/auth/login', { origin: 'https://evil.example', body: { username: de.username, password: PASSWORD } });
+    const login = await call(t.app, 'POST', '/api/auth/login', { origin: 'https://evil.example', body: { username: viewer.username, password: PASSWORD } });
     expect(login.status).toBe(403);
     expect(login.setCookie).toEqual([]);
     const logout = await call(t.app, 'POST', '/api/auth/logout', { cookie: cookies.viewer, origin: 'https://evil.example' });

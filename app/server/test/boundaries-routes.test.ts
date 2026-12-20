@@ -4,7 +4,7 @@ import { fakeFetch } from './fixtures/boundary-service';
 import { call, cleanupTestData, createUser, loginAs, makeApp, owner, type TestApp } from './helpers';
 
 let t: TestApp;
-let admin: string, de: string, viewer: string;
+let admin: string, viewer: string;
 
 // The test database holds no real boundaries, so these tests may empty the table.
 async function clearBoundaries(): Promise<void> {
@@ -26,7 +26,6 @@ beforeEach(async () => {
   await cleanupTestData();
   await clearBoundaries();
   admin = await loginAs(t.app, await createUser({ role: 'admin' }));
-  de = await loginAs(t.app, await createUser({ role: 'data_entry' }));
   viewer = await loginAs(t.app, await createUser({ role: 'viewer' }));
 });
 afterEach(() => {
@@ -57,10 +56,9 @@ describe('POST /api/boundaries/refresh (TC-401)', () => {
     expect((await owner.query('SELECT id FROM boundary ORDER BY id')).rows).toEqual(before);
   });
 
-  it('data entry and viewer get 403, logged out gets 401, and the loader is not run', async () => {
+  it('a viewer gets 403, logged out gets 401, and the loader is not run', async () => {
     const spy = vi.fn(fakeFetch().fetch);
     vi.stubGlobal('fetch', spy);
-    expect((await refresh(de)).status).toBe(403);
     expect((await refresh(viewer)).status).toBe(403);
     expect((await refresh()).status).toBe(401);
     expect(spy).not.toHaveBeenCalled();
@@ -89,7 +87,7 @@ describe('GET /api/boundaries?layer= (TC-400)', () => {
   beforeEach(loadFixture);
 
   it('lists districts with ids, codes, both names and the parent, for every role', async () => {
-    for (const cookie of [admin, de, viewer]) {
+    for (const cookie of [admin, viewer]) {
       const res = await call(t.app, 'GET', '/api/boundaries?layer=district', { cookie });
       expect(res.status).toBe(200);
       expect(res.body.boundaries).toHaveLength(2);
@@ -153,7 +151,7 @@ describe('GET /api/boundaries/status', () => {
 
   it('after a load: loaded true, the counts and the latest load time', async () => {
     await loadFixture();
-    for (const cookie of [admin, de, viewer]) {
+    for (const cookie of [admin, viewer]) {
       const res = await call(t.app, 'GET', '/api/boundaries/status', { cookie });
       expect(res.body.loaded).toBe(true);
       expect(res.body.counts).toEqual({ province: 2, municipality: 2, sub_municipality: 1, district: 2 });

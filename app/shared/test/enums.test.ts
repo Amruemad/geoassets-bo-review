@@ -8,7 +8,7 @@ describe('STATUS (D-066, D-078)', () => {
 });
 
 describe('ROLE (D-003, D-004)', () => {
-  it('has the three roles with their stored values', () => {
-    expect(ROLE).toEqual({ admin: 'admin', data_entry: 'data_entry', viewer: 'viewer' });
+  it('has the two roles with their stored values', () => {
+    expect(ROLE).toEqual({ admin: 'admin', viewer: 'viewer' });
   });
 });

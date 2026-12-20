@@ -7,7 +7,7 @@
 | Branch | `release/2.0.0` (checked out; do **not** commit, push or switch branches; the Lead commits) |
 | Depends on | V2-T0 (done: backup tool, Node 24) |
 | Specification | `docs/03-engineering/v2/task-specifications-v2.md` section V2-T1; `project-specification.md` sections 3, 4, 7 (roles, expand migration, recovery fields); `feature-design-v2.md` F1; skills `role-permissions` and `test-driven-development` |
-| Status | OPEN |
+| Status | AI REVIEWED – ACCEPTED 2026-12-20 (Lead). Not an approval. |
 | Time | Record start and end clock times (`date`) in your handoff |
 
 ## Goal
@@ -32,4 +32,6 @@ Reduce the roles to `admin` and `viewer` and make users manage only those, **wit
 - [ ] Handoff `docs/handoffs/HO-023-developer-to-lead.md`, status SUBMITTED, with times, files changed, the list above and any open question
 
 ## Review notes
-Filled in by the Lead.
+Lead, 2026-12-20, re-ran independently: grep for Data Entry, geofence_on, districts shows only district-boundary filtering (V2-T3/T8) and the unused `isInsideUserDistricts`; lint and build clean; suite on Node 24: shared 15, server 610, web 427, all passing. Migration 003 read: additive, converts data_entry to viewer and lists them, replaces the role check, adds must_change_password; geofence_on and user_district kept.
+Notes: (1) the migration clears `geofence_on` on converted users (the old check would refuse them); (2) 22 converted accounts on the dev database were smoke/QA accounts; dev DB has one administrator; (3) test fixtures that were Data Entry users became extra administrators; (4) the matrix test has a completeness check, so rows for removed routes must be deleted in T2, T4, T3 and T7; (5) `must_change_password` is unused until V2-T9. Rework: 1 early failing full run (matrix test left boundary rows), fixed by the Developer.
+Why sequential: the next tasks all run the full suite against the same test database, so two agents at once would corrupt each other's runs; parallel agents are kept for work with its own test database.

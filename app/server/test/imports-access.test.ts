@@ -19,8 +19,8 @@ const row = (n: number, extra: Cells = {}): Cells => ({ name: `Asset ${n}`, cate
 const jobs = async () => Number((await owner.query('SELECT count(*) n FROM import_job')).rows[0].n);
 
 describe('who can import (role-permissions matrix, US-034 AC11)', () => {
-  it('a Data Entry user and an administrator can import', async () => {
-    expect((await runImport(w.t.app, { cookie: w.c.de, csv: csvText([row(1)]) })).counts.saved).toBe(1);
+  it('an administrator can import; every administrator is the same role', async () => {
+    expect((await runImport(w.t.app, { cookie: w.c.admin2, csv: csvText([row(1)]) })).counts.saved).toBe(1);
     expect((await runImport(w.t.app, { cookie: w.c.admin, csv: csvText([row(2)]) })).counts.saved).toBe(1);
   });
 
@@ -36,7 +36,7 @@ describe('who can import (role-permissions matrix, US-034 AC11)', () => {
   });
 
   it('refuses a request from another origin (D-083)', async () => {
-    const res = await ctx.t.app.inject({ method: 'POST', url: '/api/imports', headers: { host: 'app.test', origin: 'http://evil.test', cookie: w.c.de } });
+    const res = await ctx.t.app.inject({ method: 'POST', url: '/api/imports', headers: { host: 'app.test', origin: 'http://evil.test', cookie: w.c.admin2 } });
     expect(res.statusCode).toBe(403);
   });
 
@@ -46,13 +46,11 @@ describe('who can import (role-permissions matrix, US-034 AC11)', () => {
 });
 
 describe('who can open a report (US-050 AC4, AC5)', () => {
-  it('the importer and an administrator can; another Data Entry user, a Viewer and a logged-out request cannot', async () => {
-    const report = await runImport(w.t.app, { cookie: w.c.de, csv: csvText([row(1)]) });
-    expect((await getReport(w.t.app, w.c.de, report.id)).status).toBe(200);
+  it('any administrator can open a report; a Viewer and a logged-out request cannot', async () => {
+    const report = await runImport(w.t.app, { cookie: w.c.admin2, csv: csvText([row(1)]) });
+    expect((await getReport(w.t.app, w.c.admin2, report.id)).status).toBe(200);
     expect((await getReport(w.t.app, w.c.admin, report.id)).status).toBe(200);
-    const other = await getReport(w.t.app, w.c.de2, report.id);
-    expect(other.status).toBe(403);
-    expect(other.body.code).toBe('msg.forbidden');
+    expect((await getReport(w.t.app, w.c.admin3, report.id)).status).toBe(200);
     expect((await getReport(w.t.app, w.c.viewer, report.id)).status).toBe(403);
     expect((await getReport(w.t.app, undefined, report.id)).status).toBe(401);
   });
@@ -63,9 +61,9 @@ describe('who can open a report (US-050 AC4, AC5)', () => {
     expect((await getReport(w.t.app, w.c.admin, '1;DROP TABLE asset')).status).toBe(404);
   });
 
-  it('a Data Entry user gets 403, not 404, for an existing report of someone else, so nothing about it is shown', async () => {
-    const report = await runImport(w.t.app, { cookie: w.c.de, csv: csvText([row(1, { name: '' })]) });
-    const other = await getReport(w.t.app, w.c.de2, report.id);
+  it('a Viewer gets 403, not 404, for an existing report, so nothing about it is shown', async () => {
+    const report = await runImport(w.t.app, { cookie: w.c.admin2, csv: csvText([row(1, { name: '' })]) });
+    const other = await getReport(w.t.app, w.c.viewer, report.id);
     expect(other.status).toBe(403);
     expect(other.raw).not.toContain('Asset');
   });
@@ -75,8 +73,8 @@ describe('download the report (US-036)', () => {
   const download = (cookie: string | undefined, id: number) => ctx.t.app.inject({ method: 'GET', url: `/api/imports/${id}/report.csv`, headers: { host: 'app.test', ...(cookie ? { cookie } : {}) } });
 
   it('AC1 is a UTF-8 CSV with a BOM that lists every row, with the asset number on saved rows', async () => {
-    const report = await runImport(w.t.app, { cookie: w.c.de, csv: csvText([row(1), row(2, { name: '' }), row(3, { category: 'Bridges' })]) });
-    const res = await download(w.c.de, report.id);
+    const report = await runImport(w.t.app, { cookie: w.c.admin2, csv: csvText([row(1), row(2, { name: '' }), row(3, { category: 'Bridges' })]) });
+    const res = await download(w.c.admin2, report.id);
     expect(res.statusCode).toBe(200);
     expect(res.headers['content-type']).toMatch(/^text\/csv; charset=utf-8/);
     expect(String(res.headers['content-disposition'])).toContain('attachment');
@@ -92,24 +90,24 @@ describe('download the report (US-036)', () => {
   });
 
   it('writes the header in English for an English user', async () => {
-    await owner.query("UPDATE app_user SET language = 'en' WHERE id = $1", [w.de.id]);
-    const report = await runImport(w.t.app, { cookie: w.c.de, csv: csvText([row(1)]) });
-    const records: string[][] = parse((await download(w.c.de, report.id)).rawPayload.toString('utf8'), { bom: true });
+    await owner.query("UPDATE app_user SET language = 'en' WHERE id = $1", [w.admin2.id]);
+    const report = await runImport(w.t.app, { cookie: w.c.admin2, csv: csvText([row(1)]) });
+    const records: string[][] = parse((await download(w.c.admin2, report.id)).rawPayload.toString('utf8'), { bom: true });
     expect(records[0]).toEqual(['Row number', 'Result', 'Reason', 'Asset number', 'Name']);
   });
 
   it('AC3 starts a cell that begins with = + - or @ with an apostrophe', async () => {
     const names = ['=HYPERLINK("x")', '+1', '-1', '@SUM(A1)'];
-    const report = await runImport(w.t.app, { cookie: w.c.de, csv: csvText(names.map((name, i) => row(i, { name, category: 'Bridges' }))) });
-    const records: string[][] = parse((await download(w.c.de, report.id)).rawPayload.toString('utf8'), { bom: true });
+    const report = await runImport(w.t.app, { cookie: w.c.admin2, csv: csvText(names.map((name, i) => row(i, { name, category: 'Bridges' }))) });
+    const records: string[][] = parse((await download(w.c.admin2, report.id)).rawPayload.toString('utf8'), { bom: true });
     expect(records.slice(1).map((r) => r[4])).toEqual(names.map((n) => `'${n}`));
   });
 
-  it('AC4 the importer and an administrator can download it; another user, a Viewer and a logged-out request cannot', async () => {
-    const report = await runImport(w.t.app, { cookie: w.c.de, csv: csvText([row(1)]) });
-    expect((await download(w.c.de, report.id)).statusCode).toBe(200);
+  it('AC4 any administrator can download it; a Viewer and a logged-out request cannot', async () => {
+    const report = await runImport(w.t.app, { cookie: w.c.admin2, csv: csvText([row(1)]) });
+    expect((await download(w.c.admin2, report.id)).statusCode).toBe(200);
     expect((await download(w.c.admin, report.id)).statusCode).toBe(200);
-    expect((await download(w.c.de2, report.id)).statusCode).toBe(403);
+    expect((await download(w.c.admin3, report.id)).statusCode).toBe(200);
     expect((await download(w.c.viewer, report.id)).statusCode).toBe(403);
     expect((await download(undefined, report.id)).statusCode).toBe(401);
     expect((await download(w.c.admin, 999999999)).statusCode).toBe(404);
@@ -119,12 +117,12 @@ describe('download the report (US-036)', () => {
 describe('progress and bad requests (US-050)', () => {
   it('AC2 answers at once with the total, and the report shows progress until it is done', async () => {
     const rows = Array.from({ length: 150 }, (_, i) => row(i, { name: `Asset ${i}`, latitude: (26.3 + i * 0.0003).toFixed(6), longitude: '50.2' }));
-    const res = await postImport(w.t.app, { cookie: w.c.de, csv: csvText(rows) });
+    const res = await postImport(w.t.app, { cookie: w.c.admin2, csv: csvText(rows) });
     expect(res.status).toBe(202);
     expect(res.body.import).toMatchObject({ status: 'running', total: 150, processed: 0 });
     let last = 0;
     for (let i = 0; i < 400; i++) {
-      const r = await getReport(w.t.app, w.c.de, res.body.import.id);
+      const r = await getReport(w.t.app, w.c.admin2, res.body.import.id);
       expect(r.body.import.total).toBe(150);
       expect(r.body.import.processed).toBeGreaterThanOrEqual(last);
       last = r.body.import.processed;
@@ -136,7 +134,7 @@ describe('progress and bad requests (US-050)', () => {
   });
 
   it('refuses a request that is not a file upload', async () => {
-    const res = await inject(w.t.app, 'POST', '/api/imports', w.c.de, { csv: 'name' });
+    const res = await inject(w.t.app, 'POST', '/api/imports', w.c.admin2, { csv: 'name' });
     expect(res.status).toBe(422);
     expect(res.body.code).toBe('msg.import_file_invalid');
   });

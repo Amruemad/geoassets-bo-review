@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { clearFilters, getFilters } from '../src/pages/assets/filterStore';
-import { ADMIN, DE, VIEWER, installApi, me, renderApp, useLang, type Recorded } from './helpers';
+import { ADMIN, VIEWER, installApi, me, renderApp, useLang, type Recorded } from './helpers';
 
 const CATS = [
   { id: 1, name_ar: 'أعمدة الإنارة', name_en: 'Street lights', nearby_distance_m: 10, asset_count: 3 },
@@ -63,13 +63,13 @@ describe('asset list (US-018)', () => {
     await waitFor(() => expect(listCalls(calls).some((p) => p.includes('page=2'))).toBe(true));
   });
 
-  it('has Add asset for Admin and Data Entry but not for a Viewer', async () => {
+  it('has Add asset for an Admin but not for a Viewer', async () => {
     installApi(base(VIEWER));
     renderApp('/assets');
     await waitFor(() => expect(screen.getAllByTestId('asset-row').length).toBeGreaterThan(0));
     expect(screen.queryAllByTestId('add-asset').length).toBe(0);
     cleanup();
-    installApi(base(DE));
+    installApi(base(ADMIN));
     renderApp('/assets');
     await waitFor(() => expect(screen.getAllByTestId('add-asset').length).toBeGreaterThan(0));
   });
@@ -95,7 +95,7 @@ describe('states (D-084 hooks)', () => {
   });
 
   it('says there are no assets yet, with Add asset and Import for a writer', async () => {
-    installApi(base(DE, () => page([])));
+    installApi(base(ADMIN, () => page([])));
     renderApp('/assets');
     await waitFor(() => expect(screen.getByTestId('state-empty')).toBeTruthy());
     expect(screen.getByText('Import from CSV')).toBeTruthy();

@@ -1,8 +1,6 @@
 import type pg from 'pg';
 import { AppError } from '../../core/errors';
 import type { SessionUser } from '../../core/session';
-import { boundariesLoaded, isInsideUserDistricts } from '../boundaries/checks';
-import { isGeofenced } from './place';
 
 type Db = Pick<pg.Pool, 'query'>;
 
@@ -82,11 +80,8 @@ export async function loadAssetView(db: Db, ref: AssetRef, user: SessionUser): P
   );
   const deleted = r.deleted_at !== null;
 
-  // Edit is offered only where the server would accept it: role, not deleted, and inside the geofence (US-039 AC4).
-  let canEdit = !deleted && (user.role === 'admin' || user.role === 'data_entry');
-  if (canEdit && isGeofenced(user)) {
-    canEdit = (await boundariesLoaded(db)) && (await isInsideUserDistricts(db, user.id, r.longitude, r.latitude));
-  }
+  // Edit is offered only where the server would accept it: the administrator, and the asset is not deleted.
+  const canEdit = !deleted && user.role === 'admin';
 
   const view: AssetView = {
     id: Number(r.id),

@@ -7,7 +7,7 @@ import { App } from '../src/App';
 import { AuthProvider } from '../src/auth';
 import i18n from '../src/i18n';
 import { clearFilters, getFilters, setFilters } from '../src/pages/assets/filterStore';
-import { ADMIN, DE, VIEWER } from './helpers';
+import { ADMIN, VIEWER } from './helpers';
 
 // The map is a canvas that jsdom cannot draw. The mock shows what the page hands to it (assets, layer switches, the
 // selected asset) and lets a test click an asset the way a click on the map does. Everything else is the real page.
@@ -303,7 +303,7 @@ describe('asset popup (CR-03)', () => {
     expect(within(card).getByTestId('popup-district').textContent).toBe('—'); // no district covers it
   });
 
-  it('Edit is offered only when the server says this user may edit this asset (role and geofence)', async () => {
+  it('Edit is offered only when the server says this user may edit this asset (the administrator role)', async () => {
     stub(ADMIN);
     open();
     fireEvent.click((await screen.findAllByTestId('mock-marker'))[0]!);
@@ -442,7 +442,6 @@ describe('legend (D-077)', () => {
 describe('roles (role-permissions)', () => {
   it.each([
     ['admin', ADMIN, true],
-    ['data entry', DE, true],
     ['viewer', VIEWER, false],
   ])('%s: the Add asset button in the phone sheet is shown only to those who may add', async (_n, user, shown) => {
     stub(user);

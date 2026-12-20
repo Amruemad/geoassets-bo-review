@@ -15,9 +15,9 @@ function categoryId(raw: unknown): number {
 }
 
 // The categories API (US-028…US-031). Everyone logged in reads the list (names for filters);
-// only Admin and Data Entry write (D-014).
+// only the administrator writes.
 export function registerCategories(app: FastifyInstance, { pool, guards }: Deps): void {
-  const writers = { onRequest: guards.requireRole('admin', 'data_entry') };
+  const writers = { onRequest: guards.requireRole('admin') };
 
   app.get('/api/categories', { onRequest: guards.requireSession }, async () => ({ categories: await listCategories(pool) }));
 

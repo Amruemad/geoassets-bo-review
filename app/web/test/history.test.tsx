@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { ADMIN, DE, VIEWER, installApi, me, renderApp, useLang } from './helpers';
+import { ADMIN, VIEWER, installApi, me, renderApp, useLang } from './helpers';
 
 const ASSET = { id: 40, asset_no: 'GA-000040', name: 'Tree 01', category: { id: 2, name_ar: 'الأشجار', name_en: 'Trees' }, status: 'out', photos: [] };
 const U = { id: 2, full_name: 'خالد الدوسري' };
@@ -91,8 +91,8 @@ describe('change history (US-043, admin only)', () => {
     await waitFor(() => expect(screen.getByTestId('state-error')).toBeTruthy());
   });
 
-  it('is not available to Data Entry or a Viewer: the no-permission page and no request', async () => {
-    for (const user of [DE, VIEWER]) {
+  it('is not available to a Viewer: the no-permission page and no request', async () => {
+    for (const user of [VIEWER]) {
       const calls = installApi({ ...me(user) });
       renderApp('/assets/40/history');
       await waitFor(() => expect(screen.getByTestId('forbidden')).toBeTruthy());

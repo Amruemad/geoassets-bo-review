@@ -5,16 +5,16 @@ import { MemoryRouter, useLocation } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../src/App';
 import { AuthProvider } from '../src/auth';
-import { ADMIN, DE, VIEWER } from './helpers';
+import { ADMIN, VIEWER } from './helpers';
 import i18n from '../src/i18n';
 
 // The map is a canvas that jsdom cannot draw: the picker is replaced by two buttons that do what the real one does
 // (the user puts the pin on a point; the page asks it to move). Everything else is the real page.
 vi.mock('../src/map/PickerMap', () => ({
-  PickerMap: forwardRef(function PickerMapMock(props: { onPick: (lat: number, lng: number) => void; districts?: { id: number }[] }, ref) {
+  PickerMap: forwardRef(function PickerMapMock(props: { onPick: (lat: number, lng: number) => void }, ref) {
     useImperativeHandle(ref, () => ({ zoomIn() {}, zoomOut() {}, setCenter() {} }));
     return (
-      <div data-test="picker-map" data-districts={(props.districts ?? []).map((d) => d.id).join(',')}>
+      <div data-test="picker-map">
         <button type="button" data-test="mock-pick" onClick={() => props.onPick(26.4207, 50.0888)}>pick</button>
       </div>
     );
@@ -97,7 +97,7 @@ afterEach(cleanup);
 
 describe('add asset (US-009 to US-013)', () => {
   it('saves with every field in one multipart request and opens the new asset', async () => {
-    stubApi(DE, { 'POST /api/assets': () => ({ status: 201, json: { asset: { id: 55 } } }) });
+    stubApi(ADMIN, { 'POST /api/assets': () => ({ status: 201, json: { asset: { id: 55 } } }) });
     open('/assets/new');
     await ready();
     await fillValid();
@@ -114,7 +114,7 @@ describe('add asset (US-009 to US-013)', () => {
   });
 
   it('does not send an empty form: each missing field gets its message (no status is preselected)', async () => {
-    stubApi(DE, {});
+    stubApi(ADMIN, {});
     open('/assets/new');
     await ready();
     expect((screen.getAllByRole('radio') as HTMLInputElement[]).some((r) => r.checked)).toBe(false);
@@ -133,7 +133,7 @@ describe('add asset (US-009 to US-013)', () => {
   });
 
   it('accepts typed coordinates in Arabic-Indic digits and refuses numbers out of range', async () => {
-    stubApi(DE, { 'POST /api/assets': () => ({ status: 201, json: { asset: { id: 1 } } }) });
+    stubApi(ADMIN, { 'POST /api/assets': () => ({ status: 201, json: { asset: { id: 1 } } }) });
     open('/assets/new');
     await ready();
     type('latitude', '٢٦٫٤٢٠٧');
@@ -152,7 +152,7 @@ describe('add asset (US-009 to US-013)', () => {
   });
 
   it('shows a live counter, no hard maxlength, and blocks Save over 150 characters (D-081)', async () => {
-    stubApi(DE, {});
+    stubApi(ADMIN, {});
     open('/assets/new');
     await ready();
     const name = screen.getByTestId('name') as HTMLInputElement;
@@ -164,7 +164,7 @@ describe('add asset (US-009 to US-013)', () => {
   });
 
   it('takes at most three photos, JPG or PNG up to 10 MB, and a photo can be removed (US-012)', async () => {
-    stubApi(DE, {});
+    stubApi(ADMIN, {});
     open('/assets/new');
     await ready();
     const input = screen.getByTestId('photo-input');
@@ -184,7 +184,7 @@ describe('add asset (US-009 to US-013)', () => {
 describe('location picker on a phone (D-079)', () => {
   it('opens full screen from Set location on map, takes the pin position, and Use this location closes it', async () => {
     setViewport('phone');
-    stubApi(DE, {});
+    stubApi(ADMIN, {});
     open('/assets/new');
     await ready();
     expect(screen.queryByTestId('picker')).toBeNull();
@@ -199,7 +199,7 @@ describe('location picker on a phone (D-079)', () => {
   });
   it('the close button puts back what was there before the picker opened', async () => {
     setViewport('phone');
-    stubApi(DE, {});
+    stubApi(ADMIN, {});
     open('/assets/new');
     await ready();
     fireEvent.click(screen.getByTestId('set-on-map'));
@@ -214,7 +214,7 @@ describe('nearby warning (US-013, BR-026 step 5)', () => {
 
   it('lists the nearby assets, puts Save anyway first and focuses Cancel; Save anyway resends with confirm_nearby', async () => {
     let n = 0;
-    stubApi(DE, { 'POST /api/assets': () => (++n === 1 ? { status: 409, json: NEARBY } : { status: 201, json: { asset: { id: 9 } } }) });
+    stubApi(ADMIN, { 'POST /api/assets': () => (++n === 1 ? { status: 409, json: NEARBY } : { status: 201, json: { asset: { id: 9 } } }) });
     open('/assets/new');
     await ready();
     await fillValid();
@@ -234,7 +234,7 @@ describe('nearby warning (US-013, BR-026 step 5)', () => {
   });
 
   it('Cancel closes the dialog and keeps every entry; nothing more is sent', async () => {
-    stubApi(DE, { 'POST /api/assets': () => ({ status: 409, json: NEARBY }) });
+    stubApi(ADMIN, { 'POST /api/assets': () => ({ status: 409, json: NEARBY }) });
     open('/assets/new');
     await ready();
     await fillValid();
@@ -248,7 +248,7 @@ describe('nearby warning (US-013, BR-026 step 5)', () => {
 
 describe('refusals from the server (US-011, US-036, BR-026)', () => {
   const submit = async (reply: Reply) => {
-    stubApi(DE, { 'POST /api/assets': () => reply });
+    stubApi(ADMIN, { 'POST /api/assets': () => reply });
     open('/assets/new');
     await ready();
     await fillValid();
@@ -258,34 +258,7 @@ describe('refusals from the server (US-011, US-036, BR-026)', () => {
     await submit({ status: 422, json: { code: 'msg.outside_province', field: 'location' } });
     await waitFor(() => expect(screen.getByTestId('outside').textContent).toContain('outside the Eastern Province'));
   });
-  it('geofence: a block that names the allowed districts, not a warning', async () => {
-    await submit({ status: 403, json: { code: 'msg.geofence_blocked', params: { districts: 'Al Olaya' } } });
-    await waitFor(() => expect(screen.getByTestId('geofence').textContent).toContain('Al Olaya'));
-    expect(screen.queryByTestId('nearby-dialog')).toBeNull();
-  });
-  it('US-041: the map of a geofenced Data Entry user gets their districts to outline; others get none', async () => {
-    stubApi({ ...DE, geofence_on: true, districts: [{ id: 1, name_ar: 'العليا', name_en: 'Al Olaya', code: '230', muni_code: '10513' }] }, {});
-    open('/assets/new');
-    await ready();
-    await waitFor(() => expect(screen.getAllByTestId('picker-map')[0]!.getAttribute('data-districts')).toBe('1'));
-    cleanup();
-    stubApi(DE, {});
-    open('/assets/new');
-    await ready();
-    await waitFor(() => expect(screen.getAllByTestId('picker-map')[0]!.getAttribute('data-districts')).toBe(''));
-  });
-
-  it('geofence: names the districts from the signed-in user (/me), in the language of the page', async () => {
-    const geofenced = { ...DE, geofence_on: true, districts: [{ id: 1, name_ar: 'العليا', name_en: 'Al Olaya' }, { id: 2, name_ar: 'الملز', name_en: null }] };
-    stubApi(geofenced, { 'POST /api/assets': () => ({ status: 403, json: { code: 'msg.geofence_blocked', params: { districts: 'stale server text' } } }) });
-    open('/assets/new');
-    await ready();
-    await fillValid();
-    fireEvent.click(screen.getByTestId('save'));
-    await waitFor(() => expect(screen.getByTestId('geofence').textContent).toContain('Al Olaya, الملز'));
-    expect(screen.getByTestId('geofence').textContent).not.toContain('stale server text');
-  });
-  it('boundaries unavailable for a geofenced user', async () => {
+  it('boundaries unavailable', async () => {
     await submit({ status: 503, json: { code: 'msg.boundaries_unavailable' } });
     await waitFor(() => expect(screen.getByTestId('nobound')).toBeTruthy());
   });
@@ -330,7 +303,7 @@ describe('edit asset (US-014, BR-025)', () => {
     expect(screen.queryByTestId('conflict')).toBeNull();
   });
 
-  it('an asset the user may not edit (outside their districts) opens no form', async () => {
+  it('an asset the user may not edit (can_edit false) opens no form', async () => {
     edit({ 'GET /api/assets/10': () => ({ json: { asset: { ...ASSET, can_edit: false } } }) });
     open('/assets/10/edit');
     await waitFor(() => expect(screen.getByTestId('forbidden')).toBeTruthy());
@@ -340,7 +313,7 @@ describe('edit asset (US-014, BR-025)', () => {
 
 describe('discard (US-009)', () => {
   it('asks before throwing away entries; Keep editing is focused and Discard leaves', async () => {
-    stubApi(DE, {});
+    stubApi(ADMIN, {});
     open('/assets/new');
     await ready();
     fireEvent.click(screen.getByTestId('cancel'));
@@ -348,7 +321,7 @@ describe('discard (US-009)', () => {
     await waitFor(() => expect(screen.getByTestId('where').textContent).not.toBe('/assets/new'));
   });
   it('with entries, Cancel opens the dialog', async () => {
-    stubApi(DE, {});
+    stubApi(ADMIN, {});
     open('/assets/new');
     await ready();
     type('name', 'abc');

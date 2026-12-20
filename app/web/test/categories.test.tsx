@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { ADMIN, DE, installApi, me, renderApp, useLang } from './helpers';
+import { ADMIN, installApi, me, renderApp, useLang } from './helpers';
 
 const CATS = [
   { id: 1, name_ar: 'أعمدة الإنارة', name_en: 'Street lights', nearby_distance_m: 10, asset_count: 6 },
@@ -21,7 +21,7 @@ const type = (id: string, value: string) => fireEvent.change(screen.getByTestId(
 
 describe('categories list (US-028)', () => {
   it('lists both names, the distance and the count; data entry may open it', async () => {
-    installApi({ ...me(DE), ...list() });
+    installApi({ ...me(ADMIN), ...list() });
     renderApp('/categories');
     await waitFor(() => expect(screen.getAllByTestId('category-row').length).toBeGreaterThan(0));
     const text = document.body.textContent ?? '';
@@ -45,7 +45,7 @@ describe('categories list (US-028)', () => {
 
   it('shows Arabic-Indic digits in the Arabic interface (US-047)', async () => {
     await useLang('ar');
-    installApi({ ...me(DE), ...list() });
+    installApi({ ...me(ADMIN), ...list() });
     renderApp('/categories');
     await waitFor(() => expect(screen.getAllByTestId('category-row').length).toBeGreaterThan(0));
     expect(document.body.textContent).toContain('٦ أصل');

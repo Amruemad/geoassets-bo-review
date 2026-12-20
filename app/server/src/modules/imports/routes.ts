@@ -2,8 +2,6 @@ import type { FastifyInstance } from 'fastify';
 import type pg from 'pg';
 import { AppError, requestLang } from '../../core/errors';
 import type { Guards } from '../../core/session';
-import { isGeofenced } from '../assets/place';
-import { boundariesLoaded } from '../boundaries/checks';
 import { ImportRefusal, readCsv, type CsvRow } from './csv';
 import { loadReport, reportCsv } from './report';
 import { runImport } from './run';
@@ -31,7 +29,7 @@ const reportId = (raw: string): number => {
 // progress and the report from GET /api/imports/:id.
 // The multipart parser is registered once, by registerAssets(), which must be called before this.
 export function registerImports(app: FastifyInstance, { pool, guards }: Deps): void {
-  const writers = { onRequest: guards.requireRole('admin', 'data_entry') };
+  const writers = { onRequest: guards.requireRole('admin') };
 
   app.get('/api/imports/template.xlsx', writers, async (req, reply) => {
     const file = await buildTemplate(pool, requestLang(req));
@@ -56,9 +54,6 @@ export function registerImports(app: FastifyInstance, { pool, guards }: Deps): v
       } catch (err) {
         throw asRefusal(err);
       }
-      // A geofenced user can't be checked without district boundaries (Q-056): refuse before anything is saved.
-      if (isGeofenced(user) && !(await boundariesLoaded(pool))) throw new AppError(503, 'msg.boundaries_unavailable');
-
       const job = await pool.query<{ id: string }>(
         'INSERT INTO import_job (user_id, file_name, counts) VALUES ($1, $2, $3) RETURNING id',
         [user.id, upload.csvName, JSON.stringify({ total: rows.length, processed: 0 })],

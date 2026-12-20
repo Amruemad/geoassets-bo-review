@@ -18,7 +18,7 @@ const MAX_PHOTOS = 3;
 
 // CSV import runs the same create code as the form (BR-015) in "import mode": a row with no photo is allowed (D-034),
 // an exact duplicate is skipped, a nearby asset is reported instead of asking for a confirmation, and the history
-// action is "import". Everything else (the fields, the province, the geofence, the photos) is the form's code.
+// action is "import". Everything else (the fields, the province, the photos) is the form's code.
 export interface ImportMode {
   /** The asset number of an exact duplicate of these values (US-035), or null. Runs after the place checks, before the photos. */
   findDuplicate(db: Db, values: AssetValues): Promise<string | null>;
@@ -93,7 +93,7 @@ export async function createAsset(
   const written: string[] = [];
   const outcome = await inTransaction(pool, async (db) => {
     const radius = await checkFields(db, input, errors);
-    await checkPlace(db, user, lang, point(v.lng!, v.lat!));
+    await checkPlace(db, point(v.lng!, v.lat!));
     if (mode) {
       const duplicateOf = await mode.findDuplicate(db, v);
       if (duplicateOf !== null) return { kind: 'duplicate', assetNo: duplicateOf } as const;
@@ -162,7 +162,7 @@ export async function updateAsset(pool: pg.Pool, user: SessionUser, lang: Lang, 
     const radius = await checkFields(db, input, errors, input.version === null ? [{ field: 'version', code: 'msg.required' }] : []);
     if (input.version !== cur.version) throw new AppError(409, 'msg.edit_conflict');
     const v = input.values;
-    await checkPlace(db, user, lang, point(v.lng!, v.lat!), point(cur.lng!, cur.lat!));
+    await checkPlace(db, point(v.lng!, v.lat!));
 
     const existing = (await db.query<{ id: string; file_name: string; position: number }>(
       'SELECT id, file_name, position FROM asset_photo WHERE asset_id = $1 ORDER BY position', [cur.id])).rows;

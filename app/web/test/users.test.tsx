@@ -4,19 +4,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { ADMIN, installApi, me, renderApp, useLang } from './helpers';
 
 const U = (over: Record<string, unknown>) => ({
-  id: 10, username: 'de2', full_name: 'فهد الغامدي', role: 'data_entry', active: true, geofence_on: false, language: 'ar', districts: [], ...over,
+  id: 10, username: 'sami', full_name: 'فهد الغامدي', role: 'viewer', active: true, language: 'ar', ...over,
 });
-const DISTRICTS = [
-  { id: 101, layer: 'district', code: 'a', muni_code: 'm', name_ar: 'العليا', name_en: 'Al Olaya', parent_code: 'x' },
-  { id: 102, layer: 'district', code: 'b', muni_code: 'm', name_ar: 'الملز', name_en: 'Al Malaz', parent_code: 'x' },
-  { id: 103, layer: 'district', code: 'c', muni_code: 'm', name_ar: 'حي الاختبار', name_en: 'حي الاختبار', parent_code: 'x' },
-];
-
 const base = (users: unknown[]) => ({
   ...me(ADMIN),
   'GET /api/users': () => ({ json: { users } }),
-  'GET /api/boundaries': () => ({ json: { boundaries: DISTRICTS } }),
-  'GET /api/boundaries/status': () => ({ json: { loaded: true, counts: { district: 3 }, loaded_at: null } }),
 });
 
 beforeEach(async () => {
@@ -40,10 +32,14 @@ describe('users list (US-004)', () => {
     expect(text).toContain('Deactivated');
   });
 
-  it('shows the geofencing summary for a Data Entry user', async () => {
-    installApi(base([U({ geofence_on: true, districts: [{ id: 101, name_ar: 'العليا', name_en: 'Al Olaya' }, { id: 102, name_ar: 'الملز', name_en: 'Al Malaz' }] })]));
+  it('lists only the two roles and no geofencing column', async () => {
+    installApi(base([U({ id: 1, username: 'admin1', role: 'admin' }), U({ id: 11, username: 'sara.k' })]));
     renderApp('/users');
-    await waitFor(() => expect(document.body.textContent).toContain('Geofencing on: 2 districts'));
+    await waitFor(() => expect(screen.getAllByTestId('user-row').length).toBeGreaterThan(0));
+    const text = document.body.textContent ?? '';
+    expect(text).toContain('System Administrator');
+    expect(text).toContain('Viewer');
+    expect(text).not.toMatch(/Data Entry|Geofenc/);
   });
 
   it('shows the loading state, then an error with Try again when the list fails', async () => {
@@ -69,58 +65,26 @@ describe('create user (US-004, US-037)', () => {
     expect(calls.filter((c) => c.method === 'POST')).toHaveLength(0);
   });
 
-  it('shows the geofencing section only for a Data Entry role (D-030)', async () => {
+  it('offers System Administrator and Viewer only, with no geofencing section', async () => {
     await openNew();
+    expect(screen.getAllByRole('radio').map((r) => (r as HTMLInputElement).value)).toEqual(['admin', 'viewer']);
     expect(screen.queryByTestId('geofence')).toBeNull();
-    pick('Viewer');
-    expect(screen.queryByTestId('geofence')).toBeNull();
-    pick('Data Entry');
-    expect(screen.getByTestId('geofence')).toBeTruthy();
-    pick('System Administrator');
-    expect(screen.queryByTestId('geofence')).toBeNull();
+    expect(screen.queryByTestId('geofence-switch')).toBeNull();
+    expect(document.body.textContent).not.toMatch(/Data Entry|district/i);
   });
 
-  it('starts with geofencing off, and the district picker appears only when the switch is on', async () => {
-    await openNew();
-    pick('Data Entry');
-    expect((screen.getByTestId('geofence-switch') as HTMLInputElement).checked).toBe(false);
-    expect(screen.queryByTestId('district-picker')).toBeNull();
-    fireEvent.click(screen.getByTestId('geofence-switch'));
-    expect(screen.getByTestId('district-picker')).toBeTruthy();
-  });
-
-  it('refuses geofencing on with no district: msg.select_district, nothing sent (US-037, D-049)', async () => {
-    const calls = await openNew();
-    type('full-name', 'Sara K');
-    type('username', 'sara.k');
-    type('password', 'Start2026');
-    pick('Data Entry');
-    fireEvent.click(screen.getByTestId('geofence-switch'));
-    fireEvent.click(screen.getAllByTestId('save')[0]!);
-    await waitFor(() => expect(document.body.textContent).toContain('Select at least one district.'));
-    expect(calls.filter((c) => c.method === 'POST')).toHaveLength(0);
-  });
-
-  it('creates a geofenced Data Entry user with the chosen districts, as ids', async () => {
+  it('creates an administrator with exactly username, name, role and password', async () => {
     const calls = await openNew();
     type('full-name', 'Sara K');
     type('username', 'Sara.K');
     type('password', 'Start2026');
-    pick('Data Entry');
-    fireEvent.click(screen.getByTestId('geofence-switch'));
-    const picker = screen.getByTestId('district-picker');
-    await waitFor(() => expect(within(picker).getByLabelText('Al Olaya')).toBeTruthy());
-    fireEvent.click(within(picker).getByLabelText('Al Olaya'));
-    fireEvent.click(within(picker).getByLabelText('Al Malaz'));
-    expect(screen.getAllByTestId('district-chip')).toHaveLength(2);
+    pick('System Administrator');
     fireEvent.click(screen.getAllByTestId('save')[0]!);
     await waitFor(() => expect(calls.some((c) => c.method === 'POST' && c.path === '/api/users')).toBe(true));
-    expect(calls.find((c) => c.method === 'POST')?.body).toEqual({
-      full_name: 'Sara K', username: 'sara.k', password: 'Start2026', role: 'data_entry', geofence_on: true, districts: [101, 102],
-    });
+    expect(calls.find((c) => c.method === 'POST')?.body).toEqual({ full_name: 'Sara K', username: 'sara.k', password: 'Start2026', role: 'admin' });
   });
 
-  it('a Viewer is created without geofencing fields set to on', async () => {
+  it('creates a Viewer with exactly username, name, role and password', async () => {
     const calls = await openNew();
     type('full-name', 'Sami');
     type('username', 'sami');
@@ -128,7 +92,7 @@ describe('create user (US-004, US-037)', () => {
     pick('Viewer');
     fireEvent.click(screen.getAllByTestId('save')[0]!);
     await waitFor(() => expect(calls.some((c) => c.method === 'POST')).toBe(true));
-    expect(calls.find((c) => c.method === 'POST')?.body).toMatchObject({ role: 'viewer', geofence_on: false, districts: [] });
+    expect(calls.find((c) => c.method === 'POST')?.body).toEqual({ full_name: 'Sami', username: 'sami', password: 'Start2026', role: 'viewer' });
   });
 
   it('shows the server field error under the field when the username is taken (422)', async () => {
@@ -145,33 +109,6 @@ describe('create user (US-004, US-037)', () => {
     fireEvent.click(screen.getAllByTestId('save')[0]!);
     await waitFor(() => expect(document.body.textContent).toContain('This username is already used.'));
     expect(screen.getByTestId('username').getAttribute('aria-invalid')).toBe('true');
-  });
-});
-
-describe('district picker with a repeated name', () => {
-  it('shows the municipality under a district name that exists in more than one municipality', async () => {
-    const twins = [
-      { id: 201, layer: 'district', code: 'x1', muni_code: '10501', name_ar: 'الروضة', name_en: 'Al Rawdah', parent_code: 'p' },
-      { id: 202, layer: 'district', code: 'x2', muni_code: '10506', name_ar: 'الروضة', name_en: 'Al Rawdah', parent_code: 'p' },
-      { id: 203, layer: 'district', code: 'x3', muni_code: '10501', name_ar: 'العليا', name_en: 'Al Olaya', parent_code: 'p' },
-    ];
-    const munis = [
-      { id: 1, layer: 'municipality', code: '10501', name_ar: 'بلدية الدمام', name_en: 'Dammam Municipality' },
-      { id: 2, layer: 'municipality', code: '10506', name_ar: 'بلدية الخبر', name_en: 'Al Khobar Municipality' },
-    ];
-    installApi({
-      ...base([]),
-      'GET /api/boundaries': (r) => ({ json: { boundaries: r.path.includes('municipality') ? munis : twins } }),
-    });
-    renderApp('/users/new');
-    await screen.findByTestId('full-name');
-    pick('Data Entry');
-    fireEvent.click(screen.getByTestId('geofence-switch'));
-    const picker = await screen.findByTestId('district-picker');
-    await waitFor(() => expect(within(picker).getByText('Dammam Municipality')).toBeTruthy());
-    expect(within(picker).getByText('Al Khobar Municipality')).toBeTruthy();
-    // a name that is not repeated carries no municipality line
-    expect(within(picker).getAllByText(/Municipality/)).toHaveLength(2);
   });
 });
 
@@ -193,17 +130,17 @@ describe('edit user (US-005, US-006, US-007)', () => {
     expect(screen.getByTestId('deactivate')).toBeTruthy();
   });
 
-  it('saves a changed role and turns geofencing off and clears districts when leaving Data Entry (D-049)', async () => {
+  it('saves a changed role and sends the role only', async () => {
     const calls = installApi({
-      ...base([U({ id: 10, role: 'data_entry', geofence_on: true, districts: [{ id: 101, name_ar: 'العليا', name_en: 'Al Olaya' }] }), U({ id: 1, role: 'admin', username: 'admin1' })]),
+      ...base([U({ id: 10, role: 'admin' }), U({ id: 1, role: 'admin', username: 'admin1' })]),
       'PUT /api/users/10': () => ({ json: { user: U({ id: 10, role: 'viewer' }) } }),
     });
     renderApp('/users/10');
-    await screen.findByTestId('geofence');
+    await screen.findByTestId('reset-password');
     pick('Viewer');
     fireEvent.click(screen.getAllByTestId('save')[0]!);
     await waitFor(() => expect(calls.some((c) => c.method === 'PUT' && c.path === '/api/users/10')).toBe(true));
-    expect(calls.find((c) => c.method === 'PUT')?.body).toEqual({ role: 'viewer', geofence_on: false, districts: [] });
+    expect(calls.find((c) => c.method === 'PUT')?.body).toEqual({ role: 'viewer' });
   });
 
   it('reset password: the dialog sends the new password to the server', async () => {
@@ -243,13 +180,5 @@ describe('edit user (US-005, US-006, US-007)', () => {
     renderApp('/users/10');
     fireEvent.click(await screen.findByTestId('reactivate'));
     await waitFor(() => expect(calls.find((c) => c.method === 'PUT')?.body).toMatchObject({ active: true }));
-  });
-
-  it('boundaries not loaded: the switch and the picker are disabled and the warning explains why', async () => {
-    installApi({ ...base([U({ id: 10, geofence_on: true, districts: [{ id: 101, name_ar: 'العليا', name_en: 'Al Olaya' }] })]), 'GET /api/boundaries': () => ({ json: { boundaries: [] } }), 'GET /api/boundaries/status': () => ({ json: { loaded: false, counts: { district: 0 }, loaded_at: null } }) });
-    renderApp('/users/10');
-    const warn = await screen.findByTestId('state-error');
-    expect(warn.textContent).toContain('boundaries are not available');
-    expect((screen.getByTestId('geofence-switch') as HTMLInputElement).disabled).toBe(true);
   });
 });

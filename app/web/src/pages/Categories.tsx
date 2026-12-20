@@ -20,7 +20,7 @@ type View = { kind: 'none' } | { kind: 'form'; editing: Category | null };
 type CatField = 'name_ar' | 'name_en' | 'nearby_distance_m';
 const FIELDS: readonly CatField[] = ['name_ar', 'name_en', 'nearby_distance_m'];
 
-// Screen 07 (US-028 to US-031). Admin and Data Entry; the server enforces it too.
+// Screen 07 (US-028 to US-031). Admin only; the server enforces it too.
 export function Categories() {
   const { t, lang, n, digits } = useT();
   const [load, setLoad] = useState<Load>({ state: 'loading' });

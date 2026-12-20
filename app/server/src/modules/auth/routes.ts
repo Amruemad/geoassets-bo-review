@@ -47,27 +47,6 @@ async function recordFailure(pool: pg.Pool, username: string, limits: Limits): P
   );
 }
 
-interface DistrictRef {
-  id: number;
-  name_ar: string;
-  name_en: string | null;
-  /** The district's codes in the BO map service, so the asset form map can outline it (US-041, FR-047). */
-  code: string;
-  muni_code: string | null;
-}
-
-// The user's own districts, for the page to name them in the outside-districts note and the geofence message (TASK-014a).
-// Only a Data Entry user with geofencing on has any; everyone else gets an empty list.
-async function districtsOf(pool: pg.Pool, user: { id: number; role: string; geofence_on: boolean }): Promise<DistrictRef[]> {
-  if (user.role !== 'data_entry' || !user.geofence_on) return [];
-  const { rows } = await pool.query<{ id: string; name_ar: string; name_en: string | null; code: string; muni_code: string | null }>(
-    `SELECT b.id, b.name_ar, b.name_en, b.code, b.muni_code FROM user_district ud JOIN boundary b ON b.id = ud.boundary_id
-      WHERE ud.user_id = $1 ORDER BY b.id`,
-    [user.id],
-  );
-  return rows.map((r) => ({ id: toId(r.id), name_ar: r.name_ar, name_en: r.name_en, code: r.code, muni_code: r.muni_code }));
-}
-
 export function registerAuth(app: FastifyInstance, { pool, sessions, guards, limits }: Deps): void {
   app.post('/api/auth/login', async (req, reply) => {
     const body = asObject(req.body);
@@ -100,10 +79,10 @@ export function registerAuth(app: FastifyInstance, { pool, sessions, guards, lim
     const sid = await sessions.create(userId);
     setSessionCookie(req, reply, sid, limits);
     const { rows: u } = await pool.query(
-      'SELECT id, username, full_name, role, geofence_on, language FROM app_user WHERE id = $1',
+      'SELECT id, username, full_name, role, language FROM app_user WHERE id = $1',
       [userId],
     );
-    return { user: { ...u[0], id: userId, districts: await districtsOf(pool, { ...u[0], id: userId }) } };
+    return { user: { ...u[0], id: userId } };
   });
 
   app.post('/api/auth/logout', { onRequest: guards.requireSession }, async (req, reply) => {
@@ -113,7 +92,7 @@ export function registerAuth(app: FastifyInstance, { pool, sessions, guards, lim
   });
 
   app.get('/api/auth/me', { onRequest: guards.requireSession }, async (req) => ({
-    user: { ...req.user!, districts: await districtsOf(pool, req.user!) },
+    user: req.user!,
   }));
 
   app.put('/api/auth/me/language', { onRequest: guards.requireSession }, async (req) => {

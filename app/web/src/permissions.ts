@@ -3,20 +3,19 @@ import type { Role } from '@geoassets/shared';
 // The permission matrix (role-permissions skill, D-004, D-005, D-014, D-028, D-029) as route rules.
 // The server is the authority on every write and read; this decides what the UI shows and which pages open.
 type Roles = readonly Role[];
-const ALL: Roles = ['admin', 'data_entry', 'viewer'];
-const WRITERS: Roles = ['admin', 'data_entry'];
+const ALL: Roles = ['admin', 'viewer'];
 const ADMIN: Roles = ['admin'];
 
 // First match wins: put the specific patterns before the general ones.
 const RULES: { test: RegExp; roles: Roles }[] = [
-  { test: /^\/assets\/new$/, roles: WRITERS },
-  { test: /^\/assets\/[^/]+\/edit$/, roles: WRITERS },
+  { test: /^\/assets\/new$/, roles: ADMIN },
+  { test: /^\/assets\/[^/]+\/edit$/, roles: ADMIN },
   { test: /^\/assets\/[^/]+\/history$/, roles: ADMIN },
   { test: /^\/assets(\/[^/]+)?$/, roles: ALL },
   { test: /^\/map$/, roles: ALL },
   { test: /^\/forbidden$/, roles: ALL },
-  { test: /^\/import$/, roles: WRITERS },
-  { test: /^\/categories$/, roles: WRITERS },
+  { test: /^\/import$/, roles: ADMIN },
+  { test: /^\/categories$/, roles: ADMIN },
   { test: /^\/dashboard$/, roles: ADMIN },
   { test: /^\/users(\/(new|\d+))?$/, roles: ADMIN },
   { test: /^\/deleted$/, roles: ADMIN },

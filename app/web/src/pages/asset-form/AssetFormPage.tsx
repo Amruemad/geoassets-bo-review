@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import { useNavigate, useParams } from 'react-router';
 import { api, ApiError } from '../../api';
 import { useAuth } from '../../auth';
-import { districtNames } from '../../districts';
 import { Forbidden, NotFound } from '../../components/Forbidden';
 import { Icon } from '../../components/Icon';
 import { useFormChrome } from '../../components/Shell';
@@ -68,7 +67,7 @@ export function AssetFormPage() {
   const { id } = useParams();
   const editing = id !== undefined;
   const { user, changeLanguage } = useAuth();
-  const { t, lang, errorText, n, digits } = useT();
+  const { t, lang, n, digits } = useT();
   const navigate = useNavigate();
   const desktop = useDesktop();
   const picker = useRef<PickerHandle>(null);
@@ -96,7 +95,6 @@ export function AssetFormPage() {
   const [serverErrors, setServerErrors] = useState<FieldErrors<AssetField>>({});
   const [tried, setTried] = useState(false);
   const [banner, setBanner] = useState<Banners>(null);
-  const [geofenceParams, setGeofenceParams] = useState<Record<string, string | number> | undefined>();
   const [saving, setSaving] = useState(false);
   const [locating, setLocating] = useState(false);
   const [accuracy, setAccuracy] = useState<number | null>(null);
@@ -274,7 +272,6 @@ export function AssetFormPage() {
     } else if (result.kind === 'fields') {
       setServerErrors(result.errors);
     } else {
-      if (result.kind === 'geofence') setGeofenceParams(result.params);
       setBanner(result.kind);
     }
   };
@@ -400,11 +397,6 @@ export function AssetFormPage() {
                 <p data-test="state-error">{t('msg.outside_province')}</p>
               </Banner>
             )}
-            {banner === 'geofence' && (
-              <Banner kind="e" icon="ph-lock-key" testId="geofence">
-                <p data-test="state-error">{errorText({ code: 'msg.geofence_blocked', params: user?.districts?.length ? { districts: districtNames(user.districts, lang) } : geofenceParams })}</p>
-              </Banner>
-            )}
             {banner === 'nobound' && (
               <Banner kind="e" icon="ph-lock-key" testId="nobound">
                 <p data-test="state-error">{t('msg.boundaries_unavailable')}</p>
@@ -522,7 +514,7 @@ export function AssetFormPage() {
 
         {desktop && (
           <div className="fm-map">
-            <PickerMap ref={picker} lat={lat} lng={lng} lang={lang} label={t('asset.location')} onPick={onPick} accuracy={accuracy !== null} districts={user?.districts} />
+            <PickerMap ref={picker} lat={lat} lng={lng} lang={lang} label={t('asset.location')} onPick={onPick} accuracy={accuracy !== null} />
             <p className="tip" style={{ insetBlockStart: 16 }}>
               {t('loc.tip')}
             </p>
@@ -560,7 +552,7 @@ export function AssetFormPage() {
 
       {!desktop && pickerOpen && createPortal(
         <div className="fm-picker" role="dialog" aria-modal="true" aria-labelledby="fm-pk" data-test="picker">
-          <PickerMap ref={picker} lat={lat} lng={lng} lang={lang} label={t('asset.location')} padding={{ top: 56, bottom: 196 }} onPick={onPick} accuracy={accuracy !== null} districts={user?.districts} />
+          <PickerMap ref={picker} lat={lat} lng={lng} lang={lang} label={t('asset.location')} padding={{ top: 56, bottom: 196 }} onPick={onPick} accuracy={accuracy !== null} />
           <header className="fm-pkh">
             <button
               type="button"

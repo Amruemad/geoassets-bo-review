@@ -47,7 +47,7 @@ describe('GET /api/assets/:id: district and municipality (CR-03)', () => {
     expect(['Al Olaya', 'Al Malaz']).toContain(r.body.asset.district.name_en);
   });
 
-  it.each([['de'], ['viewer']] as const)('%s sees the same places', async (who) => {
+  it.each([['admin2'], ['viewer']] as const)('%s sees the same places', async (who) => {
     const a = await seedAsset(w.admin.id, { category_id: w.lights, point: PT.inB });
     expect((await details(w.c[who], a.id)).body.asset.district).toMatchObject({ name_en: 'Al Malaz' });
   });

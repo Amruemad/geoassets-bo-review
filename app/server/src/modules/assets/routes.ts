@@ -32,7 +32,6 @@ export function registerAssets(app: FastifyInstance, { pool, guards }: Deps): vo
   app.register(multipart, { throwFileSizeLimit: false, limits: { fileSize: MAX_PHOTO_BYTES, files: MAX_UPLOADS, fields: 30, parts: 60 } });
 
   const anyUser = { onRequest: guards.requireSession };
-  const writers = { onRequest: guards.requireRole('admin', 'data_entry') };
   const adminOnly = { onRequest: guards.requireRole('admin') };
 
   app.get('/api/assets', anyUser, async (req) => listAssets(pool, parseFilters(req.query as Query), parsePage(req.query as Query)));
@@ -42,7 +41,7 @@ export function registerAssets(app: FastifyInstance, { pool, guards }: Deps): vo
     return listDeleted(pool, typeof q === 'string' && q.trim() !== '' ? q : null, parsePage(req.query as Query));
   });
 
-  app.post('/api/assets', writers, async (req, reply) => {
+  app.post('/api/assets', adminOnly, async (req, reply) => {
     const result = await createAsset(pool, req.user!, requestLang(req), await readWriteForm(req));
     if (result.kind === 'nearby') return sendNearby(req, reply, result);
     return reply.code(201).send({ asset: result.asset });
@@ -55,7 +54,7 @@ export function registerAssets(app: FastifyInstance, { pool, guards }: Deps): vo
     return { asset };
   });
 
-  app.put<{ Params: { id: string } }>('/api/assets/:id', writers, async (req, reply) => {
+  app.put<{ Params: { id: string } }>('/api/assets/:id', adminOnly, async (req, reply) => {
     const result = await updateAsset(pool, req.user!, requestLang(req), req.params.id, await readWriteForm(req));
     if (result.kind === 'nearby') return sendNearby(req, reply, result);
     return { asset: result.asset };

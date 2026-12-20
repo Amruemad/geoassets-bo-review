@@ -42,7 +42,7 @@ const RESULT: Record<ReportRow['result'], { label: string; icon: string; tone: s
 };
 
 // Screen 09 (US-033 to US-036, US-040, US-049, US-050). Roles are decided by the shell and the server: Viewer has
-// no access; a geofenced Data Entry user's rows outside their districts come back as rejected rows in the report.
+// no access; rows outside the Eastern Province come back as rejected rows in the report.
 export function ImportPage() {
   const { t, lang, errorText } = useT();
   const [csv, setCsv] = useState<File | null>(null);

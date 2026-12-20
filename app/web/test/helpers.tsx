@@ -37,9 +37,8 @@ export function installApi(handlers: Record<string, Handler>): Recorded[] {
   return calls;
 }
 
-export const ADMIN = { id: 1, username: 'admin1', full_name: 'نورة العتيبي', role: 'admin', geofence_on: false, language: 'ar' };
-export const DE = { id: 2, username: 'de1', full_name: 'خالد الدوسري', role: 'data_entry', geofence_on: false, language: 'ar' };
-export const VIEWER = { id: 3, username: 'viewer1', full_name: 'سامي الشهري', role: 'viewer', geofence_on: false, language: 'ar' };
+export const ADMIN = { id: 1, username: 'admin1', full_name: 'نورة العتيبي', role: 'admin', language: 'ar' };
+export const VIEWER = { id: 3, username: 'viewer1', full_name: 'سامي الشهري', role: 'viewer', language: 'ar' };
 
 export const me = (user: unknown): Record<string, Handler> => ({ 'GET /api/auth/me': () => ({ json: { user } }) });
 export const loggedOut: Record<string, Handler> = {
