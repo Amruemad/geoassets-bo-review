@@ -14,7 +14,6 @@ const RULES: { test: RegExp; roles: Roles }[] = [
   { test: /^\/assets(\/[^/]+)?$/, roles: ALL },
   { test: /^\/map$/, roles: ALL },
   { test: /^\/forbidden$/, roles: ALL },
-  { test: /^\/import$/, roles: ADMIN },
   { test: /^\/categories$/, roles: ADMIN },
   { test: /^\/dashboard$/, roles: ADMIN },
   { test: /^\/users(\/(new|\d+))?$/, roles: ADMIN },
@@ -41,7 +40,6 @@ export interface NavItem {
 const NAV: NavItem[] = [
   { path: '/map', labelKey: 'nav.map', icon: 'ph-map-trifold', more: false },
   { path: '/assets', labelKey: 'nav.assets', icon: 'ph-map-pin', more: false },
-  { path: '/import', labelKey: 'action.import', icon: 'ph-upload-simple', more: true },
   { path: '/categories', labelKey: 'nav.categories', icon: 'ph-tag', more: true },
   { path: '/dashboard', labelKey: 'dashboard', icon: 'ph-squares-four', more: true },
   { path: '/users', labelKey: 'users', icon: 'ph-users', more: true },

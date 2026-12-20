@@ -76,7 +76,7 @@ export function ChangeHistory() {
           {single('category', t('asset.category'), value('category_id', (c.category_id as Change | undefined)?.new))}
           {single('status', t('asset.status'), value('status', (c.status as Change | undefined)?.new))}
           {single('location', t('asset.location'), <Coordinates values={place(c, 'new')} />)}
-          {single('photos', t('asset.photos'), added.length > 0 ? t('hist.photo_count', { n: added.length }) : t('import.no_photo'))}
+          {single('photos', t('asset.photos'), added.length > 0 ? t('hist.photo_count', { n: added.length }) : t('asset.no_photo'))}
         </ul>
       );
     }

@@ -3,8 +3,6 @@ import type { FastifyRequest } from 'fastify';
 export interface UploadedPhoto {
   data: Buffer | null;
   tooLarge: boolean;
-  /** Import only: the photo name that the CSV row gave but that was not uploaded (US-049 AC3). */
-  missing?: string;
 }
 
 export interface WriteForm {

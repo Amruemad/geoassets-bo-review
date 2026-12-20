@@ -137,7 +137,7 @@ export function AssetDetails() {
           ) : (
             <div className="nophoto" data-test="no-photo">
               <Icon name="ph-image" className="big" />
-              <span>{t('import.no_photo')}</span>
+              <span>{t('asset.no_photo')}</span>
             </div>
           )}
         </section>

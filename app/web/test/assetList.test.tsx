@@ -94,11 +94,12 @@ describe('states (D-084 hooks)', () => {
     expect(listCalls(calls).length).toBe(2);
   });
 
-  it('says there are no assets yet, with Add asset and Import for a writer', async () => {
+  it('says there are no assets yet, with Add asset and no import link for a writer', async () => {
     installApi(base(ADMIN, () => page([])));
     renderApp('/assets');
     await waitFor(() => expect(screen.getByTestId('state-empty')).toBeTruthy());
-    expect(screen.getByText('Import from CSV')).toBeTruthy();
+    expect(screen.getAllByText('Add asset').length).toBeGreaterThan(0);
+    expect(screen.queryByText('Import from CSV')).toBeNull();
   });
 
   it('offers only the message to a Viewer when there are no assets', async () => {

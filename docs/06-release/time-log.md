@@ -17,4 +17,7 @@ Note: start and end are the clock times of the first and last command of the ste
 | 2026-12-20 | V2-T0 Lead review: re-ran drill, failure drill, duplicates, lint, build, full tests on Node 24 | Lead (Sonnet 5.5) | 15:46 | 15:53 | 7 min | ~2 min | ~5 min (tests) | n/a | n/a | 1 doc line fixed |
 | 2026-12-20 | V2-T1 roles and users (TASK-034-T1) | Developer agent (Sonnet) | 15:52 | 16:26 | 34 min (agent reports 34 min 17 s) | ~29 min | included (backup, drill, migration, three suites) | n/a | 296,639 subagent tokens, 123 tool calls | 1 failing run fixed by the agent |
 | 2026-12-20 | V2-T1 Lead review: grep, lint, build, full suite, migration read | Lead (Sonnet 5.5) | 16:27 | 16:31 | 4 min | ~1 min | ~3 min (tests) | n/a | n/a | 0 |
+| 2026-12-20 | V2-T2 remove CSV import, run 1 (stopped by submitter) | Developer agent (Sonnet) | 16:31 | ~16:38 | ~7 min | ~7 min | partial | n/a | not reported (agent was stopped) | stopped, partial work stashed and later reused |
+| 2026-12-20 | V2-T2 run 2: review and finish | Developer agent (Sonnet) | 16:42 | 16:46 | ~3 min 14 s (agent reports 194 s) | ~3 min | included (one full suite) | n/a | 48,333 subagent tokens, 8 tool calls | 0 |
+| 2026-12-20 | V2-T2 Lead review: deleted-file list, grep, targeted tests | Lead (Sonnet 5.5) | 16:47 | 16:50 | ~3 min | ~1 min | ~1 min | n/a | n/a | 0 |
 

@@ -47,7 +47,7 @@ export function MapAssetCard({ asset, details, category, onClose, onZoom, onBack
       )}
       <div className="top">
         <Link className="mp-thumb-l" to={`/assets/${asset.id}`} tabIndex={-1} aria-hidden="true" data-test="popup-photo">
-          {photo ? <img className="mp-thumb" src={photo.url} alt="" /> : <span className="mp-thumb none">{t('import.no_photo')}</span>}
+          {photo ? <img className="mp-thumb" src={photo.url} alt="" /> : <span className="mp-thumb none">{t('asset.no_photo')}</span>}
         </Link>
         <span className="grow">
           <b data-test="popup-name">

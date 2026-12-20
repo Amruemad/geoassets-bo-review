@@ -78,7 +78,7 @@ export function Thumb({ has }: { has: boolean }) {
       <Icon name="ph-image" />
     </span>
   ) : (
-    <span className="thumb none">{t('import.no_photo')}</span>
+    <span className="thumb none">{t('asset.no_photo')}</span>
   );
 }
 

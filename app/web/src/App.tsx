@@ -7,7 +7,6 @@ import { AssetDetails } from './pages/assets/AssetDetails';
 import { AssetList } from './pages/assets/AssetList';
 import { AssetFormPage } from './pages/asset-form/AssetFormPage';
 import { Dashboard } from './pages/dashboard/Dashboard';
-import { ImportPage } from './pages/import/ImportPage';
 import { MapPage } from './pages/map/MapPage';
 import { DeletedAssets } from './pages/deleted/DeletedAssets';
 import { ChangeHistory } from './pages/history/ChangeHistory';
@@ -28,7 +27,6 @@ export function App() {
         <Route path="assets/:id" element={<AssetDetails />} />
         <Route path="assets/:id/edit" element={<AssetFormPage />} />
         <Route path="assets/:id/history" element={<ChangeHistory />} />
-        <Route path="import" element={<ImportPage />} />
         <Route path="categories" element={<Categories />} />
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="users" element={<Users />} />

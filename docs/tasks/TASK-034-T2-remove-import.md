@@ -7,7 +7,7 @@
 | Branch | `release/2.0.0` (checked out; do **not** commit, push or switch branches; the Lead commits) |
 | Depends on | V2-T1 (done and committed) |
 | Specification | `docs/03-engineering/v2/task-specifications-v2.md` section V2-T2; `project-specification.md` sections 2 and 4; skills `role-permissions`, `test-driven-development` |
-| Status | NOT STARTED: stopped by the submitter 2026-12-20; partial agent work stashed, unreviewed |
+| Status | AI REVIEWED – ACCEPTED 2026-12-20 (Lead). Not an approval. |
 | Time | Record start and end clock times (`date`) in your handoff |
 
 ## Goal
@@ -29,4 +29,5 @@ Remove the CSV, Excel-template and ZIP-photo import completely from code, tests 
 - [ ] Handoff `docs/handoffs/HO-024-developer-to-lead.md`, status SUBMITTED, with times, files deleted/changed, helpers moved or kept and why
 
 ## Review notes
-Filled in by the Lead.
+Lead, 2026-12-20: deleted files are only the `imports/` module, its 7 server tests and helper, the web import page and its test; grep for import code (ImportMode, csv-parse, exceljs, yauzl, iconv, /api/imports, import_job) over server, web and shared src is empty; the three libraries are gone from `server/package.json`; targeted run of `import-removed.test.ts` (404 for admin, viewer, anonymous on 5 routes) and `permission-matrix.test.ts`: 97 passed. The Developer's full run: shared 15, server 533 (was 610, 77 import tests deleted), web 409 (was 427, 18 deleted), lint and build clean. The Lead did not re-run the full suite (new rule: once at the end of a task group).
+Notes: (1) the first agent run was stopped by the submitter and its partial work stashed; a second run reviewed and finished it (no code changes needed beyond the handoff); (2) audit now 3 issues (1 moderate, 2 critical in the dev test tooling), the two high findings of V2-T0 are gone from the report; vitest upgrade still deferred; (3) history action `import` and the `hist.created_import` keys stay until V2-T4; (4) `import_job` table untouched until V2-T10; (5) `iconv-lite` remains only as a transitive dependency of the ArcGIS SDK; (6) user guides still mention import: the Lead updates them in V2-T11 (grep command in HO-024). Rework: 1 stop and restart.

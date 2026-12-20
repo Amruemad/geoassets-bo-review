@@ -11,7 +11,6 @@ import { registerBoundaries } from './modules/boundaries/routes';
 import { registerCategories } from './modules/categories/routes';
 import { registerDashboard } from './modules/dashboard/routes';
 import { registerHealth } from './modules/health';
-import { registerImports } from './modules/imports/routes';
 import { registerUsers } from './modules/users/routes';
 
 export interface AppOptions {
@@ -39,6 +38,5 @@ export function buildApp({ pool, config = { limits: DEFAULT_LIMITS }, logger = f
   registerBoundaries(app, { pool, guards });
   registerAssets(app, { pool, guards });
   registerDashboard(app, { pool, guards });
-  registerImports(app, { pool, guards }); // after registerAssets: that call registers the multipart parser
   return app;
 }

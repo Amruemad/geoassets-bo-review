@@ -199,10 +199,6 @@ export function AssetList() {
                     <Icon name="ph-plus" />
                     <span>{t('action.add_asset')}</span>
                   </Link>
-                  <Link className="btn sec" to="/import">
-                    <Icon name="ph-upload-simple" />
-                    <span>{t('import_csv')}</span>
-                  </Link>
                 </div>
               )
             )}

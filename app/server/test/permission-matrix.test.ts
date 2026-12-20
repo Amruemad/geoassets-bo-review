@@ -5,9 +5,8 @@ import type { FastifyInstance } from 'fastify';
 import { fakeFetch } from './fixtures/boundary-service';
 import { owner, type Reply } from './helpers';
 import {
-  inject, jpeg, multipart, PT, resetWorld, endWorld, seedAsset, sendAsset, startWorld, type World,
+  inject, jpeg, PT, resetWorld, endWorld, seedAsset, sendAsset, startWorld, type World,
 } from './assets-helpers';
-import { csvText, runImport } from './imports-helpers';
 
 // V2-T1: the permission matrix for every route that exists today, through the API (role-permissions skill).
 // Expected: allowed role -> 2xx, a logged-in role that is not allowed -> 403, no session -> 401.
@@ -22,13 +21,11 @@ beforeAll(async () => {
 });
 afterAll(async () => {
   await clearBoundaries(); // the boundary refresh row loads the service fixture into the test database
-  await owner.query("DELETE FROM import_job WHERE user_id IN (SELECT id FROM app_user WHERE username LIKE 't\\_%')");
   await owner.query("DELETE FROM category WHERE name_en LIKE 'T9 %'");
   await endWorld(ctx.t, ctx.photos);
 });
 beforeEach(async () => {
   await clearBoundaries();
-  await owner.query("DELETE FROM import_job WHERE user_id IN (SELECT id FROM app_user WHERE username LIKE 't\\_%')");
   w = await resetWorld(ctx.t);
 });
 afterEach(() => {
@@ -110,23 +107,6 @@ const rows: Row[] = [
   { route: 'GET /api/boundaries', allowed: both, make: async () => json('GET', '/api/boundaries?layer=district') },
   { route: 'GET /api/boundaries/status', allowed: both, make: async () => json('GET', '/api/boundaries/status') },
 
-  { route: 'GET /api/imports/template.xlsx', allowed: adminOnly, make: async () => json('GET', '/api/imports/template.xlsx') },
-  { route: 'POST /api/imports', allowed: adminOnly, make: async () => async (app, cookie) => {
-      const csv = Buffer.from(csvText([{ name: 'Matrix import', category: 'Trees', status: 'good', latitude: '26.4', longitude: '50.1' }]), 'utf8');
-      const { payload, contentType } = multipart({}, [{ name: 'a.csv', data: csv, type: 'text/csv', field: 'csv' }]);
-      const res = await inject(app, 'POST', '/api/imports', cookie, payload, contentType);
-      // an accepted import keeps running after the reply; wait so it cannot touch the next test's data
-      if (res.status === 202) {
-        for (let i = 0; i < 400; i++) {
-          const r = await inject(app, 'GET', `/api/imports/${res.body.import.id}`, cookie, undefined);
-          if (r.body.import.status !== 'running') break;
-          await new Promise((resolve) => setTimeout(resolve, 50));
-        }
-      }
-      return res;
-    } },
-  { route: 'GET /api/imports/:id', allowed: adminOnly, make: async () => json('GET', `/api/imports/${await importJob()}`) },
-  { route: 'GET /api/imports/:id/report.csv', allowed: adminOnly, make: async () => json('GET', `/api/imports/${await importJob()}/report.csv`) },
   { route: 'POST /api/boundaries/refresh', allowed: adminOnly, make: async () => {
       vi.stubGlobal('fetch', fakeFetch().fetch);
       return json('POST', '/api/boundaries/refresh');
@@ -139,12 +119,6 @@ async function category(nameEn: string): Promise<number> {
   return Number(r[0]!.id);
 }
 
-// A finished import owned by the administrator, so the report routes have something to read.
-async function importJob(): Promise<number> {
-  const csv = csvText([{ name: 'Matrix report', category: 'Trees', status: 'good', latitude: '26.39', longitude: '50.1' }]);
-  return (await runImport(ctx.t.app, { cookie: w.c.admin, csv })).id;
-}
-
 const counts = async () => {
   const q = async (sql: string) => (await owner.query<{ n: string }>(sql)).rows[0]!.n;
   return JSON.stringify([
@@ -152,7 +126,6 @@ const counts = async () => {
     await q("SELECT count(*) n FROM asset WHERE deleted_at IS NOT NULL"),
     await q('SELECT count(*) n FROM category'),
     await q("SELECT count(*) n FROM app_user WHERE username LIKE 't\\_%'"),
-    await q("SELECT count(*) n FROM import_job"),
     (await owner.query("SELECT md5(string_agg(password_hash || role || active::text, ',' ORDER BY id)) m FROM app_user WHERE username LIKE 't\\_%'")).rows[0]!.m,
   ]);
 };

@@ -16,18 +16,6 @@ type Db = pg.PoolClient;
 
 const MAX_PHOTOS = 3;
 
-// CSV import runs the same create code as the form (BR-015) in "import mode": a row with no photo is allowed (D-034),
-// an exact duplicate is skipped, a nearby asset is reported instead of asking for a confirmation, and the history
-// action is "import". Everything else (the fields, the province, the photos) is the form's code.
-export interface ImportMode {
-  /** The asset number of an exact duplicate of these values (US-035), or null. Runs after the place checks, before the photos. */
-  findDuplicate(db: Db, values: AssetValues): Promise<string | null>;
-}
-
-export type ImportOutcome =
-  | { kind: 'saved'; assetNo: string; nearby: NearbyAsset[] }
-  | { kind: 'duplicate'; assetNo: string };
-
 export type WriteResult =
   | { kind: 'saved'; asset: AssetView; changed: boolean }
   | { kind: 'nearby'; nearby: NearbyAsset[] };
@@ -46,13 +34,12 @@ async function checkFields(db: Db, input: WriteInput, errors: FieldError[], extr
 }
 
 // Step 4: 1 to 3 photos in total (kept + new), each a JPG or PNG of at most 10 MB. Returns the processed new photos.
-async function checkPhotos(form: WriteForm, keptCount: number, photoOptional = false): Promise<ProcessedPhoto[]> {
+async function checkPhotos(form: WriteForm, keptCount: number): Promise<ProcessedPhoto[]> {
   const total = keptCount + form.photos.length;
   if (form.tooManyPhotos || total > MAX_PHOTOS) throw new AppError(422, 'msg.photo_max', { field: 'photos' });
-  if (total === 0 && !photoOptional) throw new AppError(422, 'msg.photo_required', { field: 'photos' });
+  if (total === 0) throw new AppError(422, 'msg.photo_required', { field: 'photos' });
   const out: ProcessedPhoto[] = [];
   for (const p of form.photos) {
-    if (p.missing !== undefined) throw new AppError(422, 'msg.import_photo_missing', { params: { file: p.missing } });
     if (p.tooLarge || !p.data) throw new AppError(422, 'msg.photo_size', { field: 'photos' });
     const done = await processPhoto(p.data);
     if (!done) throw new AppError(422, 'msg.photo_type', { field: 'photos' });
@@ -79,28 +66,16 @@ async function storePhotos(db: Db, assetId: number, photos: ProcessedPhoto[], ta
 
 const point = (lng: number, lat: number) => ({ lng, lat });
 
-export async function createAsset(pool: pg.Pool, user: SessionUser, lang: Lang, form: WriteForm): Promise<WriteResult>;
-export async function createAsset(pool: pg.Pool, user: SessionUser, lang: Lang, form: WriteForm, mode: ImportMode): Promise<ImportOutcome>;
-export async function createAsset(
-  pool: pg.Pool,
-  user: SessionUser,
-  lang: Lang,
-  form: WriteForm,
-  mode?: ImportMode,
-): Promise<WriteResult | ImportOutcome> {
+export async function createAsset(pool: pg.Pool, user: SessionUser, lang: Lang, form: WriteForm): Promise<WriteResult> {
   const { input, errors } = parseWrite(form.fields);
   const v = input.values;
   const written: string[] = [];
   const outcome = await inTransaction(pool, async (db) => {
     const radius = await checkFields(db, input, errors);
     await checkPlace(db, point(v.lng!, v.lat!));
-    if (mode) {
-      const duplicateOf = await mode.findDuplicate(db, v);
-      if (duplicateOf !== null) return { kind: 'duplicate', assetNo: duplicateOf } as const;
-    }
-    const photos = await checkPhotos(form, 0, mode !== undefined);
+    const photos = await checkPhotos(form, 0);
     const nearby = await findNearby(db, { categoryId: v.category_id!, lng: v.lng!, lat: v.lat!, radiusM: radius, excludeId: null });
-    if (nearby.length > 0 && !input.confirmNearby && !mode) return { kind: 'nearby', nearby } as const;
+    if (nearby.length > 0 && !input.confirmNearby) return { kind: 'nearby', nearby } as const;
 
     try {
       const ins = await db.query<{ id: string; asset_no: string }>(
@@ -114,7 +89,7 @@ export async function createAsset(
       await recordHistory(db, {
         assetId: id,
         userId: user.id,
-        action: mode ? 'import' : 'create',
+        action: 'create',
         changes: {
           name: { old: null, new: v.name },
           category_id: { old: null, new: v.category_id },
@@ -124,8 +99,7 @@ export async function createAsset(
           longitude: { old: null, new: v.lng },
           photos_added: files,
         },
-        // An import never asks for a confirmation, so its history does not claim one.
-        nearbyConfirmed: mode ? null : nearby.map((n) => n.asset_no),
+        nearbyConfirmed: nearby.map((n) => n.asset_no),
       });
       return { kind: 'done', id, assetNo, nearby } as const;
     } catch (err) {
@@ -133,9 +107,7 @@ export async function createAsset(
       throw err;
     }
   });
-  if (outcome.kind === 'duplicate') return outcome;
   if (outcome.kind === 'nearby') return { kind: 'nearby', nearby: outcome.nearby };
-  if (mode) return { kind: 'saved', assetNo: outcome.assetNo, nearby: outcome.nearby };
   return { kind: 'saved', asset: (await loadAssetView(pool, { column: 'a.id', value: outcome.id }, user))!, changed: true };
 }
 
