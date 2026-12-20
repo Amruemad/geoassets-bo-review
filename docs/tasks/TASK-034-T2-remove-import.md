@@ -7,7 +7,7 @@
 | Branch | `release/2.0.0` (checked out; do **not** commit, push or switch branches; the Lead commits) |
 | Depends on | V2-T1 (done and committed) |
 | Specification | `docs/03-engineering/v2/task-specifications-v2.md` section V2-T2; `project-specification.md` sections 2 and 4; skills `role-permissions`, `test-driven-development` |
-| Status | OPEN |
+| Status | NOT STARTED: stopped by the submitter 2026-12-20; partial agent work stashed, unreviewed |
 | Time | Record start and end clock times (`date`) in your handoff |
 
 ## Goal
