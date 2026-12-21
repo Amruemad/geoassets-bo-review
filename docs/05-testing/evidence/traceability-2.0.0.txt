@@ -1,0 +1,41 @@
+﻿GeoAssets 2.0.0 Traceability Check
+Story   | Active TCs | Auto Files (literal) | Note / Title
+--------|------------|----------------------|------------------------------------------
+US-001  |         10 |                    3 | Log in
+US-002  |          3 |                    2 | Log out
+US-003  |          7 |                    5 | Permissions are enforced on the server
+US-004  |          7 |                    3 | Create a user account
+US-005  |          4 |                    2 | Change a user's role
+US-006  |          6 |                    3 | Reset a user's password
+US-007  |          7 |                    2 | Deactivate and reactivate a user
+US-008  |          5 |                    2 | Lock a username after repeated failed logins
+US-009  |         11 |                    3 | Add an asset
+US-010  |          3 |                    3 | Set the asset location on the map or by coordinates
+US-011  |          9 |                    3 | Reject a location outside Saudi Arabia
+US-012  |          8 |                    3 | Attach one optional photo
+US-013  |         17 |                    2 | Warn about a nearby asset of the same category
+US-014  |         10 |                    2 | Edit an asset
+US-015  |          6 |                    2 | Delete an asset (soft delete)
+US-016  |          1 |                    1 | Use my current location
+US-017  |          5 |                    0 | Register an asset in the field on a phone [no literal tag; mapped: app/web/test/asset-form.test.tsx (manual physical-phone check PENDING)]
+US-018  |          5 |                    2 | Browse the asset list
+US-019  |          9 |                    2 | Search by asset number or name
+US-020  |          7 |                    3 | Filter by category and status
+US-022  |          6 |                    3 | Filter by registration date
+US-023  |          4 |                    2 | View an asset's details
+US-024  |          3 |                    2 | See all assets on the map by status
+US-025  |          4 |                    0 | See an asset's data by selecting it on the map [no literal tag; mapped: app/web/test/map-page.test.tsx, app/web/test/release-121-defects.test.ts]
+US-026  |          6 |                    1 | Search and filter on the map
+US-028  |          4 |                    2 | View the categories
+US-029  |          8 |                    3 | Add a category
+US-030  |          5 |                    2 | Edit a category
+US-031  |          4 |                    2 | Delete an unused category
+US-032  |          7 |                    2 | View the dashboard
+US-046  |          6 |                    0 | Switch between Arabic and English [no literal tag; mapped: app/web/test/i18n.test.ts, app/web/test/account.test.tsx, app/server/test/auth.test.ts]
+US-047  |          3 |                    1 | Show numbers in the digits of the chosen language
+US-048  |          3 |                    0 | Show dates in the Gregorian calendar [no literal tag; mapped: app/web/test/format.test.ts, app/web/test/assetDates.test.ts, app/server/test/assets-list.test.ts]
+US-052  |         17 |                    1 | Choose a light or dark theme
+
+Total approved stories: 34
+Stories with 0 active TCs: 0
+Stories without literal US-### tag in automated tests: US-017, US-025, US-046, US-048

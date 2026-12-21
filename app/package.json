@@ -29,7 +29,8 @@
     "start": "npm run start -w @geoassets/server",
     "seed:10k": "node ../tools/seed/seed-10k.mjs seed",
     "seed:ksa": "node ../tools/seed/seed-10k.mjs seed-ksa",
-    "seed:10k:remove": "node ../tools/seed/seed-10k.mjs remove"
+    "seed:10k:remove": "node ../tools/seed/seed-10k.mjs remove",
+    "traceability": "node ../tools/qa/traceability_check.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",

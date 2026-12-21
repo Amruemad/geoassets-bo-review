@@ -73,14 +73,16 @@ Measured on scratch database `geoassets_perf_v2` (dropped immediately afterwards
 
 ## 5. Requirements Traceability (34 Approved Stories — Revision 6)
 
-Script checked all 34 stories in `docs/01-business-analysis/user-stories.md` against `app/{shared,server,web}/test/`:
-- **30 stories** have direct `US-###` references in automated tests (`US-001`–`US-016`, `US-018`–`US-020`, `US-022`–`US-024`, `US-026`, `US-028`–`US-032`, `US-047`, `US-052`).
-- **3 stories** are covered by automated tests without literal `US-###` labels:
+Verified by script (`npm run traceability` → `tools/qa/traceability_check.mjs`; saved verbatim to [traceability-2.0.0.txt](evidence/traceability-2.0.0.txt)):
+
+- **Total approved stories:** `34`
+- **Stories with 0 active test cases:** `0` (exit code `0`)
+- **Stories with literal `US-###` references in `app/server/test` or `app/web/test`:** `30`
+- **Stories without a literal `US-###` tag in automated tests (mapped explicitly in the script and `traceability.md`):**
+  - `US-017` (register an asset in the field on a phone) → `app/web/test/asset-form.test.tsx` *(manual physical-phone check PENDING)*
   - `US-025` (asset popup on map) → `app/web/test/map-page.test.tsx`, `app/web/test/release-121-defects.test.ts`
   - `US-046` (switch AR/EN) → `app/web/test/i18n.test.ts`, `app/web/test/account.test.tsx`, `app/server/test/auth.test.ts`
   - `US-048` (Gregorian dates only) → `app/web/test/format.test.ts`, `app/web/test/assetDates.test.ts`, `app/server/test/assets-list.test.ts`
-- **1 story** requires a physical mobile device for full sign-off:
-  - `US-017` (register an asset in the field on a phone) → automated form/validation/responsive checks pass (`asset-form.test.tsx`), **physical-phone check PENDING** below.
 
 ---
 
