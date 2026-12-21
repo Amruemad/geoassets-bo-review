@@ -1,0 +1,12 @@
+# Keeps secrets, test data and build output out of the Railway image (used by docker/Dockerfile.railway).
+**/node_modules
+**/dist
+.env
+.env.*
+data
+!data/boundary
+docker
+!docker/precompress.mjs
+!docker/Caddyfile.railway
+!docker/railway-start.sh
+**/*.log

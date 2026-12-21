@@ -1,0 +1,37 @@
+# Single-container Railway image: serves BOTH the built React SPA (Caddy) and the Fastify API same-origin.
+# Build context: app/ (set Root Directory = "app" in Railway service settings).
+# Railway terminates public HTTPS and forwards HTTP to $PORT.
+
+FROM node:24-bookworm-slim AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY shared/package.json shared/
+COPY server/package.json server/
+COPY web/package.json web/
+RUN npm ci
+COPY tsconfig.base.json ./
+COPY shared shared
+COPY server server
+COPY web web
+COPY docker/precompress.mjs docker/precompress.mjs
+RUN npm exec -w @geoassets/web -- vite build && node docker/precompress.mjs web/dist
+
+FROM caddy:2 AS caddy-bin
+
+FROM node:24-bookworm-slim AS runtime
+ENV NODE_ENV=production \
+    PHOTO_DIR=/data/photos
+WORKDIR /app
+COPY --from=caddy-bin /usr/bin/caddy /usr/bin/caddy
+COPY --from=build /app/package.json /app/package-lock.json ./
+COPY --from=build /app/node_modules node_modules
+COPY --from=build /app/shared shared
+COPY --from=build /app/server server
+COPY --from=build /app/web/dist /srv
+COPY data/boundary data/boundary
+COPY docker/Caddyfile.railway /etc/caddy/Caddyfile
+COPY docker/railway-start.sh /usr/local/bin/railway-start.sh
+RUN chmod +x /usr/local/bin/railway-start.sh && mkdir -p /data/photos
+WORKDIR /app/server
+EXPOSE 8080
+CMD ["sh", "/usr/local/bin/railway-start.sh"]

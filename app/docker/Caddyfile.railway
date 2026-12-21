@@ -1,0 +1,26 @@
+# Railway single-container proxy: Railway terminates HTTPS at its edge and forwards HTTP to $RAILWAY_PORT.
+# Keeps /api/* and the React SPA on the exact same origin so HttpOnly + Secure cookies and Origin checks work unchanged.
+{
+	auto_https off
+	admin off
+}
+
+:{$RAILWAY_PORT:8080} {
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:3000
+	}
+
+	handle {
+		root * /srv
+		@assets path /assets/* /arcgis-assets/* /fonts/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		@pages not path /assets/* /arcgis-assets/* /fonts/*
+		header @pages Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server {
+			precompressed br gzip
+		}
+	}
+}
