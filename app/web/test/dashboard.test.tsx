@@ -6,8 +6,8 @@ import { ADMIN, VIEWER, installApi, me, renderApp, useLang } from './helpers';
 
 // The map panel is the real map page's component; jsdom cannot draw it, so the mock shows what the dashboard hands to it.
 vi.mock('../src/map/AssetMap', () => ({
-  AssetMap: forwardRef(function AssetMapMock(props: { assets: unknown[]; fit?: boolean; layers: Record<string, boolean> }) {
-    return <div data-test="map" data-assets={props.assets.length} data-fit={props.fit ? 'yes' : 'no'} data-layers={Object.values(props.layers).filter(Boolean).length} />;
+  AssetMap: forwardRef(function AssetMapMock(props: { assets: unknown[]; fit?: boolean }) {
+    return <div data-test="map" data-assets={props.assets.length} data-fit={props.fit ? 'yes' : 'no'} />;
   }),
 }));
 
@@ -19,10 +19,6 @@ const DATA = {
     { id: 1, name_ar: 'أعمدة الإنارة', name_en: 'Street lights', count: 6 },
     { id: 2, name_ar: 'الأشجار', name_en: 'Trees', count: 4 },
     { id: 3, name_ar: 'اللوحات الإرشادية', name_en: 'Guide signs', count: 0 },
-  ],
-  by_municipality: [
-    { id: 31, name_ar: 'الدمام', name_en: 'Dammam', count: 7 },
-    { id: 32, name_ar: 'الخبر', name_en: 'Khobar', count: 3 },
   ],
   monthly: MONTHS.map((m, i) => ({ month: m, count: i === 11 ? 4 : i === 10 ? 2 : 0 })),
   added_30d: 6,
@@ -147,30 +143,13 @@ describe('bar charts (CR-05)', () => {
     expect(bar(ar[0]!).getAttribute('x')).toBe('0'); // the full bar fills the whole width
   });
 
-  it('shows the top municipalities as links carrying the municipality id', async () => {
-    installApi({ ...me(ADMIN), ...dash() });
-    renderApp('/dashboard');
-    const rows = await screen.findAllByTestId('drill-municipality');
-    expect(rows.map((r) => r.getAttribute('href'))).toEqual(['/assets#municipality=31', '/assets#municipality=32']);
-    expect(rows[0]!.textContent).toContain('Dammam');
-    expect(rows[0]!.textContent).toContain('7');
-    expect(screen.getByTestId('chart-municipality').textContent).toContain('Top 10 municipalities');
-  });
-
-  it('says so when no asset falls inside a municipality', async () => {
-    installApi({ ...me(ADMIN), ...dash({ ...DATA, by_municipality: [] }) });
-    renderApp('/dashboard');
-    expect((await screen.findByTestId('chart-municipality')).textContent).toContain('No assets fall inside a municipality boundary yet.');
-    expect(screen.queryAllByTestId('drill-municipality')).toHaveLength(0);
-  });
-
   it('uses the name of the language in use', async () => {
     await useLang('ar');
     installApi({ ...me(ADMIN), ...dash() });
     renderApp('/dashboard');
     const rows = await screen.findAllByTestId('drill-category');
     expect(rows[0]!.textContent).toContain('أعمدة الإنارة');
-    expect((await screen.findAllByTestId('drill-municipality'))[0]!.textContent).toContain('الدمام');
+    expect(screen.queryByTestId('chart-municipality')).toBeNull(); // the municipality chart is gone (V2-T3)
   });
 });
 
@@ -229,7 +208,6 @@ describe('recent assets and the map panel (CR-05)', () => {
     const map = await within(panel).findByTestId('map');
     await waitFor(() => expect(map.getAttribute('data-assets')).toBe('2'));
     expect(map.getAttribute('data-fit')).toBe('yes');
-    expect(map.getAttribute('data-layers')).toBe('0'); // no boundary layers on the dashboard
     expect(within(panel).getByTestId('dash-map-link').getAttribute('href')).toBe('/map');
     expect(within(panel).getByTestId('dash-map-open').getAttribute('href')).toBe('/map');
   });
@@ -243,7 +221,7 @@ describe('dashboard states', () => {
     const total = await screen.findByTestId('kpi-total');
     expect(total.textContent).toContain('١٠');
     expect(total.textContent).not.toMatch(/[0-9]/);
-    for (const id of ['kpi-good', 'kpi-added', 'chart-status', 'chart-category', 'chart-municipality']) {
+    for (const id of ['kpi-good', 'kpi-added', 'chart-status', 'chart-category']) {
       expect(screen.getByTestId(id).textContent, id).not.toMatch(/[0-9]/);
     }
     const recent = screen.getAllByTestId('recent-asset')[0]!; // the name is as the user typed it; the number and the date follow the interface
@@ -254,7 +232,7 @@ describe('dashboard states', () => {
   });
 
   it('the zero state shows all zeros and a note, and no error', async () => {
-    const zero = { ...DATA, total: 0, by_status: { good: 0, maint: 0, out: 0 }, categories: DATA.categories.map((c) => ({ ...c, count: 0 })), by_municipality: [], monthly: DATA.monthly.map((m) => ({ ...m, count: 0 })), added_30d: 0, recent: [] };
+    const zero = { ...DATA, total: 0, by_status: { good: 0, maint: 0, out: 0 }, categories: DATA.categories.map((c) => ({ ...c, count: 0 })), monthly: DATA.monthly.map((m) => ({ ...m, count: 0 })), added_30d: 0, recent: [] };
     installApi({ ...me(ADMIN), ...dash(zero) });
     renderApp('/dashboard');
     expect(await screen.findByTestId('state-empty')).toBeTruthy();
@@ -289,42 +267,5 @@ describe('dashboard states', () => {
     renderApp('/dashboard');
     expect(await screen.findByTestId('forbidden')).toBeTruthy();
     expect(calls.some((c) => c.path === '/api/dashboard')).toBe(false);
-  });
-});
-
-// CR-07 (D-096): one or more municipalities for the whole dashboard.
-describe('dashboard municipality filter (CR-07)', () => {
-  const MUNIS = { 'GET /api/boundaries': () => ({ json: { boundaries: [{ id: 7, name_ar: 'بلدية الخبر', name_en: 'Khobar Municipality' }, { id: 8, name_ar: 'بلدية الدمام', name_en: 'Dammam Municipality' }] } }) };
-  it('adds municipalities one by one; every figure, the map and every link follow them; a tag removes one, Clear removes all', async () => {
-    const calls = installApi({ ...me(ADMIN), ...dash(), ...MUNIS });
-    renderApp('/dashboard');
-    const sel = (await screen.findByTestId('dash-municipality')) as HTMLSelectElement;
-    await screen.findByText('Khobar Municipality');
-    expect([...sel.options].map((o) => o.textContent)).toEqual(['All', 'Khobar Municipality', 'Dammam Municipality']);
-    fireEvent.change(sel, { target: { value: '7' } });
-    await waitFor(() => expect(calls.some((c) => c.path === '/api/dashboard?municipality=7')).toBe(true));
-    await waitFor(() => expect([...sel.options].map((o) => o.textContent)).toEqual(['Add a municipality', 'Dammam Municipality']));
-    fireEvent.change(sel, { target: { value: '8' } });
-    await waitFor(() => expect(calls.some((c) => c.path === '/api/dashboard?municipality=7,8')).toBe(true));
-    expect(calls.some((c) => c.path === '/api/assets/map?municipality=7,8')).toBe(true);
-    await waitFor(() => expect(screen.getByTestId('kpi-total').getAttribute('href')).toBe('/assets#status=all&municipality=7,8'));
-    expect(screen.getByTestId('kpi-good').getAttribute('href')).toBe('/assets#status=good&municipality=7,8');
-    expect(screen.getAllByTestId('drill-category')[0]!.getAttribute('href')).toMatch(/^\/assets#category=\d+&municipality=7,8$/);
-    expect(screen.getAllByTestId('month-link')[0]!.getAttribute('href')).toMatch(/^\/assets#from=\d{4}-\d{2}-01&to=\d{4}-\d{2}-\d{2}&municipality=7,8$/);
-    const tags = screen.getAllByTestId('dash-municipality-tag');
-    expect(tags.map((x) => x.textContent)).toEqual(['Khobar Municipality', 'Dammam Municipality']);
-    fireEvent.click(within(tags[0]!).getByRole('button', { name: 'Remove filter: Khobar Municipality' }));
-    await waitFor(() => expect(screen.getByTestId('kpi-total').getAttribute('href')).toBe('/assets#status=all&municipality=8'));
-    fireEvent.click(screen.getByTestId('dash-municipality-clear'));
-    await waitFor(() => expect(screen.getByTestId('kpi-total').getAttribute('href')).toBe('/assets#status=all'));
-    expect(screen.queryByTestId('dash-municipality-tags')).toBeNull();
-  });
-
-  it('opens already limited when the address carries the municipalities', async () => {
-    const calls = installApi({ ...me(ADMIN), ...dash(), ...MUNIS });
-    renderApp('/dashboard?municipality=8,7');
-    await screen.findByText('Dammam Municipality');
-    expect(screen.getAllByTestId('dash-municipality-tag').map((x) => x.textContent)).toEqual(['Dammam Municipality', 'Khobar Municipality']);
-    expect(calls.some((c) => c.path === '/api/dashboard?municipality=8,7')).toBe(true);
   });
 });

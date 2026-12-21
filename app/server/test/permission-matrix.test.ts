@@ -1,8 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import type { FastifyInstance } from 'fastify';
-import { fakeFetch } from './fixtures/boundary-service';
 import { owner, type Reply } from './helpers';
 import {
   inject, jpeg, PT, resetWorld, endWorld, seedAsset, sendAsset, startWorld, type World,
@@ -20,23 +19,12 @@ beforeAll(async () => {
   ctx = await startWorld();
 });
 afterAll(async () => {
-  await clearBoundaries(); // the boundary refresh row loads the service fixture into the test database
   await owner.query("DELETE FROM category WHERE name_en LIKE 'T9 %'");
   await endWorld(ctx.t, ctx.photos);
 });
 beforeEach(async () => {
-  await clearBoundaries();
   w = await resetWorld(ctx.t);
 });
-afterEach(() => {
-  vi.unstubAllGlobals();
-});
-
-async function clearBoundaries(): Promise<void> {
-  await owner.query('DELETE FROM user_district');
-  await owner.query('DELETE FROM boundary');
-}
-
 type Who = 'admin' | 'viewer' | 'anon';
 type Send = (app: FastifyInstance, cookie: string | undefined) => Promise<Reply>;
 interface Row {
@@ -104,13 +92,6 @@ const rows: Row[] = [
 
   { route: 'GET /api/dashboard', allowed: adminOnly, make: async () => json('GET', '/api/dashboard') },
 
-  { route: 'GET /api/boundaries', allowed: both, make: async () => json('GET', '/api/boundaries?layer=district') },
-  { route: 'GET /api/boundaries/status', allowed: both, make: async () => json('GET', '/api/boundaries/status') },
-
-  { route: 'POST /api/boundaries/refresh', allowed: adminOnly, make: async () => {
-      vi.stubGlobal('fetch', fakeFetch().fetch);
-      return json('POST', '/api/boundaries/refresh');
-    } },
 ];
 
 async function category(nameEn: string): Promise<number> {

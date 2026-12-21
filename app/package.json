@@ -21,7 +21,7 @@
     "restore-drill": "node scripts/safety-net.mjs restore-drill",
     "categories:duplicates": "npm run categories:duplicates -w @geoassets/server",
     "db:migrate": "npm run db:migrate -w @geoassets/server",
-    "db:load-boundaries": "npm run db:load-boundaries -w @geoassets/server",
+    "db:load-country": "npm run db:load-country -w @geoassets/server",
     "db:reset:test": "npm run db:reset:test -w @geoassets/server",
     "user:create-admin": "npm run user:create-admin -w @geoassets/server --",
     "start": "npm run start -w @geoassets/server",

@@ -145,7 +145,7 @@ describe('edit an asset (US-014)', () => {
     const a = await create();
     const r = await put(w.c.admin2, a.id, edit(a, { point: PT.manama }));
     expect(r.status).toBe(422);
-    expect(r.body.code).toBe('msg.outside_province');
+    expect(r.body.code).toBe('msg.outside_saudi');
     const row = await owner.query('SELECT ST_Y(location) AS lat FROM asset WHERE id = $1', [a.id]);
     expect(row.rows[0].lat).toBe(26.4207);
   });
@@ -197,7 +197,7 @@ describe('history of an edit (US-042)', () => {
     const a = await create();
     const before = await historyCount();
     await put(w.c.admin2, a.id, edit(a, { name: '' }));
-    await put(w.c.admin2, a.id, edit(a, { point: PT.riyadh }));
+    await put(w.c.admin2, a.id, edit(a, { point: PT.outside }));
     await put(w.c.viewer, a.id, edit(a, { status: 'out' }));
     await put(w.c.admin2, a.id, { ...edit(a, { status: 'out' }), version: 99 });
     expect(await historyCount()).toBe(before);
@@ -205,7 +205,7 @@ describe('history of an edit (US-042)', () => {
 });
 
 describe('no geofence on edit (V2-T1)', () => {
-  it('an asset outside every district can be edited and moved anywhere inside the province', async () => {
+  it('an asset can be edited and moved anywhere inside the Kingdom', async () => {
     const outside = await create(w.c.admin, { point: PT.khobar });
     expect((await put(w.c.admin3, outside.id, edit(outside, { status: 'out' }))).status).toBe(200);
     expect((await put(w.c.admin3, outside.id, edit(outside, { point: PT.p, version: 2, status: 'out' }))).status).toBe(200);
@@ -220,11 +220,5 @@ describe('no geofence on edit (V2-T1)', () => {
     }
     const v = await w.t.app.inject({ method: 'GET', url: `/api/assets/${inside.id}`, headers: { host: 'app.test', cookie: w.c.viewer } });
     expect(v.json().asset.can_edit).toBe(false);
-  });
-
-  it('with no district boundaries loaded an edit still works', async () => {
-    const a = await create(w.c.admin, { point: PT.p });
-    await owner.query("DELETE FROM boundary WHERE layer = 'district' AND muni_code = 't9_asset'");
-    expect((await put(w.c.admin3, a.id, edit(a, { status: 'out' }))).status).toBe(200);
   });
 });

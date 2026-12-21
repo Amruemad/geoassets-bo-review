@@ -3,15 +3,9 @@
 .main:has(.db) { max-width: none; }
 @media (min-width: 1024px) { .main:has(.db) { max-width: 1360px; } }
 
-/* CR-07: the title and the municipality the whole dashboard is limited to */
+/* The dashboard title */
 .db-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-block-end: 16px; }
 .db-top .ttl { margin-block-end: 0; }
-.db-scope { inline-size: 100%; margin: 0; }
-@media (min-width: 768px) { .db-scope { inline-size: 320px; } }
-.db-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: -4px 16px; }
-.db-tags .tag { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding-inline: 16px 4px; border-radius: 999px; background: var(--sel); color: var(--text); font-weight: 600; }
-.db-tags .tag .btn { position: relative; width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; }
-.db-tags .tag .btn .ph { width: 18px; height: 18px; }
 .db { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-auto-flow: dense; }
 @media (min-width: 768px) { .db { grid-template-columns: repeat(2, minmax(0, 1fr)); } .db > .db-kpis, .db > .db-zero, .db > .map, .db > .monthly { grid-column: 1 / -1; } }
 @media (min-width: 1024px) {
@@ -20,7 +14,7 @@
   .db > .map { grid-column: span 8; }
   .db > .monthly { grid-column: span 8; }
   .db > .recent { grid-column: span 4; }
-  .db > .category, .db > .muni { grid-column: span 6; }
+  .db > .category { grid-column: span 6; }
 }
 
 .db-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 16px; color: var(--text); min-width: 0; }

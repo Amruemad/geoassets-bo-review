@@ -97,4 +97,4 @@ if (-not $ok) { throw "The API did not answer on /api/health within 60 s. See $l
 Start-Service 'GeoAssets-Web'
 Get-Service 'GeoAssets-*', $pgService | Format-Table Name, Status, StartType -AutoSize
 Write-Host "GeoAssets is running: https://$(($site -split ',')[0].Trim())" -ForegroundColor Green
-Write-Host 'First time only: create the administrator and load the boundaries (deployment-windows-native.md, section 6).'
+Write-Host 'First time only: create the administrator (the Kingdom boundary is loaded by db:migrate; deployment-windows-native.md, section 6).'

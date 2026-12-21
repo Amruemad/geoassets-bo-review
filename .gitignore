@@ -21,5 +21,6 @@ Thumbs.db
 .vscode/
 .idea/
 
-# App data (photos, backups)
-app/data/
+# App data (photos, backups); the bundled Kingdom boundary file stays in Git (V2-T3)
+app/data/*
+!app/data/boundary/

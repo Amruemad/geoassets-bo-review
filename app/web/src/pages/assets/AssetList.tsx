@@ -8,7 +8,7 @@ import { canAddAsset } from '../../permissions';
 import { useT } from '../../useT';
 import { ErrorBanner, Pager, SkeletonRows, Thumb, catName, useLoad, type AssetPage, type AssetRow, type CategoryRef } from './common';
 import { formatGregorianOnly, formatHijriOnly } from './dates';
-import { FilterFields, type BoundaryOption } from './FilterFields';
+import { FilterFields } from './FilterFields';
 import {
   STATUS_CODES,
   activeFilterCount,
@@ -35,7 +35,7 @@ export function AssetList() {
   // Dashboard drill-down (D-080): the hash is read once, on load, and becomes the filters.
   useEffect(() => {
     const fromHash = readHashFilters(location.hash);
-    if (fromHash) set({ statuses: [], categories: [], municipalities: [], from: '', to: '', ...fromHash });
+    if (fromHash) set({ statuses: [], categories: [], from: '', to: '', ...fromHash });
   }, []); // run once on load: the hash is only a way in
 
   // Search text: the field keeps what was typed; the store (and the request) follows after a short pause.
@@ -63,14 +63,8 @@ export function AssetList() {
 
   const [list, reload] = useLoad<AssetPage<AssetRow>>(query);
   const [cats] = useLoad<{ categories: (CategoryRef & { nearby_distance_m: number })[] }>('/api/categories');
-  const [bstatus] = useLoad<{ loaded: boolean }>('/api/boundaries/status');
-  const [districtsLoad] = useLoad<{ boundaries: BoundaryOption[] }>('/api/boundaries?layer=district');
-  const [munisLoad] = useLoad<{ boundaries: BoundaryOption[] }>('/api/boundaries?layer=municipality');
 
   const categories = cats.state === 'ready' ? cats.data.categories : [];
-  const districts = districtsLoad.state === 'ready' ? districtsLoad.data.boundaries : [];
-  const municipalities = munisLoad.state === 'ready' ? munisLoad.data.boundaries : [];
-  const boundariesOk = bstatus.state !== 'ready' ? bstatus.state === 'loading' : bstatus.data.loaded;
 
   const count = activeFilterCount(filters);
   const total = list.state === 'ready' ? list.data.total : 0;
@@ -97,15 +91,13 @@ export function AssetList() {
       const c = categories.find((x) => x.id === id);
       return { key: `c-${id}`, label: <span>{c ? catName(c, lang) : n(id)}</span>, remove: () => set({ categories: filters.categories.filter((v) => v !== id) }) };
     }),
-    ...filters.districts.map((id) => ({ key: `d-${id}`, label: <span>{nameOf(districts, id, lang)}</span>, remove: () => set({ districts: [] }) })),
-    ...filters.municipalities.map((id) => ({ key: `m-${id}`, label: <span>{nameOf(municipalities, id, lang)}</span>, remove: () => set({ municipalities: filters.municipalities.filter((v) => v !== id) }) })),
     ...(filters.from || filters.to
       ? [{ key: 'dates', label: <span>{[filters.from, filters.to].filter(Boolean).map((d) => formatGregorianOnly(`${d}T12:00:00+03:00`, lang)).join(' – ')}</span>, remove: () => set({ from: '', to: '' }) }]
       : []),
   ];
 
   const fields = (onValid?: (v: boolean) => void) => (
-    <FilterFields filters={filters} set={set} categories={categories} districts={districts} municipalities={municipalities} boundariesOk={boundariesOk} onValid={onValid} />
+    <FilterFields filters={filters} set={set} categories={categories} onValid={onValid} />
   );
   const stable = useCallback((v: boolean) => setDatesOk(v), []);
 
@@ -302,11 +294,6 @@ export function AssetList() {
     </div>
   );
 }
-
-const nameOf = (list: BoundaryOption[], id: number, lang: 'ar' | 'en'): string => {
-  const b = list.find((x) => x.id === id);
-  return b ? (lang === 'ar' ? b.name_ar : b.name_en) : String(id);
-};
 
 // Desktop date cell: the Gregorian date, with the Hijri date in the tooltip and under it on tap (US-048 AC4).
 function DateCell({ value }: { value: string }) {

@@ -21,3 +21,4 @@ Note: start and end are the clock times of the first and last command of the ste
 | 2026-12-20 | V2-T2 run 2: review and finish | Developer agent (Sonnet) | 16:42 | 16:46 | ~3 min 14 s (agent reports 194 s) | ~3 min | included (one full suite) | n/a | 48,333 subagent tokens, 8 tool calls | 0 |
 | 2026-12-20 | V2-T2 Lead review: deleted-file list, grep, targeted tests | Lead (Sonnet 5.5) | 16:47 | 16:50 | ~3 min | ~1 min | ~1 min | n/a | n/a | 0 |
 
+| 2026-12-21 | V2-T3 country boundary | Developer agent (Sonnet) | 09:49 | 10:06 | ~17 min | ~17 min | included (full server + web suites) | n/a | 235,953 subagent tokens, 81 tool calls | 1 test coordinate fixed |

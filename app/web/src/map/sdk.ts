@@ -5,7 +5,7 @@ let basemapLogHandled = false;
 
 // The ArcGIS Maps SDK for JavaScript (@arcgis/core, D-066), loaded only when a page with a map opens, so the other
 // pages stay small. Its workers and fonts are served by this app under /arcgis-assets (vite.config.ts). There is
-// no API key: the hybrid base map and the BO's service layers are public.
+// no API key: the hybrid base map is public.
 export async function loadSdk(lang: Lang) {
   const { default: esriConfig } = await import('@arcgis/core/config.js');
   esriConfig.assetsPath = '/arcgis-assets';
@@ -32,27 +32,6 @@ export async function loadSdk(lang: Lang) {
   return { Map, Basemap, MapView, FeatureLayer, GraphicsLayer, Graphic, Point, Attribution, reactiveUtils };
 }
 export type Sdk = Awaited<ReturnType<typeof loadSdk>>;
-
-// The BO's boundary service (D-060, D-061): read only, drawn live in the browser.
-export const BOUNDARY_SERVICE = 'https://geoservices1.syadtech.com/arcgis/rest/services/eastern_maps/MAPVIEWR_PUBLIC/MapServer';
-
-export type BoundaryKey = 'province' | 'municipality' | 'sub_municipality' | 'district';
-// Service layer ids and the coded-value fields that hold the names (spike report).
-export const BOUNDARY_LAYERS: Record<BoundaryKey, { id: number; ar: string; en: string; width: number }> = {
-  province: { id: 14, ar: 'PROVINCE_NAME', en: 'PROVINCE_ENGNAME', width: 2.5 },
-  municipality: { id: 0, ar: 'MUNICIPALITY_NAME', en: 'MUNICIPALITY_ENGNAME', width: 2 },
-  sub_municipality: { id: 1, ar: 'SUB_MUNICIPALITY_NAME', en: 'SUB_MUNICIPALITY_ENGNAME', width: 1.5 },
-  district: { id: 2, ar: 'DISTRICT_NAME', en: 'DISTRICT_ENGNAME', width: 1 },
-};
-export const BOUNDARY_ORDER: BoundaryKey[] = ['province', 'municipality', 'sub_municipality', 'district'];
-
-// Arcade label: the name from the coded-value domain in the UI language; when the English name is missing the
-// Arabic one is shown (D-064).
-export function labelExpression(key: BoundaryKey, lang: Lang): string {
-  const { ar, en } = BOUNDARY_LAYERS[key];
-  if (lang === 'ar') return `DomainName($feature, '${ar}')`;
-  return `IIf(IsEmpty($feature.${en}), DomainName($feature, '${ar}'), DomainName($feature, '${en}'))`;
-}
 
 // Cluster counts in Arabic-Indic digits in the Arabic interface (D-025); Arcade has no locale option, so map them.
 export function countExpression(lang: Lang): string {

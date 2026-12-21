@@ -135,8 +135,6 @@ describe('delete and restore dialogs (US-015, US-045, D-084)', () => {
       'DELETE /api/assets/10': () => ({ json: { asset: { ...ASSET, deleted: true } } }),
       'GET /api/assets': () => ({ json: { assets: [], total: 0, page: 1, page_size: 25 } }),
       'GET /api/categories': () => ({ json: { categories: [] } }),
-      'GET /api/boundaries/status': () => ({ json: { loaded: true } }),
-      'GET /api/boundaries': () => ({ json: { boundaries: [] } }),
     });
     renderApp('/assets/10');
     await waitFor(() => expect(screen.getByTestId('details')).toBeTruthy());

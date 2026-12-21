@@ -123,41 +123,13 @@ describe('filters by category and status (US-020)', () => {
   });
 });
 
-describe('filters by district and municipality (US-021)', () => {
-  let muni: number;
-  beforeEach(async () => {
-    const r = await owner.query<{ id: string }>(
-      `INSERT INTO boundary (layer, muni_code, code, name_ar, name_en, geom)
-       VALUES ('municipality', 't9_asset', 'M1', 'بلدية', 'Muni', ST_Multi(ST_MakeEnvelope(50.0, 26.3, 50.18, 26.5, 4326))) RETURNING id`,
-    );
-    muni = Number(r.rows[0]!.id);
-    await seed({ name: 'in A', category_id: w.lights, point: PT.p });
-    await seed({ name: 'A vertex', category_id: w.trees, point: PT.vertexA });
-    await seed({ name: 'in B', category_id: w.lights, point: PT.inB });
-    await seed({ name: 'shared', category_id: w.signs, point: PT.sharedEdge });
+describe('district and municipality filters are gone (V2-T3)', () => {
+  it('a district or municipality parameter is ignored: the list is not narrowed', async () => {
+    await seed({ name: 'in Dammam', category_id: w.lights, point: PT.p });
     await seed({ name: 'khobar', category_id: w.lights, point: PT.khobar });
-  });
-
-  it('AC1/AC2 a district gives what is inside it, border included', async () => {
-    expect(names(await get(`/api/assets?district=${w.fx.districtA}`))).toEqual(['A vertex', 'in A', 'shared']);
-  });
-  it('AC3 a vertex shared by two districts is in both', async () => {
-    expect(names(await get(`/api/assets?district=${w.fx.districtB}`))).toEqual(['in B', 'shared']);
-  });
-  it('AC4 a district and a category together', async () => {
-    expect(names(await get(`/api/assets?district=${w.fx.districtA}&category=${w.trees}`))).toEqual(['A vertex']);
-  });
-  it('two districts are OR', async () => {
-    expect(await get(`/api/assets?district=${w.fx.districtA},${w.fx.districtB}`).then((r) => r.body.total)).toBe(4);
-  });
-  it('AC6 a municipality gives what is inside it', async () => {
-    expect(names(await get(`/api/assets?municipality=${muni}`))).toEqual(['A vertex', 'in A', 'shared']);
-  });
-  it('the map applies the district filter too', async () => {
-    expect((await get(`/api/assets/map?district=${w.fx.districtB}`)).body.total).toBe(2);
-  });
-  it('a district id given as a municipality (wrong layer) matches nothing', async () => {
-    expect((await get(`/api/assets?municipality=${w.fx.districtA}`)).body.total).toBe(0);
+    expect((await get('/api/assets?district=1')).body.total).toBe(2);
+    expect((await get('/api/assets?municipality=1')).body.total).toBe(2);
+    expect((await get('/api/assets/map?district=1')).body.total).toBe(2);
   });
 });
 

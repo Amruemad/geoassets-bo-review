@@ -9,23 +9,21 @@ import i18n from '../src/i18n';
 import { clearFilters, getFilters, setFilters } from '../src/pages/assets/filterStore';
 import { ADMIN, VIEWER } from './helpers';
 
-// The map is a canvas that jsdom cannot draw. The mock shows what the page hands to it (assets, layer switches, the
+// The map is a canvas that jsdom cannot draw. The mock shows what the page hands to it (assets, the
 // selected asset) and lets a test click an asset the way a click on the map does. Everything else is the real page.
-let boundariesAvailable = true;
 let basemapFails = false;
 const focused: number[] = [];
 vi.mock('../src/map/AssetMap', () => ({
   AssetMap: forwardRef(function AssetMapMock(
-    props: { assets: { id: number; name: string }[]; layers: Record<string, boolean>; selectedId: number | null; onSelect: (id: number | null) => void; onSelectGroup?: (ids: number[], at: { longitude: number; latitude: number }) => void; onBoundaries: (ok: boolean) => void; onBasemapFailed: () => void },
+    props: { assets: { id: number; name: string }[]; selectedId: number | null; onSelect: (id: number | null) => void; onSelectGroup?: (ids: number[], at: { longitude: number; latitude: number }) => void; onBasemapFailed: () => void },
     ref,
   ) {
     useImperativeHandle(ref, () => ({ zoomIn() {}, zoomOut() {}, focus: (a: { latitude: number }) => void focused.push(a.latitude), reveal: () => Promise.resolve(), locate: () => Promise.resolve(null) }));
-    useEffect(() => props.onBoundaries(boundariesAvailable), []);
     useEffect(() => {
       if (basemapFails) props.onBasemapFailed();
     }, []);
     return (
-      <div data-test="map" data-assets={props.assets.length} data-layers={Object.keys(props.layers).filter((k) => props.layers[k]).join(',')} data-selected={props.selectedId ?? ''}>
+      <div data-test="map" data-assets={props.assets.length} data-selected={props.selectedId ?? ''}>
         {props.assets.map((a) => (
           <button key={a.id} type="button" data-test="mock-marker" onClick={() => props.onSelect(a.id)}>
             {a.name}
@@ -54,8 +52,6 @@ let canEdit = true;
 const DETAILS_1 = {
   id: 1,
   photos: [{ id: 9, url: '/api/photos/x.jpg' }],
-  district: { name_ar: 'العليا', name_en: 'Al Olaya' },
-  municipality: { name_ar: 'الدمام', name_en: 'Dammam' },
   registered_at: '2026-12-10T09:00:00Z',
   latitude: 26.4207,
   longitude: 50.0888,
@@ -77,11 +73,8 @@ function stub(user: unknown, map: (path: string) => { status?: number; json?: un
     if (method === 'GET' && path === '/api/auth/me') out = { json: { user } };
     else if (path === '/api/categories') out = { json: { categories: CATS } };
     else if (path.startsWith('/api/assets/map')) out = map(path);
-    else if (path === '/api/boundaries/status') out = { json: { loaded: true } };
-    else if (path.startsWith('/api/boundaries?layer=district')) out = { json: { boundaries: [{ id: 21, name_ar: 'العليا', name_en: 'Al Olaya' }] } };
-    else if (path.startsWith('/api/boundaries?layer=municipality')) out = { json: { boundaries: [{ id: 31, name_ar: 'الدمام', name_en: 'Dammam' }] } };
     else if (path === '/api/assets/1') out = { json: { asset: { ...DETAILS_1, can_edit: canEdit } } };
-    else if (path.startsWith('/api/assets/')) out = { json: { asset: { id: 2, photos: [], district: null, municipality: null, can_edit: canEdit, registered_at: '2026-12-10T09:00:00Z', latitude: 26.2794, longitude: 50.2083, updated_by: null, updated_at: null } } };
+    else if (path.startsWith('/api/assets/')) out = { json: { asset: { id: 2, photos: [], can_edit: canEdit, registered_at: '2026-12-10T09:00:00Z', latitude: 26.2794, longitude: 50.2083, updated_by: null, updated_at: null } } };
     else out = { status: 404, json: { code: 'msg.route_not_found' } };
     const status = out.status ?? 200;
     return { ok: status < 300, status, json: async () => out.json ?? {} } as Response;
@@ -102,7 +95,6 @@ function open() {
 beforeEach(async () => {
   window.localStorage.clear();
   window.matchMedia = (() => ({ matches: false, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia;
-  boundariesAvailable = true;
   basemapFails = false;
   canEdit = true;
   focused.length = 0;
@@ -222,19 +214,17 @@ describe('filter panel on the map (CR-01, CR-02)', () => {
     expect(within(chips).getByText('Out of service').closest('button')!.getAttribute('aria-pressed')).toBe('true');
   });
 
-  it('has the same fields as the list (category, district, municipality, dates) and no second status list', async () => {
+  it('has the same fields as the list (category, dates) and no district or municipality and no second status list', async () => {
     stub(ADMIN);
     open();
     const panel = await openPanel();
     expect(within(panel).getByTestId('category')).toBeTruthy();
-    await waitFor(() => expect(within(panel).getByTestId('district').querySelectorAll('option').length).toBe(2));
-    expect(within(panel).getByTestId('municipality').querySelectorAll('option').length).toBe(2);
+    expect(within(panel).queryByTestId('district')).toBeNull();
+    expect(within(panel).queryByTestId('municipality')).toBeNull();
     expect(within(panel).getByTestId('date-from')).toBeTruthy();
     expect(within(panel).queryByTestId('status')).toBeNull();
     fireEvent.click(within(within(panel).getByTestId('category')).getByLabelText('Guide signs'));
     await waitFor(() => expect(mapCalls().at(-1)).toBe('/api/assets/map?category=2'));
-    fireEvent.change(within(panel).getByTestId('district'), { target: { value: '21' } });
-    await waitFor(() => expect(mapCalls().at(-1)).toBe('/api/assets/map?category=2&district=21'));
   });
 
   it('shows the live count and Clear filters empties every filter', async () => {
@@ -245,7 +235,7 @@ describe('filter panel on the map (CR-01, CR-02)', () => {
     expect(within(panel).getByTestId('filter-count').textContent).toBe('3 assets');
     setFilters({ statuses: ['maint'], categories: [1] });
     fireEvent.click(within(panel).getByTestId('filter-clear'));
-    expect(getFilters()).toMatchObject({ statuses: [], categories: [], districts: [] });
+    expect(getFilters()).toMatchObject({ statuses: [], categories: [] });
     await waitFor(() => expect(mapCalls().at(-1)).toBe('/api/assets/map'));
   });
 
@@ -263,7 +253,7 @@ describe('filter panel on the map (CR-01, CR-02)', () => {
 describe('asset popup (CR-03)', () => {
   const popup = async (index = 0) => (await screen.findAllByTestId('popup'))[index]!;
 
-  it('clicking an asset opens a popup with number, name, category, status, photo, place, date, coordinates and last edit', async () => {
+  it('clicking an asset opens a popup with number, name, category, status, photo, date, coordinates and last edit', async () => {
     stub(ADMIN);
     open();
     fireEvent.click((await screen.findAllByTestId('mock-marker'))[0]!);
@@ -273,9 +263,9 @@ describe('asset popup (CR-03)', () => {
     expect(card.textContent).toContain('Street lights');
     expect(card.textContent).toContain('Good condition');
     await waitFor(() => expect(card.querySelector('img')?.getAttribute('src')).toBe('/api/photos/x.jpg'));
-    await waitFor(() => expect(within(card).getByTestId('popup-district').textContent).toBe('Al Olaya'));
-    expect(within(card).getByTestId('popup-municipality').textContent).toBe('Dammam');
-    expect(within(card).getByTestId('popup-registered').textContent).toContain('10 December 2026'); // Gregorian
+    expect(within(card).queryByTestId('popup-district')).toBeNull(); // districts and municipalities are gone (V2-T3)
+    expect(within(card).queryByTestId('popup-municipality')).toBeNull();
+    await waitFor(() => expect(within(card).getByTestId('popup-registered').textContent).toContain('10 December 2026')); // Gregorian
     expect(within(card).getByTestId('popup-registered').textContent).toContain('AH'); // and Hijri
     expect(within(card).getByTestId('popup-coordinates').textContent).toBe('26.420700, 50.088800');
     expect(within(card).getByTestId('popup-edited').textContent).toContain('Noura Al-Otaibi');
@@ -300,7 +290,6 @@ describe('asset popup (CR-03)', () => {
     const card = await popup();
     expect(card.textContent).toContain('No photo');
     await waitFor(() => expect(within(card).getByTestId('popup-edited').textContent).toBe('—'));
-    expect(within(card).getByTestId('popup-district').textContent).toBe('—'); // no district covers it
   });
 
   it('Edit is offered only when the server says this user may edit this asset (the administrator role)', async () => {
@@ -315,7 +304,7 @@ describe('asset popup (CR-03)', () => {
     open();
     fireEvent.click((await screen.findAllByTestId('mock-marker'))[0]!);
     card = await popup();
-    await waitFor(() => expect(within(card).getByTestId('popup-district').textContent).toBe('Al Olaya'));
+    await waitFor(() => expect(within(card).getByTestId('popup-registered').textContent).toContain('10 December 2026'));
     expect(within(card).queryByTestId('popup-edit')).toBeNull();
     expect(within(card).getByTestId('view-details')).toBeTruthy();
   });
@@ -373,44 +362,18 @@ describe('asset popup (CR-03)', () => {
     fireEvent.click((await screen.findAllByTestId('mock-marker'))[0]!);
     const cards = await screen.findAllByTestId('popup');
     expect(cards).toHaveLength(2);
-    await waitFor(() => expect(within(cards[1]!).getByTestId('popup-district').textContent).toBe('Al Olaya'));
+    await waitFor(() => expect(within(cards[1]!).getByTestId('popup-registered').textContent).toContain('10 December 2026'));
     expect(within(screen.getByTestId('sheet')).getByTestId('popup-fields')).toBeTruthy();
   });
 });
 
-describe('boundary layers (US-027)', () => {
-  const openPanel = async () => {
-    fireEvent.click(await screen.findByTestId('layers-button'));
-    return screen.findByTestId('layers-panel');
-  };
-
-  it('has four switches, all off at start, in the order province, municipality, sub-municipality, district', async () => {
+describe('boundary layers are gone (V2-T3)', () => {
+  it('has no layers button and no layers panel', async () => {
     stub(ADMIN);
     open();
-    const panel = await openPanel();
-    const switches = within(panel).getAllByRole('switch') as HTMLInputElement[];
-    expect(switches.map((s) => s.getAttribute('data-test'))).toEqual(['layer-province', 'layer-municipality', 'layer-submunicipality', 'layer-district']);
-    expect(switches.every((s) => !s.checked)).toBe(true);
-    expect(map().getAttribute('data-layers')).toBe('');
-  });
-
-  it('a switch turns exactly its layer on', async () => {
-    stub(ADMIN);
-    open();
-    const panel = await openPanel();
-    fireEvent.click(within(panel).getByTestId('layer-district'));
-    expect(map().getAttribute('data-layers')).toBe('district');
-    fireEvent.click(within(panel).getByTestId('layer-province'));
-    expect(map().getAttribute('data-layers')).toBe('province,district');
-  });
-
-  it('when the service cannot be reached it says so and keeps the switches enabled, so a switch can try again (DEF-002)', async () => {
-    boundariesAvailable = false;
-    stub(ADMIN);
-    open();
-    const panel = await openPanel();
-    expect(panel.textContent).toContain('District and municipality boundaries are not available.');
-    expect((within(panel).getByTestId('layer-district') as HTMLInputElement).disabled).toBe(false);
+    await screen.findByTestId('map');
+    expect(screen.queryByTestId('layers-button')).toBeNull();
+    expect(screen.queryByTestId('layers-panel')).toBeNull();
   });
 });
 

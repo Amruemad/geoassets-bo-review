@@ -27,6 +27,7 @@ COPY --from=build /app/package.json /app/package-lock.json ./
 COPY --from=build /app/node_modules node_modules
 COPY --from=build /app/shared shared
 COPY --from=build /app/server server
+COPY data/boundary data/boundary
 COPY docker/app-start.sh /usr/local/bin/app-start.sh
 RUN mkdir -p /data/photos && chown -R node:node /data
 USER node

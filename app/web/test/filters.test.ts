@@ -36,12 +36,12 @@ describe('shared filter store (US-020 AC4: the list and the map share one set of
   });
 
   it('builds the API query: several values are one comma list, empty filters are left out', () => {
-    setFilters({ q: 'GA-٠٠١', statuses: ['good', 'out'], categories: [1, 2], districts: [9], from: '2026-12-01', to: '2026-12-10' });
+    setFilters({ q: 'GA-٠٠١', statuses: ['good', 'out'], categories: [1, 2], from: '2026-12-01', to: '2026-12-10' });
     const p = filtersToParams(getFilters());
     expect(p.get('q')).toBe('GA-001'); // digits are normalised to Western before they leave the page (D-025)
     expect(p.get('status')).toBe('good,out');
     expect(p.get('category')).toBe('1,2');
-    expect(p.get('district')).toBe('9');
+    expect(p.get('district')).toBeNull();
     expect(p.get('municipality')).toBeNull();
     expect(p.get('from')).toBe('2026-12-01');
     expect(p.get('to')).toBe('2026-12-10');
@@ -58,9 +58,9 @@ describe('dashboard drill-down hashes (D-080)', () => {
   it('reads #status= and #category= on load', () => {
     expect(readHashFilters('#status=maint&category=4')).toEqual({ statuses: ['maint'], categories: [4] });
   });
-  it('reads #municipality= and #from= / #to= (CR-05: municipality bars, the 30-day tile)', () => {
-    expect(readHashFilters('#municipality=12')).toEqual({ municipalities: [12] });
-    expect(readHashFilters('#status=all&municipality=12,13')).toEqual({ municipalities: [12, 13] }); // CR-07: several from the dashboard
+  it('reads #from= / #to= (CR-05: the 30-day tile) and ignores #municipality= (gone in V2-T3)', () => {
+    expect(readHashFilters('#municipality=12')).toBeNull();
+    expect(readHashFilters('#status=all&municipality=12,13')).toEqual({});
     expect(readHashFilters('#from=2026-11-15&to=2026-12-15')).toEqual({ from: '2026-11-15', to: '2026-12-15' });
     expect(readHashFilters('#municipality=x&from=15/11/2026&to=2026-02-30')).toBeNull();
   });

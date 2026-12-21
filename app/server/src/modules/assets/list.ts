@@ -11,8 +11,6 @@ export interface Filters {
   q: string | null;
   categories: number[];
   statuses: string[];
-  districts: number[];
-  municipalities: number[];
   from: string | null;
   to: string | null;
 }
@@ -46,8 +44,6 @@ export function parseFilters(query: Record<string, unknown>): Filters {
     q,
     categories: ids(query.category),
     statuses,
-    districts: ids(query.district),
-    municipalities: ids(query.municipality),
     from,
     to,
   };
@@ -74,11 +70,6 @@ export function buildWhere(f: Filters, deleted: boolean): { sql: string; params:
   }
   if (f.categories.length > 0) where.push(`a.category_id = ANY(${add(f.categories)}::bigint[])`);
   if (f.statuses.length > 0) where.push(`a.status = ANY(${add(f.statuses)}::text[])`);
-  for (const [layer, selected] of [['district', f.districts], ['municipality', f.municipalities]] as const) {
-    if (selected.length > 0) {
-      where.push(`EXISTS (SELECT 1 FROM boundary b WHERE b.id = ANY(${add(selected)}::bigint[]) AND b.layer = '${layer}' AND ST_Covers(b.geom, a.location))`);
-    }
-  }
   // Riyadh days, both ends inclusive (D-032 point 4).
   if (f.from) where.push(`a.registered_at >= (${add(f.from)}::date)::timestamp AT TIME ZONE 'Asia/Riyadh'`);
   if (f.to) where.push(`a.registered_at < ((${add(f.to)}::date + 1)::timestamp AT TIME ZONE 'Asia/Riyadh')`);
@@ -113,7 +104,7 @@ export async function listAssets(db: Db, f: Filters, page: number) {
 
 // Deleted assets (US-044): search by number or name only.
 export async function listDeleted(db: Db, q: string | null, page: number) {
-  const w = buildWhere({ q, categories: [], statuses: [], districts: [], municipalities: [], from: null, to: null }, true);
+  const w = buildWhere({ q, categories: [], statuses: [], from: null, to: null }, true);
   const total = await db.query<{ n: string }>(`SELECT count(*) AS n FROM asset a WHERE ${w.sql}`, w.params);
   const { rows } = await db.query(
     `SELECT a.id, a.asset_no, a.name, a.status, a.deleted_at,

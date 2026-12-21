@@ -3,7 +3,7 @@ import { useCallback, useSyncExternalStore } from 'react';
 
 // The one set of search and filters shared by the asset list and the map (US-020 AC4), so that switching
 // Map / Assets keeps them. A tiny module-level store: no library, no URL state.
-// Values are the API's (GET /api/assets): status codes `good|maint|out`, ids of categories and boundaries,
+// Values are the API's (GET /api/assets): status codes `good|maint|out`, ids of categories,
 // Riyadh days as YYYY-MM-DD.
 export type StatusCode = 'good' | 'maint' | 'out';
 export const STATUS_CODES: readonly StatusCode[] = ['good', 'maint', 'out'];
@@ -12,13 +12,11 @@ export interface AssetFilters {
   q: string;
   categories: number[];
   statuses: StatusCode[];
-  districts: number[];
-  municipalities: number[];
   from: string;
   to: string;
 }
 
-export const EMPTY_FILTERS: AssetFilters = { q: '', categories: [], statuses: [], districts: [], municipalities: [], from: '', to: '' };
+export const EMPTY_FILTERS: AssetFilters = { q: '', categories: [], statuses: [], from: '', to: '' };
 
 let current: AssetFilters = EMPTY_FILTERS;
 const listeners = new Set<() => void>();
@@ -54,8 +52,6 @@ export function filtersToParams(f: AssetFilters): URLSearchParams {
   if (q) p.set('q', q);
   if (f.categories.length) p.set('category', f.categories.join(','));
   if (f.statuses.length) p.set('status', f.statuses.join(','));
-  if (f.districts.length) p.set('district', f.districts.join(','));
-  if (f.municipalities.length) p.set('municipality', f.municipalities.join(','));
   if (f.from) p.set('from', f.from);
   if (f.to) p.set('to', f.to);
   return p;
@@ -63,7 +59,7 @@ export function filtersToParams(f: AssetFilters): URLSearchParams {
 
 // How many filter groups are on (the badge on the phone filter button). The search text is not a group.
 export function activeFilterCount(f: AssetFilters): number {
-  return [f.categories, f.statuses, f.districts, f.municipalities].filter((a) => a.length > 0).length + (f.from || f.to ? 1 : 0);
+  return [f.categories, f.statuses].filter((a) => a.length > 0).length + (f.from || f.to ? 1 : 0);
 }
 
 const isRealDay = (v: string): boolean => {
@@ -71,7 +67,7 @@ const isRealDay = (v: string): boolean => {
   return /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
 };
 
-// Dashboard drill-down (D-080, CR-05): `#status=good|maint|out|all`, `#category=<id>`, `#municipality=<id>[,<id>…]` (CR-07),
+// Dashboard drill-down (D-080, CR-05): `#status=good|maint|out|all`, `#category=<id>`,
 // `#from=YYYY-MM-DD` and `#to=YYYY-MM-DD` are read on load.
 // Returns null when the hash carries nothing usable.
 export function readHashFilters(hash: string): Partial<AssetFilters> | null {
@@ -87,11 +83,6 @@ export function readHashFilters(hash: string): Partial<AssetFilters> | null {
   const category = params.get('category');
   if (category && /^\d{1,9}$/.test(category)) {
     out.categories = [Number(category)];
-    found = true;
-  }
-  const municipality = params.get('municipality');
-  if (municipality && /^\d{1,9}(,\d{1,9}){0,99}$/.test(municipality)) {
-    out.municipalities = municipality.split(',').map(Number);
     found = true;
   }
   for (const key of ['from', 'to'] as const) {

@@ -7,11 +7,9 @@ import { formatDate } from '../../format';
 import { formatGregorianOnly, formatHijriOnly } from '../assets/dates';
 import { StatusIcon, statusLabelKey } from '../assets/StatusShape';
 
-// What GET /api/assets/:id adds to the map's own few columns (photos, place names, edit right, dates).
+// What GET /api/assets/:id adds to the map's own few columns (photos, edit right, dates).
 export interface MapDetails {
   photos: { id: number; url: string }[];
-  district?: { name_ar: string; name_en: string } | null;
-  municipality?: { name_ar: string; name_en: string } | null;
   can_edit?: boolean;
   registered_at?: string;
   latitude?: number;
@@ -34,7 +32,6 @@ interface Props {
 // The popup shows the same fields in both; Edit only when the server says this user may edit this asset (the administrator role).
 export function MapAssetCard({ asset, details, category, onClose, onZoom, onBack }: Props) {
   const { t, lang, digits } = useT();
-  const place = (p: MapDetails['district']) => (p ? (lang === 'ar' ? p.name_ar : p.name_en) : '—');
   const photo = details?.photos[0];
 
   return (
@@ -70,14 +67,6 @@ export function MapAssetCard({ asset, details, category, onClose, onZoom, onBack
       </div>
 
       <dl className="mp-dl" data-test="popup-fields" aria-busy={details ? undefined : true}>
-        <div>
-          <dt>{t('district')}</dt>
-          <dd data-test="popup-district">{details ? place(details.district) : <span className="sk" />}</dd>
-        </div>
-        <div>
-          <dt>{t('municipality')}</dt>
-          <dd data-test="popup-municipality">{details ? place(details.municipality) : <span className="sk" />}</dd>
-        </div>
         <div>
           <dt>{t('asset.registered_at')}</dt>
           <dd data-test="popup-registered">

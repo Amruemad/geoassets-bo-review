@@ -4,14 +4,13 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import type { FastifyInstance } from 'fastify';
+import { loadCountry } from '../src/modules/country/country';
 import { APP_ORIGIN, cleanupTestData, HOST, owner, sessionCookie, type Reply } from './helpers';
 
-// Fixture geography for the asset tests (D-032 point 5): a small Eastern Province box, two districts
-// that share the edge lng 50.15, and points with known positions. Tests never use the live service.
-export const MUNI = 't9_asset';
+// Points with known positions for the asset tests. The Kingdom boundary is the bundled file, loaded once by the global setup.
 
 export const PT = {
-  // P (Dammam), inside district A.
+  // P (Dammam).
   p: { lat: 26.4207, lng: 50.0888 },
   // Nearby test points, due north of P (stored coordinates).
   n01: { lat: 26.420708, lng: 50.0888 }, // 0.886 m
@@ -25,50 +24,24 @@ export const PT = {
   n25: { lat: 26.420925, lng: 50.0888 }, // 24.929 m
   n25x: { lat: 26.420926, lng: 50.0888 }, // 25.040 m
   n30: { lat: 26.420971, lng: 50.0888 }, // 30.025 m
-  // District B interior, and a vertex shared by A and B.
-  inB: { lat: 26.42, lng: 50.2 },
+  // A second place inland of Dammam, and a place east of it near the coast.
+  inB: { lat: 26.42, lng: 49.95 },
   sharedEdge: { lat: 26.42, lng: 50.15 },
-  // A vertex of district A.
+  // A third place near Dammam.
   vertexA: { lat: 26.38, lng: 50.05 },
-  // Just outside district A to the west (still in the province).
+  // A place west of P.
   outsideA: { lat: 26.42, lng: 50.04 },
-  // Inside the province, outside every district.
+  // Inside the Kingdom, at the Gulf coast.
   khobar: { lat: 26.2794, lng: 50.198 },
-  // Outside the province.
-  riyadh: { lat: 24.7136, lng: 46.6753 },
+  // Outside the Kingdom: Amman (Jordan), Manama (Bahrain), and Dammam with latitude and longitude swapped.
+  outside: { lat: 31.95, lng: 35.93 },
   manama: { lat: 26.2285, lng: 50.586 },
   swappedP: { lat: 50.0888, lng: 26.4207 },
-  // A vertex of the fixture province polygon, and a point about 100 m west of it.
-  provinceVertex: { lat: 26, lng: 49 },
-  provinceOutside: { lat: 26, lng: 48.999 },
 };
 
-export interface Fixture {
-  provinceId: number;
-  districtA: number;
-  districtB: number;
-}
-
-const box = (x1: number, y1: number, x2: number, y2: number) => `ST_Multi(ST_MakeEnvelope(${x1}, ${y1}, ${x2}, ${y2}, 4326))`;
-
-export async function loadGeography(): Promise<Fixture> {
-  await removeGeography();
-  const ins = async (layer: string, code: string, ar: string, en: string | null, geom: string) => {
-    const r = await owner.query<{ id: string }>(
-      `INSERT INTO boundary (layer, muni_code, code, name_ar, name_en, geom) VALUES ($1, $2, $3, $4, $5, ${geom}) RETURNING id`,
-      [layer, MUNI, code, ar, en],
-    );
-    return Number(r.rows[0]!.id);
-  };
-  const provinceId = await ins('province', '105', 'المنطقة الشرقية', 'Eastern Province', box(49, 25, 50.5, 27));
-  const districtA = await ins('district', 'A', 'العليا', 'Al Olaya', box(50.05, 26.38, 50.15, 26.46));
-  const districtB = await ins('district', 'B', 'الملز', 'Al Malaz', box(50.15, 26.38, 50.25, 26.46));
-  return { provinceId, districtA, districtB };
-}
-
+// The 503 test needs the boundary gone; resetWorld and endWorld put it back (loading is skipped when it is there).
 export async function removeGeography(): Promise<void> {
-  await owner.query("DELETE FROM user_district WHERE boundary_id IN (SELECT id FROM boundary WHERE muni_code = $1)", [MUNI]);
-  await owner.query('DELETE FROM boundary WHERE muni_code = $1', [MUNI]);
+  await owner.query("DELETE FROM boundary WHERE layer = 'country'");
 }
 
 export async function categoryId(nameEn: string): Promise<number> {
@@ -224,7 +197,6 @@ import { call, createUser, loginAs, makeApp, type FixtureUser, type TestApp } fr
 
 export interface World {
   t: TestApp;
-  fx: Fixture;
   admin: FixtureUser;
   admin2: FixtureUser; // a second administrator
   admin3: FixtureUser; // a third administrator
@@ -243,7 +215,7 @@ export async function startWorld(): Promise<{ t: TestApp; photos: ReturnType<typ
 
 export async function resetWorld(t: TestApp): Promise<World> {
   await cleanupAll();
-  const fx = await loadGeography();
+  await loadCountry(owner);
   const [admin, admin2, admin3, viewer] = [
     await createUser({ role: 'admin', name: 'Admin One' }),
     await createUser({ role: 'admin', name: 'Admin Two' }),
@@ -257,7 +229,7 @@ export async function resetWorld(t: TestApp): Promise<World> {
     viewer: await loginAs(t.app, viewer),
   };
   return {
-    t, fx, admin, admin2, admin3, viewer, c,
+    t, admin, admin2, admin3, viewer, c,
     lights: await categoryId('Street lights'),
     trees: await categoryId('Trees'),
     signs: await categoryId('Guide signs'),
@@ -266,7 +238,7 @@ export async function resetWorld(t: TestApp): Promise<World> {
 
 export async function endWorld(t: TestApp, photos: { remove: () => void }): Promise<void> {
   await cleanupAll();
-  await removeGeography();
+  await loadCountry(owner);
   await t.close();
   await owner.end();
   photos.remove();

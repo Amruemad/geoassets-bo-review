@@ -394,7 +394,7 @@ export function AssetFormPage() {
             </h2>
             {banner === 'outside' && (
               <Banner kind="e" icon="ph-warning-circle" testId="outside">
-                <p data-test="state-error">{t('msg.outside_province')}</p>
+                <p data-test="state-error">{t('msg.outside_saudi')}</p>
               </Banner>
             )}
             {banner === 'nobound' && (

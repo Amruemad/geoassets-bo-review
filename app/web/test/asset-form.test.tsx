@@ -254,9 +254,9 @@ describe('refusals from the server (US-011, US-036, BR-026)', () => {
     await fillValid();
     fireEvent.click(screen.getByTestId('save'));
   };
-  it('outside the Eastern Province: a banner in the location card', async () => {
-    await submit({ status: 422, json: { code: 'msg.outside_province', field: 'location' } });
-    await waitFor(() => expect(screen.getByTestId('outside').textContent).toContain('outside the Eastern Province'));
+  it('outside the Kingdom: a banner in the location card', async () => {
+    await submit({ status: 422, json: { code: 'msg.outside_saudi', field: 'location' } });
+    await waitFor(() => expect(screen.getByTestId('outside').textContent).toContain('outside the Kingdom of Saudi Arabia'));
   });
   it('boundaries unavailable', async () => {
     await submit({ status: 503, json: { code: 'msg.boundaries_unavailable' } });

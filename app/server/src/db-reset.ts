@@ -1,5 +1,6 @@
 import pg from 'pg';
 import { migrate } from './migrate';
+import { loadCountry } from './modules/country/country';
 
 export const TEST_DB_NAME = 'geoassets_test';
 
@@ -28,5 +29,12 @@ export async function resetTestDatabase(env: NodeJS.ProcessEnv): Promise<string[
   } finally {
     await admin.end();
   }
-  return migrate(env.DATABASE_URL!, undefined, { appDbPassword: env.APP_DB_PASSWORD });
+  const applied = await migrate(env.DATABASE_URL!, undefined, { appDbPassword: env.APP_DB_PASSWORD });
+  const pool = new pg.Pool({ connectionString: env.DATABASE_URL, max: 1 });
+  try {
+    await loadCountry(pool);
+  } finally {
+    await pool.end();
+  }
+  return applied;
 }

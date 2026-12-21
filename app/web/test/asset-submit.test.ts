@@ -37,8 +37,8 @@ describe('what a refusal means for the page', () => {
   it('409 edit conflict asks for a reload', () => {
     expect(interpretFailure(409, { code: 'msg.edit_conflict' })).toEqual({ kind: 'conflict' });
   });
-  it('422 outside the Eastern Province is its own banner (US-011)', () => {
-    expect(interpretFailure(422, { code: 'msg.outside_province', field: 'location' })).toEqual({ kind: 'outside' });
+  it('422 outside the Kingdom is its own banner (US-011)', () => {
+    expect(interpretFailure(422, { code: 'msg.outside_saudi', field: 'location' })).toEqual({ kind: 'outside' });
   });
   it('a 403 is a plain failure, not a special case', () => {
     expect(interpretFailure(403, { code: 'msg.forbidden' })).toEqual({ kind: 'failed' });

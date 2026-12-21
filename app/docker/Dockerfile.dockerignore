@@ -4,6 +4,7 @@
 .env
 .env.*
 data
+!data/boundary
 docker
 !docker/app-start.sh
 !docker/precompress.mjs

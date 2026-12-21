@@ -6,7 +6,6 @@ import { Icon } from '../../components/Icon';
 import { Toast } from '../../components/Toast';
 import { AssetMap, type AssetMapHandle, type MapPoint, type ScreenAnchor } from '../../map/AssetMap';
 import { decodeMapPayload, type MapAsset, type MapPayload } from '../../map/mapData';
-import type { BoundaryKey } from '../../map/sdk';
 import { canAddAsset } from '../../permissions';
 import { useT } from '../../useT';
 import { StatusIcon, statusLabelKey } from '../assets/StatusShape';
@@ -27,16 +26,10 @@ const LIST_LIMIT = 100;
 // The popup sits above the marker (the selected marker is 56 px wide); the pointer is 8 px.
 const POPUP_GAP = 38;
 const POPUP_MARGIN = 12;
-const LAYER_SWITCHES: { key: BoundaryKey; label: string; test: string }[] = [
-  { key: 'province', label: 'layer.provinces', test: 'layer-province' },
-  { key: 'municipality', label: 'layer.municipalities', test: 'layer-municipality' },
-  { key: 'sub_municipality', label: 'layer.sub_municipalities', test: 'layer-submunicipality' },
-  { key: 'district', label: 'layer.districts', test: 'layer-district' },
-];
 
 type Load = 'loading' | 'ok' | 'error';
 
-// Screen 06: the map, search and the filter panel (sharing the filters with the asset list, CR-01, CR-02), the layers panel,
+// Screen 06: the map, search and the filter panel (sharing the filters with the asset list, CR-01, CR-02), 
 // the legend, the popup anchored on the selected asset (CR-03), and on a phone the bottom sheet (US-024 to US-027).
 export function MapPage() {
   const { t, lang, n, digits } = useT();
@@ -58,9 +51,6 @@ export function MapPage() {
   const [details, setDetails] = useState<MapDetails | null>(null);
   // A clicked cluster, or markers on top of each other: the popup lists them (BO retest of 1.1.0).
   const [group, setGroup] = useState<{ ids: number[]; at: MapPoint } | null>(null);
-  const [layers, setLayers] = useState<Record<BoundaryKey, boolean>>({ province: false, municipality: false, sub_municipality: false, district: false });
-  const [boundariesOk, setBoundariesOk] = useState(true);
-  const [layersOpen, setLayersOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [legendOpen, setLegendOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -146,10 +136,8 @@ export function MapPage() {
 
   const filtersOpenRef = useRef(false);
   const legendOpenRef = useRef(false);
-  const layersOpenRef = useRef(false);
   filtersOpenRef.current = filtersOpen;
   legendOpenRef.current = legendOpen;
-  layersOpenRef.current = layersOpen;
   // Closing the filters gives the focus back to the button that opened them.
   const closeFilters = useCallback(() => {
     setFiltersOpen(false);
@@ -159,7 +147,6 @@ export function MapPage() {
     opener.current = e.currentTarget;
     if (filtersOpenRef.current) return closeFilters();
     setFiltersOpen(true);
-    setLayersOpen(false);
     setLegendOpen(false);
   };
 
@@ -168,10 +155,8 @@ export function MapPage() {
       if (e.key !== 'Escape') return;
       // Esc closes the panel that is open first; with none open it closes the popup.
       if (filtersOpenRef.current) closeFilters();
-      else if (legendOpenRef.current || layersOpenRef.current) {
-        setLegendOpen(false);
-        setLayersOpen(false);
-      } else closePopup();
+      else if (legendOpenRef.current) setLegendOpen(false);
+      else closePopup();
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
@@ -369,7 +354,7 @@ export function MapPage() {
       </aside>
 
       <div className="mp-map">
-        <AssetMap ref={map} assets={assets} selectedId={selectedId} layers={layers} lang={lang} label={t('interactive_map')} onSelect={selectOne} onSelectGroup={selectGroup} anchorAt={group?.at ?? null} onBoundaries={setBoundariesOk} onBasemapFailed={() => setToast(t('msg.basemap_unavailable'))} onAnchor={onAnchor} bottomInset={popupOpen ? sheetH : 0} />
+        <AssetMap ref={map} assets={assets} selectedId={selectedId} lang={lang} label={t('interactive_map')} onSelect={selectOne} onSelectGroup={selectGroup} anchorAt={group?.at ?? null} onBasemapFailed={() => setToast(t('msg.basemap_unavailable'))} onAnchor={onAnchor} bottomInset={popupOpen ? sheetH : 0} />
         {popupOpen && (
           <div className="mp-anchor on-desk">
             <div className="mp-pop" ref={popupRef} data-side="above">
@@ -393,21 +378,6 @@ export function MapPage() {
         <hr aria-hidden="true" />
         <button type="button" className="btn ic" aria-label={t('map.locate')} data-test="locate" onClick={locate}>
           <Icon name="ph-crosshair" />
-        </button>
-        <button
-          type="button"
-          className="btn ic"
-          aria-label={t('boundary_layers')}
-          aria-expanded={layersOpen}
-          aria-controls="mp-layers"
-          data-test="layers-button"
-          onClick={() => {
-            setLayersOpen((v) => !v);
-            setLegendOpen(false);
-            setFiltersOpen(false);
-          }}
-        >
-          <Icon name="ph-stack" />
         </button>
       </div>
 
@@ -444,30 +414,7 @@ export function MapPage() {
 
       {filtersOpen && <MapFilters categories={categories} total={total} loading={load === 'loading'} onClose={closeFilters} />}
 
-      {layersOpen && (
-        <section className="mp-lyr gl2" id="mp-layers" role="dialog" aria-labelledby="mp-lyh" data-test="layers-panel">
-          <div className="lh">
-            <h2 id="mp-lyh">{t('boundary_layers')}</h2>
-            <button type="button" className="btn ic" aria-label={t('action.close')} onClick={() => setLayersOpen(false)}>
-              <Icon name="ph-x" />
-            </button>
-          </div>
-          {!boundariesOk && (
-            <div className="ban w" role="status" data-test="state-error">
-              <Icon name="ph-warning" />
-              <p>{t('msg.boundaries_unavailable')}</p>
-            </div>
-          )}
-          {LAYER_SWITCHES.map((s) => (
-            <label className="mp-sw" key={s.key}>
-              <span>{t(s.label)}</span>
-              <input type="checkbox" role="switch" data-test={s.test} checked={layers[s.key]} onChange={(e) => setLayers((l) => ({ ...l, [s.key]: e.target.checked }))} />
-            </label>
-          ))}
-        </section>
-      )}
-
-      <div className="mp-sheet gl2 on-phone" ref={sheet} hidden={layersOpen || filtersOpen} data-test="sheet">
+      <div className="mp-sheet gl2 on-phone" ref={sheet} hidden={filtersOpen} data-test="sheet">
         <button type="button" className="mp-grab" aria-label={t('sheet.toggle')} aria-expanded={expanded} onClick={() => setExpanded((v) => !v)} />
         {popupOpen ? (
           card || list

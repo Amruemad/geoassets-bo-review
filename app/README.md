@@ -43,7 +43,8 @@ From `app/`:
 
 ```bash
 npm install
-npm run db:migrate                                 # development database: applies migrations/*.sql in order
+npm run db:migrate                                 # development database: applies migrations/*.sql in order, then loads the Kingdom boundary (data/boundary) when missing or changed
+npm run db:load-country                            # only the boundary step, if you need it alone
 npx cross-env NODE_ENV=test npm run db:reset:test  # test database: drop, create, migrate (needs NODE_ENV=test, D-070)
 npm test                                           # shared, server (against geoassets_test), web
 npm run lint

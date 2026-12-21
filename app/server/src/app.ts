@@ -7,7 +7,6 @@ import { installOriginCheck } from './core/origin';
 import { createGuards, SessionStore } from './core/session';
 import { registerAssets } from './modules/assets/routes';
 import { registerAuth } from './modules/auth/routes';
-import { registerBoundaries } from './modules/boundaries/routes';
 import { registerCategories } from './modules/categories/routes';
 import { registerDashboard } from './modules/dashboard/routes';
 import { registerHealth } from './modules/health';
@@ -35,7 +34,6 @@ export function buildApp({ pool, config = { limits: DEFAULT_LIMITS }, logger = f
   registerAuth(app, { pool, sessions, guards, limits: config.limits });
   registerUsers(app, { pool, guards });
   registerCategories(app, { pool, guards });
-  registerBoundaries(app, { pool, guards });
   registerAssets(app, { pool, guards });
   registerDashboard(app, { pool, guards });
   return app;

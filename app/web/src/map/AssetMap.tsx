@@ -4,9 +4,8 @@ import { getPosition, type LocateFailure } from './geolocation';
 import type { Lang } from '../i18n';
 import type { MapAsset } from './mapData';
 import { CLUSTER_MAX_SCALE, clusterReduction, FLAG_FIELDS, statusFlags } from './cluster';
-import { BOUNDARY_LAYERS, BOUNDARY_SERVICE, labelExpression, loadSdk, type BoundaryKey, type Sdk } from './sdk';
-import { BOUNDARY_ORDER } from './sdk';
-import { createBoundaryLoader, loadWithRetry } from './resilience';
+import { loadSdk, type Sdk } from './sdk';
+import { loadWithRetry } from './resilience';
 import { markerSvg, readTokens, svgUrl, type MapTokens } from './symbols';
 import type MapViewType from '@arcgis/core/views/MapView.js';
 import type FeatureLayerType from '@arcgis/core/layers/FeatureLayer.js';
@@ -35,7 +34,6 @@ export interface ScreenAnchor {
 interface Props {
   assets: MapAsset[];
   selectedId: number | null;
-  layers: Record<BoundaryKey, boolean>;
   lang: Lang;
   label: string;
   onSelect: (id: number | null) => void;
@@ -43,8 +41,6 @@ interface Props {
   onSelectGroup?: (ids: number[], at: MapPoint) => void;
   /** The place the popup stands on, when it is not the selected asset (a group). */
   anchorAt?: MapPoint | null;
-  /** false when a service layer could not be reached (US-027 AC7). */
-  onBoundaries: (available: boolean) => void;
   /** Where the selected asset is on the screen, kept up to date while the map moves (the popup follows it, CR-03). Null when none. */
   onAnchor?: (anchor: ScreenAnchor | null) => void;
   /** Pixels at the bottom of the map that a sheet covers (phone): the view's centre is the centre of what is left, so the selected asset stays in sight. */
@@ -62,21 +58,19 @@ const HIT_RADIUS = 30;
 const STACK_RADIUS = 12;
 const EASTERN_PROVINCE_VIEW = { center: [49.6, 26.2] as [number, number], zoom: 6 };
 
-// The ArcGIS map for screen 06: the Esri hybrid base map without a key (D-059), the four service layers live from the
-// BO's service and all off at start (D-061, US-027), and every matching asset in one clustered client-side layer (D-051).
+// The ArcGIS map for screen 06: the Esri hybrid base map without a key (D-059) and every matching asset in one clustered
+// client-side layer (D-051).
 // The map is never mirrored; only the controls around it are (they are plain page buttons placed by the page).
-export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ assets, selectedId, layers, lang, label, onSelect, onBoundaries, onBasemapFailed, onAnchor, onSelectGroup, anchorAt, fit, bottomInset = 0 }, ref) {
+export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ assets, selectedId, lang, label, onSelect, onBasemapFailed, onAnchor, onSelectGroup, anchorAt, fit, bottomInset = 0 }, ref) {
   const host = useRef<HTMLDivElement>(null);
   const sdk = useRef<Sdk | null>(null);
   const view = useRef<MapViewType | null>(null);
   const assetLayer = useRef<FeatureLayerType | null>(null);
   const selLayer = useRef<GraphicsLayerType | null>(null);
-  const boundaryLayers = useRef<Partial<Record<BoundaryKey, FeatureLayerType>>>({});
   const tokens = useRef<MapTokens | null>(null);
-  const loader = useRef<ReturnType<typeof createBoundaryLoader<FeatureLayerType>> | null>(null);
   const moving = useRef<Promise<unknown>>(Promise.resolve());
-  const latest = useRef({ assets, selectedId, layers, lang, onSelect, onSelectGroup, onBoundaries, onBasemapFailed, onAnchor, fit });
-  latest.current = { assets, selectedId, layers, lang, onSelect, onSelectGroup, onBoundaries, onBasemapFailed, onAnchor, fit };
+  const latest = useRef({ assets, selectedId, lang, onSelect, onSelectGroup, onBasemapFailed, onAnchor, fit });
+  latest.current = { assets, selectedId, lang, onSelect, onSelectGroup, onBasemapFailed, onAnchor, fit };
   // The map objects live in refs; this counter re-runs the effects below once the map exists or the theme changes.
   const [tick, setTick] = useState(0);
   const force = () => setTick((n) => n + 1);
@@ -135,20 +129,6 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
       // assets came first, which is the case after a move between pages, and the base map was then never drawn.
       if (cancelled || !host.current) return;
       if (!basemapOk) latest.current.onBasemapFailed();
-      // Boundary layers are made on the first switch-on only, so nothing is read from the BO's service before (OBS-03).
-      loader.current = createBoundaryLoader<FeatureLayerType>({
-        create: (key) => makeBoundaryLayer(s, key as BoundaryKey, latest.current.lang, tokens.current!),
-        load: (l) => l.load(),
-        attach: (key, layer) => {
-          const k = key as BoundaryKey;
-          boundaryLayers.current[k] = layer;
-          layer.visible = latest.current.layers[k];
-          // Wider outlines sit below narrower ones: the order of BOUNDARY_ORDER, province first (bottom).
-          const below = BOUNDARY_ORDER.slice(BOUNDARY_ORDER.indexOf(k) + 1).filter((o) => boundaryLayers.current[o]).length;
-          map.add(layer, below);
-        },
-        onUnavailable: (unavailable) => latest.current.onBoundaries(!unavailable),
-      });
       const v = new s.MapView({
         container: host.current,
         map,
@@ -217,9 +197,6 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
     });
     return () => {
       cancelled = true;
-      loader.current?.dispose();
-      loader.current = null;
-      boundaryLayers.current = {};
       destroy();
       view.current = null;
       assetLayer.current = null;
@@ -308,42 +285,8 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
     }
   }, [bottomInset, tick]);
 
-  // Boundary switches and label language.
-  useEffect(() => {
-    for (const key of BOUNDARY_ORDER) {
-      const l = boundaryLayers.current[key];
-      if (layers[key]) void loader.current?.ensure(key);
-      else loader.current?.release(key);
-      if (!l) continue;
-      l.visible = layers[key];
-      l.labelingInfo = [labelClass(key, lang, tokens.current)] as never;
-    }
-  }, [layers, lang, tick]);
-
   return <div ref={host} className="mapview" role="application" aria-label={label || t('interactive_map')} data-test="map" />;
 });
-
-function labelClass(key: BoundaryKey, lang: Lang, tk: MapTokens | null) {
-  return {
-    labelExpressionInfo: { expression: labelExpression(key, lang) },
-    symbol: { type: 'text', color: tk?.ink ?? '#262F23', haloColor: tk?.line ?? '#FFFFFF', haloSize: 1.5, font: { size: 11, weight: 'bold', family: 'Arial Unicode MS' } },
-  };
-}
-
-function makeBoundaryLayer(s: Sdk, key: BoundaryKey, lang: Lang, tk: MapTokens) {
-  const { id, width } = BOUNDARY_LAYERS[key];
-  return new s.FeatureLayer({
-    url: `${BOUNDARY_SERVICE}/${id}`,
-    outFields: ['*'],
-    visible: false,
-    // A switch that is on always shows its layer: the service's own scale ranges would hide it at most zooms.
-    minScale: 0,
-    maxScale: 0,
-    listMode: 'hide',
-    renderer: { type: 'simple', symbol: { type: 'simple-fill', color: [0, 0, 0, 0], outline: { color: tk.line, width } } },
-    labelingInfo: [labelClass(key, lang, tk)] as never,
-  });
-}
 
 function makeAssetLayer(s: Sdk, assets: MapAsset[], lang: Lang, tk: MapTokens, title: string) {
   const graphics = assets.map(

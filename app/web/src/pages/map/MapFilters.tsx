@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { Icon } from '../../components/Icon';
 import { useT } from '../../useT';
-import { useLoad, type CategoryRef } from '../assets/common';
-import { FilterFields, type BoundaryOption } from '../assets/FilterFields';
+import { type CategoryRef } from '../assets/common';
+import { FilterFields } from '../assets/FilterFields';
 import { STATUS_CODES, useFilters, type StatusCode } from '../assets/filterStore';
 import { StatusIcon, statusLabelKey } from '../assets/StatusShape';
 
@@ -21,12 +21,6 @@ export function MapFilters({ categories, total, loading, onClose }: Props) {
   const { t } = useT();
   const { filters, set, clear } = useFilters();
   const root = useRef<HTMLElement>(null);
-  const [bstatus] = useLoad<{ loaded: boolean }>('/api/boundaries/status');
-  const [districtsLoad] = useLoad<{ boundaries: BoundaryOption[] }>('/api/boundaries?layer=district');
-  const [munisLoad] = useLoad<{ boundaries: BoundaryOption[] }>('/api/boundaries?layer=municipality');
-  const districts = districtsLoad.state === 'ready' ? districtsLoad.data.boundaries : [];
-  const municipalities = munisLoad.state === 'ready' ? munisLoad.data.boundaries : [];
-  const boundariesOk = bstatus.state !== 'ready' ? bstatus.state === 'loading' : bstatus.data.loaded;
 
   useEffect(() => root.current?.focus(), []);
 
@@ -56,7 +50,7 @@ export function MapFilters({ categories, total, loading, onClose }: Props) {
             ))}
           </div>
         </fieldset>
-        <FilterFields filters={filters} set={set} categories={categories} districts={districts} municipalities={municipalities} boundariesOk={boundariesOk} hideStatus />
+        <FilterFields filters={filters} set={set} categories={categories} hideStatus />
       </div>
       <div className="mf-f">
         <p className="mf-n" role="status" data-test="filter-count">

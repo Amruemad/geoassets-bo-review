@@ -18,8 +18,6 @@ const base = (user: unknown, listHandler?: (r: Recorded) => unknown) => ({
   ...me(user),
   'GET /api/assets': (r: Recorded) => (listHandler ? listHandler(r) : page([A({}), A({ id: 2, asset_no: 'GA-000002', name: '<b>x</b>', status: 'out', has_photo: false })])) as never,
   'GET /api/categories': () => ({ json: { categories: CATS } }),
-  'GET /api/boundaries/status': () => ({ json: { loaded: true, counts: {}, loaded_at: null } }),
-  'GET /api/boundaries': () => ({ json: { boundaries: [{ id: 7, layer: 'district', name_ar: 'العليا', name_en: 'Al Olaya' }] } }),
 });
 
 beforeEach(async () => {
@@ -119,15 +117,6 @@ describe('states (D-084 hooks)', () => {
     await waitFor(() => expect(screen.getAllByTestId('asset-row').length).toBeGreaterThan(0));
     expect(getFilters().statuses).toEqual([]);
   });
-
-  it('disables district and municipality with a warning when boundaries are unavailable', async () => {
-    installApi({ ...base(ADMIN), 'GET /api/boundaries/status': () => ({ json: { loaded: false, counts: {}, loaded_at: null } }) });
-    renderApp('/assets');
-    await waitFor(() => expect(within(screen.getByTestId('filter-panel')).getByTestId('boundaries-unavailable')).toBeTruthy());
-    const panel = within(screen.getByTestId('filter-panel'));
-    expect((panel.getByTestId('district') as HTMLSelectElement).disabled).toBe(true);
-    expect((panel.getByTestId('municipality') as HTMLSelectElement).disabled).toBe(true);
-  });
 });
 
 describe('search and filters (US-019 to US-022)', () => {
@@ -174,17 +163,15 @@ describe('search and filters (US-019 to US-022)', () => {
     expect(screen.getAllByTestId('tag').length).toBe(2);
   });
 
-  it('combines category, district and date range in the request, with the Hijri date under each date', async () => {
+  it('combines category and date range in the request, with the Hijri date under each date', async () => {
     const calls = installApi(base(ADMIN));
     renderApp('/assets');
     await waitFor(() => expect(screen.getAllByTestId('asset-row').length).toBeGreaterThan(0));
     const panel = within(screen.getByTestId('filter-panel'));
     fireEvent.click(panel.getByLabelText('Trees'));
-    await waitFor(() => expect(panel.getByTestId('district').querySelectorAll('option').length).toBe(2));
-    fireEvent.change(panel.getByTestId('district'), { target: { value: '7' } });
     fireEvent.change(panel.getByTestId('date-from'), { target: { value: '01/12/2026' } });
     fireEvent.change(panel.getByTestId('date-to'), { target: { value: '10/12/2026' } });
-    await waitFor(() => expect(listCalls(calls).some((p) => p.includes('category=2') && p.includes('district=7') && p.includes('from=2026-12-01') && p.includes('to=2026-12-10'))).toBe(true));
+    await waitFor(() => expect(listCalls(calls).some((p) => p.includes('category=2') && p.includes('from=2026-12-01') && p.includes('to=2026-12-10'))).toBe(true));
     expect(panel.getByTestId('date-from').parentElement!.textContent).toMatch(/Jumada I+ 1448/);
   });
 

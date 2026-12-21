@@ -1,6 +1,6 @@
 import type pg from 'pg';
 import { AppError } from '../../core/errors';
-import { isInsideProvince } from '../boundaries/checks';
+import { boundaryLoaded, isInsideKingdom } from '../country/country';
 
 type Db = Pick<pg.Pool, 'query'>;
 export interface Point {
@@ -8,7 +8,8 @@ export interface Point {
   lat: number;
 }
 
-// Step 2 of the check order (D-032): inside the Eastern Province. There is no geofence.
+// Step 2 of the check order: inside the Kingdom of Saudi Arabia (R-05). The server decides; the page only mirrors it.
 export async function checkPlace(db: Db, target: Point): Promise<void> {
-  if (!(await isInsideProvince(db, target.lng, target.lat))) throw new AppError(422, 'msg.outside_province', { field: 'location' });
+  if (!(await boundaryLoaded(db))) throw new AppError(503, 'msg.boundaries_unavailable');
+  if (!(await isInsideKingdom(db, target.lng, target.lat))) throw new AppError(422, 'msg.outside_saudi', { field: 'location' });
 }

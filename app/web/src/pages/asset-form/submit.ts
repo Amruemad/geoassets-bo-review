@@ -54,7 +54,7 @@ export function interpretFailure(status: number, body: Record<string, unknown>):
   const code = typeof body.code === 'string' ? body.code : '';
   if (status === 409 && code === 'msg.nearby_warning') return { kind: 'nearby', nearby: (body.nearby as Nearby[]) ?? [] };
   if (status === 409 && code === 'msg.edit_conflict') return { kind: 'conflict' };
-  if (code === 'msg.outside_province') return { kind: 'outside' };
+  if (code === 'msg.outside_saudi') return { kind: 'outside' };
   if (status === 503 && code === 'msg.boundaries_unavailable') return { kind: 'nobound' };
   if (status === 422) {
     const list = Array.isArray(body.errors) ? (body.errors as { field: string; code: string; params?: Record<string, number> }[]) : body.field ? [{ field: String(body.field), code }] : [];

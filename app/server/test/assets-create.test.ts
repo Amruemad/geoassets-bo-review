@@ -123,7 +123,7 @@ describe('coordinates (US-010)', () => {
   it('AC4 rounds to 6 decimals, half up', async () => {
     const a = await post(w.c.admin2, { category_id: w.lights, latitude: '26.42070049', longitude: '50.0888' }, await one());
     expect(a.body.asset.latitude).toBe(26.4207);
-    const b = await post(w.c.admin2, { category_id: w.lights, latitude: '26.4207005', longitude: '50.2' }, await one());
+    const b = await post(w.c.admin2, { category_id: w.lights, latitude: '26.4207005', longitude: '50.05' }, await one());
     expect(b.body.asset.latitude).toBe(26.420701);
   });
 
@@ -147,37 +147,35 @@ describe('coordinates (US-010)', () => {
   });
 });
 
-describe('inside the Eastern Province (US-011, D-062)', () => {
+describe('inside the Kingdom of Saudi Arabia (R-05)', () => {
   it.each([
     ['Dammam', PT.p],
     ['Al Khobar', PT.khobar],
-    ['a vertex of the province polygon', PT.provinceVertex],
   ])('AC1/AC4 saves %s', async (_n, point) => {
     expect((await post(w.c.admin, { category_id: w.lights, point }, await one())).status).toBe(201);
   });
 
   it.each([
-    ['Riyadh', PT.riyadh],
+    ['Amman', PT.outside],
     ['Manama', PT.manama],
     ['swapped P', PT.swappedP],
-    ['100 m outside the province vertex', PT.provinceOutside],
-  ])('AC2/AC3/AC4/AC5 refuses %s for an admin with msg.outside_province', async (_n, point) => {
+  ])('AC2/AC3/AC4/AC5 refuses %s for an admin with msg.outside_saudi', async (_n, point) => {
     const r = await post(w.c.admin, { category_id: w.lights, point }, await one());
     expect(r.status).toBe(422);
-    expect(r.body.code).toBe('msg.outside_province');
+    expect(r.body.code).toBe('msg.outside_saudi');
     expect(await assetCount()).toBe(0);
   });
 
-  it('AC6 Save anyway never bypasses the province check', async () => {
+  it('AC6 Save anyway never bypasses the Kingdom check', async () => {
     await seedAsset(w.admin.id, { category_id: w.lights, point: PT.manama });
     const r = await post(w.c.admin, { category_id: w.lights, point: PT.manama, confirm_nearby: true }, await one());
     expect(r.status).toBe(422);
-    expect(r.body.code).toBe('msg.outside_province');
+    expect(r.body.code).toBe('msg.outside_saudi');
   });
 });
 
-describe('no geofence (V2-T1): any place inside the province is accepted for every administrator', () => {
-  it('saves in either fixture district, on their shared edge and outside every district', async () => {
+describe('no geofence (V2-T1): any place inside the Kingdom is accepted for every administrator', () => {
+  it('saves in any place inside the Kingdom for every administrator', async () => {
     expect((await post(w.c.admin3, { category_id: w.lights, point: PT.p }, await one())).status).toBe(201);
     expect((await post(w.c.admin3, { category_id: w.trees, point: PT.vertexA }, await one())).status).toBe(201);
     expect((await post(w.c.admin2, { category_id: w.signs, point: PT.inB }, await one())).status).toBe(201);
@@ -185,15 +183,10 @@ describe('no geofence (V2-T1): any place inside the province is accepted for eve
     expect((await post(w.c.admin, { category_id: w.lights, point: PT.khobar }, await one())).status).toBe(201);
   });
 
-  it('Riyadh is outside the province for everyone', async () => {
-    const r = await post(w.c.admin3, { category_id: w.lights, point: PT.riyadh }, await one());
+  it('Amman is outside the Kingdom for everyone', async () => {
+    const r = await post(w.c.admin3, { category_id: w.lights, point: PT.outside }, await one());
     expect(r.status).toBe(422);
-    expect(r.body.code).toBe('msg.outside_province');
-  });
-
-  it('with no district boundaries loaded saving still works (nothing reads districts)', async () => {
-    await owner.query("DELETE FROM boundary WHERE layer = 'district' AND muni_code = 't9_asset'");
-    expect((await post(w.c.admin2, { category_id: w.trees, point: PT.p }, await one())).status).toBe(201);
+    expect(r.body.code).toBe('msg.outside_saudi');
   });
 
   it('a user setting that still sits in the old geofence columns changes nothing', async () => {
@@ -269,21 +262,21 @@ describe('photos (US-012, D-037)', () => {
 
   it('writes no photo file when the save is refused', async () => {
     const before = readdirSync(process.env.PHOTO_DIR!).length;
-    await post(w.c.admin2, { category_id: w.lights, point: PT.riyadh }, await one());
+    await post(w.c.admin2, { category_id: w.lights, point: PT.outside }, await one());
     await post(w.c.admin2, { category_id: w.lights, point: PT.p }, [await jpeg(), Buffer.from('nope')]);
     expect(readdirSync(process.env.PHOTO_DIR!).length).toBe(before);
   });
 });
 
-describe('check order (D-032: fields, province, photos, nearby)', () => {
-  it('field errors come before the province check', async () => {
-    const r = await post(w.c.admin3, { name: '', category_id: w.lights, point: PT.riyadh });
+describe('check order (D-032: fields, Kingdom, photos, nearby)', () => {
+  it('field errors come before the Kingdom check', async () => {
+    const r = await post(w.c.admin3, { name: '', category_id: w.lights, point: PT.outside });
     expect(r.body.errors[0].code).toBe('msg.required');
   });
 
-  it('the province check comes before the photo check', async () => {
-    const r = await post(w.c.admin2, { category_id: w.lights, point: PT.riyadh });
-    expect(r.body.code).toBe('msg.outside_province');
+  it('the Kingdom check comes before the photo check', async () => {
+    const r = await post(w.c.admin2, { category_id: w.lights, point: PT.outside });
+    expect(r.body.code).toBe('msg.outside_saudi');
   });
 
   it('the photo check comes before the nearby warning (US-013 AC12)', async () => {
@@ -392,11 +385,12 @@ describe('nearby query at the radius (D-053, ST-033)', () => {
   });
 });
 
-describe('province check is independent of the rest', () => {
-  it('still refuses when no province is loaded at all', async () => {
+describe('the Kingdom check needs the boundary', () => {
+  it('answers 503 msg.boundaries_unavailable when the country row is missing', async () => {
     await removeGeography();
     const r = await post(w.c.admin, { category_id: w.lights, point: PT.p }, await one());
-    expect(r.status).toBe(422);
-    expect(r.body.code).toBe('msg.outside_province');
+    expect(r.status).toBe(503);
+    expect(r.body.code).toBe('msg.boundaries_unavailable');
+    expect(await assetCount()).toBe(0);
   });
 });

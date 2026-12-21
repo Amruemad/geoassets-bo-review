@@ -100,11 +100,9 @@ const asset = { id: 1, asset_no: 'GA-000001', name: 'A', status: 'good', longitu
 const props = {
   assets: [asset],
   selectedId: null,
-  layers: { province: false, municipality: false, sub_municipality: false, district: false },
   lang: 'en' as const,
   label: 'Assets',
   onSelect: () => undefined,
-  onBoundaries: () => undefined,
 };
 
 afterEach(() => {
