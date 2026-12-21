@@ -25,8 +25,8 @@ async function totals() {
 describe('GET /api/dashboard (V2-T7, US-032)', () => {
   it('counts the total, each status and each category, leaving deleted assets out, with strictly three keys', async () => {
     const before = await totals();
-    const empty = await addCategory('T9 Empty', 10);
-    const full = await addCategory('T9 Full', 10);
+    const empty = await addCategory('T9 Empty');
+    const full = await addCategory('T9 Full');
     const p = PT.p;
     await seedAsset(w.admin.id, { category_id: full, status: 'good', point: p });
     await seedAsset(w.admin.id, { category_id: full, status: 'good', point: p });

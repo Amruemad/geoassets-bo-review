@@ -54,9 +54,8 @@ const rows: Row[] = [
 ];
 
 async function snapshot() {
-  const users = await owner.query("SELECT id, role, active, geofence_on, password_hash, language FROM app_user WHERE username LIKE 't\\_%' ORDER BY id");
-  const history = await owner.query('SELECT count(*) AS n FROM asset_history');
-  return JSON.stringify([users.rows, history.rows]);
+  const users = await owner.query("SELECT id, role, active, password_hash, language FROM app_user WHERE username LIKE 't\\_%' ORDER BY id");
+  return JSON.stringify(users.rows);
 }
 
 describe('permission matrix: auth and users routes (US-003, NFR-007)', () => {

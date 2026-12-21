@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { owner } from './helpers';
 import {
-  endWorld, historyCount, historyOf, jpeg, PT, resetWorld, seedAsset, sendAsset, startWorld, type World,
+  endWorld, jpeg, PT, resetWorld, seedAsset, sendAsset, startWorld, type World,
 } from './assets-helpers';
 
 let w: World;
@@ -43,7 +43,6 @@ describe('edit an asset (US-014)', () => {
     expect(r.body.asset.created_by).toBeUndefined();
     expect(r.body.asset.updated_by).toBeUndefined();
     expect(r.body.asset.updated_at).not.toBeNull();
-    expect(await historyOf(a.id)).toHaveLength(0);
   });
 
   it('a partial body keeps the fields that were not sent', async () => {
@@ -109,14 +108,12 @@ describe('edit an asset (US-014)', () => {
   it('AC8 a second save based on an old version is refused with msg.edit_conflict and changes nothing', async () => {
     const a = await create();
     expect((await put(w.c.admin, a.id, edit(a, { status: 'maint' }))).status).toBe(200);
-    const before = await historyCount();
     const late = await put(w.c.admin2, a.id, edit(a, { status: 'out' }));
     expect(late.status).toBe(409);
     expect(late.body.code).toBe('msg.edit_conflict');
     expect(late.body.nearby).toBeUndefined();
-    expect(await historyCount()).toBe(before);
-    const now = await owner.query('SELECT status FROM asset WHERE id = $1', [a.id]);
-    expect(now.rows[0].status).toBe('maint');
+    const now = await owner.query('SELECT status, version FROM asset WHERE id = $1', [a.id]);
+    expect(now.rows[0]).toEqual({ status: 'maint', version: 2 });
   });
 
   it('refuses an edit without a version', async () => {
@@ -172,31 +169,30 @@ describe('photo replacement and no-op edits (V2-T4)', () => {
 
   it('AC4 a save with no change keeps the version and updated_at', async () => {
     const a = await create();
-    const before = await historyCount();
     const r = await put(w.c.admin2, a.id, edit(a));
     expect(r.status).toBe(200);
     expect(r.body.asset.version).toBe(1);
     expect(r.body.asset.updated_at).toBeNull();
-    expect(await historyCount()).toBe(before);
   });
 
-  it('V2-T5 legacy asset with extra photos returns only the first photo', async () => {
-    const legacy = await seedAsset(w.admin.id, { category_id: w.lights, point: PT.inB, photos: 3 });
-    const r = await w.t.app.inject({ method: 'GET', url: `/api/assets/${legacy.id}`, headers: { host: 'app.test', origin: 'http://app.test', cookie: w.c.viewer } });
-    expect(r.statusCode).toBe(200);
-    const body = JSON.parse(r.body);
-    expect(body.asset.photos).toHaveLength(1);
-    expect(body.asset.photos[0].position).toBe(1);
+  it('V2-T10 the database rejects inserting a second photo (position > 1)', async () => {
+    const a = await create();
+    await expect(
+      owner.query(
+        "INSERT INTO asset_photo (asset_id, file_name, width, height, bytes, position) VALUES ($1, 'extra.jpg', 10, 10, 100, 2)",
+        [a.id],
+      ),
+    ).rejects.toThrow(/asset_photo_position_check/);
   });
 
   it('AC7 refused requests write nothing', async () => {
     const a = await create();
-    const before = await historyCount();
     await put(w.c.admin2, a.id, edit(a, { name: '' }));
     await put(w.c.admin2, a.id, edit(a, { point: PT.outside }));
     await put(w.c.viewer, a.id, edit(a, { status: 'out' }));
     await put(w.c.admin2, a.id, { ...edit(a, { status: 'out' }), version: 99 });
-    expect(await historyCount()).toBe(before);
+    const row = await owner.query('SELECT name, status, version, updated_at FROM asset WHERE id = $1', [a.id]);
+    expect(row.rows[0]).toEqual({ name: 'Street light A', status: 'good', version: 1, updated_at: null });
   });
 });
 

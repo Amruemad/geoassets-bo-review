@@ -81,10 +81,10 @@ const rows: Row[] = [
     } },
 
   { route: 'GET /api/categories', allowed: both, make: async () => json('GET', '/api/categories') },
-  { route: 'POST /api/categories', allowed: adminOnly, make: async () => json('POST', '/api/categories', { name_ar: 'ت_مصفوفة', name_en: 'T9 Matrix new', nearby_distance_m: 10 }) },
+  { route: 'POST /api/categories', allowed: adminOnly, make: async () => json('POST', '/api/categories', { name_ar: 'ت_مصفوفة', name_en: 'T9 Matrix new' }) },
   { route: 'PUT /api/categories/:id', allowed: adminOnly, make: async () => {
       const id = await category('T9 Matrix edit');
-      return json('PUT', `/api/categories/${id}`, { name_ar: 'ت_مصفوفة_٢', name_en: 'T9 Matrix edit', nearby_distance_m: 12 });
+      return json('PUT', `/api/categories/${id}`, { name_ar: 'ت_مصفوفة_٢', name_en: 'T9 Matrix edit' });
     } },
   { route: 'DELETE /api/categories/:id', allowed: adminOnly, make: async () => json('DELETE', `/api/categories/${await category('T9 Matrix gone')}`) },
 
@@ -94,7 +94,7 @@ const rows: Row[] = [
 
 async function category(nameEn: string): Promise<number> {
   const { rows: r } = await owner.query<{ id: string }>(
-    "INSERT INTO category (name_ar, name_en, nearby_distance_m) VALUES ($1, $2, 10) RETURNING id", [`ت ${nameEn}`, nameEn]);
+    'INSERT INTO category (name_ar, name_en) VALUES ($1, $2) RETURNING id', [`ت ${nameEn}`, nameEn]);
   return Number(r[0]!.id);
 }
 

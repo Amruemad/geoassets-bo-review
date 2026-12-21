@@ -144,9 +144,6 @@ describe('US-004 create a user', () => {
     expect(res.status).toBe(201);
     expect(res.body.user).not.toHaveProperty('geofence_on');
     expect(res.body.user).not.toHaveProperty('districts');
-    const row = (await owner.query("SELECT geofence_on FROM app_user WHERE username = 't_sara.k'")).rows[0];
-    expect(row.geofence_on).toBe(false);
-    expect((await owner.query("SELECT count(*) AS n FROM user_district WHERE user_id IN (SELECT id FROM app_user WHERE username = 't_sara.k')")).rows[0].n).toBe('0');
   });
 
   it('can create an administrator', async () => {
@@ -206,7 +203,7 @@ describe('US-005 change a role', () => {
     const res = await put(v.id, { role: 'admin', geofence_on: true, districts: [1] });
     expect(res.status).toBe(200);
     expect(res.body.user).not.toHaveProperty('geofence_on');
-    expect((await owner.query('SELECT geofence_on FROM app_user WHERE id = $1', [v.id])).rows[0].geofence_on).toBe(false);
+    expect(res.body.user).not.toHaveProperty('districts');
   });
 
   it('AC3: the last active admin cannot be demoted (msg.last_admin); with a second admin it can', async () => {

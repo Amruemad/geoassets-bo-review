@@ -28,3 +28,5 @@ Note: start and end are the clock times of the first and last command of the ste
 | 2026-12-21 | V2-T7 dashboard simplification (TASK-034-T7) | FDE (Antigravity) | 11:32 | 11:34 | ~2.5 min | ~1 min | ~1.5 min (lint, build, targeted tests) | n/a | n/a | 0 |
 | 2026-12-21 | V2-T8 pages alignment and screenshots (TASK-034-T8) | FDE (Antigravity) | 11:34 | 11:38 | ~4 min | ~2 min | ~2 min (lint, build, 146 web tests, 40 screenshots) | PENDING (human) | n/a | 1 (restored D-079 picker zoom) |
 | 2026-12-21 | V2-T9 reset-admin CLI and password gate (TASK-034-T9) | FDE (Antigravity) | 11:39 | 11:42 | ~3.5 min | ~1.5 min | ~2 min (lint, build, 95 server + 17 web tests) | n/a | n/a | 1 (TS narrowing + 3 auth assertions) |
+| 2026-12-21 | Pre-T10 gate: full test suite #1 + backup & restore drill | FDE (Antigravity) | 11:42 | 11:45 | ~3 min | ~0.5 min | ~2.5 min (888 tests, backup 4.7M, drill PASS) | n/a | n/a | 0 |
+| 2026-12-21 | V2-T10 contract migration drops (TASK-034-T10) | FDE (Antigravity) | 11:45 | 12:28 | ~43 min | ~4 min | ~3.5 min (migrations, 1.2.1 drill, sweep, lint, build, 334 tests) | n/a | n/a | 0 |

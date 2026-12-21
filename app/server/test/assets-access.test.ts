@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { owner } from './helpers';
 import {
-  endWorld, historyCount, historyOf, inject, jpeg, multipart, PT, resetWorld, seedAsset, sendAsset, startWorld, type World,
+  endWorld, inject, jpeg, multipart, PT, resetWorld, seedAsset, sendAsset, startWorld, type World,
 } from './assets-helpers';
 
 let w: World;
@@ -25,11 +25,11 @@ const get = (cookie: string | undefined, url: string) => inject(w.t.app, 'GET', 
 async function snapshot() {
   const a = await owner.query("SELECT id, name, status, deleted_at, version FROM asset ORDER BY id");
   const p = await owner.query('SELECT count(*) AS n FROM asset_photo');
-  return JSON.stringify([a.rows, p.rows, await historyCount()]);
+  return JSON.stringify([a.rows, p.rows]);
 }
 
 describe('soft delete and removed history/deleted/restore routes (V2-T4, US-015)', () => {
-  it('US-015 AC3/AC4 a delete hides the asset everywhere and keeps the record and photos without writing history', async () => {
+  it('US-015 AC3/AC4 a delete hides the asset everywhere and keeps the record and photos', async () => {
     const a = await create();
     const r = await inject(w.t.app, 'DELETE', `/api/assets/${a.id}`, w.c.admin, undefined);
     expect(r.status).toBe(200);
@@ -37,7 +37,6 @@ describe('soft delete and removed history/deleted/restore routes (V2-T4, US-015)
     const row = await owner.query('SELECT deleted_by, updated_by, updated_at FROM asset WHERE id = $1', [a.id]);
     expect(row.rows[0]).toMatchObject({ deleted_by: String(w.admin.id), updated_by: null, updated_at: null });
     expect((await owner.query('SELECT count(*) AS n FROM asset_photo WHERE asset_id = $1', [a.id])).rows[0].n).toBe('1');
-    expect(await historyOf(a.id)).toHaveLength(0);
     expect((await get(w.c.viewer, '/api/assets')).body.total).toBe(0);
     expect((await get(w.c.viewer, '/api/assets/map')).body.total).toBe(0);
     expect((await get(w.c.admin, '/api/assets')).body.total).toBe(0);

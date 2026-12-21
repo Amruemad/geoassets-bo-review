@@ -124,7 +124,6 @@ export async function loginAs(app: FastifyInstance, u: FixtureUser): Promise<str
 
 export async function cleanupTestData(): Promise<void> {
   await owner.query("DELETE FROM session WHERE user_id IN (SELECT id FROM app_user WHERE username LIKE 't\\_%')");
-  await owner.query("DELETE FROM user_district WHERE user_id IN (SELECT id FROM app_user WHERE username LIKE 't\\_%')");
   await owner.query("DELETE FROM login_throttle WHERE username LIKE 't\\_%' OR username LIKE 'nobody%'");
   await owner.query("DELETE FROM app_user WHERE username LIKE 't\\_%'");
 }

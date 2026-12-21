@@ -4,12 +4,14 @@ import { testPool } from './db';
 const pool = testPool();
 afterAll(() => pool.end());
 
+// Active tables after V2-T10 contract migration (007_contract_drops.sql).
 const TABLES = [
-  'app_user', 'user_district', 'category', 'asset', 'asset_photo',
-  'asset_history', 'boundary', 'import_job', 'session', 'schema_migrations',
+  'app_user', 'category', 'asset', 'asset_photo',
+  'boundary', 'session', 'login_throttle', 'schema_migrations',
 ];
 
-// Every index and unique key named in architecture.md section 5.
+const DROPPED_TABLES = ['user_district', 'asset_history', 'import_job'];
+
 const INDEXES = [
   'app_user_username_uq',
   'boundary_key',
@@ -21,30 +23,41 @@ const INDEXES = [
   'asset_active_location_gist',
   'asset_active_category_idx',
   'asset_active_status_idx',
+  'asset_created_by_request_id_uq',
   'asset_photo_position_uq',
-  'asset_history_asset_idx',
 ];
 
-describe('migration 001_init (architecture section 5)', () => {
-  it('applies the migration and records it', async () => {
-    const res = await pool.query("SELECT name FROM schema_migrations WHERE name = '001_init.sql'");
-    expect(res.rowCount).toBe(1);
+describe('schema after migrations 001..007 (V2-T10)', () => {
+  it('applies and records every migration including 007_contract_drops.sql', async () => {
+    const res = await pool.query<{ name: string }>('SELECT name FROM schema_migrations ORDER BY name');
+    const names = res.rows.map((r) => r.name);
+    expect(names).toEqual(expect.arrayContaining([
+      '001_init.sql',
+      '002_login_throttle.sql',
+      '003_roles_expand.sql',
+      '004_country_layer_expand.sql',
+      '005_asset_request_id.sql',
+      '006_category_unique_expand.sql',
+      '007_contract_drops.sql',
+    ]));
   });
 
-  it('creates every table', async () => {
+  it('keeps every active table and has dropped obsolete tables', async () => {
     const res = await pool.query<{ table_name: string }>(
       "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'",
     );
     const names = res.rows.map((r) => r.table_name);
     for (const t of TABLES) expect(names).toContain(t);
+    for (const t of DROPPED_TABLES) expect(names).not.toContain(t);
   });
 
-  it('creates every index and unique key', async () => {
+  it('keeps every active index and unique key', async () => {
     const res = await pool.query<{ indexname: string }>(
       "SELECT indexname FROM pg_indexes WHERE schemaname = 'public'",
     );
     const names = res.rows.map((r) => r.indexname);
     for (const i of INDEXES) expect(names).toContain(i);
+    expect(names).not.toContain('asset_history_asset_idx');
   });
 
   it('makes the active-asset indexes partial (WHERE deleted_at IS NULL)', async () => {
@@ -63,10 +76,12 @@ describe('migration 001_init (architecture section 5)', () => {
     for (const row of res.rows) expect(row.indexdef).toContain('USING gist');
   });
 
-  it('installs the postgis and citext extensions', async () => {
+  it('installs the postgis and citext extensions and keeps ga_norm_ar for asset search', async () => {
     const res = await pool.query<{ extname: string }>('SELECT extname FROM pg_extension');
     const names = res.rows.map((r) => r.extname);
     expect(names).toEqual(expect.arrayContaining(['postgis', 'citext']));
+    const fn = await pool.query("SELECT 1 FROM pg_proc WHERE proname = 'ga_norm_ar'");
+    expect(fn.rowCount).toBe(1);
   });
 
   it('creates the asset number sequence', async () => {
@@ -74,21 +89,12 @@ describe('migration 001_init (architecture section 5)', () => {
     expect(res.rowCount).toBe(1);
   });
 
-  it('seeds the three categories with a 10 m nearby distance (D-046)', async () => {
-    const res = await pool.query<{ name_en: string; nearby_distance_m: number }>(
-      'SELECT name_en, nearby_distance_m FROM category ORDER BY name_en',
-    );
+  it('seeds the three categories without nearby_distance_m', async () => {
+    const res = await pool.query<{ name_en: string }>('SELECT name_en FROM category ORDER BY name_en');
     expect(res.rows.map((r) => r.name_en)).toEqual(['Guide signs', 'Street lights', 'Trees']);
-    expect(res.rows.every((r) => r.nearby_distance_m === 10)).toBe(true);
-  });
-
-  it('keeps the asset_history action list to the audited events', async () => {
-    const res = await pool.query<{ def: string }>(
-      "SELECT pg_get_constraintdef(oid) AS def FROM pg_constraint WHERE conrelid = 'asset_history'::regclass AND contype = 'c'",
+    const col = await pool.query(
+      "SELECT 1 FROM information_schema.columns WHERE table_name = 'category' AND column_name = 'nearby_distance_m'",
     );
-    const defs = res.rows.map((r) => r.def).join(' ');
-    for (const action of ['create', 'edit', 'status', 'delete', 'restore', 'import']) {
-      expect(defs).toContain(`'${action}'`);
-    }
+    expect(col.rowCount).toBe(0);
   });
 });

@@ -19,20 +19,30 @@ const FILE = '003_roles_expand.sql';
 async function backToRelease121(c: pg.PoolClient): Promise<void> {
   await c.query('ALTER TABLE app_user DROP CONSTRAINT app_user_role_check');
   await c.query('ALTER TABLE app_user DROP COLUMN must_change_password');
+  await c.query('ALTER TABLE app_user ADD COLUMN IF NOT EXISTS geofence_on boolean NOT NULL DEFAULT false');
   await c.query("ALTER TABLE app_user ADD CONSTRAINT app_user_role_check CHECK (role IN ('admin', 'data_entry', 'viewer'))");
+  await c.query("ALTER TABLE app_user ADD CONSTRAINT app_user_geofence_role CHECK (NOT geofence_on OR role = 'data_entry')");
 }
 
 async function addUser(c: pg.PoolClient, name: string, role: string, geofence = false): Promise<number> {
+  const hasGeo = (await c.query("SELECT 1 FROM information_schema.columns WHERE table_name = 'app_user' AND column_name = 'geofence_on'")).rowCount === 1;
+  if (hasGeo) {
+    const { rows } = await c.query<{ id: string }>(
+      "INSERT INTO app_user (username, full_name, role, password_hash, geofence_on) VALUES ($1, $2, $3, 'x', $4) RETURNING id",
+      [name, name, role, geofence],
+    );
+    return Number(rows[0]!.id);
+  }
   const { rows } = await c.query<{ id: string }>(
-    "INSERT INTO app_user (username, full_name, role, password_hash, geofence_on) VALUES ($1, $2, $3, 'x', $4) RETURNING id",
-    [name, name, role, geofence],
+    "INSERT INTO app_user (username, full_name, role, password_hash) VALUES ($1, $2, $3, 'x') RETURNING id",
+    [name, name, role],
   );
   return Number(rows[0]!.id);
 }
 
 const tableCounts = async (c: pg.PoolClient) => {
   const out: Record<string, string> = {};
-  for (const t of ['app_user', 'category', 'asset', 'asset_photo', 'asset_history', 'boundary', 'user_district', 'import_job', 'session']) {
+  for (const t of ['app_user', 'category', 'asset', 'asset_photo', 'boundary', 'session']) {
     out[t] = (await c.query<{ n: string }>(`SELECT count(*) AS n FROM ${t}`)).rows[0]!.n;
   }
   return out;
@@ -96,11 +106,13 @@ describe('migration 003_roles_expand (V2-T1)', () => {
     }
   });
 
-  it('drops nothing: geofence_on, user_district and the geofence check are still there (contract step is V2-T10)', async () => {
+  it('contract migration 007 later drops geofence_on, user_district, and app_user_geofence_role', async () => {
     const col = await pool.query("SELECT 1 FROM information_schema.columns WHERE table_name = 'app_user' AND column_name = 'geofence_on'");
-    expect(col.rowCount).toBe(1);
+    expect(col.rowCount).toBe(0);
     const tbl = await pool.query("SELECT 1 FROM information_schema.tables WHERE table_name = 'user_district'");
-    expect(tbl.rowCount).toBe(1);
+    expect(tbl.rowCount).toBe(0);
+    const chk = await pool.query("SELECT 1 FROM pg_constraint WHERE conname = 'app_user_geofence_role'");
+    expect(chk.rowCount).toBe(0);
   });
 
   it('names itself in the output even when there is nobody to convert', async () => {

@@ -22,7 +22,7 @@ describe('the running app connects as geo_app (D-086, NFR-009)', () => {
     expect(rows[0]).toEqual({ current_user: 'geo_app', is_super: 'off' });
   });
 
-  it('can insert asset history but cannot UPDATE it at runtime', async () => {
+  it('can insert and update active app tables, cannot read schema_migrations, and cannot DDL', async () => {
     const c = await appPool.connect();
     try {
       await c.query('BEGIN');
@@ -34,14 +34,11 @@ describe('the running app connects as geo_app (D-086, NFR-009)', () => {
          VALUES ('t role', (SELECT id FROM category LIMIT 1), 'good', ST_SetSRID(ST_MakePoint(50.1, 26.4), 4326), $1) RETURNING id`,
         [u.rows[0]!.id],
       );
-      await c.query("INSERT INTO asset_history (asset_id, user_id, action) VALUES ($1, $2, 'create')", [
-        a.rows[0]!.id,
-        u.rows[0]!.id,
-      ]);
+      await c.query('UPDATE asset SET name = $2 WHERE id = $1', [a.rows[0]!.id, 't role updated']);
       await c.query('SAVEPOINT s1');
-      await expect(c.query("UPDATE asset_history SET action = 'edit'")).rejects.toThrow(/permission denied/);
+      await expect(c.query('SELECT * FROM schema_migrations')).rejects.toThrow(/permission denied/);
       await c.query('ROLLBACK TO SAVEPOINT s1');
-      await expect(c.query('DELETE FROM asset_history')).rejects.toThrow(/permission denied/);
+      await expect(c.query('CREATE TABLE t_forbidden (id int)')).rejects.toThrow(/permission denied/);
     } finally {
       await c.query('ROLLBACK').catch(() => undefined);
       c.release();

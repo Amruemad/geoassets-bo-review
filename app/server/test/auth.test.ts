@@ -179,10 +179,9 @@ describe('GET /api/auth/me', () => {
     expect(res.raw).not.toMatch(/password_hash|hash|salt|\$argon2/i);
   });
 
-  it('V2-T1: me carries no geofence_on or districts for any role, even when old columns hold values', async () => {
+  it('V2-T1: me carries no geofence_on or districts for any role', async () => {
     for (const role of ['admin', 'viewer'] as const) {
       const u = await createUser({ role });
-      await owner.query('UPDATE app_user SET geofence_on = false WHERE id = $1', [u.id]);
       const res = await call(t.app, 'GET', '/api/auth/me', { cookie: await loginAs(t.app, u) });
       expect(res.body.user).toEqual({ id: u.id, username: u.username, full_name: expect.any(String), role, language: 'ar', must_change_password: false });
     }

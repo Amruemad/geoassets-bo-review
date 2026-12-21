@@ -5,8 +5,8 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { owner } from './helpers';
 import {
-  addCategory, assetCount, endWorld, historyOf, jpeg, jpegOfSize, PT, removeGeography, resetWorld,
-  seedAsset, sendAsset, setDistance, startWorld, type World,
+  addCategory, assetCount, endWorld, jpeg, jpegOfSize, PT, removeGeography, resetWorld,
+  seedAsset, sendAsset, startWorld, type World,
 } from './assets-helpers';
 
 let w: World;
@@ -38,7 +38,6 @@ describe('create an asset (US-009)', () => {
     expect(a.longitude).toBe(50.0888);
     expect(a.photos).toHaveLength(1);
     expect(a.version).toBe(1);
-    expect(await historyOf(a.id)).toHaveLength(0);
   });
 
   it('AC2 two saves get two different numbers, even at the same moment', async () => {
@@ -185,11 +184,6 @@ describe('no geofence (V2-T1): any place inside the Kingdom is accepted for ever
     const r = await post(w.c.admin3, { category_id: w.lights, point: PT.outside }, await one());
     expect(r.status).toBe(422);
     expect(r.body.code).toBe('msg.outside_saudi');
-  });
-
-  it('a user setting that still sits in the old geofence columns changes nothing', async () => {
-    await owner.query('UPDATE app_user SET geofence_on = false WHERE id = $1', [w.admin2.id]);
-    expect((await post(w.c.admin2, { category_id: w.lights, point: PT.khobar }, await one())).status).toBe(201);
   });
 });
 
@@ -344,13 +338,10 @@ describe('nearby warning (US-013, D-002, D-032)', () => {
     expect(Math.max(...d)).toBeLessThan(10.1);
   });
 
-  it('AC9 V2-T5 nearby radius is fixed at 10 m and ignores category.nearby_distance_m', async () => {
-    const cat = await addCategory('T9 wide', 25);
+  it('AC9 V2-T5 nearby radius is fixed at 10 m for custom categories too', async () => {
+    const cat = await addCategory('T9 wide');
     await seedAsset(w.admin.id, { category_id: cat, point: PT.p });
-    // Even though category says 25 m, 11.97 m does NOT warn (fixed 10 m).
     expect((await post(w.c.admin2, { category_id: cat, point: PT.n12 }, await one())).status).toBe(201);
-    await setDistance(cat, 1);
-    // Even though category says 1 m, 9.86 m DOES warn (fixed 10 m).
     expect((await post(w.c.admin2, { category_id: cat, point: PT.n09 }, await one())).status).toBe(409);
   });
 

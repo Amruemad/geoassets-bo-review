@@ -9,7 +9,7 @@ export PGUSER="${POSTGRES_USER:?}"
 export PGPASSWORD="${POSTGRES_PASSWORD:?}"
 LIVE="${POSTGRES_DB:?}"
 SCRATCH="geoassets_drill"
-TABLES="app_user category asset asset_photo asset_history boundary session"
+TABLES="app_user category asset asset_photo boundary session"
 [ "$SCRATCH" != "$LIVE" ] || { echo "FAIL: scratch database name equals the live one"; exit 1; }
 
 name="$(ls -1d /backups/geoassets-* 2>/dev/null | sort | tail -n 1 | xargs -r basename)"
@@ -30,8 +30,8 @@ mkdir "$tmp/photos"
 tar -xf "$dir/photos.tar" -C "$tmp/photos" || add "photos.tar cannot be unpacked"
 
 if [ "${DRILL_SIMULATE_LOSS:-}" = "1" ]; then
-  psql -d "$SCRATCH" -v ON_ERROR_STOP=1 -qAt -c "DELETE FROM asset_history WHERE id = (SELECT min(id) FROM asset_history)" >/dev/null || { echo "FAIL: could not simulate the loss"; exit 1; }
-  echo "(simulated loss: one asset_history row removed from the scratch copy)"
+  psql -d "$SCRATCH" -v ON_ERROR_STOP=1 -qAt -c "DELETE FROM asset_photo WHERE id = (SELECT min(id) FROM asset_photo)" >/dev/null || { echo "FAIL: could not simulate the loss"; exit 1; }
+  echo "(simulated loss: one asset_photo row removed from the scratch copy)"
 fi
 
 count() { psql -d "$1" -qAt -c "SELECT count(*) FROM \"$2\"" 2>/dev/null || echo "error"; }

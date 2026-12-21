@@ -49,22 +49,17 @@ export async function categoryId(nameEn: string): Promise<number> {
   return Number(r.rows[0]!.id);
 }
 
-export async function addCategory(nameEn: string, distance: number): Promise<number> {
+export async function addCategory(nameEn: string): Promise<number> {
   const r = await owner.query<{ id: string }>(
-    "INSERT INTO category (name_ar, name_en, nearby_distance_m) VALUES ($1, $2, $3) RETURNING id",
-    [`ت ${nameEn}`, nameEn, distance],
+    'INSERT INTO category (name_ar, name_en) VALUES ($1, $2) RETURNING id',
+    [`ت ${nameEn}`, nameEn],
   );
   return Number(r.rows[0]!.id);
-}
-
-export async function setDistance(id: number, metres: number): Promise<void> {
-  await owner.query('UPDATE category SET nearby_distance_m = $2 WHERE id = $1', [id, metres]);
 }
 
 // Removes everything the asset tests created. Runs before cleanupTestData (asset rows reference users).
 export async function cleanupAssets(): Promise<void> {
   const mine = "(SELECT id FROM app_user WHERE username LIKE 't\\_%')";
-  await owner.query(`DELETE FROM asset_history WHERE user_id IN ${mine} OR asset_id IN (SELECT id FROM asset WHERE created_by IN ${mine})`);
   await owner.query(`DELETE FROM asset_photo WHERE asset_id IN (SELECT id FROM asset WHERE created_by IN ${mine})`);
   await owner.query(`DELETE FROM asset WHERE created_by IN ${mine}`);
   await owner.query("DELETE FROM category WHERE name_en LIKE 'T9 %'");
@@ -270,16 +265,6 @@ export async function seedAsset(
 
 export async function assetCount(): Promise<number> {
   const r = await owner.query<{ n: string }>("SELECT count(*) AS n FROM asset WHERE created_by IN (SELECT id FROM app_user WHERE username LIKE 't\\_%')");
-  return Number(r.rows[0]!.n);
-}
-
-export async function historyOf(assetId: number) {
-  const r = await owner.query('SELECT * FROM asset_history WHERE asset_id = $1 ORDER BY id', [assetId]);
-  return r.rows as { id: string; user_id: string; action: string; changes: Record<string, { old?: unknown; new?: unknown }>; nearby_confirmed: string[] | null }[];
-}
-
-export async function historyCount(): Promise<number> {
-  const r = await owner.query<{ n: string }>('SELECT count(*) AS n FROM asset_history');
   return Number(r.rows[0]!.n);
 }
 
