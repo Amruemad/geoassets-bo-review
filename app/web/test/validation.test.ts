@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { validateCategoryForm, validateUserForm } from '../src/validation';
 
-// Same rules as the server (US-029, US-004, US-037). The server stays the authority.
-const okCat = { name_ar: 'أعمدة', name_en: 'Poles', distance: '10' };
+// Same rules as the server (US-029, US-004, US-037, V2-T6). The server stays the authority.
+const okCat = { name_ar: 'أعمدة', name_en: 'Poles' };
 
 describe('validateCategoryForm', () => {
-  it('accepts a valid form and returns the whole-metre distance', () => {
-    expect(validateCategoryForm(okCat)).toEqual({ errors: {}, value: { name_ar: 'أعمدة', name_en: 'Poles', nearby_distance_m: 10 } });
+  it('accepts a valid form and returns trimmed names only', () => {
+    expect(validateCategoryForm(okCat)).toEqual({ errors: {}, value: { name_ar: 'أعمدة', name_en: 'Poles' } });
   });
 
   it('requires both names', () => {
-    const { errors } = validateCategoryForm({ ...okCat, name_ar: '  ', name_en: '' });
+    const { errors } = validateCategoryForm({ name_ar: '  ', name_en: '' });
     expect(errors.name_ar).toEqual({ code: 'msg.required' });
     expect(errors.name_en).toEqual({ code: 'msg.required' });
   });
@@ -22,19 +22,6 @@ describe('validateCategoryForm', () => {
 
   it('counts characters, not UTF-16 units', () => {
     expect(validateCategoryForm({ ...okCat, name_en: '😀'.repeat(60) }).errors).toEqual({});
-  });
-
-  it('accepts Arabic-Indic digits for the distance', () => {
-    expect(validateCategoryForm({ ...okCat, distance: '٢٥' }).value?.nearby_distance_m).toBe(25);
-  });
-
-  it.each(['0', '101', '2.5', '', 'abc'])('refuses the distance "%s" with msg.distance_range', (distance) => {
-    expect(validateCategoryForm({ ...okCat, distance }).errors.nearby_distance_m).toEqual({ code: 'msg.distance_range' });
-  });
-
-  it('accepts the limits 1 and 100', () => {
-    expect(validateCategoryForm({ ...okCat, distance: '1' }).errors).toEqual({});
-    expect(validateCategoryForm({ ...okCat, distance: '100' }).errors).toEqual({});
   });
 });
 

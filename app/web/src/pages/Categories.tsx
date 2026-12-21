@@ -11,14 +11,13 @@ interface Category {
   id: number;
   name_ar: string;
   name_en: string;
-  nearby_distance_m: number;
   asset_count: number;
 }
 
 type Load = { state: 'loading' } | { state: 'error' } | { state: 'ready'; items: Category[] };
 type View = { kind: 'none' } | { kind: 'form'; editing: Category | null };
-type CatField = 'name_ar' | 'name_en' | 'nearby_distance_m';
-const FIELDS: readonly CatField[] = ['name_ar', 'name_en', 'nearby_distance_m'];
+type CatField = 'name_ar' | 'name_en';
+const FIELDS: readonly CatField[] = ['name_ar', 'name_en'];
 
 // Screen 07 (US-028 to US-031). Admin only; the server enforces it too.
 export function Categories() {
@@ -52,7 +51,6 @@ export function Categories() {
           </button>
         </div>
       )}
-      {load.state === 'ready' && items.length > 0 && <p className="hint" style={{ marginBlock: '-4px 16px' }}>{t('category.list_hint')}</p>}
 
       {loading && <Loading label={t('loading')} />}
       {load.state === 'error' && (
@@ -91,8 +89,6 @@ export function Categories() {
                     <small lang={lang === 'ar' ? 'en' : 'ar'}>{otherOf(c)}</small>
                   </span>
                   <span className="num">
-                    {t('nearby.m', { d: c.nearby_distance_m })}
-                    <br />
                     {t('category.asset_count', { n: c.asset_count })}
                   </span>
                   <Icon name="ph-caret-right" flip />
@@ -106,7 +102,6 @@ export function Categories() {
                 <tr>
                   <th>{t('category.name_ar')}</th>
                   <th>{t('category.name_en')}</th>
-                  <th>{t('category.nearby_distance')}</th>
                   <th>{t('category.assets')}</th>
                   <th>{t('action.edit')}</th>
                 </tr>
@@ -116,7 +111,6 @@ export function Categories() {
                   <tr key={c.id} data-test="category-row">
                     <td lang="ar" dir="rtl">{c.name_ar}</td>
                     <td lang="en" dir="ltr">{c.name_en}</td>
-                    <td>{t('nearby.m', { d: c.nearby_distance_m })}</td>
                     <td>{n(c.asset_count)}</td>
                     <td>
                       <button type="button" className="btn" onClick={() => setView({ kind: 'form', editing: c })}>
@@ -166,7 +160,6 @@ function CategoryDialog({
   const { t, lang, errorText } = useT();
   const [nameAr, setNameAr] = useState(editing?.name_ar ?? '');
   const [nameEn, setNameEn] = useState(editing?.name_en ?? '');
-  const [distance, setDistance] = useState(digits(String(editing?.nearby_distance_m ?? 10)));
   const [errors, setErrors] = useState<FieldErrors<CatField>>({});
   const [failure, setFailure] = useState<ApiError | null>(null);
   const [inUse, setInUse] = useState<number | null>(null);
@@ -178,7 +171,7 @@ function CategoryDialog({
 
   async function save() {
     if (busy) return;
-    const { errors: found, value } = validateCategoryForm({ name_ar: nameAr, name_en: nameEn, distance });
+    const { errors: found, value } = validateCategoryForm({ name_ar: nameAr, name_en: nameEn });
     setErrors(found);
     setFailure(null);
     if (!value) return;
@@ -268,23 +261,6 @@ function CategoryDialog({
         <div className="fields">
           {nameField('ar')}
           {nameField('en')}
-          <label className="fld n-d">
-            <span className="lb req">{t('category.nearby_distance')}</span>
-            <span className="unit" dir="ltr">
-              <input
-                className={`in${errors.nearby_distance_m ? ' bad' : ''}`}
-                data-test="distance"
-                inputMode="numeric"
-                value={distance}
-                aria-invalid={errors.nearby_distance_m ? true : undefined}
-                onChange={(e) => setDistance(e.target.value)}
-              />
-              <span className="u">{t('unit.m')}</span>
-            </span>
-            <FieldError issue={errors.nearby_distance_m} t={t} testId="field-error" />
-            <span className="hint" style={{ display: 'block' }}>{t('category.distance_hint')}</span>
-            {editing && <span className="hint" style={{ display: 'block' }}>{t('category.distance_edit_hint')}</span>}
-          </label>
         </div>
       </div>
       {over && (

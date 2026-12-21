@@ -16,7 +16,6 @@
   "msg.server_error": "An unexpected error occurred. Try again.",
   "msg.category_exists": "A category with this name already exists.",
   "msg.category_in_use": "This category is used by {count} assets and can't be deleted.",
-  "msg.distance_range": "Enter a whole number from 1 to 100.",
   "msg.category_not_found": "Category not found.",
   "msg.boundaries_unavailable": "The Kingdom boundary is not available.",
   "msg.outside_saudi": "The location is outside the Kingdom of Saudi Arabia.",

@@ -62,7 +62,7 @@ export function AssetList() {
   }, [filterKey]);
 
   const [list, reload] = useLoad<AssetPage<AssetRow>>(query);
-  const [cats] = useLoad<{ categories: (CategoryRef & { nearby_distance_m: number })[] }>('/api/categories');
+  const [cats] = useLoad<{ categories: CategoryRef[] }>('/api/categories');
 
   const categories = cats.state === 'ready' ? cats.data.categories : [];
 

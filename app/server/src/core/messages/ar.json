@@ -16,7 +16,6 @@
   "msg.server_error": "حدث خطأ غير متوقع. حاول مرة أخرى.",
   "msg.category_exists": "يوجد تصنيف بهذا الاسم.",
   "msg.category_in_use": "لا يمكن حذف هذا التصنيف لأنه مستخدم في {count} أصل.",
-  "msg.distance_range": "أدخل عددًا صحيحًا من ١ إلى ١٠٠.",
   "msg.category_not_found": "التصنيف غير موجود.",
   "msg.boundaries_unavailable": "حدود المملكة غير متاحة حاليًا.",
   "msg.outside_saudi": "الموقع خارج المملكة العربية السعودية.",

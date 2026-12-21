@@ -1,7 +1,6 @@
 import type { Role } from '@geoassets/shared';
-import { parseWholeNumber } from './format';
 
-// The same field rules as the server (US-029, US-004, US-037, D-081). The server stays the authority;
+// The same field rules as the server (US-029, US-004, US-037, D-081, V2-T6). The server stays the authority;
 // these only save a round trip and place the message under the right field.
 export interface FieldIssue {
   code: string;
@@ -11,8 +10,6 @@ export type FieldErrors<K extends string = string> = Partial<Record<K, FieldIssu
 
 export const MAX_CATEGORY_NAME = 60;
 export const MAX_FULL_NAME = 100;
-const MIN_DISTANCE = 1;
-const MAX_DISTANCE = 100;
 const USERNAME_RE = /^[a-z0-9._]{3,30}$/;
 
 const length = (text: string) => [...text].length;
@@ -20,25 +17,20 @@ const length = (text: string) => [...text].length;
 export interface CategoryForm {
   name_ar: string;
   name_en: string;
-  distance: string;
 }
 
 export function validateCategoryForm(form: CategoryForm): {
-  errors: FieldErrors<'name_ar' | 'name_en' | 'nearby_distance_m'>;
-  value?: { name_ar: string; name_en: string; nearby_distance_m: number };
+  errors: FieldErrors<'name_ar' | 'name_en'>;
+  value?: { name_ar: string; name_en: string };
 } {
-  const errors: FieldErrors<'name_ar' | 'name_en' | 'nearby_distance_m'> = {};
+  const errors: FieldErrors<'name_ar' | 'name_en'> = {};
   const names = { name_ar: form.name_ar.trim(), name_en: form.name_en.trim() };
   for (const field of ['name_ar', 'name_en'] as const) {
     if (!names[field]) errors[field] = { code: 'msg.required' };
     else if (length(names[field]) > MAX_CATEGORY_NAME) errors[field] = { code: 'msg.max_length', params: { n: MAX_CATEGORY_NAME } };
   }
-  const distance = parseWholeNumber(form.distance);
-  if (distance === undefined || distance < MIN_DISTANCE || distance > MAX_DISTANCE) {
-    errors.nearby_distance_m = { code: 'msg.distance_range' };
-  }
   if (Object.keys(errors).length > 0) return { errors };
-  return { errors, value: { ...names, nearby_distance_m: distance! } };
+  return { errors, value: names };
 }
 
 export interface UserForm {

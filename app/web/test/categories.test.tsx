@@ -4,9 +4,9 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { ADMIN, installApi, me, renderApp, useLang } from './helpers';
 
 const CATS = [
-  { id: 1, name_ar: 'أعمدة الإنارة', name_en: 'Street lights', nearby_distance_m: 10, asset_count: 6 },
-  { id: 2, name_ar: 'الأشجار', name_en: 'Trees', nearby_distance_m: 10, asset_count: 4 },
-  { id: 3, name_ar: 'حاويات النفايات', name_en: 'Waste bins', nearby_distance_m: 10, asset_count: 0 },
+  { id: 1, name_ar: 'أعمدة الإنارة', name_en: 'Street lights', asset_count: 6 },
+  { id: 2, name_ar: 'الأشجار', name_en: 'Trees', asset_count: 4 },
+  { id: 3, name_ar: 'حاويات النفايات', name_en: 'Waste bins', asset_count: 0 },
 ];
 
 beforeEach(async () => {
@@ -19,15 +19,16 @@ afterEach(cleanup);
 const list = (cats = CATS) => ({ 'GET /api/categories': () => ({ json: { categories: cats } }) });
 const type = (id: string, value: string) => fireEvent.change(screen.getByTestId(id), { target: { value } });
 
-describe('categories list (US-028)', () => {
-  it('lists both names, the distance and the count; data entry may open it', async () => {
+describe('categories list (US-028, V2-T6)', () => {
+  it('lists both names and the count, with no nearby distance column', async () => {
     installApi({ ...me(ADMIN), ...list() });
     renderApp('/categories');
     await waitFor(() => expect(screen.getAllByTestId('category-row').length).toBeGreaterThan(0));
     const text = document.body.textContent ?? '';
     expect(text).toContain('Street lights');
     expect(text).toContain('أعمدة الإنارة');
-    expect(text).toContain('10 m');
+    expect(text).not.toContain('10 m');
+    expect(text).not.toContain('Nearby-check distance');
     expect(text).toContain('6 assets');
   });
 
@@ -43,22 +44,23 @@ describe('categories list (US-028)', () => {
     expect(await screen.findByTestId('state-error')).toBeTruthy();
   });
 
-  it('shows Arabic-Indic digits in the Arabic interface (US-047)', async () => {
+  it('shows Arabic-Indic digits for the asset count in Arabic', async () => {
     await useLang('ar');
     installApi({ ...me(ADMIN), ...list() });
     renderApp('/categories');
     await waitFor(() => expect(screen.getAllByTestId('category-row').length).toBeGreaterThan(0));
     expect(document.body.textContent).toContain('٦ أصل');
-    expect(document.body.textContent).toContain('١٠ م');
+    expect(document.body.textContent).not.toContain('١٠ م');
   });
 });
 
-describe('add and edit a category (US-029, US-030)', () => {
-  it('opens the add dialog with the distance prefilled with 10', async () => {
+describe('add and edit a category (US-029, US-030, V2-T6)', () => {
+  it('opens the add dialog without a distance field', async () => {
     installApi({ ...me(ADMIN), ...list() });
     renderApp('/categories');
     fireEvent.click(await screen.findByTestId('add-category'));
-    expect((await screen.findByTestId('distance') as HTMLInputElement).value).toBe('10');
+    await screen.findByTestId('name-ar');
+    expect(screen.queryByTestId('distance')).toBeNull();
   });
 
   it('requires both names and sends nothing until they are filled', async () => {
@@ -70,7 +72,7 @@ describe('add and edit a category (US-029, US-030)', () => {
     expect(calls.filter((c) => c.method === 'POST')).toHaveLength(0);
   });
 
-  it('shows a live counter and, over 60, msg.max_length with Save disabled and no hard maxlength (D-081)', async () => {
+  it('shows a live counter and, over 60, msg.max_length with Save disabled and no hard maxlength', async () => {
     installApi({ ...me(ADMIN), ...list() });
     renderApp('/categories');
     fireEvent.click(await screen.findByTestId('add-category'));
@@ -84,31 +86,17 @@ describe('add and edit a category (US-029, US-030)', () => {
     expect((screen.getByTestId('save') as HTMLButtonElement).disabled).toBe(true);
   });
 
-  it('creates a category and accepts the distance typed with Arabic-Indic digits', async () => {
+  it('creates a category sending only name_ar and name_en', async () => {
     const calls = installApi({ ...me(ADMIN), ...list(), 'POST /api/categories': () => ({ status: 201, json: { category: CATS[0] } }) });
     renderApp('/categories');
     fireEvent.click(await screen.findByTestId('add-category'));
     await screen.findByTestId('name-ar');
     type('name-ar', 'مقاعد');
     type('name-en', 'Benches');
-    type('distance', '٢٥');
     fireEvent.click(screen.getByTestId('save'));
     await waitFor(() => expect(calls.some((c) => c.method === 'POST')).toBe(true));
-    expect(calls.find((c) => c.method === 'POST')?.body).toEqual({ name_ar: 'مقاعد', name_en: 'Benches', nearby_distance_m: 25 });
+    expect(calls.find((c) => c.method === 'POST')?.body).toEqual({ name_ar: 'مقاعد', name_en: 'Benches' });
     expect(await screen.findByText('Category saved.')).toBeTruthy();
-  });
-
-  it('refuses a distance of 101 with msg.distance_range and sends nothing', async () => {
-    const calls = installApi({ ...me(ADMIN), ...list() });
-    renderApp('/categories');
-    fireEvent.click(await screen.findByTestId('add-category'));
-    await screen.findByTestId('name-ar');
-    type('name-ar', 'مقاعد');
-    type('name-en', 'Benches');
-    type('distance', '101');
-    fireEvent.click(screen.getByTestId('save'));
-    await waitFor(() => expect(document.body.textContent).toContain('Enter a whole number from 1 to 100.'));
-    expect(calls.filter((c) => c.method === 'POST')).toHaveLength(0);
   });
 
   it('shows msg.category_exists under the name field the server names', async () => {
@@ -119,22 +107,21 @@ describe('add and edit a category (US-029, US-030)', () => {
     renderApp('/categories');
     fireEvent.click(await screen.findByTestId('add-category'));
     await screen.findByTestId('name-ar');
-    type('name-ar', 'الاشجار');
+    type('name-ar', 'الأشجار');
     type('name-en', 'Bins');
     fireEvent.click(screen.getByTestId('save'));
     await waitFor(() => expect(document.body.textContent).toContain('A category with this name already exists.'));
     expect(screen.getByTestId('name-ar').getAttribute('aria-invalid')).toBe('true');
   });
 
-  it('edit prefills the form and saves with PUT', async () => {
+  it('edit prefills the form and saves with PUT sending only names', async () => {
     const calls = installApi({ ...me(ADMIN), ...list(), 'PUT /api/categories/1': () => ({ json: { category: CATS[0] } }) });
     renderApp('/categories');
     const rows = await screen.findAllByTestId('category-row');
     fireEvent.click(rows[0]!);
     expect((await screen.findByTestId('name-en') as HTMLInputElement).value).toBe('Street lights');
-    type('distance', '25');
     fireEvent.click(screen.getByTestId('save'));
-    await waitFor(() => expect(calls.find((c) => c.method === 'PUT')?.body).toEqual({ name_ar: 'أعمدة الإنارة', name_en: 'Street lights', nearby_distance_m: 25 }));
+    await waitFor(() => expect(calls.find((c) => c.method === 'PUT')?.body).toEqual({ name_ar: 'أعمدة الإنارة', name_en: 'Street lights' }));
   });
 });
 
