@@ -7,7 +7,7 @@
 | Branch | `release/2.0.0` (checked out; do **not** commit, push or switch branches; the Lead commits) |
 | Depends on | V2-T4 (done and committed) |
 | Specification | `docs/03-engineering/v2/task-specifications-v2.md` section V2-T5; `project-specification.md` sections 3, 4, 7 (duplicate-safe saving, photo and file consistency, dates); `feature-design-v2.md` F2, F3, F7; skills `role-permissions`, `bilingual-rtl`, `test-driven-development` |
-| Status | OPEN |
+| Status | AI REVIEWED – ACCEPTED 2026-12-21 (not an approval) |
 | Time | Record start and end clock times (`date`) in your handoff |
 
 ## Goal
@@ -34,11 +34,14 @@ Rewrite `assets-create`, `assets-edit`, `asset-form-rules`, `assetDates`, `forma
 - Never print or commit a secret. No unrelated behaviour change.
 
 ## Acceptance checklist (the Lead reviews against this)
-- [ ] `grep -rn "nearby_distance_m" app/server/src` shows only category code (service, rules, routes) that T6 removes, nothing in assets/nearby/place
-- [ ] No Hijri code or keys; no created-by display; `NAME_MAX` 100; `PHOTO_MAX` 1; 5 MB
-- [ ] Five identical creates -> one asset (test); confirmation re-checks (tests)
-- [ ] Photo failure cases and sweep tests pass as listed
-- [ ] Migration file present, additive, test passes
-- [ ] Web form: one photo slot, request id, double click safe; key parity passes
-- [ ] Lint, build, targeted tests pass; counts given
-- [ ] Handoff `docs/handoffs/HO-030-developer-to-lead.md`, status SUBMITTED, with times, files changed, deleted tests, open questions
+- [x] `grep -rn "nearby_distance_m" app/server/src` shows only category code (service, rules, routes) that T6 removes, nothing in assets/nearby/place
+- [x] No Hijri code or keys; no created-by display; `NAME_MAX` 100; `PHOTO_MAX` 1; 5 MB
+- [x] Five identical creates -> one asset (test); confirmation re-checks (tests)
+- [x] Photo failure cases and sweep tests pass as listed
+- [x] Migration file present, additive, test passes
+- [x] Web form: one photo slot, request id, double click safe; key parity passes
+- [x] Lint, build, targeted tests pass; counts given
+- [x] Handoff `docs/handoffs/HO-030-developer-to-lead.md`, status SUBMITTED, with times, files changed, deleted tests, open questions
+
+## Review notes
+Lead, 2026-12-21: **AI REVIEWED – ACCEPTED (not an approval).** Lint and full build clean; migration `005_asset_request_id.sql` applied to test and dev DBs; acceptance grep clean (`nearby_distance_m` only in `modules/categories/`); server targeted tests 221/221 (caught and fixed a real concurrent `request_id` race condition before returning `409 nearby`); web targeted tests 134/134. Category tests (26/26) passed unchanged. Rework: fixed concurrent `request_id` race, adjusted oversized random-noise fixture in AC6 to fit under 5 MB, updated 2 date-format assertions in `map-page.test.tsx`.

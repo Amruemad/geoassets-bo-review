@@ -11,9 +11,9 @@ export interface WriteForm {
   tooManyPhotos: boolean;
 }
 
-export const MAX_UPLOADS = 4; // one more than allowed, so that "4 photos" is seen and refused as msg.photo_max
+export const MAX_UPLOADS = 2; // one more than allowed, so that "2 photos" is seen and refused as msg.photo_max
 
-// Reads POST and PUT /api/assets: multipart (fields plus up to 3 files named "photos"), or plain JSON without photos.
+// Reads POST and PUT /api/assets: multipart (fields plus at most 1 file named "photos"), or plain JSON without photos.
 export async function readWriteForm(req: FastifyRequest): Promise<WriteForm> {
   if (!req.isMultipart()) {
     const body = req.body;

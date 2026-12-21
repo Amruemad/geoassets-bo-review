@@ -148,15 +148,17 @@ describe('photo route safety (US-012 AC9)', () => {
 });
 
 describe('details (US-023)', () => {
-  it('AC1 returns the data the page shows, with names of the people and the category in both languages', async () => {
+  it('AC1 returns the data the page shows, with category in both languages and no created_by/updated_by', async () => {
     const a = await create();
     await sendAsset(w.t.app, 'PUT', `/api/assets/${a.id}`, w.c.admin2, { category_id: w.lights, status: 'maint', version: 1 });
     const r = await get(w.c.viewer, `/api/assets/${a.id}`);
     expect(r.body.asset).toMatchObject({
       asset_no: a.asset_no, name: 'Street light A', status: 'maint', latitude: 26.4207, longitude: 50.0888,
       category: { name_ar: 'أعمدة الإنارة', name_en: 'Street lights' },
-      created_by: { full_name: 'Admin One' }, updated_by: { full_name: 'Admin Two' }, can_edit: false,
+      can_edit: false,
     });
+    expect(r.body.asset.created_by).toBeUndefined();
+    expect(r.body.asset.updated_by).toBeUndefined();
     expect(r.body.asset.deleted_by).toBeUndefined();
     expect(r.body.asset.photos[0].url).toMatch(/^\/api\/photos\/[0-9a-f-]{36}\.jpg$/);
   });

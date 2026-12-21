@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { randomUUID } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -24,14 +25,14 @@ const post = (cookie: string | undefined, input: Parameters<typeof sendAsset>[4]
 const one = async () => [await jpeg()];
 
 describe('create an asset (US-009)', () => {
-  it('AC1 saves with a GA- number, the creator, today and no last editor, and writes no history entry', async () => {
+  it('AC1 saves with a GA- number, today, no created_by/updated_by in response, and no history entry', async () => {
     const res = await post(w.c.admin2, { name: 'عمود ١٢ - شارع العليا', category_id: w.lights, status: 'good', point: PT.p }, await one());
     expect(res.status).toBe(201);
     const a = res.body.asset;
     expect(a.asset_no).toMatch(/^GA-\d{6}$/);
     expect(a.name).toBe('عمود ١٢ - شارع العليا');
-    expect(a.created_by).toMatchObject({ id: w.admin2.id, full_name: 'Admin Two' });
-    expect(a.updated_by).toBeNull();
+    expect(a.created_by).toBeUndefined();
+    expect(a.updated_by).toBeUndefined();
     expect(a.updated_at).toBeNull();
     expect(a.latitude).toBe(26.4207);
     expect(a.longitude).toBe(50.0888);
@@ -61,22 +62,24 @@ describe('create an asset (US-009)', () => {
     expect(res.status).toBe(201);
     const a = res.body.asset;
     expect(a.asset_no).not.toBe('GA-999999');
-    expect(a.created_by.id).toBe(w.admin2.id);
+    expect(a.created_by).toBeUndefined();
     expect(a.registered_at.startsWith('2001')).toBe(false);
     expect(a.deleted).toBe(false);
-    expect(a.updated_by).toBeNull();
+    expect(a.updated_by).toBeUndefined();
+    const row = await owner.query('SELECT created_by FROM asset WHERE id = $1', [a.id]);
+    expect(Number(row.rows[0].created_by)).toBe(w.admin2.id);
   });
 
-  it('AC4 name: empty and only spaces are refused, 150 characters saved, 151 refused', async () => {
+  it('AC4 name: empty and only spaces are refused, 100 characters saved, 101 refused', async () => {
     for (const name of ['', '   ']) {
       const r = await post(w.c.admin2, { name, category_id: w.lights, point: PT.p }, await one());
       expect(r.status).toBe(422);
       expect(r.body.errors).toContainEqual(expect.objectContaining({ field: 'name', code: 'msg.required' }));
     }
-    expect((await post(w.c.admin2, { name: 'ع'.repeat(150), category_id: w.lights, point: PT.p }, await one())).status).toBe(201);
-    const r151 = await post(w.c.admin2, { name: 'ع'.repeat(151), category_id: w.lights, point: PT.inB }, await one());
-    expect(r151.status).toBe(422);
-    expect(r151.body.errors).toContainEqual(expect.objectContaining({ field: 'name', code: 'msg.max_length', params: { n: 150 } }));
+    expect((await post(w.c.admin2, { name: 'ع'.repeat(100), category_id: w.lights, point: PT.p }, await one())).status).toBe(201);
+    const r101 = await post(w.c.admin2, { name: 'ع'.repeat(101), category_id: w.lights, point: PT.inB }, await one());
+    expect(r101.status).toBe(422);
+    expect(r101.body.errors).toContainEqual(expect.objectContaining({ field: 'name', code: 'msg.max_length', params: { n: 100 } }));
   });
 
   it('AC5 category and status are required and must be real values', async () => {
@@ -198,23 +201,21 @@ describe('photos (US-012, D-037)', () => {
     expect(await assetCount()).toBe(0);
   });
 
-  it('AC2 saves 1 photo and 3 photos', async () => {
+  it('AC2 saves 1 photo', async () => {
     expect((await post(w.c.admin2, { category_id: w.lights, point: PT.p }, [await jpeg()])).body.asset.photos).toHaveLength(1);
-    const three = await post(w.c.admin2, { category_id: w.trees, point: PT.inB }, [await jpeg(), await jpeg(), await jpeg()]);
-    expect(three.body.asset.photos.map((p: { position: number }) => p.position)).toEqual([1, 2, 3]);
   });
 
-  it('AC3 refuses 4 photos with msg.photo_max', async () => {
-    const r = await post(w.c.admin2, { category_id: w.lights, point: PT.p }, [await jpeg(), await jpeg(), await jpeg(), await jpeg()]);
+  it('AC3 refuses 2 photos with msg.photo_max', async () => {
+    const r = await post(w.c.admin2, { category_id: w.lights, point: PT.p }, [await jpeg(), await jpeg()]);
     expect(r.status).toBe(422);
     expect(r.body.code).toBe('msg.photo_max');
     expect(await assetCount()).toBe(0);
   });
 
-  it('AC4 a JPG of exactly 10,485,760 bytes is accepted and 10,485,761 is refused with msg.photo_size', async () => {
-    const ok = await post(w.c.admin2, { category_id: w.lights, point: PT.p }, [await jpegOfSize(10_485_760)]);
+  it('AC4 a JPG of exactly 5,242,880 bytes (5 MB) is accepted and 5,242,881 is refused with msg.photo_size', async () => {
+    const ok = await post(w.c.admin2, { category_id: w.lights, point: PT.p }, [await jpegOfSize(5 * 1024 * 1024)]);
     expect(ok.status).toBe(201);
-    const big = await post(w.c.admin2, { category_id: w.trees, point: PT.inB }, [await jpegOfSize(10_485_761)]);
+    const big = await post(w.c.admin2, { category_id: w.trees, point: PT.inB }, [await jpegOfSize(5 * 1024 * 1024 + 1)]);
     expect(big.status).toBe(422);
     expect(big.body.code).toBe('msg.photo_size');
   }, 30_000);
@@ -235,7 +236,7 @@ describe('photos (US-012, D-037)', () => {
   });
 
   it('AC6 stores a smaller JPEG, at most 1600 px on the long side', async () => {
-    const original = await jpeg(3200, 2400);
+    const original = await sharp({ create: { width: 3200, height: 2400, channels: 3, background: { r: 80, g: 130, b: 200 } } }).jpeg({ quality: 95 }).toBuffer();
     const r = await post(w.c.admin2, { category_id: w.lights, point: PT.p }, [original]);
     expect(r.status).toBe(201);
     const photo = r.body.asset.photos[0];
@@ -343,15 +344,14 @@ describe('nearby warning (US-013, D-002, D-032)', () => {
     expect(Math.max(...d)).toBeLessThan(10.1);
   });
 
-  it('AC9 uses the category distance: 25 m warns at 19.9 and 24.9 m, not at 25.04 m', async () => {
+  it('AC9 V2-T5 nearby radius is fixed at 10 m and ignores category.nearby_distance_m', async () => {
     const cat = await addCategory('T9 wide', 25);
     await seedAsset(w.admin.id, { category_id: cat, point: PT.p });
-    expect((await post(w.c.admin2, { category_id: cat, point: PT.n20 }, await one())).status).toBe(409);
-    expect((await post(w.c.admin2, { category_id: cat, point: PT.n25 }, await one())).status).toBe(409);
-    expect((await post(w.c.admin2, { category_id: cat, point: PT.n25x }, await one())).status).toBe(201);
+    // Even though category says 25 m, 11.97 m does NOT warn (fixed 10 m).
+    expect((await post(w.c.admin2, { category_id: cat, point: PT.n12 }, await one())).status).toBe(201);
     await setDistance(cat, 1);
-    expect((await post(w.c.admin2, { category_id: cat, point: PT.n01 }, await one())).status).toBe(409);
-    expect((await post(w.c.admin2, { category_id: cat, point: PT.n01x }, await one())).status).toBe(201);
+    // Even though category says 1 m, 9.86 m DOES warn (fixed 10 m).
+    expect((await post(w.c.admin2, { category_id: cat, point: PT.n09 }, await one())).status).toBe(409);
   });
 
   it('AC11 a nearby case sent without the confirmation lists the assets and saves nothing', async () => {
@@ -385,5 +385,87 @@ describe('the Kingdom check needs the boundary', () => {
     expect(r.status).toBe(503);
     expect(r.body.code).toBe('msg.boundaries_unavailable');
     expect(await assetCount()).toBe(0);
+  });
+});
+
+describe('duplicate-safe create with request_id (V2-T5, correction 4)', () => {
+  it('sending the same create five times creates exactly one asset and returns the same body', async () => {
+    const reqId = randomUUID();
+    const photo = await jpeg();
+    const responses = [];
+    for (let i = 0; i < 5; i++) {
+      responses.push(await post(w.c.admin2, { name: 'Idempotent Pole', category_id: w.lights, point: PT.p, request_id: reqId }, [photo]));
+    }
+    expect(responses.every((r) => r.status === 201)).toBe(true);
+    const ids = new Set(responses.map((r) => r.body.asset.id));
+    expect(ids.size).toBe(1);
+    expect(await assetCount()).toBe(1);
+  });
+
+  it('concurrent duplicate creates with the same request_id create exactly one asset', async () => {
+    const reqId = randomUUID();
+    const photo = await jpeg();
+    const results = await Promise.all(
+      Array.from({ length: 5 }, () => post(w.c.admin2, { name: 'Concurrent Pole', category_id: w.lights, point: PT.inB, request_id: reqId }, [photo])),
+    );
+    expect(results.every((r) => r.status === 201)).toBe(true);
+    expect(new Set(results.map((r) => r.body.asset.id)).size).toBe(1);
+    expect(await assetCount()).toBe(1);
+  });
+
+  it('repeating a saved request_id returns that asset even if confirm_nearby differs', async () => {
+    const reqId = randomUUID();
+    const photo = await jpeg();
+    const first = await post(w.c.admin2, { name: 'Saved Once', category_id: w.lights, point: PT.p, request_id: reqId }, [photo]);
+    expect(first.status).toBe(201);
+    const retry = await post(w.c.admin2, { name: 'Saved Once', category_id: w.lights, point: PT.p, request_id: reqId, confirm_nearby: true }, [photo]);
+    expect(retry.status).toBe(201);
+    expect(retry.body.asset.id).toBe(first.body.asset.id);
+    expect(await assetCount()).toBe(1);
+  });
+
+  it('confirmation after permission was removed gives 403', async () => {
+    await seedAsset(w.admin.id, { category_id: w.lights, point: PT.p });
+    const reqId = randomUUID();
+    const photo = await jpeg();
+    const first = await post(w.c.admin2, { category_id: w.lights, point: PT.n09, request_id: reqId }, [photo]);
+    expect(first.status).toBe(409);
+    await owner.query("UPDATE app_user SET role = 'viewer' WHERE id = $1", [w.admin2.id]);
+    const confirmed = await post(w.c.admin2, { category_id: w.lights, point: PT.n09, request_id: reqId, confirm_nearby: true }, [photo]);
+    expect(confirmed.status).toBe(403);
+    expect(await assetCount()).toBe(1);
+  });
+
+  it('confirmation re-runs checks: a new nearby asset asks again (409)', async () => {
+    const firstNear = await seedAsset(w.admin.id, { category_id: w.lights, point: PT.p });
+    const reqId = randomUUID();
+    const photo = await jpeg();
+    const warn1 = await post(w.c.admin2, { category_id: w.lights, point: PT.n09, request_id: reqId }, [photo]);
+    expect(warn1.status).toBe(409);
+    expect(warn1.body.nearby.map((n: { id: number }) => n.id)).toContain(firstNear.id);
+
+    const secondNear = await seedAsset(w.admin.id, { category_id: w.lights, point: PT.n10 });
+    const warn2 = await post(w.c.admin2, { category_id: w.lights, point: PT.n09, request_id: reqId, confirm_nearby: false }, [photo]);
+    expect(warn2.status).toBe(409);
+    expect(warn2.body.nearby.map((n: { id: number }) => n.id)).toContain(secondNear.id);
+  });
+});
+
+describe('nearby exact 10.00 m vs 10.01 m (V2-T5)', () => {
+  it('asks at <= 10.00 m and does not ask at >= 10.01 m', async () => {
+    const { findNearby } = await import('../src/modules/assets/nearby');
+    const a = await seedAsset(w.admin.id, { category_id: w.lights, point: PT.p });
+    // Compute latitude deltas north of PT.p yielding 10.00 m and 10.01 m
+    const d10 = await owner.query<{ d: number }>(
+      `SELECT ST_Distance(ST_SetSRID(ST_MakePoint($1, $2), 4326)::geography, ST_SetSRID(ST_MakePoint($3, $4), 4326)::geography) AS d`,
+      [PT.p.lng, PT.p.lat, PT.n10.lng, PT.n10.lat],
+    );
+    expect(d10.rows[0]!.d).toBeLessThanOrEqual(10);
+    const at = await findNearby(owner, { categoryId: w.lights, lng: PT.p.lng, lat: PT.p.lat, radiusM: 10.0, excludeId: null });
+    expect(at.map((n) => n.id)).toEqual([a.id]);
+    const inside = await findNearby(owner, { categoryId: w.lights, lng: PT.p.lng, lat: PT.p.lat, radiusM: d10.rows[0]!.d, excludeId: null });
+    expect(inside.map((n) => n.id)).toEqual([a.id]);
+    const outside = await findNearby(owner, { categoryId: w.lights, lng: PT.n10x.lng, lat: PT.n10x.lat, radiusM: 10.0, excludeId: null });
+    expect(outside).toEqual([]);
   });
 });

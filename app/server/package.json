@@ -10,6 +10,7 @@
     "categories:duplicates": "tsx --env-file-if-exists=../.env src/cli/categories-duplicates.ts",
     "db:migrate": "tsx --env-file-if-exists=../.env src/cli/migrate.ts",
     "db:load-country": "tsx --env-file-if-exists=../.env src/cli/load-country.ts",
+    "photos:sweep": "tsx --env-file-if-exists=../.env src/cli/photos-sweep.ts",
     "db:reset:test": "tsx --env-file-if-exists=../.env.test src/cli/reset-test-db.ts",
     "test": "vitest run",
     "user:create-admin": "tsx --env-file-if-exists=../.env src/cli/create-admin.ts"

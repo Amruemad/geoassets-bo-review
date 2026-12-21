@@ -163,7 +163,7 @@ describe('search and filters (US-019 to US-022)', () => {
     expect(screen.getAllByTestId('tag').length).toBe(2);
   });
 
-  it('combines category and date range in the request, with the Hijri date under each date', async () => {
+  it('combines category and date range in the request, with no Hijri date under the fields', async () => {
     const calls = installApi(base(ADMIN));
     renderApp('/assets');
     await waitFor(() => expect(screen.getAllByTestId('asset-row').length).toBeGreaterThan(0));
@@ -172,7 +172,7 @@ describe('search and filters (US-019 to US-022)', () => {
     fireEvent.change(panel.getByTestId('date-from'), { target: { value: '01/12/2026' } });
     fireEvent.change(panel.getByTestId('date-to'), { target: { value: '10/12/2026' } });
     await waitFor(() => expect(listCalls(calls).some((p) => p.includes('category=2') && p.includes('from=2026-12-01') && p.includes('to=2026-12-10'))).toBe(true));
-    expect(panel.getByTestId('date-from').parentElement!.textContent).toMatch(/Jumada I+ 1448/);
+    expect(panel.getByTestId('date-from').parentElement!.textContent).not.toMatch(/Jumada|Rajab|1448/);
   });
 
   it('refuses a start date after the end date: shows the message and sends nothing', async () => {

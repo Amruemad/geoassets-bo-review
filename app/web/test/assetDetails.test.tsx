@@ -26,7 +26,7 @@ beforeEach(async () => {
 afterEach(cleanup);
 
 describe('asset details (US-023)', () => {
-  it('shows the facts: coordinates, notes as literal text, Hijri and Gregorian dates, and a dash for never edited', async () => {
+  it('shows the facts: coordinates, notes as literal text, Gregorian DD/MM/YYYY date, and no Hijri or created_by/updated_by', async () => {
     installApi({ ...me(VIEWER), ...get({}) });
     renderApp('/assets/10');
     await waitFor(() => expect(screen.getByTestId('details')).toBeTruthy());
@@ -34,9 +34,8 @@ describe('asset details (US-023)', () => {
     expect(d.getByTestId('coordinates').textContent).toBe('26.420700, 50.088800');
     expect(d.getByTestId('notes').textContent).toBe('near <i>gate</i>');
     expect(document.querySelector('dd i')).toBeNull();
-    expect(d.getByText(/1 Rajab 1448 AH|Jumada II 1448 AH/)).toBeTruthy();
-    expect(d.getByText(/December 2026/)).toBeTruthy();
-    expect(d.getAllByTestId('last-edited-empty').length).toBe(2);
+    expect(d.getByText(/01\/12\/2026/)).toBeTruthy();
+    expect(screen.getByTestId('details').textContent).not.toMatch(/Rajab|Jumada|1448|AH|Created by|Last edited/);
     expect(d.getByText('Good condition')).toBeTruthy();
   });
 
@@ -60,15 +59,13 @@ describe('asset details (US-023)', () => {
     expect(screen.getByTestId('coordinates').querySelectorAll('bdi[dir="ltr"]').length).toBe(2);
   });
 
-  it('opens a photo full size and steps to the next one', async () => {
+  it('shows only the single photo and opens it full size', async () => {
     installApi({ ...me(VIEWER), ...get({}) });
     renderApp('/assets/10');
     await waitFor(() => expect(screen.getByTestId('photo')).toBeTruthy());
     fireEvent.click(screen.getByTestId('photo'));
     const viewer = within(screen.getByTestId('photo-viewer'));
-    expect(viewer.getByText('1 of 2')).toBeTruthy();
-    fireEvent.click(viewer.getByLabelText('Next'));
-    expect(viewer.getByText('2 of 2')).toBeTruthy();
+    expect(viewer.getByText('1 of 1')).toBeTruthy();
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.queryByTestId('photo-viewer')).toBeNull();
   });

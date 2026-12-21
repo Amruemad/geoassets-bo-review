@@ -2,10 +2,10 @@ import type { FieldErrors } from '../../validation';
 
 // The same field rules as the server (US-009, US-010, US-012, D-081). The server stays the authority; these only
 // place the message under the right field before a round trip.
-export const NAME_MAX = 150;
+export const NAME_MAX = 100;
 export const NOTES_MAX = 1000;
-export const PHOTO_MAX = 3;
-export const PHOTO_BYTES = 10 * 1024 * 1024;
+export const PHOTO_MAX = 1;
+export const PHOTO_BYTES = 5 * 1024 * 1024;
 
 export type AssetField = 'name' | 'category_id' | 'status' | 'notes' | 'location' | 'photos';
 
@@ -35,7 +35,7 @@ export function validateAssetForm(v: AssetFormValues): FieldErrors<AssetField> {
   return errors;
 }
 
-// US-012 AC4: JPG or PNG, up to 10 MB each. Returns the message key, or null when the file is fine.
+// US-012, V2-T5: JPG or PNG, up to 5 MB. Returns the message key, or null when the file is fine.
 export function checkPhoto(file: { type: string; size: number }): string | null {
   if (file.type !== 'image/jpeg' && file.type !== 'image/png') return 'msg.photo_type';
   if (file.size > PHOTO_BYTES) return 'msg.photo_size';

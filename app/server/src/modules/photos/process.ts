@@ -1,6 +1,6 @@
 import sharp from 'sharp';
 
-export const MAX_PHOTO_BYTES = 10 * 1024 * 1024; // D-037
+export const MAX_PHOTO_BYTES = 5 * 1024 * 1024; // V2-T5: 5 MB
 export const MAX_PHOTO_SIDE = 1600;
 
 export interface ProcessedPhoto {

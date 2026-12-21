@@ -172,13 +172,13 @@ describe('registrations per month (CR-05)', () => {
     expect(chart.querySelector('.cc-m')!.textContent).toContain('2026'); // the year on the first column
   });
 
-  it('in Arabic: Arabic-Indic digits, the Hijri month under the Gregorian one, and the oldest month on the right', async () => {
+  it('in Arabic: Arabic-Indic digits, Gregorian month only, and the oldest month on the right', async () => {
     await useLang('ar');
     installApi({ ...me(ADMIN), ...dash() });
     renderApp('/dashboard');
     const chart = await screen.findByTestId('chart-monthly');
     expect(chart.querySelector('.cc-m')!.textContent).toContain('ديسمبر');
-    expect(chart.querySelector('.cc-m')!.textContent).toContain('رجب'); // 15 December 2026 is in Rajab 1448
+    expect(chart.querySelector('.cc-m')!.textContent).not.toContain('رجب');
     expect(chart.querySelector('.cc-v')!.textContent).toBe('٢٤');
     const bars = [...chart.querySelectorAll('[data-test=month-bar]')] as SVGRectElement[];
     expect(Number(bars[11]!.getAttribute('x'))).toBeLessThan(Number(bars[0]!.getAttribute('x')));
@@ -186,7 +186,7 @@ describe('registrations per month (CR-05)', () => {
 });
 
 describe('recent assets and the map panel (CR-05)', () => {
-  it('lists the recent assets as links to their details, with the name as text', async () => {
+  it('lists the recent assets as links to their details, with the name as text and DD/MM/YYYY date', async () => {
     installApi({ ...me(ADMIN), ...dash() });
     renderApp('/dashboard');
     const rows = await screen.findAllByTestId('recent-asset');
@@ -194,11 +194,9 @@ describe('recent assets and the map panel (CR-05)', () => {
     expect(rows[0]!.textContent).toContain('Pole <b>11</b>');
     expect(rows[0]!.querySelector('b b')).toBeNull();
     expect(rows[0]!.textContent).toContain('GA-000011');
-    expect(rows[0]!.textContent).toContain('10 December 2026');
+    expect(rows[0]!.textContent).toContain('10/12/2026');
     expect(rows[0]!.querySelector('svg.sy')).toBeTruthy();
-    expect(rows[0]!.querySelector('time')!.getAttribute('title')).toContain('AH'); // the Hijri date in the tooltip
-    // the Hijri date is visible text, not only a tooltip (TASK-026 finding 11)
-    expect(screen.getAllByTestId('recent-hijri')[0]!.textContent).toMatch(/AH|هـ/);
+    expect(rows[0]!.querySelector('time')!.getAttribute('title')).not.toContain('AH');
   });
 
   it('shows every asset on a read-only map that fits them all, and the map is a link to the map page', async () => {

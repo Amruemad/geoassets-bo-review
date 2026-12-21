@@ -58,8 +58,6 @@ export interface MonthLabel {
   month: string;
   /** Shown under the month on the first column and in January. */
   year: string | null;
-  /** The Hijri month, in Arabic only (the app shows Hijri and Gregorian together, D-026). */
-  hijri: string | null;
   /** The long name for the screen reader and the tooltip. */
   full: string;
 }
@@ -67,10 +65,9 @@ export interface MonthLabel {
 const TZ = 'Asia/Riyadh';
 const gregorian = (lang: Lang) => (lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-arab' : 'en-GB');
 
-// Labels for month keys `YYYY-MM` (Riyadh months). The 15th stands for the month when the Hijri month is named.
+// Labels for month keys `YYYY-MM` (Riyadh months).
 export function monthLabels(keys: string[], lang: Lang): MonthLabel[] {
   const month = new Intl.DateTimeFormat(gregorian(lang), { month: lang === 'ar' ? 'long' : 'short', timeZone: TZ });
-  const hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', { month: 'long', timeZone: TZ });
   const full = new Intl.DateTimeFormat(gregorian(lang), { month: 'long', year: 'numeric', timeZone: TZ });
   return keys.map((key, i) => {
     const day = new Date(`${key}-15T12:00:00+03:00`);
@@ -78,7 +75,6 @@ export function monthLabels(keys: string[], lang: Lang): MonthLabel[] {
     return {
       month: month.format(day),
       year: i === 0 || m === '01' ? toDisplayDigits(y!, lang) : null,
-      hijri: lang === 'ar' ? hijri.format(day) : null,
       full: full.format(day),
     };
   });

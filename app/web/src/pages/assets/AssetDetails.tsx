@@ -63,7 +63,8 @@ export function AssetDetails() {
   const a = load.data.asset;
   const isAdmin = user?.role === 'admin';
   const canEdit = a.can_edit && !a.deleted;
-  const photo = viewer !== null ? a.photos[viewer] : undefined;
+  const singlePhoto = a.photos[0];
+  const photo = viewer !== null ? singlePhoto : undefined;
 
   const actions = (
     <>
@@ -97,18 +98,11 @@ export function AssetDetails() {
       <div className="ad-body">
 
         <section className="ad-card" aria-label={t('asset.photos')}>
-          {a.photos.length > 0 ? (
+          {singlePhoto ? (
             <div className="gal">
               <button type="button" className="hero" aria-label={t('photo.open', { n: 1 })} data-test="photo" onClick={() => setViewer(0)}>
-                <img src={a.photos[0]!.url} alt="" />
+                <img src={singlePhoto.url} alt="" />
               </button>
-              <div className="thumbs">
-                {a.photos.map((p, i) => (
-                  <button key={p.id} type="button" className="pt" aria-label={t('photo.open', { n: i + 1 })} onClick={() => setViewer(i)}>
-                    <img src={p.url} alt="" />
-                  </button>
-                ))}
-              </div>
             </div>
           ) : (
             <div className="nophoto" data-test="no-photo">
@@ -145,20 +139,6 @@ export function AssetDetails() {
               <dt>{t('asset.registered_at')}</dt>
               <dd>{formatDateTime(a.registered_at, lang)}</dd>
             </div>
-            <div>
-              <dt>{t('asset.created_by')}</dt>
-              <dd>
-                <bdi>{a.created_by.full_name}</bdi>
-              </dd>
-            </div>
-            <div>
-              <dt>{t('asset.last_edited_by')}</dt>
-              <dd data-test={a.updated_by ? undefined : 'last-edited-empty'}>{a.updated_by ? <bdi>{a.updated_by.full_name}</bdi> : '—'}</dd>
-            </div>
-            <div>
-              <dt>{t('asset.last_edited_at')}</dt>
-              <dd data-test={a.updated_at ? undefined : 'last-edited-empty'}>{a.updated_at ? formatDateTime(a.updated_at, lang) : '—'}</dd>
-            </div>
           </dl>
         </section>
       </div>
@@ -172,21 +152,13 @@ export function AssetDetails() {
       {photo && viewer !== null && (
         <div className="viewer" role="dialog" aria-modal="true" aria-label={t('asset.photos')} data-test="photo-viewer">
           <div className="vh">
-            <span>{t('photo.count', { i: viewer + 1, n: a.photos.length })}</span>
+            <span>{t('photo.count', { i: 1, n: 1 })}</span>
             <button type="button" className="btn ic" autoFocus aria-label={t('action.close')} onClick={() => setViewer(null)}>
               <Icon name="ph-x" />
             </button>
           </div>
           <div className="img">
-            <img src={photo.url} alt={t('photo.open', { n: viewer + 1 })} />
-          </div>
-          <div className="vf">
-            <button type="button" className="btn ic" aria-label={t('action.prev')} disabled={viewer === 0} onClick={() => setViewer(viewer - 1)}>
-              <Icon name="ph-caret-left" flip />
-            </button>
-            <button type="button" className="btn ic" aria-label={t('action.next')} disabled={viewer >= a.photos.length - 1} onClick={() => setViewer(viewer + 1)}>
-              <Icon name="ph-caret-right" flip />
-            </button>
+            <img src={photo.url} alt={t('photo.open', { n: 1 })} />
           </div>
         </div>
       )}

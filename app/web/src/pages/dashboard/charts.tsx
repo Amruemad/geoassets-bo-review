@@ -200,7 +200,6 @@ export function ColumnChart({ columns, title, extra = '' }: { columns: Column[];
         {columns.map((c, i) => (
           <Link key={c.key} to={href(c.key)} aria-label={`${labels[i]!.full}: ${t('list.count', { n: c.value })}`} data-test="month-link">
             <b>{labels[i]!.month}</b>
-            {labels[i]!.hijri && <small>{labels[i]!.hijri}</small>}
             {labels[i]!.year && <small className="y">{labels[i]!.year}</small>}
           </Link>
         ))}

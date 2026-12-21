@@ -35,11 +35,13 @@ const edit = (a: { name: string; category: { id: number }; status: string; versi
 });
 
 describe('edit an asset (US-014)', () => {
-  it('AC1 a status change shows who and when and bumps the version', async () => {
+  it('AC1 a status change bumps the version and does not return created_by or updated_by', async () => {
     const a = await create();
     const r = await put(w.c.admin2, a.id, { status: 'maint', category_id: a.category.id, version: a.version });
     expect(r.status).toBe(200);
-    expect(r.body.asset).toMatchObject({ status: 'maint', version: 2, updated_by: { full_name: 'Admin Two' } });
+    expect(r.body.asset).toMatchObject({ status: 'maint', version: 2 });
+    expect(r.body.asset.created_by).toBeUndefined();
+    expect(r.body.asset.updated_by).toBeUndefined();
     expect(r.body.asset.updated_at).not.toBeNull();
     expect(await historyOf(a.id)).toHaveLength(0);
   });
@@ -55,7 +57,9 @@ describe('edit an asset (US-014)', () => {
     const r = await put(w.c.admin2, a.id, edit(a, { status: 'maint', extra: { asset_no: 'GA-999999', created_by: String(w.admin2.id), deleted_at: '2020-01-01T00:00:00Z', deleted: 'true', registered_at: '2001-01-01T00:00:00Z' } }));
     expect(r.status).toBe(200);
     expect(r.body.asset).toMatchObject({ asset_no: a.asset_no, deleted: false, registered_at: a.registered_at });
-    expect(r.body.asset.created_by.id).toBe(w.admin.id);
+    expect(r.body.asset.created_by).toBeUndefined();
+    const row = await owner.query('SELECT created_by FROM asset WHERE id = $1', [a.id]);
+    expect(Number(row.rows[0].created_by)).toBe(w.admin.id);
   });
 
   it('AC3 editing notes without moving never warns about the asset itself', async () => {
@@ -130,7 +134,7 @@ describe('edit an asset (US-014)', () => {
 
   it('AC10 the same field rules and messages apply on edit', async () => {
     const a = await create();
-    const r = await put(w.c.admin2, a.id, edit(a, { name: 'x'.repeat(151) }));
+    const r = await put(w.c.admin2, a.id, edit(a, { name: 'x'.repeat(101) }));
     expect(r.body.errors).toContainEqual(expect.objectContaining({ field: 'name', code: 'msg.max_length' }));
     const bad = await put(w.c.admin2, a.id, edit(a, { latitude: '95', longitude: '50' }));
     expect(bad.body.errors).toContainEqual(expect.objectContaining({ field: 'latitude', code: 'msg.latitude_invalid' }));
@@ -154,27 +158,35 @@ describe('edit an asset (US-014)', () => {
 });
 
 describe('photo replacement and no-op edits (V2-T4)', () => {
-  it('AC3 adding one photo and removing another replaces the file on disk', async () => {
-    const a = await create(w.c.admin2, { photos: 2 });
-    const [first, second] = a.photos;
-    const r = await put(w.c.admin2, a.id, edit(a, { keep_photos: String(first.id) }), [await jpeg()]);
+  it('AC3 replacing the single photo writes the new file and removes the old file after commit', async () => {
+    const a = await create(w.c.admin2, { photos: 1 });
+    const [oldPhoto] = a.photos;
+    const r = await put(w.c.admin2, a.id, edit(a, { keep_photos: '' }), [await jpeg()]);
     expect(r.status).toBe(200);
-    expect(r.body.asset.photos).toHaveLength(2);
-    expect(r.body.asset.photos.map((p: { id: number }) => p.id)).toContain(first.id);
-    expect(r.body.asset.photos.map((p: { id: number }) => p.id)).not.toContain(second.id);
-    // the removed file is gone from disk, the kept one is still there
-    expect(existsSync(path.join(process.env.PHOTO_DIR!, second.url.split('/').pop()))).toBe(false);
-    expect(existsSync(path.join(process.env.PHOTO_DIR!, first.url.split('/').pop()))).toBe(true);
+    expect(r.body.asset.photos).toHaveLength(1);
+    expect(r.body.asset.photos[0].id).not.toBe(oldPhoto.id);
+    // the removed file is gone from disk, the new one is present
+    expect(existsSync(path.join(process.env.PHOTO_DIR!, oldPhoto.url.split('/').pop()))).toBe(false);
+    expect(existsSync(path.join(process.env.PHOTO_DIR!, r.body.asset.photos[0].url.split('/').pop()))).toBe(true);
   });
 
-  it('AC4 a save with no change keeps the version and the last editor', async () => {
+  it('AC4 a save with no change keeps the version and updated_at', async () => {
     const a = await create();
     const before = await historyCount();
     const r = await put(w.c.admin2, a.id, edit(a));
     expect(r.status).toBe(200);
     expect(r.body.asset.version).toBe(1);
-    expect(r.body.asset.updated_by).toBeNull();
+    expect(r.body.asset.updated_at).toBeNull();
     expect(await historyCount()).toBe(before);
+  });
+
+  it('V2-T5 legacy asset with extra photos returns only the first photo', async () => {
+    const legacy = await seedAsset(w.admin.id, { category_id: w.lights, point: PT.inB, photos: 3 });
+    const r = await w.t.app.inject({ method: 'GET', url: `/api/assets/${legacy.id}`, headers: { host: 'app.test', origin: 'http://app.test', cookie: w.c.viewer } });
+    expect(r.statusCode).toBe(200);
+    const body = JSON.parse(r.body);
+    expect(body.asset.photos).toHaveLength(1);
+    expect(body.asset.photos[0].position).toBe(1);
   });
 
   it('AC7 refused requests write nothing', async () => {

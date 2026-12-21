@@ -1,8 +1,8 @@
 import { normalizeDigits } from '@geoassets/shared';
 import type { Lang } from './i18n';
 
-// US-047, US-048, D-025, D-026. Display only: data, API, CSV and URLs always use Western digits.
-// Formatting uses Intl and never hand-built strings; dates are always shown in Riyadh time.
+// US-047, V2-T5 (D-025, feature F7). Display only: data, API and URLs always use Western digits.
+// Formatting uses Riyadh time; Gregorian DD/MM/YYYY only (no Hijri in release 2.0.0).
 const ARABIC_INDIC = '٠١٢٣٤٥٦٧٨٩';
 const TIME_ZONE = 'Asia/Riyadh';
 
@@ -24,13 +24,18 @@ export function parseWholeNumber(input: string): number | undefined {
   return /^\d{1,9}$/.test(text) ? Number(text) : undefined;
 }
 
-const hijri = (lang: Lang) => (lang === 'ar' ? 'ar-SA-u-ca-islamic-umalqura-nu-arab' : 'en-GB-u-ca-islamic-umalqura');
-const gregorian = (lang: Lang) => (lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-arab' : 'en-GB');
-
+// Formats a timestamp as Gregorian DD/MM/YYYY in Riyadh time, using Arabic-Indic digits in Arabic.
 export function formatDate(value: Date | string, lang: Lang): string {
   const date = typeof value === 'string' ? new Date(value) : value;
-  const opts = { dateStyle: 'long', timeZone: TIME_ZONE } as const;
-  const h = new Intl.DateTimeFormat(hijri(lang), opts).format(date);
-  const g = new Intl.DateTimeFormat(gregorian(lang), opts).format(date);
-  return `${h} — ${g}`;
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    timeZone: TIME_ZONE,
+  }).formatToParts(date);
+  const d = parts.find((p) => p.type === 'day')?.value ?? '';
+  const m = parts.find((p) => p.type === 'month')?.value ?? '';
+  const y = parts.find((p) => p.type === 'year')?.value ?? '';
+  const out = `${d}/${m}/${y}`;
+  return lang === 'ar' ? out.replace(/\d/g, (c) => ARABIC_INDIC[Number(c)]!) : out;
 }

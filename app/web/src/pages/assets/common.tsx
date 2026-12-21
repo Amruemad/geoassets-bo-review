@@ -39,14 +39,10 @@ export interface AssetDetails {
   longitude: number;
   notes: string | null;
   registered_at: string;
-  created_by: Person;
-  updated_by: Person | null;
   updated_at: string | null;
   version: number;
   photos: { id: number; position: number; width: number; height: number; url: string }[];
   deleted: boolean;
-  deleted_at?: string;
-  deleted_by?: Person;
   can_edit: boolean;
 }
 

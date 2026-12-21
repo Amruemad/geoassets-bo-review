@@ -7,7 +7,7 @@ import { formatDate } from '../../format';
 import { canAddAsset } from '../../permissions';
 import { useT } from '../../useT';
 import { ErrorBanner, Pager, SkeletonRows, Thumb, catName, useLoad, type AssetPage, type AssetRow, type CategoryRef } from './common';
-import { formatGregorianOnly, formatHijriOnly } from './dates';
+import { formatGregorianOnly } from './dates';
 import { FilterFields } from './FilterFields';
 import {
   STATUS_CODES,
@@ -295,14 +295,8 @@ export function AssetList() {
   );
 }
 
-// Desktop date cell: the Gregorian date, with the Hijri date in the tooltip and under it on tap (US-048 AC4).
+// Desktop date cell: Gregorian DD/MM/YYYY in Riyadh time (V2-T5: no Hijri).
 function DateCell({ value }: { value: string }) {
   const { lang } = useT();
-  const [open, setOpen] = useState(false);
-  const hijri = formatHijriOnly(value, lang);
-  return (
-    <button type="button" className={`dt${open ? ' open' : ''}`} title={hijri} data-hijri={hijri} onClick={() => setOpen((v) => !v)}>
-      {formatGregorianOnly(value, lang)}
-    </button>
-  );
+  return <span className="dt">{formatGregorianOnly(value, lang)}</span>;
 }

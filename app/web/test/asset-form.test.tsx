@@ -110,6 +110,7 @@ describe('add asset (US-009 to US-013)', () => {
     expect(post.form!.get('latitude')).toBe('26.420700');
     expect(post.form!.get('longitude')).toBe('50.088800');
     expect(post.form!.getAll('photos')).toHaveLength(1);
+    expect(post.form!.get('request_id')).toMatch(/^[0-9a-f-]{36}$/i);
     expect(post.form!.has('confirm_nearby')).toBe(false);
   });
 
@@ -122,7 +123,7 @@ describe('add asset (US-009 to US-013)', () => {
     await waitFor(() => expect(screen.getByTestId('summary')).toBeTruthy());
     expect(calls.some((c) => c.method === 'POST')).toBe(false);
     expect(screen.getByTestId('location').textContent).toContain('Set the asset location.');
-    expect(screen.getByTestId('photos').textContent).toContain('Add at least one photo.');
+    expect(screen.getByTestId('photos').textContent).toContain('Add a photo.');
   });
 
   it('a Viewer who types the address gets the no-permission page, not the form (US-003)', async () => {
@@ -151,33 +152,34 @@ describe('add asset (US-009 to US-013)', () => {
     expect(calls.find((c) => c.method === 'POST')!.form!.get('latitude')).toBe('26.420700');
   });
 
-  it('shows a live counter, no hard maxlength, and blocks Save over 150 characters (D-081)', async () => {
+  it('shows a live counter, no hard maxlength, and blocks Save over 100 characters (V2-T5)', async () => {
     stubApi(ADMIN, {});
     open('/assets/new');
     await ready();
     const name = screen.getByTestId('name') as HTMLInputElement;
     expect(name.getAttribute('maxlength')).toBeNull();
-    type('name', 'x'.repeat(151));
-    expect(screen.getByTestId('name-counter').textContent).toBe('151 / 150');
+    type('name', 'x'.repeat(101));
+    expect(screen.getByTestId('name-counter').textContent).toBe('101 / 100');
     expect(screen.getByTestId('save').hasAttribute('disabled')).toBe(true);
-    expect(screen.getByTestId('asset-form').textContent).toContain('Maximum 150 characters.');
+    expect(screen.getByTestId('asset-form').textContent).toContain('Maximum 100 characters.');
   });
 
-  it('takes at most three photos, JPG or PNG up to 10 MB, and a photo can be removed (US-012)', async () => {
+  it('takes at most one photo, JPG or PNG up to 5 MB, and a photo can be removed (V2-T5)', async () => {
     stubApi(ADMIN, {});
     open('/assets/new');
     await ready();
     const input = screen.getByTestId('photo-input');
-    fireEvent.change(input, { target: { files: [jpeg('a.jpg'), jpeg('b.jpg'), jpeg('c.jpg')] } });
-    expect(screen.getAllByTestId('photo-slot')).toHaveLength(3);
+    expect(input.hasAttribute('multiple')).toBe(false);
+    fireEvent.change(input, { target: { files: [jpeg('a.jpg'), jpeg('b.jpg')] } });
+    expect(screen.getAllByTestId('photo-slot')).toHaveLength(1);
     expect(screen.queryByTestId('photo-add')).toBeNull();
     fireEvent.click(screen.getAllByTestId('photo-remove')[0]!);
-    expect(screen.getAllByTestId('photo-slot')).toHaveLength(2);
+    expect(screen.queryAllByTestId('photo-slot')).toHaveLength(0);
     expect(screen.getByTestId('photo-add')).toBeTruthy();
     fireEvent.change(input, { target: { files: [new File(['x'], 'a.gif', { type: 'image/gif' })] } });
     expect(screen.getByTestId('photos').textContent).toContain('JPG or PNG');
-    fireEvent.change(input, { target: { files: [jpeg('big.jpg', 10 * 1024 * 1024 + 1)] } });
-    expect(screen.getByTestId('photos').textContent).toContain('larger than 10 MB');
+    fireEvent.change(input, { target: { files: [jpeg('big.jpg', 5 * 1024 * 1024 + 1)] } });
+    expect(screen.getByTestId('photos').textContent).toContain('larger than 5 MB');
   });
 });
 
@@ -231,6 +233,8 @@ describe('nearby warning (US-013, BR-026 step 5)', () => {
     expect(posts).toHaveLength(2);
     expect(posts[0]!.form!.has('confirm_nearby')).toBe(false);
     expect(posts[1]!.form!.get('confirm_nearby')).toBe('true');
+    // Same request_id reused across nearby confirmation
+    expect(posts[1]!.form!.get('request_id')).toBe(posts[0]!.form!.get('request_id'));
   });
 
   it('Cancel closes the dialog and keeps every entry; nothing more is sent', async () => {

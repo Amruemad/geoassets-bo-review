@@ -1,9 +1,10 @@
 import { normalizeDigits } from '@geoassets/shared';
 import type { FieldError } from '../../core/errors';
 
-export const NAME_MAX = 150;
+export const NAME_MAX = 100;
 export const NOTES_MAX = 1000;
 export const STATUSES = ['good', 'maint', 'out'] as const;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export interface AssetValues {
   name: string;
@@ -18,6 +19,8 @@ export interface WriteInput {
   values: AssetValues;
   version: number | null;
   confirmNearby: boolean;
+  /** Client idempotency key on create (optional UUID for legacy callers). */
+  requestId: string | null;
   /** Photo ids to keep (edit); null means the field was not sent, so keep all. */
   keepPhotos: number[] | null;
 }
@@ -111,6 +114,13 @@ export function parseWrite(
     errors.push({ field: 'location', code: 'msg.location_required' });
   }
 
+  let requestId: string | null = null;
+  const rawReqId = text(raw.request_id)?.trim();
+  if (rawReqId !== undefined && rawReqId !== '') {
+    if (UUID_RE.test(rawReqId)) requestId = rawReqId.toLowerCase();
+    else errors.push({ field: 'request_id', code: 'msg.bad_request' });
+  }
+
   let keepPhotos: number[] | null = null;
   const keepRaw = raw.keep_photos;
   if (keepRaw !== undefined) {
@@ -123,6 +133,7 @@ export function parseWrite(
       values: { name: name ?? '', category_id, status, notes, lat, lng },
       version: parseWhole(text(raw.version)),
       confirmNearby: text(raw.confirm_nearby)?.trim().toLowerCase() === 'true',
+      requestId,
       keepPhotos,
     },
     errors,

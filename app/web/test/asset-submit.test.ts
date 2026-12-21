@@ -18,6 +18,10 @@ describe('the request body (POST and PUT /api/assets)', () => {
     expect(f.has('confirm_nearby')).toBe(false);
     expect(f.has('version')).toBe(false);
   });
+  it('adds request_id when provided (V2-T5)', () => {
+    const f = buildAssetForm({ ...base, confirmNearby: false, requestId: '11111111-1111-4111-8111-111111111111' });
+    expect(f.get('request_id')).toBe('11111111-1111-4111-8111-111111111111');
+  });
   it('adds confirm_nearby=true only after the user chose Save anyway', () => {
     expect(buildAssetForm({ ...base, confirmNearby: true }).get('confirm_nearby')).toBe('true');
   });

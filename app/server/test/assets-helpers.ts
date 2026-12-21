@@ -129,6 +129,7 @@ export interface AssetInput {
   latitude?: string | number;
   longitude?: string | number;
   confirm_nearby?: boolean;
+  request_id?: string;
   version?: number;
   keep_photos?: string;
   extra?: Record<string, string>;
@@ -152,6 +153,7 @@ export async function sendAsset(
     latitude: input.latitude ?? input.point?.lat,
     longitude: input.longitude ?? input.point?.lng,
     confirm_nearby: input.confirm_nearby ? 'true' : undefined,
+    request_id: input.request_id,
     version: input.version,
     keep_photos: input.keep_photos,
     ...input.extra,

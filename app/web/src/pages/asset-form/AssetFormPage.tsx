@@ -38,7 +38,6 @@ interface SavedAsset {
   longitude: number;
   notes: string | null;
   registered_at: string;
-  created_by: { id: number; full_name: string };
   version: number;
   photos: { id: number; url: string }[];
   can_edit: boolean;
@@ -72,6 +71,13 @@ export function AssetFormPage() {
   const desktop = useDesktop();
   const picker = useRef<PickerHandle>(null);
   const nextKey = useRef(1);
+  // Client idempotency key for duplicate-safe create (V2-T5, correction 4): created once when the form opens.
+  const requestId = useRef<string>(
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : `${Date.now().toString(16).padStart(12, '0')}-0000-4000-8000-${Math.random().toString(16).slice(2, 14).padEnd(12, '0')}`,
+  );
+  const inFlight = useRef(false);
 
   useFormChrome(editing ? `/assets/${id}` : '/assets');
 
@@ -245,9 +251,11 @@ export function AssetFormPage() {
   const missing = tried && Object.keys(live).length > 0;
 
   const save = async (confirmNearby: boolean) => {
+    if (inFlight.current) return;
     setTried(true);
     setNearby(null);
     if (Object.keys(validateAssetForm(values)).length > 0 || hasCoordErr) return;
+    inFlight.current = true;
     setSaving(true);
     setBanner(null);
     setServerErrors({});
@@ -260,9 +268,10 @@ export function AssetFormPage() {
       lng: lng!,
       confirmNearby,
       newPhotos: added.map((p) => p.file),
-      ...(editing ? { version: asset!.version, keepPhotoIds: saved.map((p) => p.id) } : {}),
+      ...(editing ? { version: asset!.version, keepPhotoIds: saved.map((p) => p.id) } : { requestId: requestId.current }),
     });
     const result = await submitAsset(editing ? `/api/assets/${id}` : '/api/assets', editing ? 'PUT' : 'POST', body);
+    inFlight.current = false;
     setSaving(false);
     if (result.kind === 'saved') {
       initial.current = JSON.stringify([name, values.category_id, status, notes, lat, lng, saved.map((p) => p.id), added.length]);
@@ -375,12 +384,6 @@ export function AssetFormPage() {
                 <div>
                   <dt>{t('asset.registered_at')}</dt>
                   <dd>{formatDate(asset.registered_at, lang)}</dd>
-                </div>
-                <div>
-                  <dt>{t('asset.created_by')}</dt>
-                  <dd>
-                    <bdi>{asset.created_by.full_name}</bdi>
-                  </dd>
                 </div>
               </dl>
             </section>
@@ -536,7 +539,7 @@ export function AssetFormPage() {
         )}
         <div className="fm-r">
           {saving ? (
-            <button type="button" className="btn pri" aria-busy="true" data-test="save">
+            <button type="button" className="btn pri" disabled aria-busy="true" data-test="save">
               <span data-test="state-loading">{t('action.saving')}</span>
             </button>
           ) : (

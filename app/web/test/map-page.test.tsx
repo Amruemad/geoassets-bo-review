@@ -265,10 +265,9 @@ describe('asset popup (CR-03)', () => {
     await waitFor(() => expect(card.querySelector('img')?.getAttribute('src')).toBe('/api/photos/x.jpg'));
     expect(within(card).queryByTestId('popup-district')).toBeNull(); // districts and municipalities are gone (V2-T3)
     expect(within(card).queryByTestId('popup-municipality')).toBeNull();
-    await waitFor(() => expect(within(card).getByTestId('popup-registered').textContent).toContain('10 December 2026')); // Gregorian
-    expect(within(card).getByTestId('popup-registered').textContent).toContain('AH'); // and Hijri
+    await waitFor(() => expect(within(card).getByTestId('popup-registered').textContent).toBe('10/12/2026')); // Gregorian DD/MM/YYYY, no Hijri
     expect(within(card).getByTestId('popup-coordinates').textContent).toBe('26.420700, 50.088800');
-    expect(within(card).getByTestId('popup-edited').textContent).toContain('Noura Al-Otaibi');
+    expect(within(card).queryByTestId('popup-edited')).toBeNull(); // no created_by / updated_by (V2-T5)
     expect(within(card).getByTestId('view-details').getAttribute('href')).toBe('/assets/1');
     expect(within(card).getByTestId('popup-photo').getAttribute('href')).toBe('/assets/1');
     expect(map().getAttribute('data-selected')).toBe('1');
@@ -283,13 +282,13 @@ describe('asset popup (CR-03)', () => {
     expect(card.querySelector('img[src="x"]')).toBeNull();
   });
 
-  it('an imported asset without a photo says "No photo", and an asset not edited yet shows a dash', async () => {
+  it('an imported asset without a photo says "No photo" and shows no editor field', async () => {
     stub(ADMIN);
     open();
     fireEvent.click((await screen.findAllByTestId('mock-marker'))[1]!);
     const card = await popup();
     expect(card.textContent).toContain('No photo');
-    await waitFor(() => expect(within(card).getByTestId('popup-edited').textContent).toBe('—'));
+    expect(within(card).queryByTestId('popup-edited')).toBeNull();
   });
 
   it('Edit is offered only when the server says this user may edit this asset (the administrator role)', async () => {
@@ -304,7 +303,7 @@ describe('asset popup (CR-03)', () => {
     open();
     fireEvent.click((await screen.findAllByTestId('mock-marker'))[0]!);
     card = await popup();
-    await waitFor(() => expect(within(card).getByTestId('popup-registered').textContent).toContain('10 December 2026'));
+    await waitFor(() => expect(within(card).getByTestId('popup-registered').textContent).toBe('10/12/2026'));
     expect(within(card).queryByTestId('popup-edit')).toBeNull();
     expect(within(card).getByTestId('view-details')).toBeTruthy();
   });
@@ -362,7 +361,7 @@ describe('asset popup (CR-03)', () => {
     fireEvent.click((await screen.findAllByTestId('mock-marker'))[0]!);
     const cards = await screen.findAllByTestId('popup');
     expect(cards).toHaveLength(2);
-    await waitFor(() => expect(within(cards[1]!).getByTestId('popup-registered').textContent).toContain('10 December 2026'));
+    await waitFor(() => expect(within(cards[1]!).getByTestId('popup-registered').textContent).toBe('10/12/2026'));
     expect(within(screen.getByTestId('sheet')).getByTestId('popup-fields')).toBeTruthy();
   });
 });

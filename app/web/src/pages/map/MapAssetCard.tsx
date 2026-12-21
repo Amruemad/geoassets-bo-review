@@ -3,8 +3,7 @@ import { Icon } from '../../components/Icon';
 import type { MapAsset } from '../../map/mapData';
 import { useT } from '../../useT';
 import { Coordinates } from '../assets/common';
-import { formatDate } from '../../format';
-import { formatGregorianOnly, formatHijriOnly } from '../assets/dates';
+import { formatGregorianOnly } from '../assets/dates';
 import { StatusIcon, statusLabelKey } from '../assets/StatusShape';
 
 // What GET /api/assets/:id adds to the map's own few columns (photos, edit right, dates).
@@ -14,8 +13,6 @@ export interface MapDetails {
   registered_at?: string;
   latitude?: number;
   longitude?: number;
-  updated_by?: { full_name: string } | null;
-  updated_at?: string | null;
 }
 
 interface Props {
@@ -70,35 +67,13 @@ export function MapAssetCard({ asset, details, category, onClose, onZoom, onBack
         <div>
           <dt>{t('asset.registered_at')}</dt>
           <dd data-test="popup-registered">
-            {details?.registered_at ? (
-              <>
-                <span>{formatGregorianOnly(details.registered_at, lang)}</span>
-                <small>{formatHijriOnly(details.registered_at, lang)}</small>
-              </>
-            ) : (
-              <span className="sk" />
-            )}
+            {details?.registered_at ? formatGregorianOnly(details.registered_at, lang) : <span className="sk" />}
           </dd>
         </div>
         <div>
           <dt>{t('coordinates')}</dt>
           <dd data-test="popup-coordinates">
             <Coordinates values={[details?.latitude ?? asset.latitude, details?.longitude ?? asset.longitude]} />
-          </dd>
-        </div>
-        <div>
-          <dt>{t('popup.last_edited')}</dt>
-          <dd data-test="popup-edited">
-            {!details ? (
-              <span className="sk" />
-            ) : details.updated_by && details.updated_at ? (
-              <>
-                <bdi>{details.updated_by.full_name}</bdi>
-                <small title={formatDate(details.updated_at, lang)}>{formatGregorianOnly(details.updated_at, lang)}</small>
-              </>
-            ) : (
-              '—'
-            )}
           </dd>
         </div>
       </dl>

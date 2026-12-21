@@ -37,7 +37,7 @@ export function registerAssets(app: FastifyInstance, { pool, guards }: Deps): vo
   app.get('/api/assets/map', anyUser, async (req) => mapAssets(pool, parseFilters(req.query as Query)));
 
   app.post('/api/assets', adminOnly, async (req, reply) => {
-    const result = await createAsset(pool, req.user!, requestLang(req), await readWriteForm(req));
+    const result = await createAsset(pool, req.user!, requestLang(req), await readWriteForm(req), req.log);
     if (result.kind === 'nearby') return sendNearby(req, reply, result);
     return reply.code(201).send({ asset: result.asset });
   });
@@ -50,7 +50,7 @@ export function registerAssets(app: FastifyInstance, { pool, guards }: Deps): vo
   });
 
   app.put<{ Params: { id: string } }>('/api/assets/:id', adminOnly, async (req, reply) => {
-    const result = await updateAsset(pool, req.user!, requestLang(req), req.params.id, await readWriteForm(req));
+    const result = await updateAsset(pool, req.user!, requestLang(req), req.params.id, await readWriteForm(req), req.log);
     if (result.kind === 'nearby') return sendNearby(req, reply, result);
     return { asset: result.asset };
   });

@@ -1,20 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { formatDateTime, formatGregorianOnly, formatHijriOnly, isoToUi, uiToIso } from '../src/pages/assets/dates';
+import { formatDateTime, formatGregorianOnly, isoToUi, uiToIso } from '../src/pages/assets/dates';
 
-describe('date helpers of the asset pages (US-048, US-022)', () => {
-  it('shows the Gregorian date in Riyadh time, not UTC (23:30 UTC on 9 Dec is already 10 Dec in Riyadh)', () => {
-    expect(formatGregorianOnly('2026-12-09T23:30:00Z', 'en')).toBe('10 December 2026');
+describe('date helpers of the asset pages (V2-T5, US-022)', () => {
+  it('shows Gregorian DD/MM/YYYY in Riyadh time, not UTC (23:30 UTC on 9 Dec is already 10 Dec in Riyadh)', () => {
+    expect(formatGregorianOnly('2026-12-09T23:30:00Z', 'en')).toBe('10/12/2026');
   });
 
   it('shows Arabic-Indic digits in Arabic and Western digits in English', () => {
-    expect(formatGregorianOnly('2026-12-10T09:00:00Z', 'ar')).toMatch(/[٠-٩]/);
+    expect(formatGregorianOnly('2026-12-10T09:00:00Z', 'ar')).toBe('١٠/١٢/٢٠٢٦');
     expect(formatGregorianOnly('2026-12-10T09:00:00Z', 'ar')).not.toMatch(/[0-9]/);
-    expect(formatHijriOnly('2026-12-10T09:00:00Z', 'en')).toMatch(/Rajab 1448/);
   });
 
-  it('adds the time for the time view, after the Hijri and Gregorian date', () => {
+  it('adds the Riyadh time after the Gregorian DD/MM/YYYY date (no Hijri)', () => {
     const text = formatDateTime('2026-12-10T09:30:00Z', 'en');
-    expect(text).toContain('—');
+    expect(text).toContain('10/12/2026');
+    expect(text).not.toContain('AH');
+    expect(text).not.toContain('—');
     expect(text).toMatch(/12:30/);
   });
 

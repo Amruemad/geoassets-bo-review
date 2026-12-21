@@ -23,7 +23,7 @@ interface Props {
   onRemoveNew: (key: number) => void;
 }
 
-// One to three photos (US-012). The picker is the phone's own: it offers the camera and the gallery.
+// One photo per asset (V2-T5). The picker is the phone's own: it offers the camera and the gallery.
 export function PhotoSlots({ saved, added, refused, onAdd, onRemoveSaved, onRemoveNew }: Props) {
   const { t } = useT();
   const input = useRef<HTMLInputElement>(null);
@@ -69,7 +69,6 @@ export function PhotoSlots({ saved, added, refused, onAdd, onRemoveSaved, onRemo
         ref={input}
         type="file"
         accept="image/jpeg,image/png"
-        multiple
         hidden
         data-test="photo-input"
         aria-label={t('action.add_photo')}

@@ -46,18 +46,17 @@ describe('bar rectangle: bars grow from the start side', () => {
   });
 });
 
-describe('month labels (Riyadh months, Gregorian with Hijri under it in Arabic)', () => {
+describe('month labels (Riyadh months, Gregorian only)', () => {
   it('English: Gregorian short month; the year only on the first column and in January', () => {
     const l = monthLabels(['2026-01', '2026-02'], 'en');
-    expect(l[0]).toMatchObject({ month: 'Jan', year: '2026', hijri: null });
-    expect(l[1]).toMatchObject({ month: 'Feb', year: null, hijri: null });
+    expect(l[0]).toMatchObject({ month: 'Jan', year: '2026' });
+    expect(l[1]).toMatchObject({ month: 'Feb', year: null });
     expect(monthLabels(['2025-12', '2026-01', '2026-02'], 'en').map((x) => x.year)).toEqual(['2025', '2026', null]);
   });
-  it('Arabic: Arabic-Indic year, Gregorian month and the Hijri month under it', () => {
+  it('Arabic: Arabic-Indic year and Gregorian month', () => {
     const [l] = monthLabels(['2026-12'], 'ar');
     expect(l!.month).toBe('ديسمبر');
     expect(l!.year).toBe('٢٠٢٦');
-    expect(l!.hijri).toBe('رجب'); // 15 December 2026 is in Rajab 1448
   });
   it('gives the long name for the screen reader', () => {
     expect(monthLabels(['2026-12'], 'en')[0]!.full).toBe('December 2026');

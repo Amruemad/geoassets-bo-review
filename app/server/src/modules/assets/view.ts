@@ -23,40 +23,30 @@ export interface AssetView {
   longitude: number;
   notes: string | null;
   registered_at: Date;
-  created_by: { id: number; full_name: string };
-  updated_by: { id: number; full_name: string } | null;
   updated_at: Date | null;
   version: number;
   photos: { id: number; position: number; width: number; height: number; url: string }[];
   deleted: boolean;
-  deleted_at?: Date;
-  deleted_by?: { id: number; full_name: string };
   can_edit: boolean;
 }
 
-const person = (id: string | null, full_name: string | null) => (id === null ? null : { id: Number(id), full_name: full_name! });
-
 // One asset in the shape the details page and the edit form need. Returns null when it does not exist.
-// A deleted asset is returned too; the caller decides who may see it.
+// V2-T5: created_by / updated_by / deleted_by are kept in DB for integrity only and never returned to the browser.
+// Legacy assets with extra photos return only the first photo (position 1).
 export async function loadAssetView(db: Db, ref: AssetRef, user: SessionUser): Promise<AssetView | null> {
   const { rows } = await db.query(
     `SELECT a.id, a.asset_no, a.name, a.status, a.notes, a.registered_at, a.updated_at, a.version, a.deleted_at,
             ST_Y(a.location) AS latitude, ST_X(a.location) AS longitude,
-            c.id AS cat_id, c.name_ar AS cat_ar, c.name_en AS cat_en,
-            cb.id AS cb_id, cb.full_name AS cb_name, ub.id AS ub_id, ub.full_name AS ub_name,
-            db.id AS db_id, db.full_name AS db_name
+            c.id AS cat_id, c.name_ar AS cat_ar, c.name_en AS cat_en
        FROM asset a
        JOIN category c ON c.id = a.category_id
-       JOIN app_user cb ON cb.id = a.created_by
-       LEFT JOIN app_user ub ON ub.id = a.updated_by
-       LEFT JOIN app_user db ON db.id = a.deleted_by
       WHERE ${ref.column} = $1`,
     [ref.value],
   );
   const r = rows[0];
   if (!r) return null;
   const photos = await db.query<{ id: string; position: number; width: number; height: number; file_name: string }>(
-    'SELECT id, position, width, height, file_name FROM asset_photo WHERE asset_id = $1 ORDER BY position',
+    'SELECT id, position, width, height, file_name FROM asset_photo WHERE asset_id = $1 ORDER BY position LIMIT 1',
     [r.id],
   );
   const deleted = r.deleted_at !== null;
@@ -64,7 +54,7 @@ export async function loadAssetView(db: Db, ref: AssetRef, user: SessionUser): P
   // Edit is offered only where the server would accept it: the administrator, and the asset is not deleted.
   const canEdit = !deleted && user.role === 'admin';
 
-  const view: AssetView = {
+  return {
     id: Number(r.id),
     asset_no: r.asset_no,
     name: r.name,
@@ -74,17 +64,10 @@ export async function loadAssetView(db: Db, ref: AssetRef, user: SessionUser): P
     longitude: r.longitude,
     notes: r.notes,
     registered_at: r.registered_at,
-    created_by: person(r.cb_id, r.cb_name)!,
-    updated_by: person(r.ub_id, r.ub_name),
     updated_at: r.updated_at,
     version: r.version,
     photos: photos.rows.map((p) => ({ id: Number(p.id), position: p.position, width: p.width, height: p.height, url: `/api/photos/${p.file_name}` })),
     deleted,
     can_edit: canEdit,
   };
-  if (deleted && user.role === 'admin') {
-    view.deleted_at = r.deleted_at;
-    view.deleted_by = person(r.db_id, r.db_name)!;
-  }
-  return view;
 }

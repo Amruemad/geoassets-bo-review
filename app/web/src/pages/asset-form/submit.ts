@@ -20,6 +20,8 @@ export interface SubmitInput {
   lng: number;
   confirmNearby: boolean;
   newPhotos: File[];
+  /** Client idempotency key for create (V2-T5, correction 4). */
+  requestId?: string;
   /** Edit only. */
   version?: number;
   keepPhotoIds?: number[];
@@ -33,6 +35,7 @@ export function buildAssetForm(input: SubmitInput): FormData {
   f.append('notes', input.notes);
   f.append('latitude', input.lat.toFixed(6));
   f.append('longitude', input.lng.toFixed(6));
+  if (input.requestId) f.append('request_id', input.requestId);
   if (input.confirmNearby) f.append('confirm_nearby', 'true');
   if (input.version !== undefined) f.append('version', String(input.version));
   if (input.keepPhotoIds) f.append('keep_photos', input.keepPhotoIds.join(','));

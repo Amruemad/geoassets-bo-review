@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { formatDate, formatNumber, toDisplayDigits, parseWholeNumber } from '../src/format';
 
-// US-047 (digits) and US-048 (Hijri and Gregorian together). Instant: 10 Dec 2026, noon in Riyadh.
+// US-047 (digits) and V2-T5 (Gregorian DD/MM/YYYY in Riyadh time, no Hijri).
 const WHEN = new Date('2026-12-10T12:00:00+03:00');
 
 describe('digits (D-025)', () => {
@@ -25,23 +25,21 @@ describe('digits (D-025)', () => {
   });
 });
 
-describe('dates (D-026): Hijri and Gregorian together, Riyadh time', () => {
-  it('Arabic: Hijri with هـ, a dash, then the Gregorian date, in Arabic-Indic digits', () => {
-    const s = formatDate(WHEN, 'ar');
-    expect(s).toMatch(/^[٠-٩]+ \S+ ١٤٤٨ هـ — ١٠ ديسمبر ٢٠٢٦$/);
+describe('dates (V2-T5): Gregorian DD/MM/YYYY in Riyadh time, no Hijri', () => {
+  it('Arabic: DD/MM/YYYY in Arabic-Indic digits, with no Hijri suffix', () => {
+    expect(formatDate(WHEN, 'ar')).toBe('١٠/١٢/٢٠٢٦');
   });
 
-  it('English: day month year AH, a dash, then 10 December 2026 in Western digits', () => {
-    const s = formatDate(WHEN, 'en');
-    expect(s).toMatch(/^\d+ \w+ 1448 AH — 10 December 2026$/);
+  it('English: DD/MM/YYYY in Western digits, with no AH/Hijri', () => {
+    expect(formatDate(WHEN, 'en')).toBe('10/12/2026');
   });
 
   it('uses the Riyadh day, not the UTC day', () => {
     // 22:30 UTC on 9 Dec is 01:30 on 10 Dec in Riyadh.
-    expect(formatDate(new Date('2026-12-09T22:30:00Z'), 'en')).toMatch(/— 10 December 2026$/);
+    expect(formatDate(new Date('2026-12-09T22:30:00Z'), 'en')).toBe('10/12/2026');
   });
 
   it('accepts an ISO string from the API', () => {
-    expect(formatDate('2026-12-10T09:00:00.000Z', 'en')).toMatch(/— 10 December 2026$/);
+    expect(formatDate('2026-12-10T09:00:00.000Z', 'en')).toBe('10/12/2026');
   });
 });

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Icon } from '../../components/Icon';
 import { useT } from '../../useT';
-import { dayToMoment, formatHijriOnly, isoToUi, uiToIso } from './dates';
+import { isoToUi, uiToIso } from './dates';
 import { STATUS_CODES, type AssetFilters, type StatusCode } from './filterStore';
 import { catName, type CategoryRef } from './common';
 import { StatusIcon, statusLabelKey } from './StatusShape';
@@ -48,7 +48,7 @@ export function FilterFields({ filters, set, categories, hideStatus, onValid }: 
     set({ [which]: iso });
   };
 
-  const dateField = (which: 'from' | 'to', text: string, iso: string | null, bad: boolean) => (
+  const dateField = (which: 'from' | 'to', text: string, bad: boolean) => (
     <label key={which}>
       <span className="hint">{t(`filter.${which}`)}</span>
       <input
@@ -62,7 +62,6 @@ export function FilterFields({ filters, set, categories, hideStatus, onValid }: 
         aria-invalid={bad || badRange ? true : undefined}
         onChange={(e) => typeDate(which, e.target.value)}
       />
-      <span className="hij">{iso ? formatHijriOnly(dayToMoment(iso), lang) : ''}</span>
     </label>
   );
 
@@ -92,8 +91,8 @@ export function FilterFields({ filters, set, categories, hideStatus, onValid }: 
       <fieldset>
         <legend>{t('asset.registered_at')}</legend>
         <div className="two">
-          {dateField('from', fromText, from, badFrom)}
-          {dateField('to', toText, to, badTo)}
+          {dateField('from', fromText, badFrom)}
+          {dateField('to', toText, badTo)}
         </div>
         {(badFrom || badTo) && (
           <p className="ferr" role="alert" data-test="date-format-error">
