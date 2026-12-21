@@ -1,8 +1,12 @@
 import { spawnSync } from 'node:child_process';
+import path from 'node:path';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { parseAdminInput } from '../src/modules/users/bootstrap';
 import { cleanupTestData, owner } from './helpers';
 import { loadTestEnv } from './test-env';
+
+const TSX_CLI = path.resolve(__dirname, '../../node_modules/tsx/dist/cli.mjs');
+const CREATE_ADMIN_CLI = path.resolve(__dirname, '../src/cli/create-admin.ts');
 
 afterAll(async () => {
   await cleanupTestData();
@@ -34,14 +38,15 @@ describe('parseAdminInput (first-admin bootstrap)', () => {
 });
 
 describe('npm run user:create-admin', () => {
+  // Invoke tsx directly via process.execPath instead of `npx` + shell to avoid cmd/npx startup overhead and DEP0190.
   const run = (args: string[], extraEnv: Record<string, string> = {}) =>
-    spawnSync('npx', ['tsx', 'src/cli/create-admin.ts', ...args], {
-      cwd: new URL('..', import.meta.url),
+    spawnSync(process.execPath, [TSX_CLI, CREATE_ADMIN_CLI, ...args], {
+      cwd: path.resolve(__dirname, '..'),
       env: { ...process.env, ...loadTestEnv(), ...extraEnv },
       encoding: 'utf8',
-      shell: true,
     });
 
+  // Per-test timeout: spawns a Node+tsx child process with Argon2id hashing under full-suite CPU load.
   it('creates an active administrator who can be found in the database, and never prints the password', () => {
     const res = run(['--username', 't_first.admin', '--full-name', 'First Admin'], { ADMIN_PASSWORD: 'Boot2026pw' });
     expect(res.status, res.stderr).toBe(0);
@@ -51,8 +56,9 @@ describe('npm run user:create-admin', () => {
       expect(rows[0]).toMatchObject({ role: 'admin', active: true });
       expect(rows[0].password_hash).toMatch(/^\$argon2id\$/);
     });
-  });
+  }, 15_000);
 
+  // Per-test timeout: invokes the CLI three times with Argon2id hashing.
   it('refuses a weak password and a taken username with a non-zero exit', () => {
     const weak = run(['--username', 't_weak'], { ADMIN_PASSWORD: 'short' });
     expect(weak.status).toBe(1);
@@ -61,5 +67,5 @@ describe('npm run user:create-admin', () => {
     const dup = run(['--username', 'T_DUP'], { ADMIN_PASSWORD: 'Boot2026pw' });
     expect(dup.status).toBe(1);
     expect(dup.stderr).toMatch(/already used|taken/i);
-  });
+  }, 15_000);
 });

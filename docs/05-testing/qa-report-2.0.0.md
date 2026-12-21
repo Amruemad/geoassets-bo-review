@@ -118,7 +118,11 @@ Complete on one iPhone (Safari) and one Android phone (Chrome) over office Wi-Fi
   - The 10,000 / 50,000 asset HTTP performance benchmark (§4) was run before commit `5c0482b` (the sweep guard only checks `asset_photo` count once at startup/sweep and does not affect query endpoints).
   - The release `1.2.1 → 2.0.0` database upgrade drill (`geoassets_121_drill`) and pre-T10 backup drill (§2) were run during V2-T10 and not re-run afterwards (no migrations changed after V2-T10).
   - The 40 Playwright screenshots in `docs/02-product-design/screenshots-v2/` were captured during V2-T8 and not re-captured afterwards (no UI changes were made after V2-T9).
-  - `test/create-admin.test.ts:45` hit the default 5 s timeout under full-suite parallel CPU load and was re-run standalone (6/6 passed); its timeout threshold was not modified in this pass.
+  - **Three-run stability check & `create-admin.test.ts` fix (2026-12-21):**
+    - Baseline 3 runs of `@geoassets/web`: **3/3 PASS** (`354/354` in 8.41 s, 7.97 s, 7.67 s).
+    - Baseline 3 runs of `@geoassets/server`: **3/3 PASS** (`522/522` in 117.63 s, 107.79 s, 104.06 s), with `test/create-admin.test.ts` taking 2,869–2,991 ms (spawning `npx tsx` via `shell: true`, causing `DEP0190` and pushing the test past 5,000 ms under full-suite CPU load).
+    - Root-cause fix: updated `test/create-admin.test.ts` to call `process.execPath` directly with `node_modules/tsx/dist/cli.mjs` (removing `npx` and `shell: true`) and added a per-test `15_000` ms timeout with comment on those two CLI-spawning tests only (global timeout unchanged).
+    - Post-fix 3 consecutive runs of `@geoassets/server`: **3/3 PASS** (`522/522` in 99.31 s, 98.54 s, 97.86 s); `create-admin.test.ts` dropped to **877 / 886 / 893 ms** (~3.3× faster, zero `DEP0190` warnings).
 - **What was run against the final code:** `npm run lint`, `npm run build`, `npm test` (`shared`, `server`, `web`, plus `create-admin` standalone rerun), `npm run traceability` (`exit 0`, saved to [traceability-2.0.0.txt](evidence/traceability-2.0.0.txt)), and `git grep` checks across both rewritten user guides.
 - **Three human-only items remain PENDING:**
   1. Visual design review of `docs/02-product-design/screenshots-v2/` — **PENDING**
