@@ -56,7 +56,7 @@ const STATUS_ORDER = ['good', 'maint', 'out'] as const;
 const HIT_RADIUS = 30;
 // Markers closer than this on the screen are drawn on top of each other: a click opens the list of them all.
 const STACK_RADIUS = 12;
-const EASTERN_PROVINCE_VIEW = { center: [49.6, 26.2] as [number, number], zoom: 6 };
+const KINGDOM_VIEW = { center: [45.0, 24.0] as [number, number], zoom: 5 };
 
 // The ArcGIS map for screen 06: the Esri hybrid base map without a key (D-059) and every matching asset in one clustered
 // client-side layer (D-051).
@@ -132,7 +132,7 @@ export const AssetMap = forwardRef<AssetMapHandle, Props>(function AssetMap({ as
       const v = new s.MapView({
         container: host.current,
         map,
-        ...EASTERN_PROVINCE_VIEW,
+        ...KINGDOM_VIEW,
         constraints: { rotationEnabled: false },
         popupEnabled: false,
         ui: { components: [] },

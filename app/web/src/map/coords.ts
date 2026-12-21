@@ -31,10 +31,10 @@ export const parseLng = (raw: string): Parsed => parse(raw, 180, 'msg.longitude_
 // Shown with 6 decimals; Arabic-Indic digits and the Arabic separator only in the Arabic interface.
 export const formatCoordinate = (value: number, lang: Lang): string => toDisplayDigits(value.toFixed(6), lang);
 
-/** Where a new asset's picker starts when the device position is not known: Dammam, at city zoom (the Eastern Province). */
+/** Where a new asset's picker starts when the device position is not known: city zoom fallback (D-079). */
 export const DAMMAM_START = { lat: 26.42, lng: 50.09, zoom: 11 } as const;
 
-/** The picker's first view: the chosen point at street zoom, otherwise Dammam. Centre is [lng, lat]. */
+/** The picker's first view: the chosen point at street zoom, otherwise the city-zoom fallback. Centre is [lng, lat]. */
 export function startView(lat: number | null, lng: number | null): { center: [number, number]; zoom: number } {
   if (lat !== null && lng !== null) return { center: [lng, lat], zoom: 17 };
   return { center: [DAMMAM_START.lng, DAMMAM_START.lat], zoom: DAMMAM_START.zoom };
