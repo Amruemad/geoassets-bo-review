@@ -21,10 +21,15 @@ GeoAssets is a bilingual (Arabic RTL default, English) web app to register field
   - `a1ed12a` Review fix 3: release notes 2.0.0 separated from earlier release history
   - `6366f2e` Review fix 4: `test-cases.md` re-mapped (183 RETIRED, 262 REVIEWED/CHANGED, 30 KEPT, 27 NEW = 319 active / 502 total), `test-plan.md`, `traceability.md`
   - `a98ea42` Review fix 5: `tools/qa/traceability_check.mjs` + `npm run traceability` + `docs/05-testing/evidence/traceability-2.0.0.txt`
-- **Final verification (2026-12-21):**
+  - `b0dbe30` Review fix 6: time log note, QA report limits, final suite, and handoff
+  - `00eed37` Leftover fix 3: `tools/qa/count_test_cases.mjs` (confirmed `183 RETIRED`, `262 REVIEWED/CHANGED`, `30 KEPT`, `27 NEW`, `319 active`, `502 total`, 0 mismatches)
+  - `d825371` Leftover fix 2: `create-admin.test.ts` direct `process.execPath` + `tsx/dist/cli.mjs` (3.3× faster, eliminated `DEP0190`, 3/3 server & 3/3 web runs pass)
+- **Final verification (2026-12-21, after `d825371`):**
   - `npm run lint`: PASS · `npm run build`: PASS
-  - `npm test`: `shared` 15/15 (3 files), `server` 521/522 in parallel run (`create-admin.test.ts:45` 5 s timeout under CPU load; standalone rerun 6/6 passed → 522/522 across 33 files), `web` 354/354 (34 files) — **891/891 passing across 70 files**.
+  - `npm test`: `shared` 15/15 (3 files, 0.43 s), `server` 522/522 (33 files, 98.78 s; `create-admin.test.ts` 889 ms), `web` 354/354 (34 files, 4.58 s) — **70/70 files, 891/891 passing with zero flakes/retries**.
+  - 3x stability runs: `@geoassets/web` 3/3 PASS (`354/354`), `@geoassets/server` 3/3 PASS pre-fix and 3/3 PASS post-fix (`522/522`).
   - `npm run traceability`: **exit 0** (34 approved stories, 0 with 0 active TCs; 4 without literal `US-###` tag in tests mapped explicitly: `US-017`, `US-025`, `US-046`, `US-048`).
+  - `node tools/qa/count_test_cases.mjs`: **exit 0** (`183 RETIRED`, `262 REVIEWED/CHANGED`, `30 KEPT`, `27 NEW`, `319 active`, `502 total`).
   - Pre-T10 backup: `geoassets-20261221-124317` (4.7M, drill PASS); 1.2.1 upgrade drill (`geoassets_121_drill`) PASS; perf run 10,000 assets PASS (+ 50,000 info).
   - Package: `dist/geoassets-2.0.0.zip` rebuilt from HEAD via `git archive`.
 

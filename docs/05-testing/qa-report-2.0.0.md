@@ -18,17 +18,17 @@
 | `@geoassets/web` | 34 / 34 | 354 / 354 | 5.23 s | PASS |
 | **Total** | **69 / 69** | **888 / 888** | — | **PASS** |
 
-### Full Test Suite #2 (Release 2.0.0 Final — after sweep guard & review fixes, 2026-12-21 12:59–13:05)
+### Full Test Suite #2 (Release 2.0.0 Final — after `create-admin` fix, 2026-12-21 13:56–13:59)
 - `npm run lint`: **PASS** (0 errors, 0 warnings)
 - `npm run build` (`shared`, `server`, `web`): **PASS**
 | Workspace | Test Files | Tests | Duration | Status |
 |---|---:|---:|---:|---|
-| `@geoassets/shared@2.0.0` | 3 / 3 | 15 / 15 | 1.21 s | PASS |
-| `@geoassets/server@2.0.0` | 32 / 33 (33 / 33 incl. rerun) | 521 / 522 (522 / 522 incl. rerun) | 130.66 s | PASS* |
-| `@geoassets/web@2.0.0` | 34 / 34 | 354 / 354 | 21.78 s | PASS |
-| **Total** | **70 / 70** | **891 / 891** | — | **PASS\*** |
+| `@geoassets/shared@2.0.0` | 3 / 3 | 15 / 15 | 0.43 s | PASS |
+| `@geoassets/server@2.0.0` | 33 / 33 | 522 / 522 | 98.78 s | PASS |
+| `@geoassets/web@2.0.0` | 34 / 34 | 354 / 354 | 4.58 s | PASS |
+| **Total** | **70 / 70** | **891 / 891** | — | **PASS** |
 
-*\*In the parallel full server run, `test/create-admin.test.ts:45` (spawns `npx tsx` + Argon2 hashing) hit Vitest's default 5,000 ms timeout under CPU contention. Re-run standalone immediately afterwards: **6/6 passed** in 4.13 s. The same timeout also appeared once during the Item 1 server run and passed on immediate rerun. Pre-existing non-blocking notice: Fastify 5.6 emits `[FSTDEP023] FastifyDeprecation: disableRequestLogging` warning in server test output.*
+*(Pre-existing non-blocking notice: Fastify 5.6 emits `[FSTDEP023] FastifyDeprecation: disableRequestLogging` warning in server test output.)*
 
 ---
 
