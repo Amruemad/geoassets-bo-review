@@ -22,3 +22,4 @@ Note: start and end are the clock times of the first and last command of the ste
 | 2026-12-20 | V2-T2 Lead review: deleted-file list, grep, targeted tests | Lead (Sonnet 5.5) | 16:47 | 16:50 | ~3 min | ~1 min | ~1 min | n/a | n/a | 0 |
 
 | 2026-12-21 | V2-T3 country boundary | Developer agent (Sonnet) | 09:49 | 10:06 | ~17 min | ~17 min | included (full server + web suites) | n/a | 235,953 subagent tokens, 81 tool calls | 1 test coordinate fixed |
+| 2026-12-21 | V2-T4 history/deleted removal and logging (TASK-034-T4) | FDE (Antigravity) | 10:30 | 10:37 | ~7 min | ~5 min | ~2 min (lint, build, targeted tests) | n/a | n/a | 1 test assertion fixed (anon /api/assets/deleted -> 401) |

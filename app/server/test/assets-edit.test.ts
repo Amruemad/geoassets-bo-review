@@ -35,15 +35,13 @@ const edit = (a: { name: string; category: { id: number }; status: string; versi
 });
 
 describe('edit an asset (US-014)', () => {
-  it('AC1 a status change shows who and when, bumps the version and writes the old and new value', async () => {
+  it('AC1 a status change shows who and when and bumps the version', async () => {
     const a = await create();
     const r = await put(w.c.admin2, a.id, { status: 'maint', category_id: a.category.id, version: a.version });
     expect(r.status).toBe(200);
     expect(r.body.asset).toMatchObject({ status: 'maint', version: 2, updated_by: { full_name: 'Admin Two' } });
     expect(r.body.asset.updated_at).not.toBeNull();
-    const h = await historyOf(a.id);
-    expect(h).toHaveLength(2);
-    expect(h[1]).toMatchObject({ action: 'edit', user_id: String(w.admin2.id), changes: { status: { old: 'good', new: 'maint' } } });
+    expect(await historyOf(a.id)).toHaveLength(0);
   });
 
   it('a partial body keeps the fields that were not sent', async () => {
@@ -75,9 +73,7 @@ describe('edit an asset (US-014)', () => {
     expect(r.body.nearby.map((n: { asset_no: string }) => n.asset_no)).toEqual([near.asset_no]);
     const again = await put(w.c.admin2, other.id, { category_id: w.lights, status: 'good', latitude: PT.n03.lat, longitude: PT.n03.lng, version: 1, confirm_nearby: true });
     expect(again.status).toBe(200);
-    const h = await historyOf(other.id);
-    expect(h[0]!.nearby_confirmed).toEqual([near.asset_no]);
-    expect(h[0]!.changes.latitude).toEqual({ old: PT.n30.lat, new: PT.n03.lat });
+    expect(again.body.asset.latitude).toBe(PT.n03.lat);
   });
 
   it('AC5 changing the category next to an asset warns; changing only the status does not check', async () => {
@@ -95,7 +91,6 @@ describe('edit an asset (US-014)', () => {
     const r = await put(w.c.admin2, a.id, edit(a, { keep_photos: '' }));
     expect(r.status).toBe(422);
     expect(r.body.code).toBe('msg.photo_required');
-    expect(await historyOf(a.id)).toHaveLength(1);
   });
 
   it('AC7 an imported asset without a photo needs one even for a status change (D-034)', async () => {
@@ -158,16 +153,8 @@ describe('edit an asset (US-014)', () => {
   });
 });
 
-describe('history of an edit (US-042)', () => {
-  it('AC2 one entry lists every changed field, old and new', async () => {
-    const a = await create(w.c.admin2, { name: 'Tree 1', category_id: w.trees });
-    await put(w.c.admin2, a.id, edit(a, { name: 'Tree 01', status: 'out' }));
-    const h = (await historyOf(a.id))[1]!;
-    expect(h.changes).toMatchObject({ name: { old: 'Tree 1', new: 'Tree 01' }, status: { old: 'good', new: 'out' } });
-    expect(Object.keys(h.changes).sort()).toEqual(['name', 'status']);
-  });
-
-  it('AC3 adding one photo and removing another records both', async () => {
+describe('photo replacement and no-op edits (V2-T4)', () => {
+  it('AC3 adding one photo and removing another replaces the file on disk', async () => {
     const a = await create(w.c.admin2, { photos: 2 });
     const [first, second] = a.photos;
     const r = await put(w.c.admin2, a.id, edit(a, { keep_photos: String(first.id) }), [await jpeg()]);
@@ -175,15 +162,12 @@ describe('history of an edit (US-042)', () => {
     expect(r.body.asset.photos).toHaveLength(2);
     expect(r.body.asset.photos.map((p: { id: number }) => p.id)).toContain(first.id);
     expect(r.body.asset.photos.map((p: { id: number }) => p.id)).not.toContain(second.id);
-    const h = (await historyOf(a.id))[1]!;
-    expect(h.changes.photos_added).toHaveLength(1);
-    expect(h.changes.photos_removed).toHaveLength(1);
     // the removed file is gone from disk, the kept one is still there
     expect(existsSync(path.join(process.env.PHOTO_DIR!, second.url.split('/').pop()))).toBe(false);
     expect(existsSync(path.join(process.env.PHOTO_DIR!, first.url.split('/').pop()))).toBe(true);
   });
 
-  it('AC4 a save with no change writes no entry and keeps the version and the last editor', async () => {
+  it('AC4 a save with no change keeps the version and the last editor', async () => {
     const a = await create();
     const before = await historyCount();
     const r = await put(w.c.admin2, a.id, edit(a));

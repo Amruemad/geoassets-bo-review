@@ -6,6 +6,7 @@ import type { Lang } from './messages';
 import type { Limits } from '../config';
 import { toId } from './db';
 import { AppError } from './errors';
+import { logSecurityEvent } from './securityLog';
 
 export const COOKIE_NAME = 'ga_sid';
 
@@ -100,6 +101,10 @@ export function createGuards(sessions: SessionStore): Guards {
     const found = sid ? await sessions.touch(sid) : null;
     if (!found) {
       if (sid) clearSessionCookie(req, reply);
+      logSecurityEvent(req.log, 'unauthorized', {
+        method: req.method,
+        path: req.url.split('?')[0] ?? req.url,
+      });
       throw new AppError(401, 'msg.unauthorized');
     }
     req.user = found.user;
@@ -108,7 +113,15 @@ export function createGuards(sessions: SessionStore): Guards {
   const requireRole = (...roles: Role[]): onRequestAsyncHookHandler =>
     async function (this: unknown, req, reply) {
       await requireSession.call(this as never, req, reply);
-      if (!roles.includes(req.user!.role)) throw new AppError(403, 'msg.forbidden');
+      if (!roles.includes(req.user!.role)) {
+        logSecurityEvent(req.log, 'forbidden', {
+          method: req.method,
+          path: req.url.split('?')[0] ?? req.url,
+          userId: req.user!.id,
+          role: req.user!.role,
+        });
+        throw new AppError(403, 'msg.forbidden');
+      }
     };
   return { requireSession, requireRole };
 }

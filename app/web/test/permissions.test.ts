@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { canAccess, knownRoute, navFor } from '../src/permissions';
 
 // docs: role-permissions skill, permission matrix. The server is the authority; this only hides and guards in the UI.
-const ADMIN_ONLY = ['/assets/new', '/assets/GA-000001/edit', '/categories', '/dashboard', '/users', '/users/new', '/users/12', '/deleted', '/assets/GA-000001/history'];
+const ADMIN_ONLY = ['/assets/new', '/assets/GA-000001/edit', '/categories', '/dashboard', '/users', '/users/new', '/users/12'];
 const EVERYONE = ['/map', '/assets', '/assets/GA-000001', '/forbidden'];
 
 describe('canAccess (permission matrix)', () => {
@@ -32,7 +32,7 @@ describe('navFor (the menu shows only what the role may use, US-001 AC1)', () =>
   });
 
   it('admin: everything', () => {
-    expect(keys('admin')).toEqual(['/map', '/assets', '/categories', '/dashboard', '/users', '/deleted']);
+    expect(keys('admin')).toEqual(['/map', '/assets', '/categories', '/dashboard', '/users']);
   });
 
   it('has no import entry and no import page for any role (V2-T2)', () => {
@@ -42,7 +42,7 @@ describe('navFor (the menu shows only what the role may use, US-001 AC1)', () =>
   });
 
   it('puts everything except Map and Assets in the phone More panel', () => {
-    expect(navFor('admin').filter((i) => i.more).map((i) => i.path)).toEqual(['/categories', '/dashboard', '/users', '/deleted']);
+    expect(navFor('admin').filter((i) => i.more).map((i) => i.path)).toEqual(['/categories', '/dashboard', '/users']);
   });
 });
 

@@ -62,7 +62,6 @@ const rows: Row[] = [
   { route: 'GET /api/assets', allowed: both, make: async () => json('GET', '/api/assets') },
   { route: 'GET /api/assets/map', allowed: both, make: async () => json('GET', '/api/assets/map') },
   { route: 'GET /api/assets/:id', allowed: both, make: async () => json('GET', `/api/assets/${(await newAsset()).id}`) },
-  { route: 'GET /api/assets/deleted', allowed: adminOnly, make: async () => json('GET', '/api/assets/deleted') },
   { route: 'POST /api/assets', allowed: adminOnly, make: async () => async (app, cookie) =>
       sendAsset(app, 'POST', '/api/assets', cookie, { name: 'Matrix asset', category_id: w.lights, status: 'good', point: PT.inB }, [await jpeg()]) },
   { route: 'PUT /api/assets/:id', allowed: adminOnly, make: async () => {
@@ -70,11 +69,6 @@ const rows: Row[] = [
       return (app, cookie) => sendAsset(app, 'PUT', `/api/assets/${a.id}`, cookie, { name: 'Renamed', category_id: w.lights, status: 'good', version: 1 });
     } },
   { route: 'DELETE /api/assets/:id', allowed: adminOnly, make: async () => json('DELETE', `/api/assets/${(await newAsset()).id}`) },
-  { route: 'POST /api/assets/:id/restore', allowed: adminOnly, make: async () => {
-      const a = await seedAsset(w.admin.id, { category_id: w.lights, point: PT.p, deleted: true });
-      return json('POST', `/api/assets/${a.id}/restore`);
-    } },
-  { route: 'GET /api/assets/:id/history', allowed: adminOnly, make: async () => json('GET', `/api/assets/${(await newAsset()).id}/history`) },
   { route: 'GET /api/photos/:file', allowed: both, make: async () => {
       const a = await newAsset();
       const { rows: p } = await owner.query<{ file_name: string }>('SELECT file_name FROM asset_photo WHERE asset_id = $1', [a.id]);

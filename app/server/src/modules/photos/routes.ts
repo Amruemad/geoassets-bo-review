@@ -9,7 +9,7 @@ interface Deps {
   guards: Guards;
 }
 
-// GET /api/photos/:file (US-012 AC9, US-015 AC5): needs a session; photos of a deleted asset are 404 for everyone but admins.
+// GET /api/photos/:file (US-012 AC9): needs a session; photos of a deleted asset are 404 for everyone.
 export function registerPhotos(app: FastifyInstance, { pool, guards }: Deps): void {
   app.get<{ Params: { file: string } }>('/api/photos/:file', { onRequest: guards.requireSession }, async (req, reply) => {
     const file = req.params.file;
@@ -18,7 +18,7 @@ export function registerPhotos(app: FastifyInstance, { pool, guards }: Deps): vo
       'SELECT a.deleted_at IS NOT NULL AS deleted FROM asset_photo p JOIN asset a ON a.id = p.asset_id WHERE p.file_name = $1',
       [file],
     );
-    if (rows.length === 0 || (rows[0]!.deleted && req.user!.role !== 'admin')) throw new AppError(404, 'msg.not_found');
+    if (rows.length === 0 || rows[0]!.deleted) throw new AppError(404, 'msg.not_found');
     const data = await readPhotoFile(file);
     if (!data) throw new AppError(404, 'msg.not_found');
     return reply

@@ -10,7 +10,7 @@ interface Target {
   name: string;
 }
 
-// The summary line of both dialogs: number and name, the same on 04 and 11 (TF-09).
+// The summary line of the delete dialog: number and name.
 function Summary({ asset }: { asset: Target }) {
   const { digits } = useT();
   return (
@@ -27,7 +27,7 @@ interface ActionProps {
 }
 
 // Confirmations (D-084): the actions are buttons, Cancel is the one that has the focus, and the server decides.
-function useAction(path: string, method: 'DELETE' | 'POST', onDone: () => void) {
+function useAction(path: string, method: 'DELETE', onDone: () => void) {
   const { errorText } = useT();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -71,43 +71,6 @@ export function DeleteDialog({ asset, onDone, onCancel }: ActionProps) {
       <div className="db">
         <Summary asset={asset} />
         <p>{t('asset.delete_body')}</p>
-        {error && (
-          <div className="ban e" role="alert" data-test="dialog-error">
-            <Icon name="ph-warning-circle" />
-            <p>{error}</p>
-          </div>
-        )}
-      </div>
-    </Dialog>
-  );
-}
-
-export function RestoreDialog({ asset, onDone, onCancel }: ActionProps) {
-  const { t } = useT();
-  const { busy, error, run } = useAction(`/api/assets/${asset.id}/restore`, 'POST', onDone);
-  return (
-    <Dialog
-      title={t('asset.restore_title')}
-      titleId="rh"
-      testId="restore-dialog"
-      role="alertdialog"
-      closable={false}
-      onClose={onCancel}
-      footer={
-        <>
-          <button type="button" className="btn pri" data-test="confirm" disabled={busy} aria-busy={busy || undefined} onClick={() => void run()}>
-            <Icon name="ph-arrow-counter-clockwise" />
-            <span>{t('action.restore')}</span>
-          </button>
-          <button type="button" className="btn sec" autoFocus data-test="cancel" onClick={onCancel}>
-            <span>{t('action.cancel')}</span>
-          </button>
-        </>
-      }
-    >
-      <div className="db">
-        <Summary asset={asset} />
-        <p>{t('asset.restore_body')}</p>
         {error && (
           <div className="ban e" role="alert" data-test="dialog-error">
             <Icon name="ph-warning-circle" />

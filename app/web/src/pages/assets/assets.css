@@ -1,4 +1,4 @@
-/* Asset pages (TASK-011): list 03, details 04, deleted 11, history 12. Taken from the approved designs.
+/* Asset pages (TASK-011, v2): list 03, details 04. Taken from the approved designs.
    Tokens only (tokens.css); logical properties only (bilingual-rtl). The shell already pads the page by 16 px,
    so blocks here have no side padding of their own on a phone. */
 
@@ -141,57 +141,8 @@
   .ad.has-acts { padding-block-end: 0; }
 }
 
-/* ===== 11 deleted assets ===== */
-.dl { max-width: 1120px; margin-inline: auto; }
-.dl-top { display: grid; gap: 8px; margin-block-end: 16px; }
-.dl-top .sbox { max-width: 480px; }
-.dl-rows { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
-.dl-row { display: grid; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); }
-.dl-row .grow { min-width: 0; display: grid; gap: 4px; }
-.dl-row b { font-weight: 600; overflow-wrap: anywhere; }
-.dl-row b a { color: inherit; text-decoration: none; }
-.dl-row .meta { margin: 0; color: var(--text-2); font-size: .85em; gap: 0 16px; }
-.dl-row .del { display: flex; gap: 8px; align-items: flex-start; color: var(--text-2); font-size: .85em; }
-.dl-row .del .ph { width: 20px; height: 20px; }
-.dl-row .acts { margin-block-start: 4px; }
-.rest { min-height: 44px; }
-
-/* ===== 12 change history ===== */
-.hs { max-width: 1120px; margin-inline: auto; }
-.hs .sub { margin: 0 0 16px; color: var(--text-2); font-size: .85em; }
-.log { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.ent { padding: 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); display: grid; gap: 16px; }
-.eh { display: flex; align-items: flex-start; gap: 16px; }
-.eh .tile { width: 40px; height: 40px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; color: var(--text-accent); flex: none; }
-.eh .tile.dl { background: var(--e-bg); color: var(--e-ink); }
-.eh b { display: block; font-weight: 600; }
-.eh small { display: block; color: var(--text-2); font-size: .85em; }
-.chg { list-style: none; margin: 0; padding: 16px 0 0; border-block-start: 1px solid var(--line); display: grid; gap: 16px; }
-.chh { display: none; gap: 16px; color: var(--text-2); font-size: .85em; font-weight: 600; }
-.fr { display: grid; gap: 8px; }
-.fr .f { color: var(--text-2); font-size: .85em; font-weight: 600; }
-.pair { display: grid; gap: 8px; }
-.cell { display: grid; gap: 0; padding: 8px 16px; border-radius: 12px; background: var(--surface-2); overflow-wrap: anywhere; }
-.cell .cl { color: var(--text-2); font-size: .85em; font-weight: 600; }
-.cell.old .v { text-decoration: line-through; text-decoration-color: var(--line-strong); color: var(--text-2); }
-.cell.new { background: var(--sel-soft); border: 1px solid var(--line-strong); }
-.cell.new .v { font-weight: 600; }
-.tag2 { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; }
-.tag2 .ph { width: 20px; height: 20px; }
-.warn { display: flex; gap: 8px; align-items: flex-start; background: var(--w-bg); color: var(--w-ink); border-radius: 12px; padding: 8px 16px; font-size: .85em; }
-.warn .ph { width: 20px; height: 20px; margin-block-start: 2px; }
+/* The shell limits the page to 1040 px; the list and details use the wider area of the designs. */
 @media (min-width: 1024px) {
-  .chh, .fr.d3 { grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr); }
-  .chh.on { display: grid; }
-  .fr.d3 { align-items: start; gap: 16px; }
-  .fr.d3 .pair { display: contents; }
-  .fr.d3 .cl { display: none; }
-  .fr.d3 .cell { padding-block: 8px; }
-  .fr.one { grid-template-columns: 200px minmax(0, 1fr); gap: 16px; }
-}
-
-/* The shell limits the page to 1040 px; the list, details and history use the wider area of the designs. */
-@media (min-width: 1024px) {
-  .main:has(> .al-wrap, > .ad, > .hs, > .dl) { max-width: none; }
+  .main:has(> .al-wrap, > .ad) { max-width: none; }
   .main:has(> .al-wrap) { padding-inline: 32px; }
 }

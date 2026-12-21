@@ -7,7 +7,7 @@
 | Branch | `release/2.0.0` (checked out; do **not** commit, push or switch branches; the Lead commits) |
 | Depends on | V2-T3 (done and committed) |
 | Specification | `docs/03-engineering/v2/task-specifications-v2.md` section V2-T4; `project-specification.md` sections 4 and 7 (technical and security logging); `feature-design-v2.md` F2 (logging not in F2; see section 7); skills `role-permissions`, `test-driven-development` |
-| Status | OPEN |
+| Status | AI REVIEWED – ACCEPTED 2026-12-21 (not an approval) |
 | Time | Record start and end clock times (`date`) in your handoff |
 
 ## Goal
@@ -28,9 +28,12 @@ Remove the change history and the deleted-assets view (code only; the table `ass
 - Never print or commit a secret. No unrelated behaviour change.
 
 ## Acceptance checklist (the Lead reviews against this)
-- [ ] `grep -ri "recordHistory\|listDeleted\|asset_history\|/history\|restore" app/server/src app/web/src` shows nothing except the migration directory and (if any) a documented comment
-- [ ] Routes history, deleted, restore return 404; details of a deleted asset 404 for administrator and viewer (tests)
-- [ ] Logging test passes: events present, no secret in the output
-- [ ] Key parity passes; no dead nav item or link
-- [ ] Lint, build, targeted tests pass; counts given
-- [ ] Handoff `docs/handoffs/HO-029-developer-to-lead.md`, status SUBMITTED, with times, files changed, deleted tests, open questions
+- [x] `grep -ri "recordHistory\|listDeleted\|asset_history\|/history\|restore" app/server/src app/web/src` shows nothing except the migration directory and (if any) a documented comment
+- [x] Routes history, deleted, restore return 404; details of a deleted asset 404 for administrator and viewer (tests)
+- [x] Logging test passes: events present, no secret in the output
+- [x] Key parity passes; no dead nav item or link
+- [x] Lint, build, targeted tests pass; counts given
+- [x] Handoff `docs/handoffs/HO-029-developer-to-lead.md`, status SUBMITTED, with times, files changed, deleted tests, open questions
+
+## Review notes
+Lead, 2026-12-21: **AI REVIEWED – ACCEPTED (not an approval).** Lint and build clean; acceptance grep returned 0 hits in `server/src` and `web/src`; server targeted tests 242/242 (`logging`, `no-secrets-in-logs`, `permission-matrix`, `assets-access`, `assets-create`, `assets-edit`, `auth`, `lockout`, `users`); web targeted tests 46/46 (`assetDetails`, `guard`, `permissions`, `i18n`). Anonymous `GET /api/assets/deleted` hits `GET /api/assets/:id` auth guard and returns 401 (no route leak); signed-in users get 404 on all three removed routes and on deleted asset details/photos. `asset_history` table stays until V2-T10. Rework: 1 test assertion adjusted for anonymous `/api/assets/deleted` 401.

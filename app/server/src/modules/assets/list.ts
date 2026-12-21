@@ -58,11 +58,11 @@ export function parsePage(query: Record<string, unknown>): number {
 
 const escapeLike = (s: string) => s.replace(/[\\%_]/g, (c) => `\\${c}`);
 
-// WHERE clause on table alias "a". `deleted` picks the deleted-assets view (admin) instead of the live assets.
-export function buildWhere(f: Filters, deleted: boolean): { sql: string; params: unknown[] } {
+// WHERE clause on table alias "a". Only active (non-deleted) assets are listed.
+export function buildWhere(f: Filters): { sql: string; params: unknown[] } {
   const params: unknown[] = [];
   const add = (v: unknown) => `$${params.push(v)}`;
-  const where = [deleted ? 'a.deleted_at IS NOT NULL' : 'a.deleted_at IS NULL'];
+  const where = ['a.deleted_at IS NULL'];
   if (f.q !== null) {
     // Number or name, with Arabic spelling and digits normalised on both sides (US-019, D-045). Notes are not searched.
     const p = add(`%${escapeLike(normalizeArabic(f.q).toLowerCase())}%`);
@@ -79,7 +79,7 @@ export function buildWhere(f: Filters, deleted: boolean): { sql: string; params:
 const category = (r: { cat_id: string; cat_ar: string; cat_en: string }) => ({ id: Number(r.cat_id), name_ar: r.cat_ar, name_en: r.cat_en });
 
 export async function listAssets(db: Db, f: Filters, page: number) {
-  const w = buildWhere(f, false);
+  const w = buildWhere(f);
   const total = await db.query<{ n: string }>(`SELECT count(*) AS n FROM asset a WHERE ${w.sql}`, w.params);
   const { rows } = await db.query(
     `SELECT a.id, a.asset_no, a.name, a.status, a.registered_at, ST_Y(a.location) AS latitude, ST_X(a.location) AS longitude,
@@ -102,35 +102,11 @@ export async function listAssets(db: Db, f: Filters, page: number) {
   };
 }
 
-// Deleted assets (US-044): search by number or name only.
-export async function listDeleted(db: Db, q: string | null, page: number) {
-  const w = buildWhere({ q, categories: [], statuses: [], from: null, to: null }, true);
-  const total = await db.query<{ n: string }>(`SELECT count(*) AS n FROM asset a WHERE ${w.sql}`, w.params);
-  const { rows } = await db.query(
-    `SELECT a.id, a.asset_no, a.name, a.status, a.deleted_at,
-            c.id AS cat_id, c.name_ar AS cat_ar, c.name_en AS cat_en, u.id AS del_id, u.full_name AS del_name
-       FROM asset a JOIN category c ON c.id = a.category_id JOIN app_user u ON u.id = a.deleted_by
-      WHERE ${w.sql}
-      ORDER BY a.deleted_at DESC, a.id DESC
-      LIMIT ${PAGE_SIZE} OFFSET ${(page - 1) * PAGE_SIZE}`,
-    w.params,
-  );
-  return {
-    assets: rows.map((r) => ({
-      id: Number(r.id), asset_no: r.asset_no, name: r.name, category: category(r), status: r.status,
-      deleted_at: r.deleted_at, deleted_by: { id: Number(r.del_id), full_name: r.del_name },
-    })),
-    total: Number(total.rows[0]!.n),
-    page,
-    page_size: PAGE_SIZE,
-  };
-}
-
 export const MAP_COLUMNS = ['id', 'asset_no', 'name', 'category_id', 'status', 'longitude', 'latitude'] as const;
 
 // Every matching asset for the map, as one compact table: a column list and one array per asset (D-051).
 export async function mapAssets(db: Db, f: Filters) {
-  const w = buildWhere(f, false);
+  const w = buildWhere(f);
   const { rows } = await db.query({
     text: `SELECT a.id::int4, a.asset_no, a.name, a.category_id::int4, a.status, ST_X(a.location), ST_Y(a.location)
              FROM asset a WHERE ${w.sql} ORDER BY a.id`,

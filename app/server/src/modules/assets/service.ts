@@ -3,7 +3,6 @@ import { inTransaction } from '../../core/db';
 import { AppError, validationError, type FieldError } from '../../core/errors';
 import type { Lang } from '../../core/messages';
 import type { SessionUser } from '../../core/session';
-import { recordHistory, type Changes } from '../history/write';
 import { processPhoto, type ProcessedPhoto } from '../photos/process';
 import { removePhotoFiles, savePhotoFile } from '../photos/store';
 import type { WriteForm } from './form';
@@ -85,22 +84,7 @@ export async function createAsset(pool: pg.Pool, user: SessionUser, lang: Lang, 
       );
       const id = Number(ins.rows[0]!.id);
       const assetNo = ins.rows[0]!.asset_no;
-      const files = await storePhotos(db, id, photos, [], written);
-      await recordHistory(db, {
-        assetId: id,
-        userId: user.id,
-        action: 'create',
-        changes: {
-          name: { old: null, new: v.name },
-          category_id: { old: null, new: v.category_id },
-          status: { old: null, new: v.status },
-          notes: { old: null, new: v.notes },
-          latitude: { old: null, new: v.lat },
-          longitude: { old: null, new: v.lng },
-          photos_added: files,
-        },
-        nearbyConfirmed: nearby.map((n) => n.asset_no),
-      });
+      await storePhotos(db, id, photos, [], written);
       return { kind: 'done', id, assetNo, nearby } as const;
     } catch (err) {
       await removePhotoFiles(written);
@@ -142,9 +126,9 @@ export async function updateAsset(pool: pg.Pool, user: SessionUser, lang: Lang, 
     const removed = existing.filter((p) => !kept.includes(p));
     const photos = await checkPhotos(form, kept.length);
 
-    const changes: Changes = {};
+    const changedFields = new Set<string>();
     const diff = (field: string, from: unknown, to: unknown) => {
-      if (from !== to) changes[field] = { old: from, new: to };
+      if (from !== to) changedFields.add(field);
     };
     diff('name', cur.name, v.name);
     diff('category_id', cur.category_id, v.category_id);
@@ -152,8 +136,8 @@ export async function updateAsset(pool: pg.Pool, user: SessionUser, lang: Lang, 
     diff('notes', cur.notes, v.notes);
     diff('latitude', cur.lat, v.lat);
     diff('longitude', cur.lng, v.lng);
-    const moved = 'latitude' in changes || 'longitude' in changes;
-    const categoryChanged = 'category_id' in changes;
+    const moved = changedFields.has('latitude') || changedFields.has('longitude');
+    const categoryChanged = changedFields.has('category_id');
 
     // Nearby runs only when the place or the category changed (US-014 AC3, AC5), and never counts the asset itself.
     let nearby: NearbyAsset[] = [];
@@ -162,7 +146,7 @@ export async function updateAsset(pool: pg.Pool, user: SessionUser, lang: Lang, 
       if (nearby.length > 0 && !input.confirmNearby) return { kind: 'nearby', nearby } as const;
     }
 
-    if (Object.keys(changes).length === 0 && photos.length === 0 && removed.length === 0) return { kind: 'done', id: cur.id, changed: false } as const;
+    if (changedFields.size === 0 && photos.length === 0 && removed.length === 0) return { kind: 'done', id: cur.id, changed: false } as const;
 
     try {
       const updated = await db.query(
@@ -174,17 +158,8 @@ export async function updateAsset(pool: pg.Pool, user: SessionUser, lang: Lang, 
       if (updated.rowCount !== 1) throw new AppError(409, 'msg.edit_conflict');
       if (removed.length > 0) {
         await db.query('DELETE FROM asset_photo WHERE id = ANY($1::bigint[])', [removed.map((p) => p.id)]);
-        changes.photos_removed = removed.map((p) => p.file_name);
       }
-      const added = await storePhotos(db, cur.id, photos, kept.map((p) => p.position), written);
-      if (added.length > 0) changes.photos_added = added;
-      await recordHistory(db, {
-        assetId: cur.id,
-        userId: user.id,
-        action: 'edit',
-        changes,
-        nearbyConfirmed: nearby.map((n) => n.asset_no),
-      });
+      await storePhotos(db, cur.id, photos, kept.map((p) => p.position), written);
       removedFiles = removed.map((p) => p.file_name);
       return { kind: 'done', id: cur.id, changed: true } as const;
     } catch (err) {
@@ -197,23 +172,17 @@ export async function updateAsset(pool: pg.Pool, user: SessionUser, lang: Lang, 
   return { kind: 'saved', asset: (await loadAssetView(pool, { column: 'a.id', value: outcome.id }, user))!, changed: outcome.changed };
 }
 
-// Soft delete (US-015) and restore (US-045): admin only (checked by the route). The record, photos and history stay.
-export async function setDeleted(pool: pg.Pool, user: SessionUser, rawRef: string, deleted: boolean): Promise<AssetView> {
+// Soft delete (US-015): admin only (checked by the route). The record and photos stay in the database.
+export async function deleteAsset(pool: pg.Pool, user: SessionUser, rawRef: string): Promise<AssetView> {
   const ref = parseRef(rawRef);
   const id = await inTransaction(pool, async (db) => {
     const found = await db.query<{ id: string }>(
-      `SELECT a.id FROM asset a WHERE ${ref.column} = $1 AND (a.deleted_at IS NOT NULL) = $2::boolean FOR UPDATE`,
-      [ref.value, !deleted],
+      `SELECT a.id FROM asset a WHERE ${ref.column} = $1 AND a.deleted_at IS NULL FOR UPDATE`,
+      [ref.value],
     );
     if (!found.rows[0]) throw new AppError(404, 'msg.not_found');
     const assetId = Number(found.rows[0].id);
-    await db.query(
-      deleted
-        ? 'UPDATE asset SET deleted_at = now(), deleted_by = $2 WHERE id = $1'
-        : 'UPDATE asset SET deleted_at = NULL, deleted_by = NULL WHERE id = $1',
-      deleted ? [assetId, user.id] : [assetId],
-    );
-    await recordHistory(db, { assetId, userId: user.id, action: deleted ? 'delete' : 'restore' });
+    await db.query('UPDATE asset SET deleted_at = now(), deleted_by = $2 WHERE id = $1', [assetId, user.id]);
     return assetId;
   });
   return (await loadAssetView(pool, { column: 'a.id', value: id }, user))!;

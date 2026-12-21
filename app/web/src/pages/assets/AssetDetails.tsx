@@ -8,15 +8,14 @@ import { Toast } from '../../components/Toast';
 import { useT } from '../../useT';
 import { Coordinates, ErrorBanner, catName, useLoad, type AssetDetails as Asset } from './common';
 import { formatDateTime } from './dates';
-import { DeleteDialog, RestoreDialog } from './dialogs';
+import { DeleteDialog } from './dialogs';
 import type { StatusCode } from './filterStore';
 import { StatusShape } from './StatusShape';
 import './assets.css';
 
-type Dialogs = 'none' | 'delete' | 'restore';
+type Dialogs = 'none' | 'delete';
 
-// Screen 04 (US-023, US-015, US-045, US-039 AC4, US-043). What each role sees is decided by the server's
-// answer (`can_edit`, a deleted asset is 404 for anyone but an admin) and by the role.
+// Screen 04 (US-023, US-015, US-039 AC4). Deleted assets return 404 from the server for everyone.
 export function AssetDetails() {
   const { id = '' } = useParams();
   const { t, lang, digits } = useT();
@@ -74,18 +73,6 @@ export function AssetDetails() {
           <span>{t('action.edit')}</span>
         </Link>
       )}
-      {isAdmin && a.deleted && (
-        <button type="button" className="btn pri" data-test="restore" onClick={() => setDialog('restore')}>
-          <Icon name="ph-arrow-counter-clockwise" />
-          <span>{t('action.restore')}</span>
-        </button>
-      )}
-      {isAdmin && (
-        <Link className="btn sec" to={`/assets/${a.id}/history`} data-test="history">
-          <Icon name="ph-clock-counter-clockwise" />
-          <span>{t('action.history')}</span>
-        </Link>
-      )}
       {isAdmin && !a.deleted && (
         <button type="button" className="btn ad-del" data-test="delete" aria-label={t('action.delete')} onClick={() => setDialog('delete')}>
           <Icon name="ph-trash" />
@@ -108,17 +95,6 @@ export function AssetDetails() {
       </div>
 
       <div className="ad-body">
-        {a.deleted && isAdmin && (
-          <div className="ad-full">
-            <div className="ban i" role="status" data-test="deleted-banner">
-              <Icon name="ph-trash" />
-              <p>
-                <b>{t('asset.deleted')}</b>{' '}
-                {a.deleted_by && a.deleted_at ? `${t('asset.deleted_by_on', { who: a.deleted_by.full_name })} ${formatDateTime(a.deleted_at, lang)}` : ''}
-              </p>
-            </div>
-          </div>
-        )}
 
         <section className="ad-card" aria-label={t('asset.photos')}>
           {a.photos.length > 0 ? (
@@ -220,17 +196,6 @@ export function AssetDetails() {
           asset={a}
           onCancel={() => setDialog('none')}
           onDone={() => navigate('/assets', { replace: true, state: { deleted: true } })}
-        />
-      )}
-      {dialog === 'restore' && (
-        <RestoreDialog
-          asset={a}
-          onCancel={() => setDialog('none')}
-          onDone={() => {
-            setDialog('none');
-            setToast('msg.asset_restored');
-            reload();
-          }}
         />
       )}
       {toast && <Toast text={t(toast)} onDone={() => setToast(null)} />}

@@ -21,18 +21,18 @@ export function registerUsers(app: FastifyInstance, { pool, guards }: Deps): voi
   app.get('/api/users', adminOnly, async () => ({ users: await listUsers(pool) }));
 
   app.post('/api/users', adminOnly, async (req, reply) => {
-    const user = await createUser(pool, req.body);
+    const user = await createUser(pool, req.body, req.log, req.user!.id);
     return reply.code(201).send({ user });
   });
 
   app.put<{ Params: { id: string } }>('/api/users/:id', adminOnly, async (req) => {
     const id = userId(req.params.id);
-    return { user: await updateUser(pool, id, req.body) };
+    return { user: await updateUser(pool, id, req.body, req.log, req.user!.id) };
   });
 
   app.post<{ Params: { id: string } }>('/api/users/:id/password', adminOnly, async (req) => {
     const id = userId(req.params.id);
-    await resetPassword(pool, id, req.body);
+    await resetPassword(pool, id, req.body, req.log, req.user!.id);
     return { ok: true };
   });
 

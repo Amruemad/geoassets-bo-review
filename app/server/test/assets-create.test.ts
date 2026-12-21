@@ -4,7 +4,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { owner } from './helpers';
 import {
-  addCategory, assetCount, endWorld, historyCount, historyOf, jpeg, jpegOfSize, PT, removeGeography, resetWorld,
+  addCategory, assetCount, endWorld, historyOf, jpeg, jpegOfSize, PT, removeGeography, resetWorld,
   seedAsset, sendAsset, setDistance, startWorld, type World,
 } from './assets-helpers';
 
@@ -24,7 +24,7 @@ const post = (cookie: string | undefined, input: Parameters<typeof sendAsset>[4]
 const one = async () => [await jpeg()];
 
 describe('create an asset (US-009)', () => {
-  it('AC1 saves with a GA- number, the creator, today and no last editor, and writes one history entry', async () => {
+  it('AC1 saves with a GA- number, the creator, today and no last editor, and writes no history entry', async () => {
     const res = await post(w.c.admin2, { name: 'عمود ١٢ - شارع العليا', category_id: w.lights, status: 'good', point: PT.p }, await one());
     expect(res.status).toBe(201);
     const a = res.body.asset;
@@ -37,10 +37,7 @@ describe('create an asset (US-009)', () => {
     expect(a.longitude).toBe(50.0888);
     expect(a.photos).toHaveLength(1);
     expect(a.version).toBe(1);
-    const h = await historyOf(a.id);
-    expect(h).toHaveLength(1);
-    expect(h[0]).toMatchObject({ action: 'create', user_id: String(w.admin2.id) });
-    expect(h[0]!.changes.name).toEqual({ old: null, new: 'عمود ١٢ - شارع العليا' });
+    expect(await historyOf(a.id)).toHaveLength(0);
   });
 
   it('AC2 two saves get two different numbers, even at the same moment', async () => {
@@ -104,12 +101,10 @@ describe('create an asset (US-009)', () => {
     expect(r.body.asset.name).toBe(name);
   });
 
-  it('AC10 a Viewer is refused and nothing is saved or written', async () => {
-    const before = await historyCount();
+  it('AC10 a Viewer is refused and nothing is saved', async () => {
     const r = await post(w.c.viewer, { category_id: w.lights, point: PT.p }, await one());
     expect(r.status).toBe(403);
     expect(await assetCount()).toBe(0);
-    expect(await historyCount()).toBe(before);
   });
 });
 
@@ -326,17 +321,15 @@ describe('nearby warning (US-013, D-002, D-032)', () => {
     expect((await post(w.c.admin2, { category_id: w.lights, point: PT.n01 }, await one())).status).toBe(201);
   });
 
-  it('AC7 Save anyway saves and the history names the assets that were listed', async () => {
-    const a = await existing();
+  it('AC7 Save anyway saves even when an asset is nearby', async () => {
+    await existing();
     const r = await post(w.c.admin2, { category_id: w.lights, point: PT.n09, confirm_nearby: true }, await one());
     expect(r.status).toBe(201);
-    const h = await historyOf(r.body.asset.id);
-    expect(h[0]!.nearby_confirmed).toEqual([a.asset_no]);
   });
 
-  it('records nothing when Save anyway is sent but no asset is nearby', async () => {
+  it('saves when Save anyway is sent and no asset is nearby', async () => {
     const r = await post(w.c.admin2, { category_id: w.lights, point: PT.p, confirm_nearby: true }, await one());
-    expect((await historyOf(r.body.asset.id))[0]!.nearby_confirmed).toBeNull();
+    expect(r.status).toBe(201);
   });
 
   it('AC8 lists the 5 nearest of 7, nearest first', async () => {

@@ -10,14 +10,12 @@ const ADMIN: Roles = ['admin'];
 const RULES: { test: RegExp; roles: Roles }[] = [
   { test: /^\/assets\/new$/, roles: ADMIN },
   { test: /^\/assets\/[^/]+\/edit$/, roles: ADMIN },
-  { test: /^\/assets\/[^/]+\/history$/, roles: ADMIN },
   { test: /^\/assets(\/[^/]+)?$/, roles: ALL },
   { test: /^\/map$/, roles: ALL },
   { test: /^\/forbidden$/, roles: ALL },
   { test: /^\/categories$/, roles: ADMIN },
   { test: /^\/dashboard$/, roles: ADMIN },
   { test: /^\/users(\/(new|\d+))?$/, roles: ADMIN },
-  { test: /^\/deleted$/, roles: ADMIN },
 ];
 
 // An address that is in the matrix. Anything else is "not found", not "no permission".
@@ -43,7 +41,6 @@ const NAV: NavItem[] = [
   { path: '/categories', labelKey: 'nav.categories', icon: 'ph-tag', more: true },
   { path: '/dashboard', labelKey: 'dashboard', icon: 'ph-squares-four', more: true },
   { path: '/users', labelKey: 'users', icon: 'ph-users', more: true },
-  { path: '/deleted', labelKey: 'deleted_assets', icon: 'ph-trash', more: true },
 ];
 
 export function navFor(role: Role | undefined): NavItem[] {

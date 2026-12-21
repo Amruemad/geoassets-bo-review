@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { App } from '../src/App';
 import { AuthProvider } from '../src/auth';
-import { ADMIN, VIEWER, installApi, me, renderApp, useLang, type Recorded } from './helpers';
+import { ADMIN, VIEWER, installApi, me, renderApp, useLang } from './helpers';
 
 const ASSET = {
   id: 10, asset_no: 'GA-000010', name: 'Street light A', status: 'good', latitude: 26.4207, longitude: 50.0888,
@@ -87,10 +87,10 @@ describe('asset details (US-023)', () => {
   });
 });
 
-describe('actions by role (US-023 AC3, US-039 AC4, US-043)', () => {
+describe('actions by role (US-023 AC3, US-039 AC4)', () => {
   const buttons = (ids: string[]) => ids.map((id) => screen.queryAllByTestId(id).length > 0);
 
-  it('Viewer has no Edit, History, Delete or Restore, and no action bar', async () => {
+  it('Viewer has no Edit or Delete, and no action bar', async () => {
     installApi({ ...me(VIEWER), ...get({ can_edit: false }) });
     renderApp('/assets/10');
     await waitFor(() => expect(screen.getByTestId('details')).toBeTruthy());
@@ -98,23 +98,15 @@ describe('actions by role (US-023 AC3, US-039 AC4, US-043)', () => {
     expect(screen.queryByTestId('actions')).toBeNull();
   });
 
-  it('Admin has Edit, History and Delete', async () => {
+  it('Admin has Edit and Delete, and no History or Restore', async () => {
     installApi({ ...me(ADMIN), ...get({}) });
     renderApp('/assets/10');
     await waitFor(() => expect(screen.getByTestId('details')).toBeTruthy());
-    expect(buttons(['edit', 'history', 'delete', 'restore'])).toEqual([true, true, true, false]);
-    expect(screen.getAllByTestId('history')[0]!.getAttribute('href')).toBe('/assets/10/history');
-  });
-
-  it('Admin sees a deleted asset with Restore and History, and no Edit or Delete', async () => {
-    installApi({ ...me(ADMIN), ...get({ deleted: true, can_edit: false, deleted_at: '2026-12-10T06:30:00Z', deleted_by: { id: 1, full_name: 'نورة العتيبي' } }) });
-    renderApp('/assets/10');
-    await waitFor(() => expect(screen.getByTestId('deleted-banner')).toBeTruthy());
-    expect(buttons(['edit', 'history', 'delete', 'restore'])).toEqual([false, true, false, true]);
+    expect(buttons(['edit', 'history', 'delete', 'restore'])).toEqual([true, false, true, false]);
   });
 });
 
-describe('delete and restore dialogs (US-015, US-045, D-084)', () => {
+describe('delete dialog (US-015, D-084)', () => {
   it('delete: Cancel has the focus, Cancel changes nothing, and the page shows number and name', async () => {
     const calls = installApi({ ...me(ADMIN), ...get({}) });
     renderApp('/assets/10');
@@ -151,28 +143,6 @@ describe('delete and restore dialogs (US-015, US-045, D-084)', () => {
     fireEvent.click(screen.getAllByTestId('delete')[0]!);
     fireEvent.click(within(screen.getByTestId('delete-dialog')).getByTestId('confirm'));
     await waitFor(() => expect(screen.getByText("You don't have permission to do this.")).toBeTruthy());
-  });
-
-  it('restore: the dialog has the shared text, Cancel is focused, Confirm restores and shows a toast', async () => {
-    let deleted = true;
-    const calls = installApi({
-      ...me(ADMIN),
-      'GET /api/assets/10': () => ({ json: { asset: { ...ASSET, deleted, can_edit: !deleted, deleted_at: '2026-12-10T06:30:00Z', deleted_by: { id: 1, full_name: 'نورة' } } } }),
-      'POST /api/assets/10/restore': () => {
-        deleted = false;
-        return { json: { asset: ASSET } };
-      },
-    });
-    renderApp('/assets/10');
-    await waitFor(() => expect(screen.getByTestId('deleted-banner')).toBeTruthy());
-    fireEvent.click(screen.getAllByTestId('restore')[0]!);
-    const dlg = within(screen.getByTestId('restore-dialog'));
-    expect(document.activeElement).toBe(dlg.getByTestId('cancel'));
-    expect(dlg.getByText('The asset returns to the list and the map with its old number, status and photos.')).toBeTruthy();
-    fireEvent.click(dlg.getByTestId('confirm'));
-    await waitFor(() => expect(screen.getByTestId('toast').textContent).toBe('Asset restored.'));
-    expect(calls.some((c: Recorded) => c.method === 'POST' && c.path === '/api/assets/10/restore')).toBe(true);
-    await waitFor(() => expect(screen.queryByTestId('deleted-banner')).toBeNull());
   });
 
   it('shows the saved toast when the form sends the user here', async () => {

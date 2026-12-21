@@ -28,8 +28,8 @@ async function snapshot() {
   return JSON.stringify([a.rows, p.rows, await historyCount()]);
 }
 
-describe('delete and restore (US-015, US-044, US-045)', () => {
-  it('US-015 AC3/AC4 a delete hides the asset everywhere and keeps the record, photos and history', async () => {
+describe('soft delete and removed history/deleted/restore routes (V2-T4, US-015)', () => {
+  it('US-015 AC3/AC4 a delete hides the asset everywhere and keeps the record and photos without writing history', async () => {
     const a = await create();
     const r = await inject(w.t.app, 'DELETE', `/api/assets/${a.id}`, w.c.admin, undefined);
     expect(r.status).toBe(200);
@@ -37,62 +37,39 @@ describe('delete and restore (US-015, US-044, US-045)', () => {
     const row = await owner.query('SELECT deleted_by, updated_by, updated_at FROM asset WHERE id = $1', [a.id]);
     expect(row.rows[0]).toMatchObject({ deleted_by: String(w.admin.id), updated_by: null, updated_at: null });
     expect((await owner.query('SELECT count(*) AS n FROM asset_photo WHERE asset_id = $1', [a.id])).rows[0].n).toBe('1');
-    expect((await historyOf(a.id)).map((h) => h.action)).toEqual(['create', 'delete']);
+    expect(await historyOf(a.id)).toHaveLength(0);
     expect((await get(w.c.viewer, '/api/assets')).body.total).toBe(0);
     expect((await get(w.c.viewer, '/api/assets/map')).body.total).toBe(0);
     expect((await get(w.c.admin, '/api/assets')).body.total).toBe(0);
   });
 
-  it('US-015 AC5 and US-023 AC4 a viewer gets 404 for the asset and its photos; admins still see them', async () => {
+  it('V2-T4 a deleted asset and its photos return 404 for both viewer and admin', async () => {
     const a = await create();
     await inject(w.t.app, 'DELETE', `/api/assets/${a.id}`, w.c.admin, undefined);
-    for (const c of [w.c.viewer]) {
+    for (const c of [w.c.viewer, w.c.admin]) {
       expect((await get(c, `/api/assets/${a.id}`)).status).toBe(404);
+      expect((await get(c, `/api/assets/${a.asset_no}`)).status).toBe(404);
       expect((await get(c, a.photos[0].url)).status).toBe(404);
     }
-    const adminView = await get(w.c.admin, `/api/assets/${a.asset_no}`);
-    expect(adminView.status).toBe(200);
-    expect(adminView.body.asset).toMatchObject({ deleted: true, can_edit: false });
-    expect(adminView.body.asset.deleted_by.full_name).toBe('Admin One');
-    expect((await get(w.c.admin, a.photos[0].url)).status).toBe(200);
   });
 
-  it('a second delete of the same asset is 404 and writes no second entry', async () => {
+  it('a second delete of the same asset is 404', async () => {
     const a = await create();
     await inject(w.t.app, 'DELETE', `/api/assets/${a.id}`, w.c.admin, undefined);
     expect((await inject(w.t.app, 'DELETE', `/api/assets/${a.id}`, w.c.admin, undefined)).status).toBe(404);
-    expect(await historyOf(a.id)).toHaveLength(2);
   });
 
-  it('US-044 lists deleted assets with who and when, and finds one by number', async () => {
-    const one = await create();
-    const two = await create(PT.inB);
-    for (const x of [one, two]) await inject(w.t.app, 'DELETE', `/api/assets/${x.id}`, w.c.admin, undefined);
-    const all = await get(w.c.admin, '/api/assets/deleted');
-    expect(all.body.total).toBe(2);
-    expect(all.body.assets[0]).toMatchObject({ deleted_by: { full_name: 'Admin One' }, category: { name_en: 'Street lights' } });
-    expect(all.body.assets[0].deleted_at).toBeTruthy();
-    const found = await get(w.c.admin, `/api/assets/deleted?q=${two.asset_no}`);
-    expect(found.body.assets.map((a: { asset_no: string }) => a.asset_no)).toEqual([two.asset_no]);
-    expect((await get(w.c.admin, '/api/assets/deleted?q=zzz')).body.total).toBe(0);
-  });
-
-  it('US-045 restore brings back the same asset with its data and a history entry, without a nearby check', async () => {
+  it('V2-T4 removed routes /deleted, /restore, and /history return 404 for signed-in users (and /deleted hits GET /api/assets/:id auth guard for anon)', async () => {
     const a = await create();
-    await inject(w.t.app, 'DELETE', `/api/assets/${a.id}`, w.c.admin, undefined);
-    const twin = await sendAsset(w.t.app, 'POST', '/api/assets', w.c.admin, { category_id: w.lights, point: PT.n01 }, [await jpeg()]);
-    expect(twin.status).toBe(201); // no warning while the first one is deleted (US-013 AC5)
-    const r = await inject(w.t.app, 'POST', `/api/assets/${a.id}/restore`, w.c.admin, undefined);
-    expect(r.status).toBe(200);
-    expect(r.body.asset).toMatchObject({ asset_no: a.asset_no, deleted: false, registered_at: a.registered_at, version: 1, name: 'Street light A' });
-    expect(r.body.asset.photos).toHaveLength(1);
-    expect((await historyOf(a.id)).map((h) => h.action)).toEqual(['create', 'delete', 'restore']);
-    expect((await get(w.c.viewer, '/api/assets')).body.total).toBe(2);
-  });
-
-  it('restoring an asset that is not deleted is 404', async () => {
-    const a = await create();
-    expect((await inject(w.t.app, 'POST', `/api/assets/${a.id}/restore`, w.c.admin, undefined)).status).toBe(404);
+    for (const c of [w.c.admin, w.c.viewer]) {
+      expect((await get(c, '/api/assets/deleted')).status).toBe(404);
+      expect((await inject(w.t.app, 'POST', `/api/assets/${a.id}/restore`, c, undefined)).status).toBe(404);
+      expect((await get(c, `/api/assets/${a.id}/history`)).status).toBe(404);
+    }
+    // Anonymous requests to /api/assets/deleted match GET /api/assets/:id so requireSession returns 401 (no route leak).
+    expect((await get(undefined, '/api/assets/deleted')).status).toBe(401);
+    expect((await inject(w.t.app, 'POST', `/api/assets/${a.id}/restore`, undefined, undefined)).status).toBe(404);
+    expect((await get(undefined, `/api/assets/${a.id}/history`)).status).toBe(404);
   });
 });
 
@@ -113,9 +90,6 @@ describe('permission matrix for the asset routes (role-permissions, TC-367…TC-
     { row: 'POST /assets', run: (c) => { const f = form(); return inject(w.t.app, 'POST', '/api/assets', c, f.payload, f.contentType); }, allowed: ['admin'] },
     { row: 'PUT /assets/:id', run: (c, id) => { const f = multipart({ category_id: w.lights, status: 'maint', version: 1 }); return inject(w.t.app, 'PUT', `/api/assets/${id}`, c, f.payload, f.contentType); }, allowed: ['admin'] },
     { row: 'DELETE /assets/:id', run: (c, id) => inject(w.t.app, 'DELETE', `/api/assets/${id}`, c, undefined), allowed: ['admin'] },
-    { row: 'POST /assets/:id/restore', run: (c, id) => inject(w.t.app, 'POST', `/api/assets/${id}/restore`, c, undefined), allowed: ['admin'] },
-    { row: 'GET /assets/deleted', run: (c) => get(c, '/api/assets/deleted'), allowed: ['admin'] },
-    { row: 'GET /assets/:id/history', run: (c, id) => get(c, `/api/assets/${id}/history`), allowed: ['admin'] },
   ];
 
   const cookieOf = (who: Who) => (who === 'anon' ? undefined : w.c[who]);
@@ -129,7 +103,6 @@ describe('permission matrix for the asset routes (role-permissions, TC-367…TC-
         const before = await snapshot();
         const res = await r.run(cookieOf(who), a.id, url);
         if (allowed) {
-          // Restore of a live asset is 404; every other allowed call must get past the guard.
           expect([401, 403]).not.toContain(res.status);
         } else {
           expect(res.status).toBe(who === 'anon' ? 401 : 403);
@@ -141,54 +114,9 @@ describe('permission matrix for the asset routes (role-permissions, TC-367…TC-
 
   it('a forbidden role gets a translated message', async () => {
     const a = await create();
-    const r = await get(w.c.viewer, `/api/assets/${a.id}/history`);
+    const r = await inject(w.t.app, 'DELETE', `/api/assets/${a.id}`, w.c.viewer, undefined);
     expect(r.body.code).toBe('msg.forbidden');
     expect(r.body.message).toBeTruthy();
-  });
-});
-
-describe('history is read only (US-042 AC8, US-043)', () => {
-  it('lists entries newest first with the user, action, changes and category names', async () => {
-    const a = await create();
-    await sendAsset(w.t.app, 'PUT', `/api/assets/${a.id}`, w.c.admin2, { category_id: w.trees, version: 1 });
-    const r = await get(w.c.admin, `/api/assets/${a.id}/history`);
-    expect(r.status).toBe(200);
-    expect(r.body.history.map((h: { action: string }) => h.action)).toEqual(['edit', 'create']);
-    expect(r.body.history[0].user.full_name).toBe('Admin Two');
-    expect(r.body.history[0].changes.category_id).toEqual({
-      old: { id: w.lights, name_ar: 'أعمدة الإنارة', name_en: 'Street lights' },
-      new: { id: w.trees, name_ar: 'الأشجار', name_en: 'Trees' },
-    });
-  });
-
-  it('keeps HTML in a name as literal text', async () => {
-    const r = await sendAsset(w.t.app, 'POST', '/api/assets', w.c.admin, { name: '<b>x</b>', category_id: w.lights, point: PT.p }, [await jpeg()]);
-    const h = await get(w.c.admin, `/api/assets/${r.body.asset.id}/history`);
-    expect(h.body.history[0].changes.name.new).toBe('<b>x</b>');
-  });
-
-  it('any role sending PUT, PATCH, POST or DELETE to the history route is not 2xx and changes nothing', async () => {
-    const a = await create();
-    const before = await historyCount();
-    for (const cookie of [w.c.admin, w.c.admin2, w.c.viewer, undefined]) {
-      for (const method of ['PUT', 'PATCH', 'POST', 'DELETE']) {
-        const res = await inject(w.t.app, method, `/api/assets/${a.id}/history`, cookie, undefined);
-        expect(res.status, `${method}`).toBeGreaterThanOrEqual(400);
-      }
-    }
-    expect(await historyCount()).toBe(before);
-  });
-
-  it('the running database role cannot update or delete a history row (NFR-009)', async () => {
-    const a = await create();
-    await expect(w.t.appPool.query('UPDATE asset_history SET action = $1 WHERE asset_id = $2', ['edit', a.id])).rejects.toThrow(/permission denied/);
-    await expect(w.t.appPool.query('DELETE FROM asset_history WHERE asset_id = $1', [a.id])).rejects.toThrow(/permission denied/);
-    expect(await historyOf(a.id)).toHaveLength(1);
-  });
-
-  it('404 for a history request about an asset that does not exist', async () => {
-    expect((await get(w.c.admin, '/api/assets/999999999/history')).status).toBe(404);
-    expect((await get(w.c.admin, '/api/assets/abc/history')).status).toBe(404);
   });
 });
 

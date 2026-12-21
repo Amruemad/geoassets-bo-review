@@ -74,6 +74,6 @@ describe('menu by role (a Viewer never sees admin items, US-003 AC6)', () => {
     installApi(me(ADMIN));
     renderApp('/map');
     await waitFor(() => expect(screen.getAllByTestId('menu-item').length).toBeGreaterThan(0));
-    expect(menuLabels()).toEqual(['Map', 'Assets', 'Categories', 'Dashboard', 'Users', 'Deleted assets']);
+    expect(menuLabels()).toEqual(['Map', 'Assets', 'Categories', 'Dashboard', 'Users']);
   });
 });
