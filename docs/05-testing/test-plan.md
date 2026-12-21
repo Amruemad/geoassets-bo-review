@@ -10,7 +10,7 @@
 | Approved scope | `docs/01-business-analysis/user-stories.md` Revision 6 (34 approved stories; 2 roles: `admin`, `viewer`; Kingdom-wide boundary; 1 photo / 5 MB; fixed 10 m nearby; Gregorian dates; no CSV import, geofencing, history, deleted view, or per-category distance) |
 | Case counts (`test-cases.md`) | **RETIRED:** 183 · **REVIEWED/CHANGED:** 262 · **KEPT:** 30 · **NEW:** 27 (`TC-519…TC-545`) · **Total active:** **319** · **Grand total:** 502 |
 | Automated vs. manual | **Automated:** Vitest (`app/shared/test/`, `app/server/test/`, `app/web/test/`) runs unit, DB, API, permission matrix, migration, sweep, logging, and React UI/RTL checks. **Manual (PENDING):** physical-phone HTTPS check (`TC-543`, `US-017` / `qa-report-2.0.0.md` §6) and human visual design review (`docs/02-product-design/screenshots-v2/`). |
-| Companion files | `test-cases.md`, `docs/01-business-analysis/traceability.md`, `docs/05-testing/qa-report-2.0.0.md`, `npm run traceability` (`tools/qa/traceability_check.mjs`) |
+| Companion files | `test-cases.md`, `docs/01-business-analysis/traceability.md`, `docs/05-testing/qa-report-2.0.0.md`, `tools/qa/count_test_cases.mjs` (count check), `npm run traceability` (`tools/qa/traceability_check.mjs`) |
 
 ## 1. Scope
 
