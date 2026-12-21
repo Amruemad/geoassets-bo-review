@@ -1,4 +1,58 @@
-# Session Handoff — read this first
+# Session Handoff: START HERE (updated 2026-12-21, for any AI tool)
+
+You can resume this project with no earlier knowledge. Older notes further down are history; this top section wins.
+
+## 1. Project and goal
+GeoAssets is a bilingual (Arabic RTL default, English) web app to register field assets on a map for a Saudi public-utilities body (Node 24, Fastify, React, PostgreSQL + PostGIS, ArcGIS Maps SDK, Caddy, Docker). It is a graded assignment covering six phases (analysis, design, planning, build, test, release). We are doing the **correction release 2.0.0**: remove features the Business Owner (BO) did not approve and apply new rules. You act as Technical Lead; the user is the project submitter (Amr); the BO decides business questions.
+
+## 2. Exact state
+- Branch `release/2.0.0`. Last code commit: `p04: V2-T3 Kingdom boundary (TASK-034)`. Working tree clean after the handoff commit.
+- **Done and committed:** T0 (backup and restore drill, Node 24), T1 (roles admin and viewer, migration 003), T2 (CSV import removed), T3 (country boundary check, migration 004 `country_layer_expand`, file `app/data/boundary/saudi-arabia-adm0.geojson`, `docs/03-engineering/v2/boundary-selection.md`).
+- Tests at T3 (run by the Developer): server 540, web 395, shared 15 (last run at T2), lint clean.
+- **NOT done:** T4 history removal and logging, T5 asset rules, T6 categories, T7 dashboard, T8 pages, T9 recovery command `reset-admin`, T10 contract migration (drops), T11 verification and release. Specs: `docs/03-engineering/v2/task-specifications-v2.md` (per task), `project-specification.md` (sections 3 to 12), `feature-design-v2.md`. Briefs already written and ready: `docs/tasks/TASK-034-T4-history-logging.md` (handoff to write: `docs/handoffs/HO-029-developer-to-lead.md`) and `TASK-034-T5-asset-rules.md` (HO-030). For T6 to T11 copy the format of `TASK-034-T3-country-boundary.md`.
+- **Order and dependencies (code first, schema last):** T4, then T5 (T5 removes the last use of the category distance), then T6 (needs T5), T7, T8, T9, then run the full suite, then T10 (drops; use migration number 005 or later, 004 is taken), then T11. Drops happen only in T10, after a search shows no use.
+- Notes left by T3 for later: install guide and `docs/06-release/deployment-windows-native.md` still name `db:load-boundaries` (change to `db:load-country`, T11); map still opens on the Eastern Province view (T8); dashboard category panel width (T7/T8); the matrix test `app/server/test/permission-matrix.test.ts` has a completeness check, so delete rows of removed routes.
+
+## 3. How to run things (no Claude-specific tools needed)
+- Node 24 is at `C:\Users\Lenovo\AppData\Local\nvm\v24.24.0`: put it first on PATH inside each command. Never run `nvm use`.
+- Docker Desktop must be running (start `C:\Program Files\Docker\Docker\Docker Desktop.exe`; it may need two tries). The stack uses PostgreSQL containers: dev database in project `geoassets-stack` (host port 5434), plus test and packaging databases. Passwords and URLs are in the git-ignored files `app/.env` and `app/.env.test`. Never print or commit them.
+- From `app/`: `npm run lint`, `npm run build`, `npm test` (all workspaces); one workspace: `npm test -w @geoassets/server` or `-w @geoassets/web`; one file: `npx vitest run test/<file>` inside `server/` or `web/`.
+- Safety net (V2-T0): `npm run backup` (labelled dump plus photo copy with checksums in `backups/`), `npm run restore-drill` (restores to a scratch database and compares counts). Run both before any migration that converts or drops data.
+- Migrations: `npm run db:migrate` (also loads the country boundary); `npm run db:load-country`.
+- Whole stack: `.\start.ps1` (https://localhost), `.\drop.ps1`.
+
+## 4. Working method
+- One task at a time (tasks share the test database; never run two at once).
+- Write the failing test first; run lint, build, the permission-matrix test and the tests of files you changed. The **full suite runs exactly twice**: before T10 and for the release (T11). Never delete a test except tests of removed features.
+- Commit after each task: `p04: <what> (TASK-034)`. Use `git -c core.safecrlf=false` to keep output short.
+- Log measured start and end times, tokens if known, and rework in `docs/06-release/time-log.md` (one row per task). Write the review in the task brief's "Review notes" and mark it "AI REVIEWED – ACCEPTED (not an approval)". Never record an approval; only the BO approves.
+- Keep it simple; reject extras beyond the requirements. Check Arabic and English, RTL, mobile and permissions in every change.
+
+## 5. Rules set by the BO
+- Scope is the approved stories only (`docs/01-business-analysis/user-stories.md`); good ideas go to `future-proposals.md`.
+- Only two roles: admin and viewer. Boundary check is the whole Kingdom, no tolerance margin, error key `msg.outside_saudi`. Nearby warning radius is fixed at 10 m, same category.
+- Create is idempotent with a client `request_id` (unique per user; a repeat returns the same asset; the nearby confirmation re-runs every check).
+- Photo: one per asset, up to 5 MB; written under a unique name before the commit; the old file is deleted only after the commit; a sweep removes unused files older than one hour and reports missing ones.
+- Category duplicates are reported to a person, never renamed automatically; the unique indexes are added only if the report is empty.
+- Drops (columns, tables) only in T10. Recovery command `reset-admin` per project specification section 7 (hidden password prompt, sessions deleted, must-change-password, one log line).
+- T8: status chips in list and map are multi-select (Q-083); screens are in `docs/02-product-design/screens/`.
+
+## 6. What only people can do (never mark these as done)
+- The submitter's visual design review of the screens.
+- The real-phone check in T11 (phone on the same network, HTTPS, GPS, photo, cookie HttpOnly and Secure): describe the steps and mark PENDING.
+- The BO's written acceptance of release 2.0.0. At the end say "ready for the BO's acceptance", nothing more.
+
+## 7. T11 must contain
+Full suite, retest of defects, regression of changed areas, migration on a clean database and on a restored copy of release 1.2.1 data (tool `app/scripts/safety-net.mjs`), performance run under documented conditions (10,000 assets; 50,000 as information), traceability check by script, user guides (Arabic, English), install guides, restore runbook, release notes and glossary for 2.0.0, version 2.0.0, QA report with evidence, short summary for the BO, real dates and times.
+
+## 8. Hard rules
+- Never push to the organisation repo `asyadko/mapassets-a-elmahdi`. The public review repo `Amruemad/geoassets-bo-review` only on the submitter's request.
+- Never print or commit a secret. Downloads need the user's yes (public Kingdom boundary sources were already approved, D-106; T3 is done).
+- Never write that anything is approved by the BO unless the BO said so in writing.
+
+---
+# Older history (kept for reference; sections below may be outdated)
+
 
 This file lets Claude Code resume the work started in a claude.ai chat on **2026-12-10**.
 You are the **Technical Lead** (see `CLAUDE.md`). Read, in order:
