@@ -135,4 +135,10 @@ Earlier answers: several districts per user (D-019); assets live in PostgreSQL/P
 - Tokens: keep outputs short, do not re-run full suites after every task, one fresh session after T2 (context was 77% full).
 - Pending questions for the BO: none open. Known: Esri 4.34 no retirement date; `vitest` major upgrade deferred; drop-migration drill on 1.2.1 data to repeat in T10.
 
-- **STOPPED after T2 by the submitter's instruction (2026-12-20). T3 is NOT started. Wait for "go" before launching T3.** Test counts at T2: shared 15, server 533, web 409.
+- **GO given by the submitter on 2026-12-21: finish T3 to T11 in a fresh session.** Test counts at T2: shared 15, server 533, web 409.
+
+### Efficiency rules from the submitter (2026-12-21): "reduce tests to finish work faster"
+- During T3 to T9: each Developer task runs lint plus only the tests of the files it changed (plus the permission-matrix test). No full suite per task.
+- Full suite exactly twice: once before T10 (the drop migration) and once for the release in T11. Never delete a test except tests of removed features. Do not skip the BO-required release checks: all mandatory tests, retest of fixed defects, regression of changed areas, migration run on clean and restored data, real-phone check (needs the user's phone), traceability check, user guides and release notes updated.
+- The Lead reviews each task by diff list, grep and the targeted tests only. Keep outputs short; commit with `git -c core.safecrlf=false ... 2>&1 | grep -v warning`.
+- The user said "go ahead and finish": run T3 to T11 without waiting between tasks; stop only for a real blocker or a decision that is the BO's. Visual design review by a person stays pending and recorded separately. At the end, do not claim BO acceptance: report that it is ready for the BO's acceptance.
