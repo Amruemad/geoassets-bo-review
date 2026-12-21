@@ -134,7 +134,7 @@
 .viewer .img { min-height: 0; display: grid; place-items: center; }
 .viewer .img img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 16px; }
 .viewer .vf { display: flex; justify-content: center; gap: 16px; }
-.viewer .btn { color: var(--bg); }
+.viewer .btn { color: var(--bg); --btn-bg-h: color-mix(in srgb, var(--bg) 14%, transparent); --btn-bg-a: color-mix(in srgb, var(--bg) 24%, transparent); }
 @media (min-width: 1024px) {
   .ad-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
   .ad.has-acts { padding-block-end: 0; }

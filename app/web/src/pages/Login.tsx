@@ -103,7 +103,7 @@ export function Login() {
               </label>
               <label className="fld">
                 <span className="lb">{t('user.password')}</span>
-                <span className="pw">
+                <span className="pw" dir="ltr">
                   <input
                     className="in"
                     type={show ? 'text' : 'password'}
