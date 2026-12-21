@@ -1,3 +1,50 @@
+# GeoAssets 2.0.0: correction release
+
+Release date: 2026-12-21. Package: `geoassets-2.0.0.zip`. Branch: `release/2.0.0` (TASK-034, V2-T0 through V2-T11). Status: **ready for the BO's acceptance** (human visual review of `screenshots-v2/` and physical-phone HTTPS check remain pending).
+
+## What changed in 2.0.0
+
+- **Two roles only (V2-T1):** `admin` (System Administrator) and `viewer` (Viewer). Former `data_entry` accounts are migrated to `viewer` with geofencing cleared. Geofencing and district restrictions are removed.
+- **CSV import removed (V2-T2):** import routes, pages, Excel template download, and `import_job` table are removed.
+- **Kingdom-wide bundled boundary (V2-T3):** replaced the four external map-service boundary layers (province, municipality, sub-municipality, district) with a single bundled Saudi Arabia boundary file (`app/data/boundary/saudi-arabia-adm0.geojson`, geoBoundaries gbOpen ADM0 SAU, `CC BY 4.0`). Loaded automatically by `db:migrate` / server start (or `npm run db:load-country`). No internet is required for boundary validation.
+- **History and deleted-asset views removed; structured logging added (V2-T4):** removed `/api/assets/deleted`, `/api/assets/:id/restore`, `/api/assets/:id/history`, pages, and `asset_history` table. Soft-deleted assets and their photos return `404` for both roles. Added Pino-style JSON request logs and security audit events (`login_success`, `login_failure`, `lockout`, `user_created`, `role_changed`, `user_deactivated`, `password_reset`, `unauthorized`, `forbidden`) with header redaction.
+- **Asset rules, idempotent create, and photo safety (V2-T5):**
+  - Asset name max 100 chars; **1 photo max** (`5 MB` max), atomic `.tmp` → rename write before DB commit, cleanup on rollback, best-effort post-commit deletion.
+  - Orphan photo sweep (`npm run photos:sweep`) runs at server start and every 24 hours.
+  - Fixed **10 m** nearby radius (per-category radius removed).
+  - Duplicate-safe create via client `request_id` UUID (unique per creating user).
+  - **Gregorian dates only** (`DD/MM/YYYY`, `Asia/Riyadh`, Arabic-Indic digits in AR); all Hijri dates removed; `created_by`/`updated_by` removed from asset API responses and views.
+- **Categories cleanup (V2-T6):** removed `nearby_distance_m`; replaced unique indexes with `btrim(name_ar)` and `lower(btrim(name_en))` (migration aborts without changing data if collisions exist).
+- **Simplified dashboard open to Viewers (V2-T7):** `GET /api/dashboard` returns strictly `{ total, by_status, categories }` and is available to both `admin` and `viewer`. Removed municipality drill-down, monthly chart, and recent assets panel.
+- **Kingdom map view & visual alignment (V2-T8):** main map opens on the Kingdom view (`[45.0, 24.0]`, zoom `5`); picker fallback retains city zoom (`>= 10`, D-079). Captured 40 Playwright screenshots in `docs/02-product-design/screenshots-v2/`.
+- **Administrator recovery CLI & forced password change (V2-T9):** added `npm run reset-admin` (with `--generate`) and `must_change_password` enforcement (`403 msg.password_change_required` until `POST /api/auth/change-password` completes).
+- **Contract migration drops (V2-T10):** `007_contract_drops.sql` removes `user_district`, `asset_history`, `import_job`, `app_user.geofence_on`, `category.nearby_distance_m`, non-`country` boundary rows, and `asset_photo` rows with `position > 1`, tightening checks (`position = 1`, `layer = 'country'`). Keeps `ga_norm_ar()` for Arabic asset name search.
+
+## Upgrading from 1.2.x to 2.0.0
+
+1. Take a verified backup (`npm run backup`) and confirm `npm run restore-drill` prints `PASS`.
+2. Check for category name collisions (`npm run categories:duplicates`). Resolve any collision manually before migrating.
+3. Deploy the 2.0.0 app code (keeping `.env`) and run `npm run db:migrate` (or start the server/container). Migrations `003`–`007` run transactionally and load the bundled Kingdom boundary automatically.
+4. Run `npm run photos:sweep` to remove orphaned photo files left after dropping extra (`position > 1`) photo rows.
+
+## Boundary accuracy limits & operational recommendations
+
+- **Boundary source & accuracy:** `saudi-arabia-adm0.geojson` is a simplified national ADM0 polygon (geoBoundaries gbOpen). Coastal edges, islands, and border zones may differ by tens to hundreds of metres from official cadastral surveys. Do **not** rely on it for legal land disputes or exact border demarcation.
+- **External dependencies:** Only Esri basemap tiles require internet access on client browsers. If the server or clients run offline, the basemap falls back gracefully (DEF-001/DEF-008) while markers and forms keep working.
+- **Operations:**
+  - Keep Node.js 24 LTS (`engines: >=24.0.0`).
+  - Copy `BACKUP_DIR` off-host regularly; a backup on the same disk does not survive disk failure.
+  - Monitor container logs for security events and `photos:sweep` missing-file warnings.
+  - **Never** start a server connected to an empty or scratch database while pointing at a shared/production `PHOTO_DIR` — startup `photos:sweep` deletes unreferenced files older than 1 hour. (Proven during V2-T11 perf testing; verified restore from `geoassets-20261221-124317/photos.tar` recovered all 298 live dev photos cleanly.)
+  - Use `npm run reset-admin -- --username <admin> --generate` only from a trusted host shell.
+  - Complete the pending **real-phone HTTPS check** (camera, GPS, trusted CA padlock, AR/EN) and **human visual design review** of `docs/02-product-design/screenshots-v2/` before production rollout.
+
+## Fixed defects carried forward & retested
+
+- **DEF-006** (asset details photo preview `object-fit: contain`), **DEF-007** (map popup buttons wrap cleanly, no sideways scroll), and **DEF-008** (map view initialized after basemap load) — verified passing in automated tests.
+
+---
+
 # GeoAssets 1.2.0: what changed since 1.1.0
 
 Release date: 2026-12-15. Package: `geoassets-1.2.0.zip`. BO change request CR-07 (D-096, TASK-028); review fixes (D-097); open items fixed (D-098, TASK-029).

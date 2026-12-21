@@ -19,9 +19,9 @@ Defaults: photos are read from `app/data/photos`, backups go to `app/data/backup
 ```
 npm run restore-drill
 ```
-It restores the **latest** backup into a scratch database `geoassets_drill` (the live database and live photos are never changed), unpacks the photos into a scratch folder, checks `SHA256SUMS`, and compares with the source: row counts for `app_user`, `category`, `asset`, `asset_photo`, `asset_history`, `boundary`, `session`, plus the number and checksum of every photo file. It then drops the scratch database and prints `PASS` (exit code 0) or `FAIL` with the differences (exit code 1). Do not continue if it prints `FAIL`.
+It restores the **latest** backup into a scratch database `geoassets_drill` (the live database and live photos are never changed), unpacks the photos into a scratch folder, checks `SHA256SUMS`, and compares with the source: row counts for `app_user`, `category`, `asset`, `asset_photo`, `boundary`, `session` (`asset_history` was dropped in release 2.0.0 migration `007_contract_drops.sql`), plus the number and checksum of every photo file. It then drops the scratch database and prints `PASS` (exit code 0) or `FAIL` with the differences (exit code 1). Do not continue if it prints `FAIL`.
 
-Proof that it can fail: `npm run restore-drill -- --simulate-loss` removes one history row from the scratch copy first and must print `FAIL`. Use it only as a test of the drill. Take the backup and run the drill with the same project: the comparison is against the live data, so a change made between the two steps shows up as a difference (stop the app first when you can).
+Proof that it can fail: `npm run restore-drill -- --simulate-loss` removes one `asset_photo` row from the scratch copy first and must print `FAIL`. Use it only as a test of the drill. Take the backup and run the drill with the same project: the comparison is against the live data, so a change made between the two steps shows up as a difference (stop the app first when you can).
 
 ## 3. Roll back
 1. Stop the app (`docker compose -p geoassets -f app/docker/compose.yml stop app caddy`, or stop the Windows services). Keep the database container running.

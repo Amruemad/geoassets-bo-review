@@ -150,11 +150,15 @@ $env:ADMIN_USERNAME = 'admin'; $env:ADMIN_FULL_NAME = 'System Administrator'; $e
 ```
 
 ```powershell
-npm run db:load-boundaries
+npm run db:migrate
+npm run db:load-country
 ```
 
-(the boundaries need the internet to reach the BO's map service; the app works without them and the command can be
-run again later, as with `start.ps1`).
+(In release 2.0.0 the Kingdom boundary file is bundled under `app\data\boundary\saudi-arabia-adm0.geojson`; no internet access is required to load it, and `db:migrate` also loads it automatically when missing or updated.)
+
+**Operations commands (2.0.0):**
+- Administrator recovery: `npm run reset-admin -- --username admin --generate` (unlocks account, revokes sessions, requires password change at next login).
+- Orphan photo cleanup (also runs at startup and every 24 h): `npm run photos:sweep`.
 
 **Offline server** (no internet for `npm ci`): build on a Windows x64 PC with Node 24 (`npm ci`, then the build steps
 above), copy the whole `app` folder **with** `node_modules` and `web\dist`, and run `.\install-services.ps1 -SkipBuild`.

@@ -9,6 +9,21 @@
 
 The Developer added the keys in TB-032 and TB-033 (`msg.unauthorized`, `msg.user_not_found`, `msg.bad_request`, `msg.method_not_allowed`, `msg.route_not_found`, `msg.server_error`, `msg.geofence_role_invalid`, `msg.category_not_found`, and the `msg.import_*` keys). The texts below are copied from the server files, so the Arabic and English stay in step with the app.
 
+## Revision 7 (release 2.0.0)
+
+New and updated keys introduced in release 2.0.0 (correction release, TASK-034). Obsolete keys for CSV import, change history, deleted assets/restore, geofencing, per-category nearby distance, Hijri dates, and municipality/district filters were removed.
+
+| Key | Arabic (ar.json) | English (en.json) | Used for |
+|---|---|---|---|
+| `msg.password_change_required` | يجب تغيير كلمة المرور قبل المتابعة. | You must change your password before continuing. | Forced password change gate after `reset-admin` (V2-T9) |
+| `auth.change_password_title` | يجب تغيير كلمة المرور | Change password required | Forced password change screen heading (V2-T9) |
+| `auth.change_password_body` | تمت إعادة تعيين كلمة المرور. اختر كلمة مرور جديدة للمتابعة. | Your account password was reset. Choose a new password to continue. | Forced password change screen body (V2-T9) |
+| `msg.outside_saudi` | الموقع خارج المملكة العربية السعودية. | The location is outside the Kingdom of Saudi Arabia. | Kingdom-wide boundary check (V2-T3, US-011) |
+| `msg.photo_max` | الحد الأقصى صورة واحدة. | Maximum 1 photo. | Single-photo limit (V2-T5, US-012) |
+| `msg.photo_size` | حجم الصورة أكبر من ٥ ميجابايت. | The photo is larger than 5 MB. | 5 MB photo size limit (V2-T5, US-012) |
+
+---
+
 ## Revision 6 (release 1.1.0)
 
 Source: `docs/tasks/inputs/TASK-025-i18n-diff-1.0.0-to-1.1.0.diff` (`app/web/src/i18n/ar.json` and `en.json`, release 1.1.0 against 1.0.0). The texts are copied exactly from the diff. The diff only adds keys: no key was removed or changed in it. (`dash.status_chart`, added and then removed during the build, is not in the diff.) These 18 keys are new in release 1.1.0 and follow the app. Other keys used by the release 1.1.0 user stories were already in the app and the glossary (for example `action.clear_filters`, `filter.all`, `import.no_photo`, `dash.share`, `dash.zero`).

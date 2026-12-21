@@ -14,7 +14,7 @@ From the project folder in PowerShell, with Docker Desktop installed:
 
 | Command | What it does |
 |---|---|
-| `.\start.ps1` | Starts everything and prints the address (`https://localhost`). First run: makes `app\.env` with random passwords if it is missing, builds the images, starts the four services and waits until they are healthy, asks for the first administrator (section 4) and loads the boundaries. Later runs take seconds and keep all data. Add `-SiteAddress "geoassets.office.local, 192.168.1.50"` for phones and other PCs. |
+| `.\start.ps1` | Starts everything and prints the address (`https://localhost`). First run: makes `app\.env` with random passwords if it is missing, builds the images, starts the four services and waits until they are healthy, asks for the first administrator (section 4) and applies migrations (including loading the bundled Kingdom boundary). Later runs take seconds and keep all data. Add `-SiteAddress "geoassets.office.local, 192.168.1.50"` for phones and other PCs. |
 | `.\drop.ps1` | Removes everything `start.ps1` made: containers, images, and the volumes with the database, photos, backups kept in Docker and the HTTPS certificate authority. **This deletes all data and cannot be undone.** It asks you to type `DROP` (`-Force` skips the question). A backup folder set in `BACKUP_DIR` and `app\.env` are kept. |
 
 The scripts use their own Docker project, `geoassets-stack` (database on host port 5434), so they never touch a development database. If PowerShell refuses to run scripts, run once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. Tested 2026-12-15: first start 202 s, second start 6 s, HTTPS login, map and 433 districts OK, drop left nothing behind. The sections below are the same steps done by hand (and for Linux).
@@ -23,7 +23,7 @@ The scripts use their own Docker project, `geoassets-stack` (database on host po
 
 - A Windows machine that stays on, with a fixed LAN address (ask IT for a DHCP reservation, for example `192.168.1.50`) and, if possible, an internal name such as `geoassets.office.local`. Avoid names ending in `.local` if Android phones are used; a name that ends in `.lan` or your office domain is safer.
 - Docker Desktop, running.
-- The release package `geoassets-1.0.0.zip`: unzip it, for example to `D:\GeoAssets`, and work in its `app` folder. (If you use `git clone` on Windows instead, keep the file `.gitattributes`: without it Git gives the `.sh` scripts Windows line endings and the `app` and `backup` containers fail to start with `set: Illegal option -` or `bad interpreter`.)
+- The release package `geoassets-2.0.0.zip`: unzip it, for example to `D:\GeoAssets`, and work in its `app` folder. (If you use `git clone` on Windows instead, keep the file `.gitattributes`: without it Git gives the `.sh` scripts Windows line endings and the `app` and `backup` containers fail to start with `set: Illegal option -` or `bad interpreter`.)
 - Node.js 24 is **not** needed to run the system. It is needed only for the optional test-data seed (section 9).
 
 Nothing is installed system-wide by these steps.
@@ -68,16 +68,30 @@ Windows Firewall: allow inbound TCP 443 and 80 on the **Private** network profil
 
 Stop and start later: `docker compose --env-file ../.env stop` and `... start`. The containers also restart by themselves after a reboot when Docker Desktop starts.
 
-## 4. First administrator and the map boundaries
+## 4. First administrator, Kingdom boundary, and recovery
 
 ```bash
 docker compose --env-file ../.env exec -e ADMIN_USERNAME=admin -e ADMIN_FULL_NAME="System Administrator" -e ADMIN_PASSWORD="<a strong password>" app npm run user:create-admin
-docker compose --env-file ../.env exec app npm run db:load-boundaries
+docker compose --env-file ../.env exec app npm run db:migrate
 ```
 
-The second command copies the province, municipality, sub-municipality and district boundaries from the BO's map service into the database (about 10 seconds, needs the internet). It lists a few districts as `skipped ... no_code`: these service entries have no code and are expected (districts: 433 of 439 loaded). Until it has run, adding assets is refused because the Eastern Province check has no boundary. Run it again whenever the BO says the boundaries changed. It can also be run by an admin from the app.
+Release 2.0.0 bundles the Kingdom of Saudi Arabia boundary inside the app (`app/data/boundary/saudi-arabia-adm0.geojson`). Running `npm run db:migrate` (also run automatically on server start) applies all schema migrations and loads the Kingdom boundary when missing or updated. To explicitly reload or verify the boundary only, run:
 
-The line `../.env not found. Continuing without it.` printed by both commands is harmless. Then open `https://<SITE_ADDRESS>` and log in. Create the other users in the Users page.
+```bash
+docker compose --env-file ../.env exec app npm run db:load-country
+```
+
+No internet access is needed for boundary checks. Only Esri base-map tiles still require internet access on client devices.
+
+**Operations commands (2.0.0):**
+- **Administrator password recovery** (when locked out of the last admin account):
+  `docker compose --env-file ../.env exec app npm run reset-admin -- --username admin --generate`
+  Sets a temporary strong password, unlocks the account, revokes active sessions, and requires a password change at the next sign-in (`must_change_password = true`).
+- **Orphan photo sweep** (also runs automatically at server start and every 24 h):
+  `docker compose --env-file ../.env exec app npm run photos:sweep`
+  Deletes unreferenced photo and temp files older than 1 hour and reports any DB rows whose file is missing on disk.
+
+The line `../.env not found. Continuing without it.` printed by these commands is harmless. Then open `https://<SITE_ADDRESS>` and log in. Create the other users in the Users page.
 
 ## 5. Trust the HTTPS certificate (phones and PCs)
 

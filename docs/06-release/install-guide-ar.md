@@ -19,7 +19,7 @@
 
 - جهاز Windows يبقى مشغّلًا دائمًا، بعنوان شبكة ثابت (اطلب من قسم تقنية المعلومات حجز عنوان DHCP، مثل `192.168.1.50`) واسم داخلي إن أمكن، مثل `geoassets.office.local`. تجنّب الأسماء التي تنتهي بـ `.local` إذا كانت تُستخدم هواتف Android؛ الاسم الذي ينتهي بـ `.lan` أو بنطاق المكتب أكثر أمانًا.
 - Docker Desktop، وهو يعمل.
-- حزمة الإصدار `geoassets-1.0.0.zip`: فكّ ضغطها، مثلًا في `D:\GeoAssets`، واعمل في مجلد `app` داخلها. (إذا استخدمت `git clone` على Windows بدلًا من ذلك، فاحتفظ بالملف `.gitattributes`: بدونه يضيف Git إلى ملفات `.sh` نهايات أسطر Windows، فتفشل حاويتا `app` و`backup` في البدء بالخطأ `set: Illegal option -` أو `bad interpreter`.)
+- حزمة الإصدار `geoassets-2.0.0.zip`: فكّ ضغطها، مثلًا في `D:\GeoAssets`، واعمل في مجلد `app` داخلها. (إذا استخدمت `git clone` على Windows بدلًا من ذلك، فاحتفظ بالملف `.gitattributes`: بدونه يضيف Git إلى ملفات `.sh` نهايات أسطر Windows، فتفشل حاويتا `app` و`backup` في البدء بالخطأ `set: Illegal option -` أو `bad interpreter`.)
 - Node.js 24 غير مطلوب لتشغيل النظام. يلزم فقط لبيانات التجربة الاختيارية (القسم ٩).
 
 لا تُثبّت هذه الخطوات أي برنامج على مستوى النظام.
@@ -64,16 +64,29 @@ docker compose --env-file ../.env ps
 
 الإيقاف والتشغيل لاحقًا: `docker compose --env-file ../.env stop` ثم `... start`. تعيد الحاويات التشغيل تلقائيًا بعد إعادة تشغيل الجهاز عندما يبدأ Docker Desktop.
 
-## ٤. أول مدير نظام وحدود الخرائط
+## ٤. أول مدير نظام وحدود المملكة وأدوات التشغيل
 
 ```bash
 docker compose --env-file ../.env exec -e ADMIN_USERNAME=admin -e ADMIN_FULL_NAME="System Administrator" -e ADMIN_PASSWORD="<a strong password>" app npm run user:create-admin
-docker compose --env-file ../.env exec app npm run db:load-boundaries
+docker compose --env-file ../.env exec app npm run db:migrate
 ```
 
-ينسخ الأمر الثاني حدود المنطقة والبلدية والبلدية الفرعية والحي من خدمة الخرائط الخاصة بالجهة المالكة للمشروع إلى قاعدة البيانات (نحو ١٠ ثوانٍ، ويحتاج اتصالًا بالإنترنت). قد يطبع الأمر بعض الأحياء بالشكل `skipped ... no_code`: هذه إدخالات في الخدمة بلا رمز، وهذا متوقع (تم تحميل ٤٣٣ حيًا من أصل ٤٣٩). إلى أن يكتمل هذا الأمر، تُرفض إضافة الأصول لأن فحص المنطقة الشرقية لا يجد حدودًا. أعد تشغيله كلما أبلغتكم الجهة المالكة للمشروع بتغيّر الحدود. ويمكن لمدير النظام تشغيله من داخل التطبيق أيضًا.
+يضمّن الإصدار `2.0.0` ملف حدود المملكة العربية السعودية داخل التطبيق (`app/data/boundary/saudi-arabia-adm0.geojson`). يطبّق الأمر `npm run db:migrate` (ويعمل تلقائيًا عند بدء الخادم) ترحيلات قاعدة البيانات ويحمّل حدود المملكة عند غيابها أو تغيّر الملف. لإعادة تحميل حدود المملكة مباشرةً:
 
-السطر `../.env not found. Continuing without it.` الذي يطبعه الأمران غير ضار. ثم افتح `https://<SITE_ADDRESS>` وسجّل الدخول. أنشئ بقية المستخدمين من صفحة **المستخدمون**.
+```bash
+docker compose --env-file ../.env exec app npm run db:load-country
+```
+
+لا يحتاج فحص الحدود إلى اتصال بالإنترنت (صور الخريطة الأساسية من Esri فقط هي التي تحتاج الإنترنت).
+
+**أوامر التشغيل والصيانة (2.0.0):**
+- **استعادة حساب مدير النظام:**
+  `docker compose --env-file ../.env exec app npm run reset-admin -- --username admin --generate`
+  يولّد كلمة مرور مؤقتة قوية، ويفك القفل، ويلغي الجلسات، ويفرض تغيير كلمة المرور عند الدخول التالي.
+- **تنظيف ملفات الصور اليتيمة** (يعمل أيضًا تلقائيًا عند بدء التشغيل وكل ٢٤ ساعة):
+  `docker compose --env-file ../.env exec app npm run photos:sweep`
+
+السطر `../.env not found. Continuing without it.` الذي تطبعه هذه الأوامر غير ضار. ثم افتح `https://<SITE_ADDRESS>` وسجّل الدخول. أنشئ بقية المستخدمين من صفحة **المستخدمون**.
 
 ## ٥. الوثوق بشهادة HTTPS (الهواتف وأجهزة الحاسوب)
 

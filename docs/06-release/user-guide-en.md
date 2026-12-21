@@ -1,26 +1,27 @@
-# GeoAssets user guide
+# GeoAssets user guide (Release 2.0.0)
 
-**Status:** draft for review (TASK-018). **Arabic version:** [user-guide-ar.md](user-guide-ar.md). **Install and run** (for the system administrator, English only for now): [install-guide.md](install-guide.md).
+> **Release 2.0.0 update:** Locations are now accepted anywhere inside **Saudi Arabia** (bundled Kingdom boundary). There are two roles (**System Administrator** and **Viewer**), **Dashboard** is open to both roles, each asset supports **1 photo up to 5 MB**, the nearby warning is fixed at **10 m**, dates are **Gregorian only** (`DD/MM/YYYY`), and CSV import, change history, deleted-assets/restore, and geofencing have been removed.
+
+**Status:** updated for 2.0.0 (TASK-034-T11). **Arabic version:** [user-guide-ar.md](user-guide-ar.md). **Install and run:** [install-guide.md](install-guide.md).
 
 ---
 
 ## 1. What GeoAssets does
 
-GeoAssets records geographic assets, such as street lights, trees and guide signs, and shows them on a map. The system gives each asset a number that it creates itself, for example `GA-000123`. The number cannot be changed. Each asset has a category, a status, a location and photos.
+GeoAssets records geographic assets, such as street lights, trees and guide signs, and shows them on a map. The system gives each asset a number that it creates itself, for example `GA-000123`. The number cannot be changed. Each asset has a category, a status, a location and one photo.
 
-- The app accepts locations **inside the Eastern Province** only.
+- The app accepts locations **inside the Kingdom of Saudi Arabia** only.
 - Arabic is the default language. You can switch to English at any time.
-- In the English interface, dates show both the Hijri and the Gregorian calendar.
+- Dates are shown in the **Gregorian** calendar (`DD/MM/YYYY`, Riyadh time), with Arabic-Indic digits in Arabic mode.
 
 ### Roles and what each can do
 
 | Role | What it can do |
 |---|---|
-| **System Administrator** | Everything: add, edit, delete and restore assets; change history; import; categories; dashboard; users and geofencing. |
-| **Data Entry user** | View assets, search, use the map; add and edit assets; import from CSV; manage categories. Cannot delete assets and cannot see the change history or the dashboard. Can be limited to chosen districts (section 7). |
-| **Viewer** | View assets, search and use the map only. Cannot add or edit assets. |
+| **System Administrator** | Everything: add, edit and delete assets; manage categories; view the dashboard; manage users and reset passwords. |
+| **Viewer** | View assets, search, use the map, and view the dashboard. Cannot add, edit or delete assets or manage users/categories. |
 
-Buttons that your role cannot use are not shown.
+Buttons that your role cannot use are not shown. If an administrator's password is reset using the server recovery command, the user is prompted to choose a new password before continuing.
 
 ---
 

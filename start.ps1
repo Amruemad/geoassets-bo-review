@@ -82,12 +82,11 @@ if ($admins -eq '0') {
   else { Invoke-Compose exec -T -e ADMIN_USERNAME -e ADMIN_FULL_NAME app npm run --silent user:create-admin }
 }
 
-# 5. District and municipality boundaries from the BO's map service, only when none are loaded (needs the internet).
-$boundaries = (Invoke-Compose exec -T db psql -U $pgUser -d $pgDb -tAc 'select count(*) from boundary' | Out-String).Trim()
+# 5. Bundled Kingdom boundary (loaded automatically on start/migrate; checked explicitly here).
+$boundaries = (Invoke-Compose exec -T db psql -U $pgUser -d $pgDb -tAc "select count(*) from boundary where layer = 'country'" | Out-String).Trim()
 if ($boundaries -eq '0') {
-  Write-Host 'Loading the boundaries from the map service...'
-  try { Invoke-Compose exec -T app npm run --silent db:load-boundaries }
-  catch { Write-Warning 'The boundaries could not be loaded (no internet?). Run .\start.ps1 again later; the app works without them.' }
+  Write-Host 'Loading the bundled Kingdom boundary...'
+  Invoke-Compose exec -T app npm run --silent db:load-country
 }
 
 # 6. Where to open it.
