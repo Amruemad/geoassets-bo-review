@@ -1,15 +1,16 @@
-# GeoAssets — Test Plan
+# GeoAssets — Test Plan (Release 2.0.0)
 
 | Field | Value |
 |---|---|
-| Phase | 05 Testing & QA (written early, during Phases 02–04) |
-| Task | TASK-015 |
-| Author | QA Engineer |
-| Status | SUBMITTED for Lead review |
-| Date | 2026-12-10; revised 2026-12-11 (HO-019: Phase 02 designs, D-070, D-075, D-077, D-079, D-080, D-081) |
-| Approved inputs | `docs/01-business-analysis/` revision 3 (APPROVED by BO 2026-12-10); decisions D-001…D-081; Lead answers Q-055…Q-057 in D-070 and `architecture.md` §6–§7; the BO-approved design identity (Step A rev 5, 2026-12-11) |
-| Inputs not yet approved | `docs/03-engineering/architecture.md` and `plan.md` (SUBMITTED): API routes, status codes (section 6) and check order (section 7); cases that depend on them are marked **[ARCH]**. **US-052 (theme)** is DRAFT until the BO approves requirements revision 4 (Q-061 open for the Arabic labels): its 18 TCs (TC-422…TC-439) are written but not release-blocking until then. Phase 02 screens: SUBMITTED, in cross-review (HO-018, HO-019); the Phase 02 gate is open. Hooks marked † in the TCs are requested from the Designer in HO-019. |
-| Companion files | `test-cases.md` (TC-001…TC-470), `docs/01-business-analysis/traceability.md` (TC column), `docs/handoffs/HO-019-qa-to-lead-design-review.md` (screen testability review) |
+| Phase | 05 Testing & QA (updated for Release 2.0.0, TASK-034-T11) |
+| Task | TASK-015; re-mapped under TASK-034-T11 |
+| Author | QA Engineer (updated by FDE for 2.0.0) |
+| Status | `AI REVIEWED – ACCEPTED (not an approval)` — awaiting BO acceptance |
+| Date | 2026-12-21 (original 2026-12-10; revised 2026-12-11) |
+| Approved scope | `docs/01-business-analysis/user-stories.md` Revision 6 (34 approved stories; 2 roles: `admin`, `viewer`; Kingdom-wide boundary; 1 photo / 5 MB; fixed 10 m nearby; Gregorian dates; no CSV import, geofencing, history, deleted view, or per-category distance) |
+| Case counts (`test-cases.md`) | **RETIRED:** 183 · **REVIEWED/CHANGED:** 262 · **KEPT:** 30 · **NEW:** 27 (`TC-519…TC-545`) · **Total active:** **319** · **Grand total:** 502 |
+| Automated vs. manual | **Automated:** Vitest (`app/shared/test/`, `app/server/test/`, `app/web/test/`) runs unit, DB, API, permission matrix, migration, sweep, logging, and React UI/RTL checks. **Manual (PENDING):** physical-phone HTTPS check (`TC-543`, `US-017` / `qa-report-2.0.0.md` §6) and human visual design review (`docs/02-product-design/screenshots-v2/`). |
+| Companion files | `test-cases.md`, `docs/01-business-analysis/traceability.md`, `docs/05-testing/qa-report-2.0.0.md`, `npm run traceability` (`tools/qa/traceability_check.mjs`) |
 
 ## 1. Scope
 
