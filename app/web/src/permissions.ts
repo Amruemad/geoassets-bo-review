@@ -14,7 +14,7 @@ const RULES: { test: RegExp; roles: Roles }[] = [
   { test: /^\/map$/, roles: ALL },
   { test: /^\/forbidden$/, roles: ALL },
   { test: /^\/categories$/, roles: ADMIN },
-  { test: /^\/dashboard$/, roles: ADMIN },
+  { test: /^\/dashboard$/, roles: ALL },
   { test: /^\/users(\/(new|\d+))?$/, roles: ADMIN },
 ];
 

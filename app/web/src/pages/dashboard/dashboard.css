@@ -1,37 +1,36 @@
-/* Screen 08 dashboard (TASK-014a, redesigned in CR-05): panels in a 12-column grid, in the style of an operations dashboard.
-   Solid cards and plain SVG charts (D-067). Tokens only (tokens.css); logical properties only (bilingual-rtl). */
+/* Screen 08 dashboard (V2-T7, feature F6): total KPIs, status donut, and category bars only.
+   Category panel spans the remaining 7 of 12 columns beside the status donut (fixes T3 width note). */
 .main:has(.db) { max-width: none; }
 @media (min-width: 1024px) { .main:has(.db) { max-width: 1360px; } }
 
-/* The dashboard title */
 .db-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-block-end: 16px; }
 .db-top .ttl { margin-block-end: 0; }
-.db { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-auto-flow: dense; }
-@media (min-width: 768px) { .db { grid-template-columns: repeat(2, minmax(0, 1fr)); } .db > .db-kpis, .db > .db-zero, .db > .map, .db > .monthly { grid-column: 1 / -1; } }
+.db { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) {
+  .db { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .db > .db-kpis, .db > .db-zero { grid-column: 1 / -1; }
+}
 @media (min-width: 1024px) {
   .db { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
-  .db > .status { grid-column: span 4; }
-  .db > .map { grid-column: span 8; }
-  .db > .monthly { grid-column: span 8; }
-  .db > .recent { grid-column: span 4; }
-  .db > .category { grid-column: span 6; }
+  .db > .db-kpis, .db > .db-zero { grid-column: 1 / -1; }
+  .db > .status { grid-column: span 5; }
+  .db > .category { grid-column: span 7; }
 }
 
 .db-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 16px; color: var(--text); min-width: 0; }
 
-/* panel: a small title bar, then the body */
 .db-p { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
-.db-ph { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding: 4px 8px 4px 20px; padding-inline: 20px 8px; border-block-end: 1px solid var(--line); background: var(--surface-3); }
+.db-ph { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding-inline: 20px 8px; border-block-end: 1px solid var(--line); background: var(--surface-3); }
 .db-ph h2 { font-size: .95em; font-weight: 700; color: var(--text); }
-.db-ph .btn { min-height: 40px; padding-inline: 12px 8px; font-size: .9em; }
-.db-ph .btn .ph { width: 20px; height: 20px; }
 .db-pb { flex: 1; min-height: 0; padding: 16px 20px 20px; display: flex; flex-direction: column; }
-.db-none { margin: auto; color: var(--text-2); text-align: center; padding-block: 24px; }
 
-/* KPI tiles */
+/* KPI tiles: total + 3 statuses */
 .db-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .db-kpis .total { grid-column: 1 / -1; }
-@media (min-width: 1024px) { .db-kpis { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; } .db-kpis .total { grid-column: auto; } }
+@media (min-width: 1024px) {
+  .db-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .db-kpis .total { grid-column: auto; }
+}
 a.db-kpi { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 124px; padding: 16px 20px; text-decoration: none; color: var(--text); outline: 2px solid transparent; overflow: hidden; transition: background-color .15s, box-shadow .15s; }
 @media (hover: hover) { a.db-kpi:hover { background: var(--sel-soft); } }
 a.db-kpi:focus-visible { box-shadow: 0 0 0 2px var(--ring-in), 0 0 0 5px var(--ring-out); }
@@ -47,14 +46,12 @@ a.db-kpi:focus-visible { box-shadow: 0 0 0 2px var(--ring-in), 0 0 0 5px var(--r
 .db-kpi.good .f { fill: var(--good); }
 .db-kpi.maint .f { fill: var(--maint); }
 .db-kpi.out .f { fill: var(--out); }
-/* the total is the one strong tile */
 a.db-kpi.total { background: var(--p-shade), var(--primary-solid); border-color: transparent; color: var(--on-primary); }
 .db-kpi.total .lab, .db-kpi.total .lab .ph, .db-kpi.total .num, .db-kpi.total .go { color: var(--on-primary); }
 .db-kpi.total .lab { opacity: .85; }
 @media (hover: hover) { a.db-kpi.total:hover { background: var(--p-shade), var(--primary-solid-h); } }
-.db-kpi.added .num { color: var(--text-accent); }
 
-/* status donut: the ring, the figure in its middle, and the legend (each row is a link) */
+/* status donut */
 .dn { display: grid; justify-items: center; gap: 16px; }
 .dn-g { position: relative; inline-size: min(100%, 232px); }
 .dn-g svg { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
@@ -75,8 +72,8 @@ a.db-kpi.total { background: var(--p-shade), var(--primary-solid); border-color:
 .dn-li .pc { color: var(--text-2); font-size: .85em; min-inline-size: 3.5em; text-align: end; font-variant-numeric: tabular-nums; }
 .dn-li .vl { font-weight: 700; min-inline-size: 2em; text-align: end; font-variant-numeric: tabular-nums; }
 
-/* horizontal bars: label and value on the first line, the bar under them; the whole row is the link */
-.bc { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+/* horizontal category bars */
+.bc { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .bc-r { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; align-items: baseline; padding: 8px; margin-inline: -8px; border-radius: 12px; color: var(--text); text-decoration: none; outline: 2px solid transparent; }
 @media (hover: hover) { .bc-r:hover { background: var(--sel-soft); } }
 .bc-r:focus-visible { box-shadow: 0 0 0 2px var(--ring-in), 0 0 0 5px var(--ring-out); }
@@ -88,57 +85,5 @@ a.db-kpi.total { background: var(--p-shade), var(--primary-solid); border-color:
 .bc-s.b .f { fill: var(--c3); }
 .bc-s .f { transition: opacity .15s; }
 @media (hover: hover) { .bc-r:hover .bc-s .f { opacity: .8; } }
-
-/* months: one SVG for the columns; the values and the month names are text around it */
-.cc { display: grid; gap: 6px; margin-block: auto; }
-.cc-g { position: relative; }
-.cc-g svg { display: block; inline-size: 100%; aspect-ratio: 120 / 32; }
-@media (max-width: 767px) { .cc-g svg { aspect-ratio: auto; block-size: 150px; } }
-.cc-g .gl { stroke: var(--line); stroke-width: .25; stroke-dasharray: 1 1; }
-.cc-g .ax { stroke: var(--line-strong); stroke-width: .35; }
-.cc-g .b { fill: var(--c2); }
-.cc-g .b.now { fill: var(--c1); }
-.cc-v { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); pointer-events: none; }
-.cc-v span { position: relative; }
-.cc-v em { position: absolute; inset-inline: -4px; text-align: center; font-style: normal; font-size: .78em; font-weight: 600; line-height: 1.2; color: var(--text-2); font-variant-numeric: tabular-nums; }
-.cc-v em.now { color: var(--text); font-weight: 700; }
-.cc-m { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); text-align: center; }
-.cc-k { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-.cc-k a { border-radius: 6px; }
-.cc-k a:hover { background: var(--sel-soft); }
-.cc-m a { display: grid; align-content: start; justify-items: center; min-inline-size: 0; line-height: 1.3; color: inherit; text-decoration: none; border-radius: 6px; outline: 2px solid transparent; }
-.cc-m a:hover b { text-decoration: underline; }
-.cc-m a:focus-visible { box-shadow: 0 0 0 2px var(--ring-in), 0 0 0 5px var(--ring-out); }
-/* Phone: 12 month names do not fit; every third name is shown (the newest always), the Hijri line is left to the wide layout (TASK-026 #10). */
-@media (max-width: 767px) {
-  .cc-m a small:not(.y) { display: none; }
-  .cc-m a b { visibility: hidden; }
-  .cc-m a:nth-last-child(3n+1) b { visibility: visible; }
-  .cc-m b { white-space: nowrap; }
-}
-.cc-m span { display: grid; align-content: start; justify-items: center; min-inline-size: 0; line-height: 1.3; }
-.cc-m b { font-size: .78em; font-weight: 600; color: var(--text); }
-.cc-m small { font-size: .7em; color: var(--text-2); font-weight: 400; }
-.cc-m small.y { font-weight: 600; color: var(--text-accent); }
-@media (max-width: 767px) { .cc-m span:nth-child(odd) { visibility: hidden; } .cc-v em { font-size: .72em; } }
-
-/* recent assets */
-.rc { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.rc-r { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 60px; padding: 6px 8px; margin-inline: -8px; border-radius: 14px; color: var(--text); text-decoration: none; outline: 2px solid transparent; }
-@media (hover: hover) { .rc-r:hover { background: var(--sel-soft); } }
-.rc-r:focus-visible { box-shadow: 0 0 0 2px var(--ring-in), 0 0 0 5px var(--ring-out); }
-.rc-r .ic { inline-size: 40px; block-size: 40px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; }
-.rc-r .tx { min-width: 0; display: grid; }
-.rc-r b { font-weight: 600; overflow-wrap: anywhere; line-height: 1.35; }
-.rc-r small { color: var(--text-2); font-size: .82em; }
-.rc-r time { color: var(--text-2); font-size: .8em; text-align: end; max-inline-size: 8.5em; line-height: 1.3; display: grid; gap: 2px; }
-.rc-r time small { font-size: .9em; opacity: .85; }
-
-/* the map panel: read-only, the whole map is one link to the map page */
-.db-p.map .db-pb { padding: 12px; }
-.db-mapbox { position: relative; flex: 1; min-height: 300px; border-radius: 16px; overflow: hidden; isolation: isolate; background: var(--map-bg); }
-.db-maplink { position: absolute; inset: 0; z-index: 3; border-radius: 16px; outline: 2px solid transparent; }
-.db-maplink:focus-visible { box-shadow: inset 0 0 0 2px var(--ring-in), inset 0 0 0 5px var(--ring-out); }
-@media (min-width: 1024px) { .db-mapbox { min-height: 340px; } }
 
 @media (prefers-reduced-motion: reduce) { .dn-seg, .bc-s .f { transition: none; } }

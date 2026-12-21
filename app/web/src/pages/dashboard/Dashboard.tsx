@@ -1,19 +1,15 @@
-import { useMemo, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Icon } from '../../components/Icon';
-import { formatDate } from '../../format';
-import { AssetMap } from '../../map/AssetMap';
-import { decodeMapPayload, type MapPayload } from '../../map/mapData';
 import { useT } from '../../useT';
 import { ErrorBanner, useLoad } from '../assets/common';
-import { formatGregorianOnly } from '../assets/dates';
 import { StatusIcon, statusLabelKey } from '../assets/StatusShape';
 import type { StatusCode } from '../assets/filterStore';
-import { BarChart, ColumnChart, DonutChart, type DonutSlice } from './charts';
+import { BarChart, DonutChart, type DonutSlice } from './charts';
 import { share } from './chartMath';
 import './dashboard.css';
 
-// GET /api/dashboard (US-032, D-080, CR-05): totals and figures only, deleted assets are never counted.
+// GET /api/dashboard (US-032, V2-T7, feature F6): total, status counts, and category counts (active assets only).
 interface Named {
   id: number;
   name_ar: string;
@@ -23,26 +19,15 @@ interface DashboardData {
   total: number;
   by_status: Record<StatusCode, number>;
   categories: (Named & { count: number })[];
-  monthly: { month: string; count: number }[];
-  added_30d: number;
-  recent: { id: number; asset_no: string; name: string; category: Omit<Named, 'id'> & { id: number }; status: string; registered_at: string }[];
 }
 
 const STATUSES: StatusCode[] = ['good', 'maint', 'out'];
 const COLOR: Record<StatusCode, string> = { good: 'var(--good)', maint: 'var(--maint)', out: 'var(--out)' };
-const DAYS = 30;
 
-// The first of the last 30 Riyadh days (today and the 29 before it), as the list's From filter takes it.
-const sinceDay = (): string => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Riyadh' }).format(new Date(Date.now() - (DAYS - 1) * 86_400_000));
-
-// Screen 08 (CR-05): panels in the style of an operations dashboard. Admin only: the shell shows the no-permission page to
-// anyone else, and the server answers 403. Every figure is a link into the asset list with that filter in the hash (the
-// list reads it on load).
+// Screen 08 (V2-T7): accessible to both admin and viewer. Shows total, status donut, and category bars only.
 export function Dashboard() {
   const { t, lang, n } = useT();
   const [load, reload] = useLoad<DashboardData>('/api/dashboard');
-  const [mapLoad] = useLoad<MapPayload>('/api/assets/map');
-  const mapAssets = useMemo(() => (mapLoad.state === 'ready' ? decodeMapPayload(mapLoad.data) : []), [mapLoad]);
   const name = (x: Named) => (lang === 'ar' ? x.name_ar : x.name_en);
 
   return (
@@ -79,14 +64,6 @@ export function Dashboard() {
                 pct={share(load.data.by_status[s], load.data.total)}
               />
             ))}
-            <Kpi
-              cls="added"
-              testId="kpi-added"
-              to={`/assets#from=${sinceDay()}`}
-              label={<span>{t('dash.added_30d', { n: DAYS })}</span>}
-              icon="ph-plus"
-              value={n(load.data.added_30d)}
-            />
           </div>
 
           <Panel cls="status" id="db-status" title={t('assets_by_status')} testId="chart-status">
@@ -95,65 +72,6 @@ export function Dashboard() {
               totalLabel={t('dash.total')}
               slices={STATUSES.map<DonutSlice>((s) => ({ key: s, label: t(statusLabelKey(s)), value: load.data.by_status[s], color: COLOR[s], status: s, to: `/assets#status=${s}` }))}
             />
-          </Panel>
-
-          <Panel
-            cls="map"
-            id="db-map"
-            title={t('dash.map')}
-            testId="panel-map"
-            action={
-              <Link className="btn" to="/map" data-test="dash-map-open">
-                <span>{t('dash.map_open')}</span>
-                <Icon name="ph-caret-right" flip />
-              </Link>
-            }
-          >
-            <div className="db-mapbox">
-              <AssetMap
-                assets={mapAssets}
-                selectedId={null}
-                lang={lang}
-                label={t('dash.map')}
-                fit
-                onSelect={() => undefined}
-                onBasemapFailed={() => undefined}
-              />
-              <Link className="db-maplink" to="/map" aria-label={t('dash.map_open')} data-test="dash-map-link" />
-            </div>
-          </Panel>
-
-          <Panel cls="monthly" id="db-monthly" title={t('dash.monthly')} testId="panel-monthly">
-            <ColumnChart title={t('dash.monthly')} columns={load.data.monthly.map((m) => ({ key: m.month, value: m.count }))} />
-          </Panel>
-
-          <Panel cls="recent" id="db-recent" title={t('dash.recent')} testId="panel-recent">
-            {load.data.recent.length === 0 ? (
-              <p className="db-none">{t('dash.no_recent')}</p>
-            ) : (
-              <ul className="rc">
-                {load.data.recent.map((a) => (
-                  <li key={a.id}>
-                    <Link className="rc-r" to={`/assets/${a.id}`} data-test="recent-asset">
-                      <span className="ic">
-                        <StatusIcon status={a.status} />
-                      </span>
-                      <span className="tx">
-                        <b>
-                          <bdi>{a.name}</bdi>
-                        </b>
-                        <small>
-                          <bdi dir="ltr">{lang === 'ar' ? a.asset_no.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]!) : a.asset_no}</bdi>
-                        </small>
-                      </span>
-                      <time dateTime={a.registered_at} title={formatDate(a.registered_at, lang)}>
-                        {formatGregorianOnly(a.registered_at, lang)}
-                      </time>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
           </Panel>
 
           <Panel cls="category" id="db-category" title={t('assets_by_category')} testId="chart-category">
@@ -168,12 +86,11 @@ export function Dashboard() {
   );
 }
 
-function Panel({ cls, id, title, testId, action, children }: { cls: string; id: string; title: string; testId: string; action?: ReactNode; children: ReactNode }) {
+function Panel({ cls, id, title, testId, children }: { cls: string; id: string; title: string; testId: string; children: ReactNode }) {
   return (
     <section className={`db-card db-p ${cls}`} aria-labelledby={id} data-test={testId}>
       <header className="db-ph">
         <h2 id={id}>{title}</h2>
-        {action}
       </header>
       <div className="db-pb">{children}</div>
     </section>
@@ -188,7 +105,7 @@ function Kpi({ cls, testId, to, label, value, icon, pct }: { cls: string; testId
         {icon && <Icon name={icon} />}
         {label}
       </span>
-      <span className="num">{cls === 'added' ? <bdi dir="ltr">{`+${value}`}</bdi> : value}</span>
+      <span className="num">{value}</span>
       {pct !== undefined ? (
         <span className="sh">
           <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -212,14 +129,14 @@ function Skeleton() {
   return (
     <div className="db" aria-busy="true" aria-label={t('loading')} data-test="state-loading">
       <div className="db-kpis">
-        {[0, 1, 2, 3, 4].map((i) => (
+        {[0, 1, 2, 3].map((i) => (
           <section key={i} className="db-card db-kpi">
             <span className="sk" style={{ width: '60%' }} />
             <span className="sk" style={{ height: 32, width: '40%' }} />
           </section>
         ))}
       </div>
-      {['status', 'map', 'monthly', 'recent', 'category'].map((c) => (
+      {['status', 'category'].map((c) => (
         <section key={c} className={`db-card db-p ${c}`}>
           <span className="sk" style={{ width: '35%' }} />
           <span className="sk" style={{ height: 120, borderRadius: 16 }} />

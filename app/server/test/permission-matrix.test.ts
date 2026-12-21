@@ -84,7 +84,7 @@ const rows: Row[] = [
     } },
   { route: 'DELETE /api/categories/:id', allowed: adminOnly, make: async () => json('DELETE', `/api/categories/${await category('T9 Matrix gone')}`) },
 
-  { route: 'GET /api/dashboard', allowed: adminOnly, make: async () => json('GET', '/api/dashboard') },
+  { route: 'GET /api/dashboard', allowed: both, make: async () => json('GET', '/api/dashboard') },
 
 ];
 

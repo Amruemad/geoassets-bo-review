@@ -2,20 +2,16 @@ import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useT } from '../../useT';
 import { StatusIcon } from '../assets/StatusShape';
-import { arcPath, barRect, donutArcs, monthLabels, monthRange, polar, share } from './chartMath';
+import { arcPath, barRect, donutArcs, polar, share } from './chartMath';
 
-// The charts of the dashboard (CR-05): plain SVG, no chart library. Each graphic is one image for a screen reader
-// (`role="img"` with the figures in its label); the real controls are the links beside it (the legend and the bar rows), which
-// are focusable and open the asset list with that filter. The graphic itself can be clicked with a mouse as well.
+// Dashboard charts (V2-T7, feature F6): plain SVG donut and horizontal category bars only.
 const ARIA_SEP = (lang: string) => (lang === 'ar' ? '، ' : ', ');
 
 export interface DonutSlice {
   key: string;
   label: string;
   value: number;
-  /** A CSS colour token, e.g. `var(--good)`. */
   color: string;
-  /** The status shown on the slice, so that colour is never the only cue. */
   status: string;
   to: string;
 }
@@ -108,7 +104,6 @@ export interface BarRow {
   testId: string;
 }
 
-// A horizontal bar chart: one row per item, sorted by the caller. The bar is drawn in a 0..100 box and grows from the start side.
 export function BarChart({ rows, tone }: { rows: BarRow[]; tone: 'a' | 'b' }) {
   const { lang, n } = useT();
   const rtl = lang === 'ar';
@@ -131,79 +126,5 @@ export function BarChart({ rows, tone }: { rows: BarRow[]; tone: 'a' | 'b' }) {
         );
       })}
     </ul>
-  );
-}
-
-export interface Column {
-  key: string;
-  value: number;
-}
-
-const W = 120;
-const H = 32;
-const TOP = 3;
-
-// Columns for the months, oldest first (so, from the start side). The picture is one SVG; the value labels and the month names
-// are text around it, so that they stay a readable size on a phone. The last column (this month) is the strong one.
-export function ColumnChart({ columns, title, extra = '' }: { columns: Column[]; title: string; extra?: string }) {
-  const { t, lang, n } = useT();
-  const href = (key: string) => {
-    const r = monthRange(key);
-    return `/assets#from=${r.from}&to=${r.to}${extra}`;
-  };
-  const rtl = lang === 'ar';
-  const max = Math.max(1, ...columns.map((c) => c.value));
-  const labels = monthLabels(
-    columns.map((c) => c.key),
-    lang,
-  );
-  const slot = W / columns.length;
-  const barH = (v: number) => (v / max) * (H - TOP - 3);
-  const label = `${title}: ${columns.map((c, i) => `${labels[i]!.full} ${n(c.value)}`).join(ARIA_SEP(lang))}`;
-  return (
-    <div className="cc" data-test="chart-monthly">
-      <div className="cc-g" role="img" aria-label={label}>
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          {[0.25, 0.5, 0.75].map((f) => (
-            <line key={f} className="gl" x1="0" x2={W} y1={H - 3 - f * (H - TOP - 3)} y2={H - 3 - f * (H - TOP - 3)} />
-          ))}
-          <line className="ax" x1="0" x2={W} y1={H - 3} y2={H - 3} />
-          {columns.map((c, i) => {
-            const pos = rtl ? columns.length - 1 - i : i;
-            const h = c.value > 0 ? Math.max(barH(c.value), 0.8) : 0;
-            return (
-              <rect key={c.key} className={`b${i === columns.length - 1 ? ' now' : ''}`} x={pos * slot + slot * 0.2} width={slot * 0.6} y={H - 3 - h} height={h} rx="1.2" data-test="month-bar">
-                <title>{`${labels[i]!.full}: ${n(c.value)}`}</title>
-              </rect>
-            );
-          })}
-        </svg>
-        <div className="cc-v" aria-hidden="true">
-          {columns.map((c, i) => (
-            <span key={c.key}>
-              {c.value > 0 && (
-                <em className={i === columns.length - 1 ? 'now' : undefined} style={{ insetBlockEnd: `${((3 + barH(c.value) + 1) / H) * 100}%` }}>
-                  {n(c.value)}
-                </em>
-              )}
-            </span>
-          ))}
-        </div>
-        {/* Each column opens the list filtered to its month; the month names below are the keyboard links. */}
-        <div className="cc-k">
-          {columns.map((c) => (
-            <Link key={c.key} to={href(c.key)} tabIndex={-1} aria-hidden="true" data-test="month-col" />
-          ))}
-        </div>
-      </div>
-      <div className="cc-m">
-        {columns.map((c, i) => (
-          <Link key={c.key} to={href(c.key)} aria-label={`${labels[i]!.full}: ${t('list.count', { n: c.value })}`} data-test="month-link">
-            <b>{labels[i]!.month}</b>
-            {labels[i]!.year && <small className="y">{labels[i]!.year}</small>}
-          </Link>
-        ))}
-      </div>
-    </div>
   );
 }

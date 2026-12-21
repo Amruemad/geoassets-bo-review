@@ -20,10 +20,11 @@ describe('route guards (role-permissions)', () => {
     expect(screen.queryByTestId('add-user')).toBeNull();
   });
 
-  it('Viewer typing /dashboard sees the no-permission page until the dashboard task opens it to viewers', async () => {
-    installApi(me(VIEWER));
+  it('Viewer typing /dashboard opens the dashboard (V2-T7)', async () => {
+    installApi({ ...me(VIEWER), 'GET /api/dashboard': () => ({ json: { total: 0, by_status: { good: 0, maint: 0, out: 0 }, categories: [] } }) });
     renderApp('/dashboard');
-    expect(await screen.findByTestId('forbidden')).toBeTruthy();
+    expect(await screen.findByTestId('kpi-total')).toBeTruthy();
+    expect(screen.queryByTestId('forbidden')).toBeNull();
   });
 
   it('Viewer typing /categories sees the no-permission page and nothing is requested from the API', async () => {
@@ -61,12 +62,11 @@ describe('route guards (role-permissions)', () => {
 });
 
 describe('menu by role (a Viewer never sees admin items, US-003 AC6)', () => {
-  it('Viewer: Map and Assets only, in the desktop bar and the phone tab bar', async () => {
+  it('Viewer: Map, Assets, and Dashboard (V2-T7)', async () => {
     installApi(me(VIEWER));
     renderApp('/map');
     await waitFor(() => expect(screen.getAllByTestId('menu-item').length).toBeGreaterThan(0));
-    expect(menuLabels()).toEqual(['Map', 'Assets']);
-    expect(screen.queryByTestId('more')).toBeNull();
+    expect(menuLabels()).toEqual(['Map', 'Assets', 'Dashboard']);
     expect(screen.queryByTestId('add-asset')).toBeNull();
   });
 

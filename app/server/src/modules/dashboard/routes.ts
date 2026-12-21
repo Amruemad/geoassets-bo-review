@@ -9,10 +9,10 @@ interface Deps {
 
 const STATUSES = ['good', 'maint', 'out'] as const;
 
-// US-032 (D-014, D-080): the totals the dashboard shows, admin only. Soft-deleted assets are never counted.
-// Every category is listed, including those with no assets, from the highest count to the lowest. Read only.
+// US-032, V2-T7 (feature F6): total, count per status, and count per category (active assets only).
+// Open to both admin and viewer. Returns strictly { total, by_status, categories }.
 export function registerDashboard(app: FastifyInstance, { pool, guards }: Deps): void {
-  app.get('/api/dashboard', { onRequest: guards.requireRole('admin') }, async () => {
+  app.get('/api/dashboard', { onRequest: guards.requireRole('admin', 'viewer') }, async () => {
     const status = await pool.query<{ status: string; n: string }>(
       `SELECT status, count(*) AS n FROM asset a WHERE deleted_at IS NULL GROUP BY status`,
     );
@@ -28,39 +28,6 @@ export function registerDashboard(app: FastifyInstance, { pool, guards }: Deps):
     );
     const categories = cats.rows.map((r) => ({ id: Number(r.id), name_ar: r.name_ar, name_en: r.name_en, count: Number(r.n) }));
 
-    // CR-05 (D-091, D-092). All figures leave out soft-deleted assets and use Riyadh time for months.
-    // "Last 30 days" = the last 30 Riyadh days including today, the same days the list's From filter takes.
-    const added = await pool.query<{ n: string }>(
-      `SELECT count(*) AS n FROM asset a
-        WHERE deleted_at IS NULL AND registered_at >= ((now() AT TIME ZONE 'Asia/Riyadh')::date - 29)::timestamp AT TIME ZONE 'Asia/Riyadh'`,
-    );
-
-    // Registrations per month, the last 12 months, oldest first, zero-filled.
-    const months = await pool.query<{ month: string; n: string }>(
-      `WITH m AS (
-         SELECT generate_series(date_trunc('month', now() AT TIME ZONE 'Asia/Riyadh') - interval '11 months',
-                                date_trunc('month', now() AT TIME ZONE 'Asia/Riyadh'), interval '1 month') AS start)
-       SELECT to_char(m.start, 'YYYY-MM') AS month, count(a.id) AS n
-         FROM m LEFT JOIN asset a ON a.deleted_at IS NULL
-                                 AND date_trunc('month', a.registered_at AT TIME ZONE 'Asia/Riyadh') = m.start
-        GROUP BY m.start ORDER BY m.start`,
-    );
-    const monthly = months.rows.map((r) => ({ month: r.month, count: Number(r.n) }));
-
-    const recentRows = await pool.query<{ id: string; asset_no: string; name: string; status: string; registered_at: Date; cat_id: string; cat_ar: string; cat_en: string }>(
-      `SELECT a.id, a.asset_no, a.name, a.status, a.registered_at, c.id AS cat_id, c.name_ar AS cat_ar, c.name_en AS cat_en
-         FROM asset a JOIN category c ON c.id = a.category_id
-        WHERE a.deleted_at IS NULL ORDER BY a.registered_at DESC, a.id DESC LIMIT 5`,
-    );
-    const recent = recentRows.rows.map((r) => ({
-      id: Number(r.id),
-      asset_no: r.asset_no,
-      name: r.name,
-      category: { id: Number(r.cat_id), name_ar: r.cat_ar, name_en: r.cat_en },
-      status: r.status,
-      registered_at: r.registered_at,
-    }));
-
-    return { total: by_status.good + by_status.maint + by_status.out, by_status, categories, monthly, added_30d: Number(added.rows[0]!.n), recent };
+    return { total: by_status.good + by_status.maint + by_status.out, by_status, categories };
   });
 }
