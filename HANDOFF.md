@@ -68,7 +68,7 @@ Then follow **"Next steps"** below. Report to the user (the BO) in English.
 
 ---
 
-## 0. Latest status (2026-12-15, release 1.2.0 built, BO retest pending) — this section wins over older sections below
+## 0. History: status of 2026-12-15 (release 1.2.0). Superseded by the START HERE section at the top
 
 - **TASK-031 (D-100), release 1.2.1, BO retest pending:** BO found three defects in 1.2.0, fixed by the Lead with regression tests: DEF-006 photo preview cropped (now contain), DEF-007 map popup buttons squeezed / sideways scroll (now wrap), DEF-008 map blank after moving between pages (root cause: the view was made before the base map was on the map; now made after it loads). The Docker stack holds 2,000 KSA-wide test assets (`npm run seed:ksa`, remove with `npm run seed:10k:remove`); outside the Eastern Province they are view-only (D-062). Not yet tagged or pushed: needs the BO's go-ahead.
 - **Release 1.2.0 (TASK-028, D-096):** CR-07 dashboard filtered by one or more municipalities (`/dashboard?municipality=<id>,<id>`), plus review fixes D-097 (monthly columns link to their month, phone month labels, Zoom to label, Status legend in the map filter panel). Tag `v1.2.0`, `dist/geoassets-1.2.0.zip`, GitHub release. **Next: BO retest and sign-off of 1.2.0**; QA test cases for CR-07 at that retest.
