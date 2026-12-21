@@ -20,6 +20,26 @@ Release date: 2026-12-21. Package: `geoassets-2.0.0.zip`. Branch: `release/2.0.0
 - **Administrator recovery CLI & forced password change (V2-T9):** added `npm run reset-admin` (with `--generate`) and `must_change_password` enforcement (`403 msg.password_change_required` until `POST /api/auth/change-password` completes).
 - **Contract migration drops (V2-T10):** `007_contract_drops.sql` removes `user_district`, `asset_history`, `import_job`, `app_user.geofence_on`, `category.nearby_distance_m`, non-`country` boundary rows, and `asset_photo` rows with `position > 1`, tightening checks (`position = 1`, `layer = 'country'`). Keeps `ga_norm_ar()` for Arabic asset name search.
 
+## What was removed in 2.0.0
+
+- `data_entry` role, geofencing (`app_user.geofence_on`), and district assignments (`user_district`).
+- CSV import endpoints, pages, Excel template download, parser dependencies (`csv-parse`, `iconv-lite`, `yauzl`, `exceljs`), and `import_job` table.
+- Four external map-service boundary layers (province, municipality, sub-municipality, district), `/api/boundaries*`, `db:load-boundaries`, and municipality/district filters.
+- Asset change history (`asset_history`), deleted-assets list, and restore endpoints/pages.
+- Hijri date display and tooltips (Gregorian `DD/MM/YYYY` only).
+- Per-category nearby distance (`category.nearby_distance_m`) and extra photos (`position > 1`).
+- Dashboard municipality filter, monthly registrations chart, 30-day tile, embedded map, and recent assets panel.
+
+## Migrations (003 to 007)
+
+| Migration | Type | Summary |
+|---|---|---|
+| `003_roles_expand.sql` | Expand | Converts `data_entry` users to `viewer`, clears `geofence_on`, restricts role check to `admin`/`viewer`, adds `must_change_password`. |
+| `004_country_layer_expand.sql` | Expand | Widens `boundary_layer_check` to allow `'country'` and adds `source_hash`. |
+| `005_asset_request_id.sql` | Expand | Adds nullable `asset.request_id uuid` with unique index `(created_by, request_id) WHERE request_id IS NOT NULL`. |
+| `006_category_unique_expand.sql` | Expand | Aborts if duplicate names exist; replaces unique indexes with `btrim(name_ar)` and `lower(btrim(name_en))`. |
+| `007_contract_drops.sql` | Contract | Deletes `asset_photo` rows with `position > 1` and tightens `position = 1`; drops `user_district`, `asset_history`, `import_job`, `app_user.geofence_on`, `category.nearby_distance_m`; deletes non-`country` boundary rows and tightens `layer = 'country'`. Keeps `ga_norm_ar()` for Arabic asset search. |
+
 ## Upgrading from 1.2.x to 2.0.0
 
 1. Take a verified backup (`npm run backup`) and confirm `npm run restore-drill` prints `PASS`.
@@ -27,17 +47,26 @@ Release date: 2026-12-21. Package: `geoassets-2.0.0.zip`. Branch: `release/2.0.0
 3. Deploy the 2.0.0 app code (keeping `.env`) and run `npm run db:migrate` (or start the server/container). Migrations `003`–`007` run transactionally and load the bundled Kingdom boundary automatically.
 4. Run `npm run photos:sweep` to remove orphaned photo files left after dropping extra (`position > 1`) photo rows.
 
-## Boundary accuracy limits & operational recommendations
+## Photo-sweep incident and safety guard
 
-- **Boundary source & accuracy:** `saudi-arabia-adm0.geojson` is a simplified national ADM0 polygon (geoBoundaries gbOpen). Coastal edges, islands, and border zones may differ by tens to hundreds of metres from official cadastral surveys. Do **not** rely on it for legal land disputes or exact border demarcation.
-- **External dependencies:** Only Esri basemap tiles require internet access on client browsers. If the server or clients run offline, the basemap falls back gracefully (DEF-001/DEF-008) while markers and forms keep working.
-- **Operations:**
-  - Keep Node.js 24 LTS (`engines: >=24.0.0`).
-  - Copy `BACKUP_DIR` off-host regularly; a backup on the same disk does not survive disk failure.
-  - Monitor container logs for security events and `photos:sweep` missing-file warnings.
-  - **Photo sweep safety guard:** `runPhotoSweep` refuses to delete anything and logs a `photo_sweep_skipped` warning when `asset_photo` has `0` rows while photo files exist on disk. Only the CLI flag `npm run photos:sweep -- --force` overrides this guard. Never point a scratch/secondary DB at a shared/production `PHOTO_DIR`.
-  - Use `npm run reset-admin -- --username <admin> --generate` only from a trusted host shell.
-  - Complete the pending **real-phone HTTPS check** (camera, GPS, trusted CA padlock, AR/EN) and **human visual design review** of `docs/02-product-design/screenshots-v2/` before production rollout.
+During V2-T11 performance testing, a temporary server connected to an empty scratch database inherited the default `PHOTO_DIR` (`app/data/photos`), causing startup `photos:sweep` to delete all 298 live development photos. All 298 photos were immediately restored from the verified pre-T10 backup (`geoassets-20261221-124317/photos.tar`, excluding the 4 dropped `position > 1` files), and `npm run photos:sweep` confirmed `{"deletedOrphans":0,"deletedTemps":0,"missingFiles":[],"keptRecent":0}`.
+
+A **safety guard** was then added to `runPhotoSweep`: whenever `asset_photo` has `0` rows while photo files exist on disk, the sweep deletes nothing, logs `photo_sweep_skipped` with the counts, and returns `{ skipped: true, reason: 'empty_db_with_files' }`. Only the explicit CLI flag `npm run photos:sweep -- --force` overrides this guard. Never point a scratch or secondary database at a shared/production `PHOTO_DIR`.
+
+## Boundary source, accuracy limits, and known issues
+
+- **Boundary source & accuracy:** `app/data/boundary/saudi-arabia-adm0.geojson` (geoBoundaries gbOpen ADM0 SAU, `CC BY 4.0`). Simplified national polygon — coastal edges, islands, and border zones may differ by tens to hundreds of metres from official cadastral surveys. Do **not** use for legal land disputes or exact border demarcation.
+- **External dependencies:** Only Esri basemap tiles require internet access on client browsers. Without internet, the basemap falls back gracefully (DEF-001/DEF-008) while markers and forms continue to work.
+- **Known non-blocking issue:** Fastify 5.6 emits `[FSTDEP023] FastifyDeprecation: disableRequestLogging` warning in server logs/tests (cosmetic; will be updated prior to Fastify 6).
+- **Large map payload note:** At 50,000 assets, `GET /api/assets/map` returns ~3.0 MB JSON (91 ms server, 1.77 s loopback E2E). Viewport bounding-box filtering is recommended if deployments grow past 20k–30k assets on slow mobile links.
+- **Pending human checks:** Visual design review of `docs/02-product-design/screenshots-v2/`, physical-phone HTTPS check (`docs/05-testing/qa-report-2.0.0.md` §6), and written BO acceptance.
+
+## Operational recommendations
+
+- Keep Node.js 24 LTS (`engines: >=24.0.0`).
+- Copy `BACKUP_DIR` off-host regularly; a backup on the same disk does not survive disk failure.
+- Monitor container logs for security events and `photos:sweep` warnings (`photo_sweep_skipped` / missing files).
+- Run `npm run reset-admin -- --username <admin> --generate` only from a trusted host shell.
 
 ## Fixed defects carried forward & retested
 
@@ -45,7 +74,11 @@ Release date: 2026-12-21. Package: `geoassets-2.0.0.zip`. Branch: `release/2.0.0
 
 ---
 
-# GeoAssets 1.2.0: what changed since 1.1.0
+## History: earlier releases (features described there were removed in 2.0.0)
+
+> The sections below are preserved unchanged as historical records of releases 1.0.0, 1.1.0, and 1.2.0. Features such as Data Entry users, CSV import, geofencing/districts, change history, deleted-assets/restore, Hijri dates, Eastern Province restriction, municipality filters, and extra dashboard panels were removed in release 2.0.0.
+
+### GeoAssets 1.2.0: what changed since 1.1.0
 
 Release date: 2026-12-15. Package: `geoassets-1.2.0.zip`. BO change request CR-07 (D-096, TASK-028); review fixes (D-097); open items fixed (D-098, TASK-029).
 
@@ -58,7 +91,7 @@ Release date: 2026-12-15. Package: `geoassets-1.2.0.zip`. BO change request CR-0
 
 ---
 
-# GeoAssets 1.1.0: what changed since 1.0.0
+### GeoAssets 1.1.0: what changed since 1.0.0
 
 Release date: 2026-12-15. Package: `geoassets-1.1.0.zip`. BO change requests CR-01…CR-06 (D-091, D-092, D-093, TASK-022); GitHub milestone "Release 1.1.0".
 
@@ -73,7 +106,7 @@ Release date: 2026-12-15. Package: `geoassets-1.1.0.zip`. BO change requests CR-
 
 ---
 
-# GeoAssets 1.0.0: release notes (original)
+### GeoAssets 1.0.0: release notes (original)
 
 Release date: 2026-12-13. Package: `geoassets-1.0.0.zip`.
 
