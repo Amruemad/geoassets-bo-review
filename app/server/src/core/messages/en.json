@@ -6,6 +6,8 @@
   "msg.username_taken": "This username is already used.",
   "msg.username_rule": "Username: 3–30 characters, a–z, 0–9, . or _",
   "msg.password_rule": "Password: at least 8 characters, with a letter and a digit.",
+  "msg.password_change_required": "You must change your password before continuing.",
+  "msg.wrong_current_password": "The current password is incorrect.",
   "msg.last_admin": "The last active System Administrator can't change role or be deactivated.",
   "msg.required": "This field is required.",
   "msg.max_length": "Maximum {n} characters.",

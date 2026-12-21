@@ -26,7 +26,8 @@ describe('US-001 log in', () => {
     expect(res.body.user).toMatchObject({ id: de.id, username: de.username, role: 'viewer', language: 'ar' });
     expect(res.body.user).not.toHaveProperty('geofence_on');
     expect(res.body.user).not.toHaveProperty('districts');
-    expect(res.raw).not.toMatch(/password|hash|salt|argon2/i);
+    expect(res.body.user).not.toHaveProperty('password_hash');
+    expect(res.raw).not.toMatch(/password_hash|hash|salt|argon2/i);
     expect(sessionCookie(res)).toMatch(/^ga_sid=.{30,}/);
   });
 
@@ -174,7 +175,8 @@ describe('GET /api/auth/me', () => {
     const res = await call(t.app, 'GET', '/api/auth/me', { cookie });
     expect(res.status).toBe(200);
     expect(res.body.user).toMatchObject({ username: de.username, role: 'viewer', language: 'en' });
-    expect(res.raw).not.toMatch(/password|hash|salt|\$argon2/i);
+    expect(res.body.user).not.toHaveProperty('password_hash');
+    expect(res.raw).not.toMatch(/password_hash|hash|salt|\$argon2/i);
   });
 
   it('V2-T1: me carries no geofence_on or districts for any role, even when old columns hold values', async () => {
@@ -182,7 +184,7 @@ describe('GET /api/auth/me', () => {
       const u = await createUser({ role });
       await owner.query('UPDATE app_user SET geofence_on = false WHERE id = $1', [u.id]);
       const res = await call(t.app, 'GET', '/api/auth/me', { cookie: await loginAs(t.app, u) });
-      expect(res.body.user).toEqual({ id: u.id, username: u.username, full_name: expect.any(String), role, language: 'ar' });
+      expect(res.body.user).toEqual({ id: u.id, username: u.username, full_name: expect.any(String), role, language: 'ar', must_change_password: false });
     }
   });
 

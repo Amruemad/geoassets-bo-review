@@ -3,6 +3,7 @@ import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react
 import { useAuth } from '../auth';
 import { canAccess, canAddAsset, knownRoute, navFor } from '../permissions';
 import { useT } from '../useT';
+import { ChangePassword } from '../pages/ChangePassword';
 import { Forbidden } from './Forbidden';
 import { Icon, Mark } from './Icon';
 import { LangSwitch, ThemeSwitch } from './Switches';
@@ -99,6 +100,7 @@ export function Shell() {
   }, [pathname, setForbidden]);
 
   if (!user) return null;
+  if (user.must_change_password) return <ChangePassword />;
   const items = navFor(user.role);
   const tabs = items.filter((i) => !i.more);
   const moreItems = items.filter((i) => i.more);

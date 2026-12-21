@@ -53,6 +53,10 @@ const rows: Row[] = [
   { route: 'POST /api/auth/logout', allowed: both, make: async () => json('POST', '/api/auth/logout') },
   { route: 'GET /api/auth/me', allowed: both, make: async () => json('GET', '/api/auth/me') },
   { route: 'PUT /api/auth/me/language', allowed: both, make: async () => json('PUT', '/api/auth/me/language', { language: 'en' }) },
+  { route: 'POST /api/auth/change-password', allowed: both, make: async () => (app, cookie) => {
+      if (cookie === w.c.admin) return json('POST', '/api/auth/change-password', { current_password: w.admin.password, new_password: w.admin.password })(app, cookie);
+      return json('POST', '/api/auth/change-password', { current_password: w.viewer.password, new_password: w.viewer.password })(app, cookie);
+    } },
 
   { route: 'GET /api/users', allowed: adminOnly, make: async () => json('GET', '/api/users') },
   { route: 'POST /api/users', allowed: adminOnly, make: async () => json('POST', '/api/users', { username: 't_matrix.new', full_name: 'New', role: 'viewer', password: 'Start2026' }) },

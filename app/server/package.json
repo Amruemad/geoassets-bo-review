@@ -13,7 +13,8 @@
     "photos:sweep": "tsx --env-file-if-exists=../.env src/cli/photos-sweep.ts",
     "db:reset:test": "tsx --env-file-if-exists=../.env.test src/cli/reset-test-db.ts",
     "test": "vitest run",
-    "user:create-admin": "tsx --env-file-if-exists=../.env src/cli/create-admin.ts"
+    "user:create-admin": "tsx --env-file-if-exists=../.env src/cli/create-admin.ts",
+    "reset-admin": "tsx --env-file-if-exists=../.env src/cli/reset-admin.ts"
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.5",

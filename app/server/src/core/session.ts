@@ -16,6 +16,7 @@ export interface SessionUser {
   full_name: string;
   role: Role;
   language: Lang;
+  must_change_password: boolean;
 }
 
 declare module 'fastify' {
@@ -57,7 +58,7 @@ export class SessionStore {
         WHERE s.sid = $1 AND u.id = s.user_id AND u.active
           AND s.created_at + $2::float8 * interval '1 minute' > now()
           AND s.last_seen_at + $3::float8 * interval '1 minute' > now()
-        RETURNING u.id, u.username, u.full_name, u.role, u.language`,
+        RETURNING u.id, u.username, u.full_name, u.role, u.language, u.must_change_password`,
       [key, this.limits.sessionMaxMinutes, this.limits.sessionIdleMinutes],
     );
     if (rows.length === 0) {
@@ -92,8 +93,16 @@ export interface Guards {
   requireRole: (...roles: Role[]) => onRequestAsyncHookHandler;
 }
 
+const ALLOWED_WHEN_CHANGE_REQUIRED = new Set([
+  '/api/auth/me',
+  '/api/auth/me/language',
+  '/api/auth/logout',
+  '/api/auth/change-password',
+]);
+
 // The permission guard every route uses (role-permissions, US-003).
-// requireSession: no valid session is 401. requireRole: a logged-in user with another role is 403.
+// requireSession: no valid session is 401; must_change_password blocks non-auth routes with 403.
+// requireRole: a logged-in user with another role is 403.
 // Both run as onRequest hooks, so they decide before the request body is read.
 export function createGuards(sessions: SessionStore): Guards {
   const requireSession: onRequestAsyncHookHandler = async (req, reply) => {
@@ -109,6 +118,17 @@ export function createGuards(sessions: SessionStore): Guards {
     }
     req.user = found.user;
     req.sessionKey = found.key;
+    const cleanPath = req.url.split('?')[0] ?? req.url;
+    if (found.user.must_change_password && !ALLOWED_WHEN_CHANGE_REQUIRED.has(cleanPath)) {
+      logSecurityEvent(req.log, 'forbidden', {
+        method: req.method,
+        path: cleanPath,
+        userId: found.user.id,
+        role: found.user.role,
+        reason: 'must_change_password',
+      });
+      throw new AppError(403, 'msg.password_change_required');
+    }
   };
   const requireRole = (...roles: Role[]): onRequestAsyncHookHandler =>
     async function (this: unknown, req, reply) {

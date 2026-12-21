@@ -25,6 +25,7 @@
     "photos:sweep": "npm run photos:sweep -w @geoassets/server",
     "db:reset:test": "npm run db:reset:test -w @geoassets/server",
     "user:create-admin": "npm run user:create-admin -w @geoassets/server --",
+    "reset-admin": "npm run reset-admin -w @geoassets/server --",
     "start": "npm run start -w @geoassets/server",
     "seed:10k": "node ../tools/seed/seed-10k.mjs seed",
     "seed:ksa": "node ../tools/seed/seed-10k.mjs seed-ksa",

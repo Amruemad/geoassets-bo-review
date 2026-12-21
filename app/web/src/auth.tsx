@@ -10,6 +10,7 @@ export interface User {
   full_name: string;
   role: Role;
   language: Lang;
+  must_change_password?: boolean;
 }
 
 interface AuthValue {
@@ -23,6 +24,8 @@ interface AuthValue {
   setForbidden: (value: boolean) => void;
   login: (username: string, password: string) => Promise<User>;
   logout: () => Promise<void>;
+  /** Changes the current user's password and clears must_change_password. */
+  changePassword: (currentPassword: string, newPassword: string) => Promise<User>;
   /** Changes the interface language and remembers it for this user (FR-052). */
   changeLanguage: (lang: Lang) => void;
 }
@@ -100,9 +103,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const changePassword = useCallback(async (currentPassword: string, newPassword: string) => {
+    const r = await api<{ user: User }>('/api/auth/change-password', {
+      method: 'POST',
+      body: { current_password: currentPassword, new_password: newPassword },
+    });
+    setForbidden(false);
+    setUser(r.user);
+    return r.user;
+  }, []);
+
   const value = useMemo(
-    () => ({ user, loading, loggedOut, forbidden, setForbidden, login, logout, changeLanguage }),
-    [user, loading, loggedOut, forbidden, login, logout, changeLanguage],
+    () => ({ user, loading, loggedOut, forbidden, setForbidden, login, logout, changePassword, changeLanguage }),
+    [user, loading, loggedOut, forbidden, login, logout, changePassword, changeLanguage],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

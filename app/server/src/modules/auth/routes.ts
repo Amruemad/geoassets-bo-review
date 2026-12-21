@@ -2,7 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import type pg from 'pg';
 import type { Limits } from '../../config';
 import { AppError, validationError } from '../../core/errors';
-import { burnVerifyTime, verifyPassword } from '../../core/password';
+import { burnVerifyTime, hashPassword, isValidPassword, verifyPassword } from '../../core/password';
 import { logSecurityEvent } from '../../core/securityLog';
 import {
   clearSessionCookie, setSessionCookie, type Guards, type SessionStore,
@@ -91,11 +91,36 @@ export function registerAuth(app: FastifyInstance, { pool, sessions, guards, lim
     const sid = await sessions.create(userId);
     setSessionCookie(req, reply, sid, limits);
     const { rows: u } = await pool.query(
-      'SELECT id, username, full_name, role, language FROM app_user WHERE id = $1',
+      'SELECT id, username, full_name, role, language, must_change_password FROM app_user WHERE id = $1',
       [userId],
     );
     logSecurityEvent(req.log, 'login_success', { userId, username, role: u[0]!.role });
     return { user: { ...u[0], id: userId } };
+  });
+
+  app.post('/api/auth/change-password', { onRequest: guards.requireSession }, async (req) => {
+    const body = asObject(req.body);
+    const current = body.current_password;
+    const next = body.new_password;
+    if (typeof current !== 'string' || current.length === 0) {
+      throw validationError([{ field: 'current_password', code: 'msg.required' }]);
+    }
+    if (!isValidPassword(next)) {
+      throw validationError([{ field: 'new_password', code: 'msg.password_rule' }]);
+    }
+    const { rows } = await pool.query<{ password_hash: string }>(
+      'SELECT password_hash FROM app_user WHERE id = $1',
+      [req.user!.id],
+    );
+    if (!rows[0] || !(await verifyPassword(rows[0].password_hash, current))) {
+      throw validationError([{ field: 'current_password', code: 'msg.wrong_current_password' }]);
+    }
+    const newHash = await hashPassword(next);
+    await pool.query('UPDATE app_user SET password_hash = $2, must_change_password = false WHERE id = $1', [req.user!.id, newHash]);
+    // Revoke any other sessions for this user, keeping the current session alive.
+    await pool.query('DELETE FROM session WHERE user_id = $1 AND sid <> $2', [req.user!.id, req.sessionKey!]);
+    logSecurityEvent(req.log, 'password_reset', { userId: req.user!.id, targetUserId: req.user!.id, username: req.user!.username });
+    return { user: { ...req.user!, must_change_password: false } };
   });
 
   app.post('/api/auth/logout', { onRequest: guards.requireSession }, async (req, reply) => {
