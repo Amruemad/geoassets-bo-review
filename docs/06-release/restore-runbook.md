@@ -31,5 +31,8 @@ Proof that it can fail: `npm run restore-drill -- --simulate-loss` removes one `
 3. Start the previous release (its code and image), then check that you can sign in and see the assets.
 4. Write down what happened and why.
 
-## 4. Where backups live and copying them off the machine
+## 4. Photo sweep safety guard
+`runPhotoSweep` (runs at server start and every 24 hours) skips deletion and logs a `photo_sweep_skipped` warning if `asset_photo` has `0` rows while photo files exist on disk. Override manually only when intentionally emptying an orphan folder: `npm run photos:sweep -- --force`.
+
+## 5. Where backups live and copying them off the machine
 Backups are folders `geoassets-YYYYMMDD-HHMMSS` in `app/data/backups` (or in the folder or volume given with `--backups`; the nightly service uses `BACKUP_DIR` or the Docker volume `backups`). They sit on the same machine as the data, so they do not protect against a lost disk or machine. **After every backup that matters, copy the folder to another machine or drive.** Backups contain personal data (user names) and the photos: keep them private.

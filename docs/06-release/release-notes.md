@@ -35,7 +35,7 @@ Release date: 2026-12-21. Package: `geoassets-2.0.0.zip`. Branch: `release/2.0.0
   - Keep Node.js 24 LTS (`engines: >=24.0.0`).
   - Copy `BACKUP_DIR` off-host regularly; a backup on the same disk does not survive disk failure.
   - Monitor container logs for security events and `photos:sweep` missing-file warnings.
-  - **Never** start a server connected to an empty or scratch database while pointing at a shared/production `PHOTO_DIR` — startup `photos:sweep` deletes unreferenced files older than 1 hour. (Proven during V2-T11 perf testing; verified restore from `geoassets-20261221-124317/photos.tar` recovered all 298 live dev photos cleanly.)
+  - **Photo sweep safety guard:** `runPhotoSweep` refuses to delete anything and logs a `photo_sweep_skipped` warning when `asset_photo` has `0` rows while photo files exist on disk. Only the CLI flag `npm run photos:sweep -- --force` overrides this guard. Never point a scratch/secondary DB at a shared/production `PHOTO_DIR`.
   - Use `npm run reset-admin -- --username <admin> --generate` only from a trusted host shell.
   - Complete the pending **real-phone HTTPS check** (camera, GPS, trusted CA padlock, AR/EN) and **human visual design review** of `docs/02-product-design/screenshots-v2/` before production rollout.
 

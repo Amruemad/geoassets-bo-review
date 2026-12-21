@@ -88,6 +88,38 @@ describe('photo recovery sweep (V2-T5, feature F2)', () => {
     }
   });
 
+  it('guards against wiping a populated photo folder when asset_photo is empty, unless force=true is passed', async () => {
+    const tmp = photoDirForTests();
+    const warnings: Record<string, unknown>[] = [];
+    const fakeLog = {
+      info: () => undefined,
+      warn: (obj: Record<string, unknown>) => { warnings.push(obj); },
+    };
+    const emptyPool = {
+      query: async () => ({ rows: [] }),
+    };
+    try {
+      const oldPhoto = `${randomUUID()}.jpg`;
+      const oldPhotoPath = path.join(tmp.dir, oldPhoto);
+      writeFileSync(oldPhotoPath, 'precious-photo');
+      touch(oldPhotoPath, SWEEP_MIN_AGE_MS + 10_000);
+
+      const skipped = await runPhotoSweep(emptyPool as never, fakeLog as never, { dir: tmp.dir });
+      expect(skipped.skipped).toBe(true);
+      expect(skipped.deletedOrphans).toEqual([]);
+      expect(skipped.deletedTemps).toEqual([]);
+      expect(existsSync(oldPhotoPath)).toBe(true);
+      expect(warnings.some((w) => w.event === 'photo_sweep_skipped' && w.dbRows === 0 && w.photoFiles === 1)).toBe(true);
+
+      const forced = await runPhotoSweep(emptyPool as never, fakeLog as never, { dir: tmp.dir, force: true });
+      expect(forced.skipped).toBe(false);
+      expect(forced.deletedOrphans).toEqual([oldPhoto]);
+      expect(existsSync(oldPhotoPath)).toBe(false);
+    } finally {
+      tmp.remove();
+    }
+  });
+
   it('failure inside transaction during replacement leaves no new file on disk and keeps the old photo intact', async () => {
     const created = await sendAsset(w.t.app, 'POST', '/api/assets', w.c.admin, { name: 'Tx Fail Asset', category_id: w.lights, point: PT.p }, [await jpeg()]);
     expect(created.status).toBe(201);
