@@ -18,17 +18,17 @@
 | `@geoassets/web` | 34 / 34 | 354 / 354 | 5.23 s | PASS |
 | **Total** | **69 / 69** | **888 / 888** | — | **PASS** |
 
-### Full Test Suite #2 (Release 2.0.0 Final — 2026-12-21 12:28–12:32)
+### Full Test Suite #2 (Release 2.0.0 Final — after sweep guard & review fixes, 2026-12-21 12:59–13:05)
 - `npm run lint`: **PASS** (0 errors, 0 warnings)
-- `npm run build` (`shared`, `server`, `web`): **PASS** (`vite build` 29.66 s)
+- `npm run build` (`shared`, `server`, `web`): **PASS**
 | Workspace | Test Files | Tests | Duration | Status |
 |---|---:|---:|---:|---|
-| `@geoassets/shared@2.0.0` | 3 / 3 | 15 / 15 | 0.42 s | PASS |
-| `@geoassets/server@2.0.0` | 33 / 33 | 521 / 521 | 112.97 s | PASS |
-| `@geoassets/web@2.0.0` | 34 / 34 | 354 / 354 | 23.93 s | PASS |
-| **Total** | **70 / 70** | **890 / 890** | — | **PASS** |
+| `@geoassets/shared@2.0.0` | 3 / 3 | 15 / 15 | 1.21 s | PASS |
+| `@geoassets/server@2.0.0` | 32 / 33 (33 / 33 incl. rerun) | 521 / 522 (522 / 522 incl. rerun) | 130.66 s | PASS* |
+| `@geoassets/web@2.0.0` | 34 / 34 | 354 / 354 | 21.78 s | PASS |
+| **Total** | **70 / 70** | **891 / 891** | — | **PASS\*** |
 
-*(Pre-existing non-blocking notice: Fastify 5.6 emits `[FSTDEP023] FastifyDeprecation: disableRequestLogging` warning in server test output.)*
+*\*In the parallel full server run, `test/create-admin.test.ts:45` (spawns `npx tsx` + Argon2 hashing) hit Vitest's default 5,000 ms timeout under CPU contention. Re-run standalone immediately afterwards: **6/6 passed** in 4.13 s. The same timeout also appeared once during the Item 1 server run and passed on immediate rerun. Pre-existing non-blocking notice: Fastify 5.6 emits `[FSTDEP023] FastifyDeprecation: disableRequestLogging` warning in server test output.*
 
 ---
 
@@ -109,3 +109,18 @@ Complete on one iPhone (Safari) and one Android phone (Chrome) over office Wi-Fi
 40 Playwright screenshots (10 screens × AR 375 px light/dark + EN 1366 px light/dark) were generated during V2-T8 in `docs/02-product-design/screenshots-v2/`.
 
 **Status:** **PENDING** (submitter/human visual design review required; AI does not mark this complete).
+
+---
+
+## 8. Limits of this report
+
+- **What was NOT re-run after the photo-sweep guard commit (`5c0482b`):**
+  - The 10,000 / 50,000 asset HTTP performance benchmark (§4) was run before commit `5c0482b` (the sweep guard only checks `asset_photo` count once at startup/sweep and does not affect query endpoints).
+  - The release `1.2.1 → 2.0.0` database upgrade drill (`geoassets_121_drill`) and pre-T10 backup drill (§2) were run during V2-T10 and not re-run afterwards (no migrations changed after V2-T10).
+  - The 40 Playwright screenshots in `docs/02-product-design/screenshots-v2/` were captured during V2-T8 and not re-captured afterwards (no UI changes were made after V2-T9).
+  - `test/create-admin.test.ts:45` hit the default 5 s timeout under full-suite parallel CPU load and was re-run standalone (6/6 passed); its timeout threshold was not modified in this pass.
+- **What was run against the final code:** `npm run lint`, `npm run build`, `npm test` (`shared`, `server`, `web`, plus `create-admin` standalone rerun), `npm run traceability` (`exit 0`, saved to [traceability-2.0.0.txt](evidence/traceability-2.0.0.txt)), and `git grep` checks across both rewritten user guides.
+- **Three human-only items remain PENDING:**
+  1. Visual design review of `docs/02-product-design/screenshots-v2/` — **PENDING**
+  2. Real-phone HTTPS check (§6, physical iOS/Android phone) — **PENDING**
+  3. Written Business Owner acceptance of release `2.0.0` — **PENDING** (this report states only **ready for the BO's acceptance**, not approved).

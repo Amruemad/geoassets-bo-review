@@ -36,3 +36,12 @@ Note: start and end are the clock times of the first and last command of the ste
 | 2026-12-21 | Review fix 3: release notes 2.0.0 cleanup and history section (TASK-034) | FDE (Antigravity) | 12:57 | 12:58 | ~1 min | ~1 min | none | AI REVIEWED – ACCEPTED (not an approval) | not recorded | 0 |
 | 2026-12-21 | Review fix 4: re-map test cases, test plan, traceability (TASK-034) | FDE (Antigravity) | 12:57 | 12:59 | ~2 min | ~1.5 min | script re-map (502 TCs) | AI REVIEWED – ACCEPTED (not an approval) | not recorded | 0 |
 | 2026-12-21 | Review fix 5: traceability check script and evidence (TASK-034) | FDE (Antigravity) | 12:58 | 12:59 | ~1 min | ~0.5 min | npm run traceability (exit 0) | AI REVIEWED – ACCEPTED (not an approval) | not recorded | 1 (fixed ### heading reset for US-052 count) |
+| 2026-12-21 | Review fix 6: time log note, QA report honesty, final suite, zip, handoff (TASK-034) | FDE (Antigravity) | 12:59 | 13:05 | ~6 min | ~1.5 min | ~4.5 min (full suite + create-admin rerun + git archive) | AI REVIEWED – ACCEPTED (not an approval) | not recorded | 1 (create-admin 5 s timeout rerun passed) |
+
+**Honesty note on T4–T11 and review-fix entries (2026-12-21):**
+- **Start / End / Total** columns are real wall-clock timestamps observed during execution (rounded to the nearest minute).
+- **AI working** vs. **Tools/tests** sub-splits for T4–T11 and review fixes 1–6 are **estimates**, not separately timed.
+- **Token counts and cost** were **not recorded by the tool** for T4–T11 and review fixes 1–6 (marked `n/a` or `not recorded`; no figures are invented).
+- **T0–T3** rows above were recorded previously by the earlier session and include subagent token counts where that tool reported them.
+- The **V2-T5** elapsed wall-clock span (~50 min) includes an idle gap between commands; active working time was ~12 min est.
+
