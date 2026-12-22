@@ -256,3 +256,13 @@ html[lang="en"] .n-en { order: -1; }
 .savebar .btn.pri { flex: 1; }
 .fa { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-block-start: 8px; }
 .form { max-width: 640px; }
+
+/* Hide the browser's own reveal and clear icons on password fields (Edge/Chromium on Windows): the app has its own show/hide button. */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+input[type="password"]::-webkit-credentials-auto-fill-button {
+  visibility: hidden;
+  pointer-events: none;
+}
